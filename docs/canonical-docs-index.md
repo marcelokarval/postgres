@@ -112,14 +112,9 @@ Future release notes should go under:
 docs/releases/<version>.md
 ```
 
-## 8. Current next work queue
+## 8. Current implementation plan
 
-Recommended next slices:
-
-1. DDL installer + base install tracking.
-2. Prop4You inherited Django/script inventory.
-3. Prop4You minimal DDL package.
-4. Project-specific HTML proof after DDL package behavior exists.
+Implementation plan · [OpenSpec](../openspec/README.md) governs the PG18/FastAPI backlog. Start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
 
 ## 9. Agent rule
 
@@ -135,7 +130,7 @@ docs/canonical-docs-index.md
 
 Then read the domain-specific doc for the task.
 
-## DDL installer active slice
+## DDL installer baseline
 
 - `docs/ddl-installer-prd.md` — active PRD for the DDL installer/base substrate slice.
 - `docs/ddl-installer-tasks.md` — active task ledger for the DDL installer/base substrate slice.

@@ -1,5 +1,7 @@
 # Supabase Postgres PG18 Fork
 
+Implementation plan · [OpenSpec](openspec/README.md) governs the PG18/FastAPI backlog. Start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
+
 > Concise LLM entrypoint for the PostgreSQL 18 database-centric fork of `supabase/postgres`.
 
 ## Scope
