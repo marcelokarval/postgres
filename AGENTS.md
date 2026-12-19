@@ -195,24 +195,11 @@ http://127.0.0.1:18083/
 - Verify runtime claims with tools before reporting completion.
 - If changing GitHub releases/tags/default branches, verify remotes and tag peeled commits.
 
-## 10. Next recommended work
+## 10. OpenSpec execution
 
-Current next slice:
+Implementation plan · [OpenSpec](openspec/README.md) governs the PG18/FastAPI backlog. Start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
 
-```text
-DDL installer + base install tracking
-```
-
-Expected direction:
-
-```text
-scripts/apply-ddl-package.sh
-database/ddl/base/0001_install_tracking.sql
-framework-agnostic base capabilities extracted from Prop4You/Django history
-Prop4You project DDL inventory
-```
-
-## Active DDL installer slice
+## Delivered DDL installer baseline
 
 Before working on the DDL installer/base substrate, read:
 

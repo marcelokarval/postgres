@@ -1,5 +1,7 @@
 # Supabase Postgres PG18 Fork — full LLM context
 
+Implementation plan · [OpenSpec](openspec/README.md) governs the PG18/FastAPI backlog. Start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
+
 This file is a fuller repository context packet for agents and LLMs. The concise discovery file is `llms.txt`.
 
 ## Repository identity
