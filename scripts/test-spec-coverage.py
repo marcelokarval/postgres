@@ -54,6 +54,27 @@ class CoverageTests(unittest.TestCase):
     def test_stale_matrix(self):
         self.reject(self.root / "coverage/matrix.md", "BR-SD05", "deleted")
 
+    def test_semantic_text_drift(self):
+        self.reject(self.spec, "restauração autorizada confirma", "restauração não autorizada confirma")
+
+    def test_decision_drift(self):
+        self.reject(self.root / "coverage/decisions.json", "restaurar inativo", "restaurar ativo")
+
+    def test_decision_document_drift(self):
+        self.reject(self.root / "coverage/decisions.md", "restaurar inativo", "restaurar ativo")
+
+    def test_historical_catalog_drift(self):
+        self.reject(self.root / "coverage/scope-v1.json", "BR-SD01", "BR-REMOVED")
+
+    def test_review_missing(self):
+        self.reject(self.root / "coverage/semantic-review.json", '"BR-SD01":', '"BR-REMOVED":')
+
+    def test_phase_drift(self):
+        self.reject(self.tasks, "Fase 1; decisões", "Fase 5; decisões")
+
+    def test_false_runtime_claim(self):
+        self.reject(self.root / "coverage/semantic-review.json", '"PENDING"', '"PASS"')
+
     def test_task_completion_keeps_trace(self):
         self.tasks.write_text(self.tasks.read_text().replace("[ ]", "[x]", 1))
         gate["check"](self.root)

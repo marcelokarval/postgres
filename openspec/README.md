@@ -12,10 +12,12 @@ Base da auditoria [5984926d](https://github.com/marcelokarval/postgres/tree/5984
 | 1 | [harden-pg18-distribution](changes/harden-pg18-distribution/proposal.md) · Infraestrutura | add-platform-baseline | DIST-01..07, DIST-09 |
 | 1 | [make-ddl-installs-atomic](changes/make-ddl-installs-atomic/proposal.md) · Ferramentas SQL | add-platform-baseline | DDL-01, DIST-08 |
 | 1 | [enforce-domain-invariants](changes/enforce-domain-invariants/proposal.md) · Banco de dados | add-platform-baseline | DDL-02, auditoria §3 |
-| 2 | [add-fastapi-contracts](changes/add-fastapi-contracts/proposal.md) · API e contratos | make-ddl-installs-atomic, enforce-domain-invariants | API-01 |
-| 3 | [deliver-durable-events](changes/deliver-durable-events/proposal.md) · Assíncrono | harden-pg18-distribution, add-fastapi-contracts | EVT-01..03, QUE-01..04, WF-01 |
+| 1-lab | [add-pglite-agent-labs](changes/add-pglite-agent-labs/proposal.md) · laboratório rápido | add-platform-baseline | DEV-01 |
+| 2A | [add-fastapi-contracts](changes/add-fastapi-contracts/proposal.md) · contrato/mock/SDK | add-platform-baseline | API-01 |
+| 3 | [deliver-durable-events](changes/deliver-durable-events/proposal.md) · Assíncrono | harden-pg18-distribution, make-ddl-installs-atomic, enforce-domain-invariants, **marco 2A** | EVT-01..03, QUE-01..04, WF-01 |
+| 2B | [add-fastapi-contracts](changes/add-fastapi-contracts/proposal.md) · aceite integrado | Wave 3, DDL, domínio e imagem | API-01 |
 | 4 | [add-pglite-agent-labs](changes/add-pglite-agent-labs/proposal.md) · DevEx e QA | make-ddl-installs-atomic, harden-pg18-distribution | DEV-01 |
-| 5 | [verify-platform-readiness](changes/verify-platform-readiness/proposal.md) · Operações e QA | deliver-durable-events, add-pglite-agent-labs | DIST-10, AI-01, auditoria §8 |
+| 5 | [verify-platform-readiness](changes/verify-platform-readiness/proposal.md) · Operações e QA | deliver-durable-events, add-fastapi-contracts (2B), add-pglite-agent-labs | DIST-10, AI-01, auditoria §8 |
 
 ## Como iniciar
 
@@ -32,7 +34,12 @@ Primeira tarefa — [GOV-01, 1.1](changes/add-platform-baseline/tasks.md). Para 
 
 ## Paralelismo
 
-A tabela define a ordem de integração. Após GOV-01, podem iniciar desenho dos contratos, fixtures, protótipo PGlite e desenho da entrega de eventos sem esperar todas as dependências de runtime. Após wave 0, abrir três worktrees para a wave 1. A equipe de invariantes reserva novos nomes, testa contra a base existente e coordena o manifesto com ferramentas SQL. A integração de contratos exige DDL e invariantes. O teste T2 da aplicação exige a imagem validada. A wave 4 independe dos workflows da wave 3. A wave 5 exige ambas. Não incluir uma mudança posterior no aceite de uma anterior.
+A tabela define marcos e dependências, não exige arquivar uma mudança para iniciar suas atividades independentes. Após GOV-01, iniciar 1-lab (init/seed/provas T1 elegíveis) e 2A em paralelo à Wave 1. Reservar nomes e coordenar manifestos com ferramentas SQL.
+
+- Marco 2A: snapshot OpenAPI aprovado, mock isolado e três SDKs gerados, compilados e testados contra o mock. Registrar evidências T0 com SHA e abrir provas T2 pendentes. Não arquivar add-fastapi-contracts nesse marco.
+- Wave 3: usa o contrato 2A e prova DDL, comando, outbox, PGMQ e workers por harness SQL/worker independente; não depende do aceite HTTP 2B. O 202 real é comprovado depois.
+- Marco 2B: integrar FastAPI real com imagem/DDL/domínio e transporte da Wave 3, executar suíte de paridade e SDKs reais, validar 202 e SSE. Só então encerrar add-fastapi-contracts.
+- Wave 4 conclui paridade PGlite frente ao digest real. Wave 5 exige Wave 3, 2B e 4. A entrega 1-lab não substitui o gate T2.
 
 Cada PR tem um responsável por mudança. Coordenação integra os arquivos de entrada e catálogo. Ferramentas SQL é responsável pelo formato do manifesto. Infraestrutura mantém o workflow de imagem. Cada outra frente adiciona workflow próprio quando necessário. Sincronizar antes de reservar migrations e registrar escopo no PR. Executar tarefas em ordem no grupo, marcando cada caixa apenas com evidência. Evitar edições concorrentes no mesmo tasks.md. Preservar os relatórios históricos e os experimentos de produto.
 

@@ -36,9 +36,11 @@ A plataforma SHALL vincular laudos a SHA, digest, perfil e orçamento de desempe
 
 ### Requirement: BR-RESTORE Recuperar até ponto conhecido
 
-A plataforma SHALL recuperar até ponto conhecido.
+A plataforma SHALL cumprir a seguinte regra. Ensaiar PITR em destino isolado, validar marcadores e medir RPO pelo dado recuperado e RTO pelo tempo até serviço validado contra metas aprovadas.
 
 Origem `DIST-10` · requisito `OPS-A` · nível T2.
+
+Decisões ratificadas: D16.
 
 #### Scenario: BR-RESTORE-OK Aceite
 
@@ -52,25 +54,29 @@ Origem `DIST-10` · requisito `OPS-A` · nível T2.
 
 ### Requirement: BR-ROLLBACK Verificar retorno de versão
 
-A plataforma SHALL verificar retorno de versão.
+A plataforma SHALL cumprir a seguinte regra. Restaurar digest e estado compatíveis em cópia; reconciliar intenções e efeitos externos após retorno antes de liberar processamento.
 
 Origem `DIST-10` · requisito `OPS-A` · nível T2.
 
+Decisões ratificadas: D16, D09.
+
 #### Scenario: BR-ROLLBACK-OK Aceite
 
-- **WHEN** uma atualização precisa ser revertida
-- **THEN** testar digest anterior em cópia compatível com contagens e jobs reconciliados
+- **WHEN** atualização requer retorno e cópia compatível está disponível
+- **THEN** ensaiar restauração e reconciliar efeitos externos antes de reativar jobs
 
 #### Scenario: BR-ROLLBACK-EX Exceção
 
-- **WHEN** a estrutura persistida é incompatível
-- **THEN** impedir troca direta e usar restauração previamente ensaiada
+- **WHEN** estrutura não é compatível ou efeito não confirmado
+- **THEN** bloquear troca direta e manter processamento suspenso até recuperação aprovada
 
 ### Requirement: BR-LOAD Medir capacidade com orçamento prévio
 
-A plataforma SHALL medir capacidade com orçamento prévio.
+A plataforma SHALL cumprir a seguinte regra. Fixar dataset, carga, janela, ambiente e orçamento antes do teste; medir API, filas, memória, WAL, locks e percentis, bloquear falta ou excesso.
 
 Origem `DIST-10` · requisito `OPS-B` · nível T2.
+
+Decisões ratificadas: D15, D16.
 
 #### Scenario: BR-LOAD-OK Aceite
 
@@ -84,9 +90,11 @@ Origem `DIST-10` · requisito `OPS-B` · nível T2.
 
 ### Requirement: BR-AIO Avaliar I/O do PG18
 
-A plataforma SHALL avaliar I/O do PG18.
+A plataforma SHALL cumprir a seguinte regra. Comparar métodos AIO suportados em mesmo disco e carga, registrar configuração e pg_stat_io; limitação de runner não prova equivalência.
 
 Origem `DIST-10` · requisito `OPS-B` · nível T2.
+
+Decisões ratificadas: D15.
 
 #### Scenario: BR-AIO-OK Aceite
 
@@ -100,9 +108,11 @@ Origem `DIST-10` · requisito `OPS-B` · nível T2.
 
 ### Requirement: BR-HANDOFF Validar entrega a outro agente
 
-A plataforma SHALL validar entrega a outro agente.
+A plataforma SHALL cumprir a seguinte regra. Agente novo reproduz laboratório, mock e SDK em clone limpo sem contexto do chat, com tempos e evidências.
 
 Origem `AI-01` · requisito `OPS-B` · nível T2.
+
+Decisões ratificadas: D17.
 
 #### Scenario: BR-HANDOFF-OK Aceite
 
@@ -116,9 +126,11 @@ Origem `AI-01` · requisito `OPS-B` · nível T2.
 
 ### Requirement: BR-BACKUP Testar cadeia de backups
 
-A plataforma SHALL testar cadeia de backups.
+A plataforma SHALL cumprir a seguinte regra. Validar cadeia integral/incremental e checksums em restauração isolada antes da abertura de serviço; elo ausente invalida cadeia.
 
 Origem `DIST-10` · requisito `OPS-A` · nível T2.
+
+Decisões ratificadas: D16.
 
 #### Scenario: BR-BACKUP-OK Aceite
 
@@ -129,3 +141,20 @@ Origem `DIST-10` · requisito `OPS-A` · nível T2.
 
 - **WHEN** um elo ou checksum está ausente
 - **THEN** invalidar a cadeia e preservar a última cópia íntegra
+### Requirement: BR-RECOVERYEFFECT Reconciliar efeitos depois de restore
+
+A plataforma SHALL cumprir a seguinte regra. Após recuperar ponto anterior, manter processamento suspenso até reconciliar operações e efeitos externos já confirmados usando referências duráveis e registros autorizados.
+
+Origem `DIST-10` · requisito `OPS-A` · nível T2.
+
+Decisões ratificadas: D16, D09.
+
+#### Scenario: BR-RECOVERYEFFECT-OK Aceite
+
+- **WHEN** backup anterior ao efeito externo é restaurado
+- **THEN** reconciliar efeito e concluir intenção sem repetição
+
+#### Scenario: BR-RECOVERYEFFECT-EX Exceção
+
+- **WHEN** provider não permite confirmação
+- **THEN** manter operação bloqueada para revisão

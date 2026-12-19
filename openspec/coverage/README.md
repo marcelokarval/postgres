@@ -1,8 +1,8 @@
 # Wave 0.1 • Cobertura anterior à implementação
 
-[Ver matriz](matrix.md) · [Catálogo fechado](scope.json) · [Ordem de integração](../README.md)
+[Ver matriz](matrix.md) · [Catálogo fechado](scope.json) · [Ordem de integração](../README.md) · [Decisões aprovadas](decisions.md) · [Segunda homologação](semantic-homologation.md) · [Registro por regra](semantic-review.json)
 
-A revisão de 19/12/2026 decompõe o plano 1ade0fe em regras verificáveis. A Wave 0.1 é uma etapa documental transversal às oito mudanças, antes de iniciar GOV-01. As caixas da seção Wave 0.1 em cada tasks.md são provas a realizar durante a implementação da frente correspondente. A numeração do grupo Encerramento avançou uma posição. A identidade estável é o ID da regra, com escopo da mudança para tarefas numeradas.
+A revisão de 19/12/2026 decompõe o plano 1ade0fe em regras verificáveis; após ratificação D01–D18, conserva 110 regras e acrescenta 46, totalizando 156. A Wave 0.1 é uma etapa documental transversal às oito mudanças, antes de iniciar GOV-01. As caixas da seção Wave 0.1 em cada tasks.md são provas a realizar durante a implementação da frente correspondente. A numeração do grupo Encerramento avançou uma posição. A identidade estável é o ID da regra, com escopo da mudança para tarefas numeradas.
 
 ## Gate de início
 
@@ -14,7 +14,7 @@ python3 scripts/test-spec-coverage.py
 OPENSPEC_TELEMETRY=0 npx --yes @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
 ```
 
-O escopo foi fechado a partir dos achados identificados na auditoria do commit 5984926d e dos 24 requisitos gerais do plano. Uma regra coberta tem origem, requisito geral, texto normativo, condição e resultado de aceite e exceção, tarefa exclusiva, nível e dois identificadores de teste previstos. Fórmula = regras completas / regras congeladas. Uma lacuna invalida o gate. A matriz não atesta aprovação humana, execução de testes, qualidade de produto ou ausência de futuras regras. Decisões novas nos deltas são propostas para revisão no PR. Não projetar esta métrica sobre todas as regras de negócio futuras da Prop4You.
+O escopo foi fechado a partir dos achados identificados na auditoria do commit 5984926d e dos 24 requisitos gerais do plano. Uma regra coberta tem origem, requisito geral, texto normativo, condição e resultado de aceite e exceção, tarefa exclusiva, nível e dois identificadores de teste previstos. Fórmula = regras completas / regras congeladas. Uma lacuna invalida o gate. A métrica de rastreabilidade não atesta execução de testes, qualidade de produto ou ausência de futuras regras. O registro semântico vincula decisões ratificadas e hash do conteúdo revisado, sem afirmar aprovação independente. As 18 decisões de arquitetura foram ratificadas pelo owner; a revisão textual desta rodada é autoral e deve ser revisada pelo fluxo normal do PR. Não projetar esta métrica sobre todas as regras de negócio futuras da Prop4You.
 
 ## Fontes e limites
 
@@ -31,10 +31,8 @@ T0 cobre checks estáticos e mocks. T1 usa PGlite descartável. T2 exige digest 
 
 ## Política de alteração
 
-Cada entrada de scope.json relaciona ID a [origem, pai, nível, mudança, capacidade, tarefa]. O catálogo é independente da geração da matriz. Para alterar o denominador, apresentar diff de IDs, justificativa e revisão de escopo. Atualizar catálogo e PIN SHA-256 no verificador em conjunto, preservar histórico e executar python3 scripts/check-spec-coverage.py --write. Mudanças no texto de um cenário exigem revisão semântica mesmo com o mesmo ID. Para uma nova frente ou mudança fora da baseline, ampliar o catálogo explicitamente. Ao arquivar, conservar o delta em changes/archive e gerar a matriz outra vez.
+Cada entrada de scope.json relaciona ID a [origem, pai, nível, mudança, capacidade, tarefa]. O catálogo é independente da geração da matriz. Para alterar o denominador, apresentar diff de IDs, justificativa e revisão de escopo. Preservar scope-v1.json e mappings originais, atualizar catálogo e PIN SHA-256 mediante diff e revisão do owner; não reduzir escopo unilateralmente. Atualizar semantic-review.json somente após revisão do conteúdo alterado e gerar matriz com python3 scripts/check-spec-coverage.py --write. O verificador também verifica decisões, hash dos blocos e marcos de tarefas. Revisão independente não é substituída por hash. Mudanças no texto de um cenário exigem revisão semântica mesmo com o mesmo ID. Para uma nova frente ou mudança fora da baseline, ampliar o catálogo explicitamente. Ao arquivar, conservar o delta em changes/archive e gerar a matriz outra vez.
 
-## Decisões a ratificar antes de codificar
+## Definições ratificadas e parâmetros futuros
 
-- Conflito de versão retorna 409. Registro de outro tenant é tratado como ausente. A exclusão lógica restringe dependentes ativos por padrão. Nenhum prazo de expurgo é inferido.
-- O contrato de referência usa items e enrich, com cursor opaco, chave de idempotência e resposta assíncrona 202. Eventos têm retomada por cursor com reconciliação. SSE é o caso de referência HTTP.
-- Escolher e registrar perfis de memória, limites de taxa, retenção, VT, tentativas, orçamento de carga, RPO e RTO por ambiente antes da prova correspondente. Ausência de parâmetro obrigatório bloqueia o aceite. Nenhuma topologia nova ou deploy foi autorizado.
+Consultar [decisions.md](decisions.md) e [semantic-homologation.md](semantic-homologation.md). Os 18 grupos foram ratificados. A revisão documental cobre 156 regras e 24 requisitos gerais, com 312 cenários específicos mais 48 gerais. Cada regra tem fase, decisões e hash de revisão. O estado funcional segue PENDING; não marcar caixas até evidências. Para valores de perfil e políticas específicas por entidade, seguir responsáveis e gates descritos no relatório. Nenhuma topologia nova ou deploy foi autorizado.

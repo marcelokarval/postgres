@@ -1,6 +1,6 @@
 # Wave 4 • DevEx e QA
 
-Pré-requisitos de integração — make-ddl-installs-atomic, harden-pg18-distribution. Ver [protocolo de execução](../../README.md).
+Laboratório rápido 1-lab após governança; paridade completa Wave 4 depende de make-ddl-installs-atomic, harden-pg18-distribution. Ver [protocolo de execução](../../README.md).
 
 ## 1. LAB-A Worktrees isolados
 
@@ -16,12 +16,14 @@ Pré-requisitos de integração — make-ddl-installs-atomic, harden-pg18-distri
 
 ## 3. Wave 0.1 • provas por regra
 
-- [ ] 3.1 [BR-ISOLATE] Isolar diretórios e portas. Implementar ou verificar a regra e registrar testes BR-ISOLATE-OK e BR-ISOLATE-EX em T1.
-- [ ] 3.2 [BR-SEED] Recriar fixtures. Implementar ou verificar a regra e registrar testes BR-SEED-OK e BR-SEED-EX em T1.
-- [ ] 3.3 [BR-SOCKET] Verificar driver Psycopg. Implementar ou verificar a regra e registrar testes BR-SOCKET-OK e BR-SOCKET-EX em T1.
-- [ ] 3.4 [BR-CAP] Classificar recursos por runtime. Implementar ou verificar a regra e registrar testes BR-CAP-OK e BR-CAP-EX em T2.
-- [ ] 3.5 [BR-DIFF] Comparar o mesmo DDL. Implementar ou verificar a regra e registrar testes BR-DIFF-OK e BR-DIFF-EX em T2.
-- [ ] 3.6 [BR-PROMOTE] Reservar provas reais. Implementar ou verificar a regra e registrar testes BR-PROMOTE-OK e BR-PROMOTE-EX em T2.
+- [ ] 3.1 [BR-ISOLATE] Isolar diretórios e portas. Implementar ou verificar a regra e registrar testes BR-ISOLATE-OK e BR-ISOLATE-EX em T1. Fase 1-lab + 4; decisões D14.
+- [ ] 3.2 [BR-SEED] Recriar fixtures. Implementar ou verificar a regra e registrar testes BR-SEED-OK e BR-SEED-EX em T1. Fase 1-lab + 4; decisões D14.
+- [ ] 3.3 [BR-SOCKET] Verificar driver Psycopg. Implementar ou verificar a regra e registrar testes BR-SOCKET-OK e BR-SOCKET-EX em T1. Fase 1-lab + 4; decisões D14.
+- [ ] 3.4 [BR-CAP] Classificar recursos por runtime. Implementar ou verificar a regra e registrar testes BR-CAP-OK e BR-CAP-EX em T2. Fase 1-lab + 4; decisões D14, D15.
+- [ ] 3.5 [BR-DIFF] Comparar o mesmo DDL. Implementar ou verificar a regra e registrar testes BR-DIFF-OK e BR-DIFF-EX em T2. Fase 1-lab + 4; decisões D14.
+- [ ] 3.6 [BR-PROMOTE] Reservar provas reais. Implementar ou verificar a regra e registrar testes BR-PROMOTE-OK e BR-PROMOTE-EX em T2. Fase 1-lab + 4; decisões D14.
+
+- [ ] 3.7 [BR-LABEARLY] Antecipar laboratório rápido. Provar BR-LABEARLY-OK e BR-LABEARLY-EX em T1. Fase 1-lab + 4; decisões D14, D01.
 
 ## 4. Encerramento
 

@@ -2,7 +2,7 @@
 
 ## Context
 
-Wave 5 · Operações e QA · DIST-10, AI-01, auditoria §8. Dependências de integração — deliver-durable-events, add-pglite-agent-labs.
+Wave 5 · Operações e QA · DIST-10, AI-01, auditoria §8. Dependências de integração — deliver-durable-events, add-fastapi-contracts (2B), add-pglite-agent-labs.
 
 A RC1 documenta laboratório local. Os artefatos herdados de backup e telemetria precisam de uma prova completa sobre o mesmo digest que executa o produto.
 

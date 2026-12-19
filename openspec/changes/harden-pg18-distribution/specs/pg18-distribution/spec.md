@@ -13,7 +13,7 @@ A plataforma SHALL produzir builds fixados por origem e declarar versões reais 
 #### Scenario: DIST-A Aceite
 
 - **WHEN** build limpo da minor escolhida termina
-- **THEN** slim e full informam versão, hashes, SBOM e resultado da matriz de paridade incluindo UUIDv7 e PGMQ
+- **THEN** slim e full informam versão, hashes, SBOM e matriz por perfil, incluindo UUIDv7 e PGMQ onde obrigatório
 
 #### Scenario: DIST-A Exceção
 
@@ -50,25 +50,29 @@ A plataforma SHALL executar verificações conforme caminhos e tornar omissões 
 
 ### Requirement: BR-MINOR Atualizar somente a série 18
 
-A plataforma SHALL atualizar somente a série 18.
+A plataforma SHALL cumprir a seguinte regra. Atualizar apenas a minor da série 18 após ensaio em cópia RC1, regressões SQL e de extensões, preservando volumes e referências; manter linhas legadas separadas.
 
 Origem `DIST-01` · requisito `DIST-A` · nível T2.
 
+Decisões ratificadas: D15.
+
 #### Scenario: BR-MINOR-OK Aceite
 
-- **WHEN** a minor escolhida passa no volume da RC1 clonado
-- **THEN** versão, UUIDv7 e contagens são preservados após upgrade
+- **WHEN** a minor da série 18 é instalada em clone RC1
+- **THEN** regressões e smoke das extensões passam, versão alvo e registros preservados
 
 #### Scenario: BR-MINOR-EX Exceção
 
-- **WHEN** a proposta muda de major
-- **THEN** reprovar antes da promoção
+- **WHEN** upgrade de major ou extensão incompatível é proposto
+- **THEN** bloquear promoção e registrar incompatibilidade
 
 ### Requirement: BR-PIN Fixar fontes e hashes
 
-A plataforma SHALL fixar fontes e hashes.
+A plataforma SHALL cumprir a seguinte regra. Fixar versão, hash de fonte, patch, lock, origem e licença de cada dependência; comparar manifestos em dois runners limpos.
 
 Origem `DIST-05` · requisito `DIST-A` · nível T2.
+
+Decisões ratificadas: D15.
 
 #### Scenario: BR-PIN-OK Aceite
 
@@ -82,9 +86,11 @@ Origem `DIST-05` · requisito `DIST-A` · nível T2.
 
 ### Requirement: BR-LIB Resolver bibliotecas pela derivação
 
-A plataforma SHALL resolver bibliotecas pela derivação.
+A plataforma SHALL cumprir a seguinte regra. Resolver cada biblioteca obrigatória por derivação e arquitetura declaradas; ausência ou ambiguidade bloqueia o build.
 
 Origem `DIST-04` · requisito `DIST-A` · nível T2.
+
+Decisões ratificadas: D15.
 
 #### Scenario: BR-LIB-OK Aceite
 
@@ -98,25 +104,29 @@ Origem `DIST-04` · requisito `DIST-A` · nível T2.
 
 ### Requirement: BR-EXT Classificar cada extensão por perfil
 
-A plataforma SHALL classificar cada extensão por perfil.
+A plataforma SHALL cumprir a seguinte regra. Inventariar slim/full por perfil, nome, versão, dependências, preload, disponível, criada e funcional; somente capacidade obrigatória ausente bloqueia o perfil.
 
 Origem `DIST-04` · requisito `DIST-A` · nível T2.
 
+Decisões ratificadas: D15.
+
 #### Scenario: BR-EXT-OK Aceite
 
-- **WHEN** o perfil jobs requer PGMQ
-- **THEN** registrar versão, schema, preload e resultado de send/read/archive
+- **WHEN** perfil jobs e variante escolhida terminam as sondas
+- **THEN** registrar versão, preload e send/read/archive; perfil base sem PGMQ obrigatório pode ser aceito
 
 #### Scenario: BR-EXT-EX Exceção
 
-- **WHEN** apenas o arquivo control está disponível
-- **THEN** marcar a capacidade indisponível e impedir ativação de jobs
+- **WHEN** extensão obrigatória só tem arquivo control ou falha no smoke
+- **THEN** bloquear perfil dependente, distinguir indisponível de instalada
 
 ### Requirement: BR-RAM Orçar memória por perfil
 
-A plataforma SHALL orçar memória por perfil.
+A plataforma SHALL cumprir a seguinte regra. Declarar teto, reserva e orçamento de memória por perfil incluindo paralelismo, work_mem, manutenção e processos auxiliares; exigir ausência de OOM e margem medida.
 
 Origem `DIST-02` · requisito `DIST-B` · nível T2.
+
+Decisões ratificadas: D15.
 
 #### Scenario: BR-RAM-OK Aceite
 
@@ -130,9 +140,11 @@ Origem `DIST-02` · requisito `DIST-B` · nível T2.
 
 ### Requirement: BR-POOL Reservar conexões administrativas
 
-A plataforma SHALL reservar conexões administrativas.
+A plataforma SHALL cumprir a seguinte regra. Somar pools de todos os processos, workers e conexões dedicadas com reserva administrativa; LISTEN persistente usa sessão dedicada.
 
 Origem `DIST-02` · requisito `DIST-B` · nível T2.
+
+Decisões ratificadas: D15, D07.
 
 #### Scenario: BR-POOL-OK Aceite
 
@@ -146,9 +158,11 @@ Origem `DIST-02` · requisito `DIST-B` · nível T2.
 
 ### Requirement: BR-IMG Promover por digest
 
-A plataforma SHALL promover por digest.
+A plataforma SHALL cumprir a seguinte regra. Promover somente digest e arquitetura testados, mantendo digest anterior e prova de compatibilidade para retorno.
 
 Origem `DIST-03` · requisito `DIST-B` · nível T2.
+
+Decisões ratificadas: D15.
 
 #### Scenario: BR-IMG-OK Aceite
 
@@ -162,9 +176,11 @@ Origem `DIST-03` · requisito `DIST-B` · nível T2.
 
 ### Requirement: BR-LOG Preservar diagnóstico sanitizado
 
-A plataforma SHALL preservar diagnóstico sanitizado.
+A plataforma SHALL cumprir a seguinte regra. Correlacionar erro, duração, restart e request_id quando existente; excluir payload, credenciais e dados pessoais conforme allowlist.
 
 Origem `DIST-06` · requisito `DIST-B` · nível T2.
+
+Decisões ratificadas: D15, D16.
 
 #### Scenario: BR-LOG-OK Aceite
 
@@ -178,9 +194,11 @@ Origem `DIST-06` · requisito `DIST-B` · nível T2.
 
 ### Requirement: BR-PATH Disparar CI por impacto
 
-A plataforma SHALL disparar CI por impacto.
+A plataforma SHALL cumprir a seguinte regra. Classificar mudanças de DDL, contratos, provas, build, scripts, bridge e documentação; caminho sem classificação bloqueia aceite.
 
 Origem `DIST-07` · requisito `DIST-C` · nível T0.
+
+Decisões ratificadas: D17.
 
 #### Scenario: BR-PATH-OK Aceite
 
@@ -194,9 +212,11 @@ Origem `DIST-07` · requisito `DIST-C` · nível T0.
 
 ### Requirement: BR-SKIP Distinguir omissão de sucesso
 
-A plataforma SHALL distinguir omissão de sucesso.
+A plataforma SHALL cumprir a seguinte regra. Registrar resultado de cada check obrigatório por SHA e perfil; SKIPPED e BLOCKED nunca equivalem a PASS.
 
 Origem `DIST-09` · requisito `DIST-C` · nível T0.
+
+Decisões ratificadas: D17.
 
 #### Scenario: BR-SKIP-OK Aceite
 
@@ -210,9 +230,11 @@ Origem `DIST-09` · requisito `DIST-C` · nível T0.
 
 ### Requirement: BR-VACUUM Controlar churn de filas e tabelas
 
-A plataforma SHALL controlar churn de filas e tabelas.
+A plataforma SHALL cumprir a seguinte regra. Medir churn, tuplas mortas e ocupação por tabela durante janela e carga fixadas; exceder orçamento bloqueia promoção.
 
 Origem `DIST-02` · requisito `DIST-B` · nível T2.
+
+Decisões ratificadas: D15, D16.
 
 #### Scenario: BR-VACUUM-OK Aceite
 
@@ -226,9 +248,11 @@ Origem `DIST-02` · requisito `DIST-B` · nível T2.
 
 ### Requirement: BR-WAL Dimensionar checkpoints e WAL
 
-A plataforma SHALL dimensionar checkpoints e WAL.
+A plataforma SHALL cumprir a seguinte regra. Medir WAL, checkpoints, retenção e disco livre sob carga declarada; interromper ensaio antes da reserva mínima.
 
 Origem `DIST-02` · requisito `DIST-B` · nível T2.
+
+Decisões ratificadas: D15, D16.
 
 #### Scenario: BR-WAL-OK Aceite
 
@@ -239,3 +263,38 @@ Origem `DIST-02` · requisito `DIST-B` · nível T2.
 
 - **WHEN** a reserva de disco é consumida
 - **THEN** emitir alerta e interromper o ensaio antes do esgotamento
+### Requirement: BR-PROFILE Declarar catálogo de capacidades por variante e perfil
+
+A plataforma SHALL cumprir a seguinte regra. Cada capacidade tem variante, perfil, versão, estado e prova requerida; jobs exige PGMQ, base pode ser genérica.
+
+Origem `DIST-04` · requisito `DIST-A` · nível T0.
+
+Decisões ratificadas: D15.
+
+#### Scenario: BR-PROFILE-OK Aceite
+
+- **WHEN** um perfil base não exige PGMQ e jobs o exige
+- **THEN** base passa seus checks e jobs só passa smoke PGMQ
+
+#### Scenario: BR-PROFILE-EX Exceção
+
+- **WHEN** um plugin tem control mas falta preload obrigatório
+- **THEN** marcar a capacidade não operacional e bloquear somente perfil dependente
+
+### Requirement: BR-CIREF Preservar checks herdados do fork
+
+A plataforma SHALL cumprir a seguinte regra. Checks de PR usam checkout disponível e fixado, preservando ref, histórico e tags; falhas de CI ficam rastreáveis.
+
+Origem `DIST-07` · requisito `DIST-C` · nível T0.
+
+Decisões ratificadas: D17.
+
+#### Scenario: BR-CIREF-OK Aceite
+
+- **WHEN** PR documental dispara os dois checks herdados
+- **THEN** checkout chega aos scripts e à validação de versão
+
+#### Scenario: BR-CIREF-EX Exceção
+
+- **WHEN** action herdada não pode ser resolvida
+- **THEN** registrar falha de infraestrutura e impedir PASS do check

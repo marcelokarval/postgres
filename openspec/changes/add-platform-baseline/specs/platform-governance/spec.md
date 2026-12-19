@@ -50,9 +50,11 @@ A plataforma SHALL fornecer roteiros e templates portáveis por frente com verif
 
 ### Requirement: BR-MAP Manter catálogo canônico
 
-A plataforma SHALL manter catálogo canônico.
+A plataforma SHALL cumprir a seguinte regra. Derivar cinco entradas canônicas do catálogo com estado, owner, link, SHA e evidência; divergências bloqueiam publicação documental.
 
 Origem `AI-01` · requisito `GOV-01` · nível T0.
+
+Decisões ratificadas: D17.
 
 #### Scenario: BR-MAP-OK Aceite
 
@@ -66,9 +68,11 @@ Origem `AI-01` · requisito `GOV-01` · nível T0.
 
 ### Requirement: BR-ADR Fixar fronteiras arquiteturais
 
-A plataforma SHALL fixar fronteiras arquiteturais.
+A plataforma SHALL cumprir a seguinte regra. Manter uma instância, FDW futuro e fronteiras aprovadas; mudança de topologia exige ADR com métrica e aprovação posterior.
 
 Origem `AI-01` · requisito `GOV-01` · nível T0.
+
+Decisões ratificadas: D02, D17.
 
 #### Scenario: BR-ADR-OK Aceite
 
@@ -82,9 +86,11 @@ Origem `AI-01` · requisito `GOV-01` · nível T0.
 
 ### Requirement: BR-BASELINE Distinguir evidência histórica
 
-A plataforma SHALL distinguir evidência histórica.
+A plataforma SHALL cumprir a seguinte regra. Distinguir evidência histórica de prova atual por SHA, digest, ambiente e versão; ausência de runner fica BLOCKED.
 
 Origem `AI-01` · requisito `GOV-02` · nível T0.
+
+Decisões ratificadas: D17.
 
 #### Scenario: BR-BASELINE-OK Aceite
 
@@ -98,25 +104,29 @@ Origem `AI-01` · requisito `GOV-02` · nível T0.
 
 ### Requirement: BR-TRACE Manter cobertura verificável
 
-A plataforma SHALL manter cobertura verificável.
+A plataforma SHALL cumprir a seguinte regra. Vincular origem, decisão aprovada, regra, cenários, tarefa, nível e revisão semântica versionada; invalidar revisão quando conteúdo muda.
 
 Origem `AI-01` · requisito `GOV-02` · nível T0.
 
+Decisões ratificadas: D17.
+
 #### Scenario: BR-TRACE-OK Aceite
 
-- **WHEN** uma mudança liga origem, regra, cenários e tarefa
-- **THEN** a matriz aponta o arquivo e IDs de teste planejados
+- **WHEN** origem, decisão, regra, cenários, tarefa e revisão estão ligados à versão
+- **THEN** gerar matriz estrutural e semântica com hashes
 
 #### Scenario: BR-TRACE-EX Exceção
 
-- **WHEN** algum vínculo é removido ou repetido
-- **THEN** falhar na verificação antes da implementação
+- **WHEN** vínculo some ou conteúdo muda sem revisão
+- **THEN** falhar gate documental
 
 ### Requirement: BR-READY Definir prontidão de tarefa
 
-A plataforma SHALL definir prontidão de tarefa.
+A plataforma SHALL cumprir a seguinte regra. Selecionar tarefa com dependências, owner, arquivos, critérios, prova e estado; conflito de edição exige divisão explícita.
 
 Origem `AI-01` · requisito `GOV-03` · nível T0.
+
+Decisões ratificadas: D17.
 
 #### Scenario: BR-READY-OK Aceite
 
@@ -130,9 +140,11 @@ Origem `AI-01` · requisito `GOV-03` · nível T0.
 
 ### Requirement: BR-GUIDE Publicar instruções portáveis
 
-A plataforma SHALL publicar instruções portáveis.
+A plataforma SHALL cumprir a seguinte regra. Disponibilizar guias portáveis com pré-requisitos, comandos, contratos e caminhos reais para clone limpo.
 
 Origem `AI-01` · requisito `GOV-03` · nível T0.
+
+Decisões ratificadas: D17.
 
 #### Scenario: BR-GUIDE-OK Aceite
 
@@ -146,25 +158,29 @@ Origem `AI-01` · requisito `GOV-03` · nível T0.
 
 ### Requirement: BR-DONE Exigir evidência independente
 
-A plataforma SHALL exigir evidência independente.
+A plataforma SHALL cumprir a seguinte regra. Concluir tarefa somente com evidência de todos os cenários obrigatórios, nível exigido, revisão independente e SHA; documental aprovado não equivale a PASS funcional.
 
 Origem `AI-01` · requisito `GOV-03` · nível T0.
+
+Decisões ratificadas: D17.
 
 #### Scenario: BR-DONE-OK Aceite
 
-- **WHEN** o autor encerra uma regra
-- **THEN** vincular teste, revisão, SHA, documentação e resultado dos dois cenários
+- **WHEN** regra implementada tem todos os cenários provados no nível requerido
+- **THEN** registrar evidência, SHA e revisão independente antes de fechar tarefa
 
 #### Scenario: BR-DONE-EX Exceção
 
-- **WHEN** um cenário obrigatório está BLOCKED ou falta revisão
-- **THEN** manter tarefa de aceite aberta e impedir archive
+- **WHEN** prova ausente ou BLOCKED ou falta revisão
+- **THEN** manter tarefa aberta e impedir archive
 
 ### Requirement: BR-NAMING Validar nomes de artefatos
 
-A plataforma SHALL validar nomes de artefatos.
+A plataforma SHALL cumprir a seguinte regra. Reservar prefixo numérico por pacote, nomes estáveis e snake_case; nunca renumerar migration já aplicada.
 
 Origem `AI-01` · requisito `GOV-03` · nível T0.
+
+Decisões ratificadas: D10, D17.
 
 #### Scenario: BR-NAMING-OK Aceite
 
@@ -178,9 +194,11 @@ Origem `AI-01` · requisito `GOV-03` · nível T0.
 
 ### Requirement: BR-REVIEW Separar autoria e revisão
 
-A plataforma SHALL separar autoria e revisão.
+A plataforma SHALL cumprir a seguinte regra. Revisor independente verifica diff, regra e evidência por cenário; alteração relevante invalida aceite anterior.
 
 Origem `AI-01` · requisito `GOV-03` · nível T0.
+
+Decisões ratificadas: D17.
 
 #### Scenario: BR-REVIEW-OK Aceite
 
@@ -191,3 +209,56 @@ Origem `AI-01` · requisito `GOV-03` · nível T0.
 
 - **WHEN** a evidência passou antes de uma alteração posterior relevante
 - **THEN** invalidar aceite anterior e repetir testes afetados
+### Requirement: BR-SEMANTIC Versionar revisão de regra
+
+A plataforma SHALL cumprir a seguinte regra. Cada ID liga decisões aprovadas, justificativa semântica e hash do conteúdo de regra e cenários; revisão muda quando conteúdo muda; cobertura não implica testes executados.
+
+Origem `AI-01` · requisito `GOV-02` · nível T0.
+
+Decisões ratificadas: D17.
+
+#### Scenario: BR-SEMANTIC-OK Aceite
+
+- **WHEN** texto aprovado corresponde ao hash e vínculos
+- **THEN** gate documental confirma cobertura e revisão
+
+#### Scenario: BR-SEMANTIC-EX Exceção
+
+- **WHEN** cenário muda após revisão
+- **THEN** bloquear gate até nova revisão
+
+### Requirement: BR-SCOPECHANGE Revisar alteração de escopo
+
+A plataforma SHALL cumprir a seguinte regra. Preservar baseline de IDs anterior, registrar adições e remoções justificadas, decisão de owner e revisão por diff; hash sozinho não autoriza redução.
+
+Origem `AI-01` · requisito `GOV-02` · nível T0.
+
+Decisões ratificadas: D17.
+
+#### Scenario: BR-SCOPECHANGE-OK Aceite
+
+- **WHEN** nova regra aprovada expande catálogo
+- **THEN** matriz e registro de revisão crescem juntos
+
+#### Scenario: BR-SCOPECHANGE-EX Exceção
+
+- **WHEN** ID anterior desaparece sem mudança de escopo aprovada
+- **THEN** reprovar comparação com baseline
+
+### Requirement: BR-EVIDENCE Separar estados de evidência
+
+A plataforma SHALL cumprir a seguinte regra. Registrar status documental e de implementação separadamente de PASS/FAIL/BLOCKED dos testes; cada cenário exige SHA, nível, comando, esperado, observado e revisor.
+
+Origem `AI-01` · requisito `GOV-03` · nível T0.
+
+Decisões ratificadas: D17.
+
+#### Scenario: BR-EVIDENCE-OK Aceite
+
+- **WHEN** todos os documentos revisados mas runtime não existe
+- **THEN** marcar documental revisado e evidência funcional pendente
+
+#### Scenario: BR-EVIDENCE-EX Exceção
+
+- **WHEN** agente tenta encerrar task sem prova
+- **THEN** manter aberta

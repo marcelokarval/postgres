@@ -1,0 +1,79 @@
+{
+  "approved_by": "Marcelo Karval",
+  "approval": "Aprovo todas as 18 decisões.",
+  "baseline": "f01aa2c8afb86e223f4abf2d0770dd7b716e4e2f",
+  "decisions": {
+    "D01": {
+      "title": "Dependências",
+      "policy": "Wave 2A entrega contratos, mock e SDKs; Wave 3 integra o transporte; Wave 2B homologa API real e encerra o change. PGlite rápido pode iniciar após governança."
+    },
+    "D02": {
+      "title": "Autoridade",
+      "policy": "OpenSpec governa comportamento; OpenAPI governa HTTP; PostgreSQL governa invariantes e estado; FastAPI identidade, transporte e unidade de trabalho; workers executam efeitos; workflows orquestram; SDK e mock consomem contratos."
+    },
+    "D03": {
+      "title": "Tenancy",
+      "policy": "Classificar entidades em global, organizacional, workspace e compartilhado controlado; declarar matriz de acesso e principal; negar por padrão escopo não concedido."
+    },
+    "D04": {
+      "title": "Lifecycle",
+      "policy": "Desativação e exclusão são distintas; restaurar inativo por padrão, sem apagar histórico; ativação é comando separado; restrição de dependentes ativos por padrão."
+    },
+    "D05": {
+      "title": "Unicidade",
+      "policy": "IDs públicos e mapeamentos não são reutilizados; chave natural permanente ou reutilizável é declarada por entidade, com escopo e conflito de restauração."
+    },
+    "D06": {
+      "title": "Idempotência",
+      "policy": "request_id correlaciona requisição, idempotency_key identifica comando dentro do escopo, operation_id acompanha intenção, event_id identifica fato, attempt_id identifica tentativa; repetir resultado confirmado e reconciliar commit incerto."
+    },
+    "D07": {
+      "title": "Eventos",
+      "policy": "Identidade UUIDv7 independente de ordem de confirmação; progresso por destino, replay reconciliado, ACK idempotente, retenção e snapshot com checkpoint."
+    },
+    "D08": {
+      "title": "PGMQ",
+      "policy": "Domínio controla estado, prioridade e elegibilidade; um protocolo de despacho publica para PGMQ; transporte controla reserva; posse versionada e confirmação coerente."
+    },
+    "D09": {
+      "title": "Efeitos",
+      "policy": "Sucesso confirmado, falha transitória, falha definitiva e resultado desconhecido são distintos; reconciliar efeito incerto, incluindo callbacks, cancelamento e recuperação."
+    },
+    "D10": {
+      "title": "DDL",
+      "policy": "Lock coordenador; arquivo transacional com ledger no mesmo commit; operação não transacional com intenção, pós-condição e retomada; histórico aplicado imutável."
+    },
+    "D11": {
+      "title": "JSONB",
+      "policy": "Schema e limites explícitos por categoria. Metadata base pode usar 64KiB/dez níveis; corpus e evidências têm contrato próprio; schema publicado é imutável."
+    },
+    "D12": {
+      "title": "Projeções",
+      "policy": "Publicar autorização explícita, watermark e defasagem; refresh não deve expor escopos indevidos nem declarar resultado antigo atual."
+    },
+    "D13": {
+      "title": "API",
+      "policy": "Contratos componíveis e reutilizáveis, erros estáveis, mock e clientes Python/TS/Dart do snapshot, SSE de referência com suplemento de protocolo."
+    },
+    "D14": {
+      "title": "PGlite",
+      "policy": "Laboratório rápido antecipado, isolado por tarefa; paridade por prova; concorrência, workers, restore, I/O e desempenho requerem PG18 real."
+    },
+    "D15": {
+      "title": "Perfis",
+      "policy": "Catálogo por variante e perfil de extensões, recursos e métricas; parâmetros escolhidos com carga e compatibilidade verificáveis."
+    },
+    "D16": {
+      "title": "Retenção e recuperação",
+      "policy": "Prazos por finalidade e bloqueios, RPO/RTO aprovados, restore isolado, reconciliação de efeitos externos antes de reativar."
+    },
+    "D17": {
+      "title": "Governança",
+      "policy": "Separar rastreabilidade, revisão semântica, implementação e evidência funcional; revisão independente e controle de alterações do escopo."
+    },
+    "D18": {
+      "title": "Prop4You",
+      "policy": "Detalhar capacidades já existentes, incluindo sete gates, feedback e extração; módulos futuros permanecem fora da fase."
+    }
+  }
+}
