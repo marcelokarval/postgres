@@ -20,9 +20,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - system: aarch64-darwin
-            runner: macos-14
-            arch: darwin-arm64
           - system: x86_64-linux
             runner: ubuntu-latest
             arch: linux-x64
@@ -92,8 +89,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-14
-            arch: darwin-arm64
           - runner: ubuntu-latest
             arch: linux-x64
           - runner: ubuntu-24.04-arm
@@ -423,7 +418,7 @@ jobs:
           for dir in artifacts/*; do
             if [ -d "$dir" ]; then
               ARTIFACT_NAME=$(basename "$dir")
-              # Extract arch from artifact name (e.g., "supabase-postgres-darwin-arm64" -> "darwin-arm64")
+              # Extract arch from artifact name (e.g., "supabase-postgres-linux-arm64" -> "linux-arm64")
               ARCH="${ARTIFACT_NAME#supabase-postgres-}"
               BUILD_DIR="supabase-postgres-${VERSION}-${ARCH}"
 
