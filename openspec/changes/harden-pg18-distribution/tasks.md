@@ -20,6 +20,21 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 - [ ] 3.2 Testar matriz de paths e resultado negativo de skip em runner compatível.
 - [ ] 3.3 Comprovar os dois cenários DIST-C e anexar evidência de que o workflow inclui testes correspondentes, SHA, versão e logs sanitizados.
 
-## 4. Encerramento
+## 4. Wave 0.1 • provas por regra
 
-- [ ] 4.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate harden-pg18-distribution --strict --no-interactive`.
+- [ ] 4.1 [BR-MINOR] Atualizar somente a série 18. Implementar ou verificar a regra e registrar testes BR-MINOR-OK e BR-MINOR-EX em T2.
+- [ ] 4.2 [BR-PIN] Fixar fontes e hashes. Implementar ou verificar a regra e registrar testes BR-PIN-OK e BR-PIN-EX em T2.
+- [ ] 4.3 [BR-LIB] Resolver bibliotecas pela derivação. Implementar ou verificar a regra e registrar testes BR-LIB-OK e BR-LIB-EX em T2.
+- [ ] 4.4 [BR-EXT] Classificar cada extensão por perfil. Implementar ou verificar a regra e registrar testes BR-EXT-OK e BR-EXT-EX em T2.
+- [ ] 4.5 [BR-RAM] Orçar memória por perfil. Implementar ou verificar a regra e registrar testes BR-RAM-OK e BR-RAM-EX em T2.
+- [ ] 4.6 [BR-POOL] Reservar conexões administrativas. Implementar ou verificar a regra e registrar testes BR-POOL-OK e BR-POOL-EX em T2.
+- [ ] 4.7 [BR-IMG] Promover por digest. Implementar ou verificar a regra e registrar testes BR-IMG-OK e BR-IMG-EX em T2.
+- [ ] 4.8 [BR-LOG] Preservar diagnóstico sanitizado. Implementar ou verificar a regra e registrar testes BR-LOG-OK e BR-LOG-EX em T2.
+- [ ] 4.9 [BR-PATH] Disparar CI por impacto. Implementar ou verificar a regra e registrar testes BR-PATH-OK e BR-PATH-EX em T0.
+- [ ] 4.10 [BR-SKIP] Distinguir omissão de sucesso. Implementar ou verificar a regra e registrar testes BR-SKIP-OK e BR-SKIP-EX em T0.
+- [ ] 4.11 [BR-VACUUM] Controlar churn de filas e tabelas. Implementar ou verificar a regra e registrar testes BR-VACUUM-OK e BR-VACUUM-EX em T2.
+- [ ] 4.12 [BR-WAL] Dimensionar checkpoints e WAL. Implementar ou verificar a regra e registrar testes BR-WAL-OK e BR-WAL-EX em T2.
+
+## 5. Encerramento
+
+- [ ] 5.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate harden-pg18-distribution --strict --no-interactive`.

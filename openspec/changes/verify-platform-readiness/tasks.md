@@ -14,6 +14,15 @@ Pré-requisitos de integração — deliver-durable-events, add-pglite-agent-lab
 - [ ] 2.2 Executar ponta a ponta em clone limpo, validar docs e guias com agente novo e emitir decisão com evidências.
 - [ ] 2.3 Comprovar os dois cenários OPS-B e anexar evidência de que P50/P95/P99, throughput, RAM, WAL, locks, autovacuum, pool e atraso de fila ficam registrados e comparados ao orçamento.
 
-## 3. Encerramento
+## 3. Wave 0.1 • provas por regra
 
-- [ ] 3.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate verify-platform-readiness --strict --no-interactive`.
+- [ ] 3.1 [BR-RESTORE] Recuperar até ponto conhecido. Implementar ou verificar a regra e registrar testes BR-RESTORE-OK e BR-RESTORE-EX em T2.
+- [ ] 3.2 [BR-ROLLBACK] Verificar retorno de versão. Implementar ou verificar a regra e registrar testes BR-ROLLBACK-OK e BR-ROLLBACK-EX em T2.
+- [ ] 3.3 [BR-LOAD] Medir capacidade com orçamento prévio. Implementar ou verificar a regra e registrar testes BR-LOAD-OK e BR-LOAD-EX em T2.
+- [ ] 3.4 [BR-AIO] Avaliar I/O do PG18. Implementar ou verificar a regra e registrar testes BR-AIO-OK e BR-AIO-EX em T2.
+- [ ] 3.5 [BR-HANDOFF] Validar entrega a outro agente. Implementar ou verificar a regra e registrar testes BR-HANDOFF-OK e BR-HANDOFF-EX em T2.
+- [ ] 3.6 [BR-BACKUP] Testar cadeia de backups. Implementar ou verificar a regra e registrar testes BR-BACKUP-OK e BR-BACKUP-EX em T2.
+
+## 4. Encerramento
+
+- [ ] 4.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate verify-platform-readiness --strict --no-interactive`.

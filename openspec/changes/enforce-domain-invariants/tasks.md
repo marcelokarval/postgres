@@ -26,6 +26,43 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 - [ ] 4.2 Validar reprocessamento, gates, SystemArea, SRID e planos de leitura, retenção e minimização do audit.log.
 - [ ] 4.3 Comprovar os dois cenários DOM-D e anexar evidência de que o grupo operacional mantém identidade e origem sem duplicação.
 
-## 5. Encerramento
+## 5. Wave 0.1 • provas por regra
 
-- [ ] 5.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate enforce-domain-invariants --strict --no-interactive`.
+- [ ] 5.1 [BR-UUID] Validar referências públicas. Implementar ou verificar a regra e registrar testes BR-UUID-OK e BR-UUID-EX em T2.
+- [ ] 5.2 [BR-ACTOR] Distinguir criação de edição. Implementar ou verificar a regra e registrar testes BR-ACTOR-OK e BR-ACTOR-EX em T2.
+- [ ] 5.3 [BR-VERSION] Aplicar controle otimista. Implementar ou verificar a regra e registrar testes BR-VERSION-OK e BR-VERSION-EX em T2.
+- [ ] 5.4 [BR-SD01] Inicializar exclusão lógica. Implementar ou verificar a regra e registrar testes BR-SD01-OK e BR-SD01-EX em T2.
+- [ ] 5.5 [BR-SD02] Registrar o instante da exclusão. Implementar ou verificar a regra e registrar testes BR-SD02-OK e BR-SD02-EX em T2.
+- [ ] 5.6 [BR-SD03] Atribuir exclusão ao ator. Implementar ou verificar a regra e registrar testes BR-SD03-OK e BR-SD03-EX em T2.
+- [ ] 5.7 [BR-SD04] Desativar registro excluído. Implementar ou verificar a regra e registrar testes BR-SD04-OK e BR-SD04-EX em T2.
+- [ ] 5.8 [BR-SD05] Omitir removidos das leituras usuais. Implementar ou verificar a regra e registrar testes BR-SD05-OK e BR-SD05-EX em T2.
+- [ ] 5.9 [BR-SD06] Repetir exclusão com idempotência. Implementar ou verificar a regra e registrar testes BR-SD06-OK e BR-SD06-EX em T2.
+- [ ] 5.10 [BR-SD07] Respeitar unicidade ao restaurar. Implementar ou verificar a regra e registrar testes BR-SD07-OK e BR-SD07-EX em T2.
+- [ ] 5.11 [BR-SD08] Auditar restauração. Implementar ou verificar a regra e registrar testes BR-SD08-OK e BR-SD08-EX em T2.
+- [ ] 5.12 [BR-SD09] Isolar exclusão e restauração. Implementar ou verificar a regra e registrar testes BR-SD09-OK e BR-SD09-EX em T2.
+- [ ] 5.13 [BR-SD10] Resolver exclusões concorrentes. Implementar ou verificar a regra e registrar testes BR-SD10-OK e BR-SD10-EX em T2.
+- [ ] 5.14 [BR-SD11] Declarar política de dependentes. Implementar ou verificar a regra e registrar testes BR-SD11-OK e BR-SD11-EX em T2.
+- [ ] 5.15 [BR-SD12] Separar expurgo de exclusão. Implementar ou verificar a regra e registrar testes BR-SD12-OK e BR-SD12-EX em T2.
+- [ ] 5.16 [BR-CTX] Limitar contexto à transação. Implementar ou verificar a regra e registrar testes BR-CTX-OK e BR-CTX-EX em T2.
+- [ ] 5.17 [BR-RLS] Aplicar políticas por papel. Implementar ou verificar a regra e registrar testes BR-RLS-OK e BR-RLS-EX em T2.
+- [ ] 5.18 [BR-SCHEMA] Delimitar ownership de schema. Implementar ou verificar a regra e registrar testes BR-SCHEMA-OK e BR-SCHEMA-EX em T2.
+- [ ] 5.19 [BR-JSON] Verificar limites e forma. Implementar ou verificar a regra e registrar testes BR-JSON-OK e BR-JSON-EX em T2.
+- [ ] 5.20 [BR-GATES] Verificar os sete critérios de promoção. Implementar ou verificar a regra e registrar testes BR-GATES-OK e BR-GATES-EX em T2.
+- [ ] 5.21 [BR-PHONE] Normalizar telefone por região. Implementar ou verificar a regra e registrar testes BR-PHONE-OK e BR-PHONE-EX em T2.
+- [ ] 5.22 [BR-SCHEMAVER] Fixar schema de payload. Implementar ou verificar a regra e registrar testes BR-SCHEMAVER-OK e BR-SCHEMAVER-EX em T2.
+- [ ] 5.23 [BR-LINEAGE] Preservar proveniência. Implementar ou verificar a regra e registrar testes BR-LINEAGE-OK e BR-LINEAGE-EX em T2.
+- [ ] 5.24 [BR-MATRIX] Separar mapeamento e promoção. Implementar ou verificar a regra e registrar testes BR-MATRIX-OK e BR-MATRIX-EX em T2.
+- [ ] 5.25 [BR-LFG] Retomar materialização por item. Implementar ou verificar a regra e registrar testes BR-LFG-OK e BR-LFG-EX em T2.
+- [ ] 5.26 [BR-GEO] Validar projeção SystemArea. Implementar ou verificar a regra e registrar testes BR-GEO-OK e BR-GEO-EX em T2.
+- [ ] 5.27 [BR-VIEW] Controlar atualização de projeções. Implementar ou verificar a regra e registrar testes BR-VIEW-OK e BR-VIEW-EX em T2.
+- [ ] 5.28 [BR-AUDIT] Minimizar auditoria. Implementar ou verificar a regra e registrar testes BR-AUDIT-OK e BR-AUDIT-EX em T2.
+- [ ] 5.29 [BR-INDEX] Justificar índices por consulta. Implementar ou verificar a regra e registrar testes BR-INDEX-OK e BR-INDEX-EX em T2.
+- [ ] 5.30 [BR-PART] Reter partições com segurança. Implementar ou verificar a regra e registrar testes BR-PART-OK e BR-PART-EX em T2.
+- [ ] 5.31 [BR-TRIGGER] Restringir efeitos transacionais. Implementar ou verificar a regra e registrar testes BR-TRIGGER-OK e BR-TRIGGER-EX em T2.
+- [ ] 5.32 [BR-EMAIL] Distinguir normalização de identidade. Implementar ou verificar a regra e registrar testes BR-EMAIL-OK e BR-EMAIL-EX em T2.
+- [ ] 5.33 [BR-RPC] Fixar contrato de funções e procedures. Implementar ou verificar a regra e registrar testes BR-RPC-OK e BR-RPC-EX em T2.
+- [ ] 5.34 [BR-RETENTION] Aplicar retenção por finalidade. Implementar ou verificar a regra e registrar testes BR-RETENTION-OK e BR-RETENTION-EX em T2.
+
+## 6. Encerramento
+
+- [ ] 6.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate enforce-domain-invariants --strict --no-interactive`.

@@ -26,6 +26,29 @@ Pré-requisitos de integração — harden-pg18-distribution, add-fastapi-contra
 - [ ] 4.2 Testar timeout, callback, cron sem sobreposição e métricas de idade, tentativas e DLQ.
 - [ ] 4.3 Comprovar os dois cenários WF-A e anexar evidência de que a operação continua pendente até callback autenticado ou reconciliação.
 
-## 5. Encerramento
+## 5. Wave 0.1 • provas por regra
 
-- [ ] 5.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate deliver-durable-events --strict --no-interactive`.
+- [ ] 5.1 [BR-QUEUE] Exigir PGMQ operacional. Implementar ou verificar a regra e registrar testes BR-QUEUE-OK e BR-QUEUE-EX em T2.
+- [ ] 5.2 [BR-SEND] Enfileirar atomicamente. Implementar ou verificar a regra e registrar testes BR-SEND-OK e BR-SEND-EX em T2.
+- [ ] 5.3 [BR-ENV] Versionar envelope mínimo. Implementar ou verificar a regra e registrar testes BR-ENV-OK e BR-ENV-EX em T2.
+- [ ] 5.4 [BR-FAN] Separar destinos independentes. Implementar ou verificar a regra e registrar testes BR-FAN-OK e BR-FAN-EX em T2.
+- [ ] 5.5 [BR-CURSOR] Recuperar commits fora de ordem. Implementar ou verificar a regra e registrar testes BR-CURSOR-OK e BR-CURSOR-EX em T2.
+- [ ] 5.6 [BR-ACK] Deduplicar ACK. Implementar ou verificar a regra e registrar testes BR-ACK-OK e BR-ACK-EX em T2.
+- [ ] 5.7 [BR-RECONNECT] Retomar canal sem perda permanente. Implementar ou verificar a regra e registrar testes BR-RECONNECT-OK e BR-RECONNECT-EX em T2.
+- [ ] 5.8 [BR-SCOPE] Revalidar escopo de realtime. Implementar ou verificar a regra e registrar testes BR-SCOPE-OK e BR-SCOPE-EX em T2.
+- [ ] 5.9 [BR-STATE] Vincular transições à intenção. Implementar ou verificar a regra e registrar testes BR-STATE-OK e BR-STATE-EX em T2.
+- [ ] 5.10 [BR-PRIO] Separar prioridade e agenda. Implementar ou verificar a regra e registrar testes BR-PRIO-OK e BR-PRIO-EX em T2.
+- [ ] 5.11 [BR-LEASE] Renovar reserva. Implementar ou verificar a regra e registrar testes BR-LEASE-OK e BR-LEASE-EX em T2.
+- [ ] 5.12 [BR-RETRY] Limitar retentativas. Implementar ou verificar a regra e registrar testes BR-RETRY-OK e BR-RETRY-EX em T2.
+- [ ] 5.13 [BR-DLQ] Preservar diagnóstico. Implementar ou verificar a regra e registrar testes BR-DLQ-OK e BR-DLQ-EX em T2.
+- [ ] 5.14 [BR-REDRIVE] Governar reprocessamento. Implementar ou verificar a regra e registrar testes BR-REDRIVE-OK e BR-REDRIVE-EX em T2.
+- [ ] 5.15 [BR-EFFECT] Reconciliar efeito incerto. Implementar ou verificar a regra e registrar testes BR-EFFECT-OK e BR-EFFECT-EX em T2.
+- [ ] 5.16 [BR-EXTERNAL] Separar aceite de conclusão. Implementar ou verificar a regra e registrar testes BR-EXTERNAL-OK e BR-EXTERNAL-EX em T2.
+- [ ] 5.17 [BR-CALLBACK] Aplicar callback terminal uma vez. Implementar ou verificar a regra e registrar testes BR-CALLBACK-OK e BR-CALLBACK-EX em T2.
+- [ ] 5.18 [BR-CRON] Conciliar trabalhos vencidos. Implementar ou verificar a regra e registrar testes BR-CRON-OK e BR-CRON-EX em T2.
+- [ ] 5.19 [BR-CANCEL] Tratar cancelamento durante execução. Implementar ou verificar a regra e registrar testes BR-CANCEL-OK e BR-CANCEL-EX em T2.
+- [ ] 5.20 [BR-METRICS] Monitorar backlog por destino. Implementar ou verificar a regra e registrar testes BR-METRICS-OK e BR-METRICS-EX em T2.
+
+## 6. Encerramento
+
+- [ ] 6.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate deliver-durable-events --strict --no-interactive`.

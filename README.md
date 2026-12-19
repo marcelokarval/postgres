@@ -1,6 +1,6 @@
 # Supabase Postgres Fork — PostgreSQL 18 Local Release-Readiness
 
-Implementation plan · [OpenSpec](openspec/README.md) governs the PG18/FastAPI backlog. Start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
+Implementation plan · [OpenSpec](openspec/README.md) governs the PG18/FastAPI backlog. Before implementation, follow [Wave 0.1](openspec/coverage/README.md), then start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
 
 This repository is a fork of `supabase/postgres` focused on carrying the Supabase/Postgres image recipe forward to PostgreSQL 18 while preserving the curated extension surface used by the PostgreSQL 17 image, with newer compatible extension versions where available.
 
