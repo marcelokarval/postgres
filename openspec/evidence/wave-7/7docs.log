@@ -1,0 +1,39 @@
+Orquestração informada pelo coordenador (declaração, não atestado criptográfico):
+Implementadores: gov17, gov27, lab17, lab27; modelo gpt-6.1-terra; esforço high.
+Revisores: reviewtech7 e reviewsem7; modelo gpt-6.2-sol; esforço high; fork_turns none.
+test_BR_ADR_EX (__main__.Scenarios.test_BR_ADR_EX) ... ok
+BR-ADR-EX: PASS T0
+test_BR_ADR_OK (__main__.Scenarios.test_BR_ADR_OK) ... ok
+BR-ADR-OK: PASS T0
+test_BR_BASELINE_EX (__main__.Scenarios.test_BR_BASELINE_EX) ... ok
+BR-BASELINE-EX: PASS T0
+test_BR_BASELINE_OK (__main__.Scenarios.test_BR_BASELINE_OK) ... ok
+BR-BASELINE-OK: PASS T0
+test_BR_DOCSYNC_EX (__main__.Scenarios.test_BR_DOCSYNC_EX) ... ok
+BR-DOCSYNC-EX: PASS T0
+test_BR_DOCSYNC_OK (__main__.Scenarios.test_BR_DOCSYNC_OK) ... ok
+BR-DOCSYNC-OK: PASS T0
+test_BR_GUIDE_EX (__main__.Scenarios.test_BR_GUIDE_EX) ... ok
+BR-GUIDE-EX: PASS T0
+test_BR_GUIDE_OK (__main__.Scenarios.test_BR_GUIDE_OK) ... ok
+BR-GUIDE-OK: PASS T0
+test_BR_MAP_EX (__main__.Scenarios.test_BR_MAP_EX) ... ok
+BR-MAP-EX: PASS T0
+test_BR_MAP_OK (__main__.Scenarios.test_BR_MAP_OK) ... ok
+BR-MAP-OK: PASS T0
+test_BR_NAMING_EX (__main__.Scenarios.test_BR_NAMING_EX) ... ok
+BR-NAMING-EX: PASS T0
+test_BR_NAMING_OK (__main__.Scenarios.test_BR_NAMING_OK) ... ok
+BR-NAMING-OK: PASS T0
+test_BR_READY_EX (__main__.Scenarios.test_BR_READY_EX) ... ok
+BR-READY-EX: PASS T0
+test_BR_READY_OK (__main__.Scenarios.test_BR_READY_OK) ... ok
+BR-READY-OK: PASS T0
+test_BR_TRACE_EX (__main__.Scenarios.test_BR_TRACE_EX) ... ok
+BR-TRACE-EX: PASS T0
+test_BR_TRACE_OK (__main__.Scenarios.test_BR_TRACE_OK) ... ok
+BR-TRACE-OK: PASS T0
+Ran 16 tests in 1.342s
+OK
+BR-DOCSYNC-OK: Mermaid syntax PASS T0
+BR-DOCSYNC-EX: invalid Mermaid rejected PASS T0

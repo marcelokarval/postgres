@@ -1,0 +1,12 @@
+Orquestração informada pelo coordenador (declaração, não atestado criptográfico):
+Implementadores: gov17, gov27, lab17, lab27; modelo gpt-6.1-terra; esforço high.
+Revisores: reviewtech7 e reviewsem7; modelo gpt-6.2-sol; esforço high; fork_turns none.
+test_BR_AGENTPROOF_OK_EX (__main__.GovernanceProof.test_BR_AGENTPROOF_OK_EX) ... ok
+test_BR_AGENTROLE_OK_EX (__main__.GovernanceProof.test_BR_AGENTROLE_OK_EX) ... ok
+test_BR_DONE_OK_EX (__main__.GovernanceProof.test_BR_DONE_OK_EX) ... ok
+test_BR_EVIDENCE_OK_EX (__main__.GovernanceProof.test_BR_EVIDENCE_OK_EX) ... ok
+test_BR_REVIEW_OK_EX (__main__.GovernanceProof.test_BR_REVIEW_OK_EX) ... ok
+test_BR_SCOPECHANGE_OK_EX (__main__.GovernanceProof.test_BR_SCOPECHANGE_OK_EX) ... ok
+test_BR_SEMANTIC_OK_EX (__main__.GovernanceProof.test_BR_SEMANTIC_OK_EX) ... ok
+Ran 24 tests in 1.261s
+OK

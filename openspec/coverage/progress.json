@@ -548,5 +548,2434 @@
         "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
       }
     ]
+  },
+  "add-platform-baseline/4.1": {
+    "state": "DONE",
+    "owner": "gov17",
+    "executor": {
+      "name": "gov17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-docs.md",
+        "scripts/check-platform-docs.py",
+        "scripts/governance-docs.py",
+        "scripts/test-governance-docs.py",
+        "scripts/test-governance-mermaid.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "d13c463dabd52f8de3b8de91cc8c7043607185992cb3ce40125e70582606c6c2",
+    "results": [
+      {
+        "case": "BR-MAP-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "os cinco documentos de entrada apontam ao mesmo estado e SHA",
+        "observed": "test_BR_MAP_OK (__main__.Scenarios.test_BR_MAP_OK) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-MAP-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "falhar com caminho e identificador",
+        "observed": "test_BR_MAP_EX (__main__.Scenarios.test_BR_MAP_EX) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "AGENTS.md": "e6085d7e8f2de1d69d0961f998613135e1e5c6b8fbf070d1236c9f6c12e56e82",
+      "README.md": "29963fd18e3d256deeb0e87ade48fb2793cc6c9f5368fd002ee1f96402b69997",
+      "docs/canonical-docs-index.md": "ec2c8d9733125163375e006eab27333442633ee84b93348bb7fa1ee634dd34b8",
+      "docs/governance/authority.json": "e5c5a70163f8a7e7b2f677d259ccbfe6c9e58354c7350390581642c5a9fe272e",
+      "docs/governance/index.md": "06d869f4c0ecfe5c36b652c376d8940d66f1acbd7bf32f5f7cccc4b88fe6685c",
+      "docs/platform/governance-docs.md": "6f27e67eac01675db9cfe79cb7e2b932c97a28b2518feabf778a89e981cbd0f3",
+      "llms-full.txt": "34ad32b548ab6b69b815c38476aa937770a320960928baf3959added3a682d64",
+      "llms.txt": "2ae13040fa62993429b138dd7b355964964965b0128d1b1ecf3d405fe5b2eea7",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-mermaid.mjs": "b93f4838c4727b83dbca686485f0e8d5edf40fb9a519eb1ceaf9bcc738333238",
+      "scripts/check-platform-docs.py": "a1daa5d75fcb7e500f7a850284109ca3c110096dbced1b22529b8e3d20f892f2",
+      "scripts/governance-docs.py": "48ea32c82332185aacd38c26f29d45533d1d714f8b7036058202edc5e43bd489",
+      "scripts/test-governance-docs.py": "dda6496bdee38be4b8f9814e38dc533d735eb9dcce5260d3ba7fb6bef751ae91",
+      "scripts/test-governance-mermaid.py": "57676d757b347735f63aa3d53aa3f31e7eae6186fadac0df605f7d9698373b9f"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "d13c463dabd52f8de3b8de91cc8c7043607185992cb3ce40125e70582606c6c2",
+        "results_sha256": "a852d6aaad392a03e5609e8b05fbd41b19baa8589558a76841a1d2290ac1a3fe",
+        "scope_sha256": "606d01d6fd8f61cbd576aa84f23861910c808a3d4817736e949c651993374958",
+        "cases": [
+          {
+            "case": "BR-MAP-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-MAP-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "d13c463dabd52f8de3b8de91cc8c7043607185992cb3ce40125e70582606c6c2",
+        "results_sha256": "a852d6aaad392a03e5609e8b05fbd41b19baa8589558a76841a1d2290ac1a3fe",
+        "scope_sha256": "606d01d6fd8f61cbd576aa84f23861910c808a3d4817736e949c651993374958",
+        "cases": [
+          {
+            "case": "BR-MAP-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-MAP-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.2": {
+    "state": "DONE",
+    "owner": "gov17",
+    "executor": {
+      "name": "gov17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-docs.md",
+        "scripts/check-platform-docs.py",
+        "scripts/governance-docs.py",
+        "scripts/test-governance-docs.py",
+        "scripts/test-governance-mermaid.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "ddd885668fc81f330189b43a0a00ac534773bd6bfbfdeaed77f556eb42b428f3",
+    "results": [
+      {
+        "case": "BR-ADR-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "localizar decisão de instância única, ownership SQL e contrato HTTP",
+        "observed": "test_BR_ADR_OK (__main__.Scenarios.test_BR_ADR_OK) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-ADR-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "manter fora desta fase até ADR e métrica",
+        "observed": "test_BR_ADR_EX (__main__.Scenarios.test_BR_ADR_EX) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/governance/adrs/0001-instancia-federacao.md": "3be8d8453eb51253f3cd7dbc099d1480587ec260e456b4d14d0f3de6ba93baee",
+      "docs/governance/adrs/0002-autoridade-sql-http.md": "e3ced77f9eb701cfc5e9ace3ed2446161890f71c953bc6b8fea06440ef212b59",
+      "docs/governance/adrs/0003-extensoes-camadas.md": "54f559e588a0813ccb5cd1c3c64b6ab4280a56d954b98f39b839e991ae7ef562",
+      "docs/platform/governance-docs.md": "6f27e67eac01675db9cfe79cb7e2b932c97a28b2518feabf778a89e981cbd0f3",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-mermaid.mjs": "b93f4838c4727b83dbca686485f0e8d5edf40fb9a519eb1ceaf9bcc738333238",
+      "scripts/check-platform-docs.py": "a1daa5d75fcb7e500f7a850284109ca3c110096dbced1b22529b8e3d20f892f2",
+      "scripts/governance-docs.py": "48ea32c82332185aacd38c26f29d45533d1d714f8b7036058202edc5e43bd489",
+      "scripts/test-governance-docs.py": "dda6496bdee38be4b8f9814e38dc533d735eb9dcce5260d3ba7fb6bef751ae91",
+      "scripts/test-governance-mermaid.py": "57676d757b347735f63aa3d53aa3f31e7eae6186fadac0df605f7d9698373b9f"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "ddd885668fc81f330189b43a0a00ac534773bd6bfbfdeaed77f556eb42b428f3",
+        "results_sha256": "cda12d3a97c5ff39fb31679bb28678381b8952dc42950fca31a6f0230b8eb353",
+        "scope_sha256": "87996433ab9b57287b2eeecc7ce2dedabdb5c60f1c3bc46df1c47ebfea11f1ef",
+        "cases": [
+          {
+            "case": "BR-ADR-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-ADR-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "ddd885668fc81f330189b43a0a00ac534773bd6bfbfdeaed77f556eb42b428f3",
+        "results_sha256": "cda12d3a97c5ff39fb31679bb28678381b8952dc42950fca31a6f0230b8eb353",
+        "scope_sha256": "87996433ab9b57287b2eeecc7ce2dedabdb5c60f1c3bc46df1c47ebfea11f1ef",
+        "cases": [
+          {
+            "case": "BR-ADR-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-ADR-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.3": {
+    "state": "DONE",
+    "owner": "gov17",
+    "executor": {
+      "name": "gov17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-docs.md",
+        "scripts/check-platform-docs.py",
+        "scripts/governance-docs.py",
+        "scripts/test-governance-docs.py",
+        "scripts/test-governance-mermaid.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "109f426fbd46cea6bef4a6da1bcf2184d1dee5e27a3db31b1965dfef79997add",
+    "results": [
+      {
+        "case": "BR-BASELINE-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "mostrar escopo e versão separados do último commit",
+        "observed": "test_BR_BASELINE_OK (__main__.Scenarios.test_BR_BASELINE_OK) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-BASELINE-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "rejeitar a promoção por divergência de digest",
+        "observed": "test_BR_BASELINE_EX (__main__.Scenarios.test_BR_BASELINE_EX) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/governance-docs.md": "6f27e67eac01675db9cfe79cb7e2b932c97a28b2518feabf778a89e981cbd0f3",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-mermaid.mjs": "b93f4838c4727b83dbca686485f0e8d5edf40fb9a519eb1ceaf9bcc738333238",
+      "scripts/check-platform-docs.py": "a1daa5d75fcb7e500f7a850284109ca3c110096dbced1b22529b8e3d20f892f2",
+      "scripts/governance-docs.py": "48ea32c82332185aacd38c26f29d45533d1d714f8b7036058202edc5e43bd489",
+      "scripts/platform-inventory.py": "d403054cc8717ca59af7671838782b9d044a0410268fc67c555b147ccb8c28f3",
+      "scripts/test-governance-docs.py": "dda6496bdee38be4b8f9814e38dc533d735eb9dcce5260d3ba7fb6bef751ae91",
+      "scripts/test-governance-mermaid.py": "57676d757b347735f63aa3d53aa3f31e7eae6186fadac0df605f7d9698373b9f",
+      "scripts/test-platform-inventory.py": "67aa6070718450c08d673ae86384f6c9976f75253187b5bd640f2ffbb905d37b"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "109f426fbd46cea6bef4a6da1bcf2184d1dee5e27a3db31b1965dfef79997add",
+        "results_sha256": "20fe6441e81a44c6c6c5352475d5fabae413539d7b6ef1f59e1abad8161744f9",
+        "scope_sha256": "dc82b800c709d33bb5665cebc7138ce8745b0c2a459196a356da24e40675fb61",
+        "cases": [
+          {
+            "case": "BR-BASELINE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-BASELINE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "109f426fbd46cea6bef4a6da1bcf2184d1dee5e27a3db31b1965dfef79997add",
+        "results_sha256": "20fe6441e81a44c6c6c5352475d5fabae413539d7b6ef1f59e1abad8161744f9",
+        "scope_sha256": "dc82b800c709d33bb5665cebc7138ce8745b0c2a459196a356da24e40675fb61",
+        "cases": [
+          {
+            "case": "BR-BASELINE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-BASELINE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.4": {
+    "state": "DONE",
+    "owner": "gov17",
+    "executor": {
+      "name": "gov17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-docs.md",
+        "scripts/check-platform-docs.py",
+        "scripts/governance-docs.py",
+        "scripts/test-governance-docs.py",
+        "scripts/test-governance-mermaid.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "f09cebb523c1c9936486ba65bce4320e2c3db95d12766a71683f94ccab824523",
+    "results": [
+      {
+        "case": "BR-TRACE-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "gerar matriz estrutural e semântica com hashes",
+        "observed": "test_BR_TRACE_OK (__main__.Scenarios.test_BR_TRACE_OK) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-TRACE-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "falhar gate documental",
+        "observed": "test_BR_TRACE_EX (__main__.Scenarios.test_BR_TRACE_EX) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/governance-docs.md": "6f27e67eac01675db9cfe79cb7e2b932c97a28b2518feabf778a89e981cbd0f3",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "openspec/coverage/matrix.md": "cfe9ca44515e1afead30b9b33ce7a6df766d655f79223a6b9cb0c683bbba881b",
+      "openspec/coverage/scope.json": "063f8d507dd7086dd267a7bc3ba47bb74c53a355a13278d572ede82d18eb2d69",
+      "openspec/coverage/semantic-review.json": "4ec69f064e7ca3c5b7932826d5475626457e9f5fdf7c3ea86669a266aabc6a54",
+      "scripts/check-mermaid.mjs": "b93f4838c4727b83dbca686485f0e8d5edf40fb9a519eb1ceaf9bcc738333238",
+      "scripts/check-platform-docs.py": "a1daa5d75fcb7e500f7a850284109ca3c110096dbced1b22529b8e3d20f892f2",
+      "scripts/check-spec-coverage.py": "18cbe2e80f8daf08edc2e59a3019f98fac0b22d3c1a9123d70235369d2fdf95f",
+      "scripts/governance-docs.py": "48ea32c82332185aacd38c26f29d45533d1d714f8b7036058202edc5e43bd489",
+      "scripts/test-governance-docs.py": "dda6496bdee38be4b8f9814e38dc533d735eb9dcce5260d3ba7fb6bef751ae91",
+      "scripts/test-governance-mermaid.py": "57676d757b347735f63aa3d53aa3f31e7eae6186fadac0df605f7d9698373b9f",
+      "scripts/test-spec-coverage.py": "0678e4d6aa6c22d36a6eeb79a5c08eccfea95aac007874530c61b679ba416884"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "f09cebb523c1c9936486ba65bce4320e2c3db95d12766a71683f94ccab824523",
+        "results_sha256": "15296b53905005c43c1d91c3596e76c3372a3c329cdc5caf7f9d4f8c421ed8ab",
+        "scope_sha256": "1ca04ade1de6ee235e8d4e1704896717a6a21983a4e36d56cbd5101257c38da3",
+        "cases": [
+          {
+            "case": "BR-TRACE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-TRACE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "f09cebb523c1c9936486ba65bce4320e2c3db95d12766a71683f94ccab824523",
+        "results_sha256": "15296b53905005c43c1d91c3596e76c3372a3c329cdc5caf7f9d4f8c421ed8ab",
+        "scope_sha256": "1ca04ade1de6ee235e8d4e1704896717a6a21983a4e36d56cbd5101257c38da3",
+        "cases": [
+          {
+            "case": "BR-TRACE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-TRACE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.5": {
+    "state": "DONE",
+    "owner": "gov17",
+    "executor": {
+      "name": "gov17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-docs.md",
+        "scripts/check-platform-docs.py",
+        "scripts/governance-docs.py",
+        "scripts/test-governance-docs.py",
+        "scripts/test-governance-mermaid.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "c62408be0a3fb175bd554bbbec74ca500c9eb296c32e8c1ce0c47c836a0060c0",
+    "results": [
+      {
+        "case": "BR-READY-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "identificar escopo, dependências, owner, aceite, prova e arquivos reservados",
+        "observed": "test_BR_READY_OK (__main__.Scenarios.test_BR_READY_OK) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-READY-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "serializar ou dividir o trabalho antes de editar",
+        "observed": "test_BR_READY_EX (__main__.Scenarios.test_BR_READY_EX) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/agents/README.md": "a1ab4bd049b03ed80857661a0cc155d5fa9462a0b1aac6b96c8067d338f9cfaa",
+      "docs/platform/agents/design-review.md": "2ec9a0a6b0ca4d48f7c27eb60acb33d7311363fa577bc8f7204ffa06d7d0a1df",
+      "docs/platform/agents/fastapi.md": "a3eb24020cadd54df61afef3b8657c9296f5b9130b54d2a785a8083f3bbeba7c",
+      "docs/platform/agents/pglite.md": "fd4b95424c74a6d291ff7309e03660176983ff572474a166823458e389c28940",
+      "docs/platform/agents/pgmq.md": "879a9ebbe8c703d3bc1e68dbac88e5f2c27afd6c76d7a82bf20bc7a42871911f",
+      "docs/platform/agents/templates/README.md": "c352b2fbf6f908de873a6b4dbd153b9df8c05f5229a45bf70ead372ce8f2755e",
+      "docs/platform/agents/templates/adr.md": "994fd9e505d3aa6803de7b35a37c2014d73ae4109d6f462b2188a3275b58b74d",
+      "docs/platform/agents/templates/contrato.md": "492314539a57c5b59ccd35fe4d64cbdd39c5b9fc07c99667916a9c345abb7706",
+      "docs/platform/agents/templates/evento.md": "56372c547c0ddaf1817df13c97f44759ba17790bcb6e10db049b895f174f8ec8",
+      "docs/platform/agents/templates/funcao.md": "2e1aa117843184bfbc386fb095b27349385e55df1af303edd1cf34bb922d45c7",
+      "docs/platform/agents/templates/migration.md": "e4b04d6d125de9ebd7439a5f7f1f6b3623bb147f8385a5498e979f7131fa6d94",
+      "docs/platform/agents/templates/policy.md": "539003464108025a26ee61ee5e0d268c413059f3b58e3b1ba1c1ea82e38e0c2c",
+      "docs/platform/agents/templates/prova.md": "780986bbb987032e74692d78a17b4ad616a62ecbb4f1a31e6cc1520d54ed1c4b",
+      "docs/platform/governance-docs.md": "6f27e67eac01675db9cfe79cb7e2b932c97a28b2518feabf778a89e981cbd0f3",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-mermaid.mjs": "b93f4838c4727b83dbca686485f0e8d5edf40fb9a519eb1ceaf9bcc738333238",
+      "scripts/check-platform-docs.py": "a1daa5d75fcb7e500f7a850284109ca3c110096dbced1b22529b8e3d20f892f2",
+      "scripts/governance-docs.py": "48ea32c82332185aacd38c26f29d45533d1d714f8b7036058202edc5e43bd489",
+      "scripts/onboarding-reservations.py": "ba04ca787da3d43f19d789314eb72a3a025685c2fb151a3cc2262d94d6bf69be",
+      "scripts/test-governance-docs.py": "dda6496bdee38be4b8f9814e38dc533d735eb9dcce5260d3ba7fb6bef751ae91",
+      "scripts/test-governance-mermaid.py": "57676d757b347735f63aa3d53aa3f31e7eae6186fadac0df605f7d9698373b9f",
+      "scripts/test-onboarding.py": "609bd553bba422f770a2032af102f0a17219b9c511fe6f9c5fc3d6fa1081f589"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "c62408be0a3fb175bd554bbbec74ca500c9eb296c32e8c1ce0c47c836a0060c0",
+        "results_sha256": "2492fca6a025f1f22c03035812cce09d734351a3da2b318c9b870c38721bd90c",
+        "scope_sha256": "84baaf5db61d2c74959359cd9e14e7774e08d8f7120fa936c4f22b74b1cefd91",
+        "cases": [
+          {
+            "case": "BR-READY-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-READY-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "c62408be0a3fb175bd554bbbec74ca500c9eb296c32e8c1ce0c47c836a0060c0",
+        "results_sha256": "2492fca6a025f1f22c03035812cce09d734351a3da2b318c9b870c38721bd90c",
+        "scope_sha256": "84baaf5db61d2c74959359cd9e14e7774e08d8f7120fa936c4f22b74b1cefd91",
+        "cases": [
+          {
+            "case": "BR-READY-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-READY-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.6": {
+    "state": "DONE",
+    "owner": "gov17",
+    "executor": {
+      "name": "gov17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-docs.md",
+        "scripts/check-platform-docs.py",
+        "scripts/governance-docs.py",
+        "scripts/test-governance-docs.py",
+        "scripts/test-governance-mermaid.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "0a883c8d2d3ee7d24168049d19d763a8da0a5ccee94fc6f6358d512c4c1e9868",
+    "results": [
+      {
+        "case": "BR-GUIDE-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "encontrar guias de design SQL, review, migrations, filas, API, performance e laboratórios com exemplos",
+        "observed": "test_BR_GUIDE_OK (__main__.Scenarios.test_BR_GUIDE_OK) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-GUIDE-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "declarar pré-requisito e corrigir exemplo antes da publicação",
+        "observed": "test_BR_GUIDE_EX (__main__.Scenarios.test_BR_GUIDE_EX) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/agents/README.md": "a1ab4bd049b03ed80857661a0cc155d5fa9462a0b1aac6b96c8067d338f9cfaa",
+      "docs/platform/agents/design-review.md": "2ec9a0a6b0ca4d48f7c27eb60acb33d7311363fa577bc8f7204ffa06d7d0a1df",
+      "docs/platform/agents/fastapi.md": "a3eb24020cadd54df61afef3b8657c9296f5b9130b54d2a785a8083f3bbeba7c",
+      "docs/platform/agents/pglite.md": "fd4b95424c74a6d291ff7309e03660176983ff572474a166823458e389c28940",
+      "docs/platform/agents/pgmq.md": "879a9ebbe8c703d3bc1e68dbac88e5f2c27afd6c76d7a82bf20bc7a42871911f",
+      "docs/platform/agents/templates/README.md": "c352b2fbf6f908de873a6b4dbd153b9df8c05f5229a45bf70ead372ce8f2755e",
+      "docs/platform/agents/templates/adr.md": "994fd9e505d3aa6803de7b35a37c2014d73ae4109d6f462b2188a3275b58b74d",
+      "docs/platform/agents/templates/contrato.md": "492314539a57c5b59ccd35fe4d64cbdd39c5b9fc07c99667916a9c345abb7706",
+      "docs/platform/agents/templates/evento.md": "56372c547c0ddaf1817df13c97f44759ba17790bcb6e10db049b895f174f8ec8",
+      "docs/platform/agents/templates/funcao.md": "2e1aa117843184bfbc386fb095b27349385e55df1af303edd1cf34bb922d45c7",
+      "docs/platform/agents/templates/migration.md": "e4b04d6d125de9ebd7439a5f7f1f6b3623bb147f8385a5498e979f7131fa6d94",
+      "docs/platform/agents/templates/policy.md": "539003464108025a26ee61ee5e0d268c413059f3b58e3b1ba1c1ea82e38e0c2c",
+      "docs/platform/agents/templates/prova.md": "780986bbb987032e74692d78a17b4ad616a62ecbb4f1a31e6cc1520d54ed1c4b",
+      "docs/platform/governance-docs.md": "6f27e67eac01675db9cfe79cb7e2b932c97a28b2518feabf778a89e981cbd0f3",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-mermaid.mjs": "b93f4838c4727b83dbca686485f0e8d5edf40fb9a519eb1ceaf9bcc738333238",
+      "scripts/check-platform-docs.py": "a1daa5d75fcb7e500f7a850284109ca3c110096dbced1b22529b8e3d20f892f2",
+      "scripts/governance-docs.py": "48ea32c82332185aacd38c26f29d45533d1d714f8b7036058202edc5e43bd489",
+      "scripts/onboarding-reservations.py": "ba04ca787da3d43f19d789314eb72a3a025685c2fb151a3cc2262d94d6bf69be",
+      "scripts/test-governance-docs.py": "dda6496bdee38be4b8f9814e38dc533d735eb9dcce5260d3ba7fb6bef751ae91",
+      "scripts/test-governance-mermaid.py": "57676d757b347735f63aa3d53aa3f31e7eae6186fadac0df605f7d9698373b9f",
+      "scripts/test-onboarding.py": "609bd553bba422f770a2032af102f0a17219b9c511fe6f9c5fc3d6fa1081f589"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "0a883c8d2d3ee7d24168049d19d763a8da0a5ccee94fc6f6358d512c4c1e9868",
+        "results_sha256": "dc796ae4f3c798c0bd576b3336ea97ee8f79d0edfe0a048f881690049a02ba44",
+        "scope_sha256": "84baaf5db61d2c74959359cd9e14e7774e08d8f7120fa936c4f22b74b1cefd91",
+        "cases": [
+          {
+            "case": "BR-GUIDE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-GUIDE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "0a883c8d2d3ee7d24168049d19d763a8da0a5ccee94fc6f6358d512c4c1e9868",
+        "results_sha256": "dc796ae4f3c798c0bd576b3336ea97ee8f79d0edfe0a048f881690049a02ba44",
+        "scope_sha256": "84baaf5db61d2c74959359cd9e14e7774e08d8f7120fa936c4f22b74b1cefd91",
+        "cases": [
+          {
+            "case": "BR-GUIDE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-GUIDE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.7": {
+    "state": "DONE",
+    "owner": "gov27",
+    "executor": {
+      "name": "gov27",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov27",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-proof.md",
+        "scripts/check-progress.py",
+        "scripts/test-governance-proof.py",
+        "scripts/test-progress.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "1882fcf12916a35369051e576eaac4924ba7f6d0ed8f39d77c51ebe4ae98b3e6",
+    "results": [
+      {
+        "case": "BR-DONE-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "registrar evidência, SHA e revisão independente antes de fechar tarefa",
+        "observed": "test_BR_DONE_OK_EX (__main__.GovernanceProof.test_BR_DONE_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-DONE-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "manter tarefa aberta e impedir archive",
+        "observed": "test_BR_DONE_OK_EX (__main__.GovernanceProof.test_BR_DONE_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
+      "scripts/test-governance-proof.py": "de2637990c31f59f142fd289c7306476ddf9cc32bbb60f448e0101fd1dca0bdc",
+      "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "1882fcf12916a35369051e576eaac4924ba7f6d0ed8f39d77c51ebe4ae98b3e6",
+        "results_sha256": "7bf9223ad799f0fa2f5d550860ba4425d3e23cbce4f3bc1d8df422f4f7fa9fe7",
+        "scope_sha256": "dafa0b67cce27722c6346f06ea897177805b0f6e016137797e8fd8ea36870e0e",
+        "cases": [
+          {
+            "case": "BR-DONE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-DONE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "1882fcf12916a35369051e576eaac4924ba7f6d0ed8f39d77c51ebe4ae98b3e6",
+        "results_sha256": "7bf9223ad799f0fa2f5d550860ba4425d3e23cbce4f3bc1d8df422f4f7fa9fe7",
+        "scope_sha256": "dafa0b67cce27722c6346f06ea897177805b0f6e016137797e8fd8ea36870e0e",
+        "cases": [
+          {
+            "case": "BR-DONE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-DONE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.8": {
+    "state": "DONE",
+    "owner": "gov17",
+    "executor": {
+      "name": "gov17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-docs.md",
+        "scripts/check-platform-docs.py",
+        "scripts/governance-docs.py",
+        "scripts/test-governance-docs.py",
+        "scripts/test-governance-mermaid.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "35ef2c634b68bfc07b1f8e8ad5655f193be01be9131aab2da69df4264da6d010",
+    "results": [
+      {
+        "case": "BR-NAMING-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "exigir prefixo numérico único de quatro dígitos e nome snake_case por pacote",
+        "observed": "test_BR_NAMING_OK (__main__.Scenarios.test_BR_NAMING_OK) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-NAMING-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "interromper integração até reordenar as migrations ainda inéditas",
+        "observed": "test_BR_NAMING_EX (__main__.Scenarios.test_BR_NAMING_EX) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/governance-docs.md": "6f27e67eac01675db9cfe79cb7e2b932c97a28b2518feabf778a89e981cbd0f3",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-mermaid.mjs": "b93f4838c4727b83dbca686485f0e8d5edf40fb9a519eb1ceaf9bcc738333238",
+      "scripts/check-platform-docs.py": "a1daa5d75fcb7e500f7a850284109ca3c110096dbced1b22529b8e3d20f892f2",
+      "scripts/governance-docs.py": "48ea32c82332185aacd38c26f29d45533d1d714f8b7036058202edc5e43bd489",
+      "scripts/test-governance-docs.py": "dda6496bdee38be4b8f9814e38dc533d735eb9dcce5260d3ba7fb6bef751ae91",
+      "scripts/test-governance-mermaid.py": "57676d757b347735f63aa3d53aa3f31e7eae6186fadac0df605f7d9698373b9f"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "35ef2c634b68bfc07b1f8e8ad5655f193be01be9131aab2da69df4264da6d010",
+        "results_sha256": "1f570fb9e04226d9f738f9d87e665902b2df71ac0bda1e909134aad5800cea43",
+        "scope_sha256": "412225fdecbe489c00c63a799100d80457fc74e5a5baecc66608e5ad10607699",
+        "cases": [
+          {
+            "case": "BR-NAMING-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-NAMING-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "35ef2c634b68bfc07b1f8e8ad5655f193be01be9131aab2da69df4264da6d010",
+        "results_sha256": "1f570fb9e04226d9f738f9d87e665902b2df71ac0bda1e909134aad5800cea43",
+        "scope_sha256": "412225fdecbe489c00c63a799100d80457fc74e5a5baecc66608e5ad10607699",
+        "cases": [
+          {
+            "case": "BR-NAMING-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-NAMING-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.9": {
+    "state": "DONE",
+    "owner": "gov27",
+    "executor": {
+      "name": "gov27",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov27",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-proof.md",
+        "scripts/check-progress.py",
+        "scripts/test-governance-proof.py",
+        "scripts/test-progress.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "25a9577f9e0e5de1704169f0d5115ded760af62aa53542afc633a9072b14106e",
+    "results": [
+      {
+        "case": "BR-REVIEW-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "registrar parecer por cenário com commit e ação corretiva quando necessária",
+        "observed": "test_BR_REVIEW_OK_EX (__main__.GovernanceProof.test_BR_REVIEW_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-REVIEW-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "invalidar aceite anterior e repetir testes afetados",
+        "observed": "test_BR_REVIEW_OK_EX (__main__.GovernanceProof.test_BR_REVIEW_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
+      "scripts/test-governance-proof.py": "de2637990c31f59f142fd289c7306476ddf9cc32bbb60f448e0101fd1dca0bdc",
+      "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "25a9577f9e0e5de1704169f0d5115ded760af62aa53542afc633a9072b14106e",
+        "results_sha256": "bf9114b418e12ec9df6b24e108b0beb7d03508d8d3dd34ef82f7066d96c92e5c",
+        "scope_sha256": "dafa0b67cce27722c6346f06ea897177805b0f6e016137797e8fd8ea36870e0e",
+        "cases": [
+          {
+            "case": "BR-REVIEW-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-REVIEW-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "25a9577f9e0e5de1704169f0d5115ded760af62aa53542afc633a9072b14106e",
+        "results_sha256": "bf9114b418e12ec9df6b24e108b0beb7d03508d8d3dd34ef82f7066d96c92e5c",
+        "scope_sha256": "dafa0b67cce27722c6346f06ea897177805b0f6e016137797e8fd8ea36870e0e",
+        "cases": [
+          {
+            "case": "BR-REVIEW-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-REVIEW-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.10": {
+    "state": "DONE",
+    "owner": "gov27",
+    "executor": {
+      "name": "gov27",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov27",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-proof.md",
+        "scripts/check-progress.py",
+        "scripts/test-governance-proof.py",
+        "scripts/test-progress.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "fa5a3b1a3950ea088a7334dae87ae0d0560a08e3d35ba763bf1e6c56f7d9d832",
+    "results": [
+      {
+        "case": "BR-SEMANTIC-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "gate documental confirma cobertura e revisão",
+        "observed": "test_BR_SEMANTIC_OK_EX (__main__.GovernanceProof.test_BR_SEMANTIC_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-SEMANTIC-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "bloquear gate até nova revisão",
+        "observed": "test_BR_SEMANTIC_OK_EX (__main__.GovernanceProof.test_BR_SEMANTIC_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "openspec/coverage/matrix.md": "cfe9ca44515e1afead30b9b33ce7a6df766d655f79223a6b9cb0c683bbba881b",
+      "openspec/coverage/scope.json": "063f8d507dd7086dd267a7bc3ba47bb74c53a355a13278d572ede82d18eb2d69",
+      "openspec/coverage/semantic-review.json": "4ec69f064e7ca3c5b7932826d5475626457e9f5fdf7c3ea86669a266aabc6a54",
+      "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
+      "scripts/check-spec-coverage.py": "18cbe2e80f8daf08edc2e59a3019f98fac0b22d3c1a9123d70235369d2fdf95f",
+      "scripts/test-governance-proof.py": "de2637990c31f59f142fd289c7306476ddf9cc32bbb60f448e0101fd1dca0bdc",
+      "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba",
+      "scripts/test-spec-coverage.py": "0678e4d6aa6c22d36a6eeb79a5c08eccfea95aac007874530c61b679ba416884"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "fa5a3b1a3950ea088a7334dae87ae0d0560a08e3d35ba763bf1e6c56f7d9d832",
+        "results_sha256": "162d31c2af0f8c43222f641f8ecaf848a51cd5bb0d188f1ce428d7c3123c3cff",
+        "scope_sha256": "950374ffedcd1dc63058216af6c3e9557d455660b713215bfb009453213a9af9",
+        "cases": [
+          {
+            "case": "BR-SEMANTIC-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-SEMANTIC-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "fa5a3b1a3950ea088a7334dae87ae0d0560a08e3d35ba763bf1e6c56f7d9d832",
+        "results_sha256": "162d31c2af0f8c43222f641f8ecaf848a51cd5bb0d188f1ce428d7c3123c3cff",
+        "scope_sha256": "950374ffedcd1dc63058216af6c3e9557d455660b713215bfb009453213a9af9",
+        "cases": [
+          {
+            "case": "BR-SEMANTIC-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-SEMANTIC-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.11": {
+    "state": "DONE",
+    "owner": "gov27",
+    "executor": {
+      "name": "gov27",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov27",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-proof.md",
+        "scripts/check-progress.py",
+        "scripts/test-governance-proof.py",
+        "scripts/test-progress.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "bf2e5f9f16e6dc86e69151a44ee81cbd768e35189242b318bed47a624ca40a94",
+    "results": [
+      {
+        "case": "BR-SCOPECHANGE-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "matriz e registro de revisão crescem juntos",
+        "observed": "test_BR_SCOPECHANGE_OK_EX (__main__.GovernanceProof.test_BR_SCOPECHANGE_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-SCOPECHANGE-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "reprovar comparação com baseline",
+        "observed": "test_BR_SCOPECHANGE_OK_EX (__main__.GovernanceProof.test_BR_SCOPECHANGE_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "openspec/coverage/matrix.md": "cfe9ca44515e1afead30b9b33ce7a6df766d655f79223a6b9cb0c683bbba881b",
+      "openspec/coverage/scope.json": "063f8d507dd7086dd267a7bc3ba47bb74c53a355a13278d572ede82d18eb2d69",
+      "openspec/coverage/semantic-review.json": "4ec69f064e7ca3c5b7932826d5475626457e9f5fdf7c3ea86669a266aabc6a54",
+      "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
+      "scripts/check-spec-coverage.py": "18cbe2e80f8daf08edc2e59a3019f98fac0b22d3c1a9123d70235369d2fdf95f",
+      "scripts/test-governance-proof.py": "de2637990c31f59f142fd289c7306476ddf9cc32bbb60f448e0101fd1dca0bdc",
+      "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba",
+      "scripts/test-spec-coverage.py": "0678e4d6aa6c22d36a6eeb79a5c08eccfea95aac007874530c61b679ba416884"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "bf2e5f9f16e6dc86e69151a44ee81cbd768e35189242b318bed47a624ca40a94",
+        "results_sha256": "fbd915af34fb53207491f9e494f44d5540d5b0574847a57685e7812ed521d4a8",
+        "scope_sha256": "950374ffedcd1dc63058216af6c3e9557d455660b713215bfb009453213a9af9",
+        "cases": [
+          {
+            "case": "BR-SCOPECHANGE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-SCOPECHANGE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "bf2e5f9f16e6dc86e69151a44ee81cbd768e35189242b318bed47a624ca40a94",
+        "results_sha256": "fbd915af34fb53207491f9e494f44d5540d5b0574847a57685e7812ed521d4a8",
+        "scope_sha256": "950374ffedcd1dc63058216af6c3e9557d455660b713215bfb009453213a9af9",
+        "cases": [
+          {
+            "case": "BR-SCOPECHANGE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-SCOPECHANGE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.12": {
+    "state": "DONE",
+    "owner": "gov27",
+    "executor": {
+      "name": "gov27",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov27",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-proof.md",
+        "scripts/check-progress.py",
+        "scripts/test-governance-proof.py",
+        "scripts/test-progress.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "d91dddcdfe0a50eaebf7c922e364c5f0caea6ee71ae477ecb4fbb4a48f736e2a",
+    "results": [
+      {
+        "case": "BR-EVIDENCE-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "marcar documental revisado e evidência funcional pendente",
+        "observed": "test_BR_EVIDENCE_OK_EX (__main__.GovernanceProof.test_BR_EVIDENCE_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-EVIDENCE-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "manter aberta",
+        "observed": "test_BR_EVIDENCE_OK_EX (__main__.GovernanceProof.test_BR_EVIDENCE_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
+      "scripts/test-governance-proof.py": "de2637990c31f59f142fd289c7306476ddf9cc32bbb60f448e0101fd1dca0bdc",
+      "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "d91dddcdfe0a50eaebf7c922e364c5f0caea6ee71ae477ecb4fbb4a48f736e2a",
+        "results_sha256": "87a2c1c5600e2ebabf857fdbdf1d3448968bc479fb986a516fd21b80bdefaaad",
+        "scope_sha256": "dafa0b67cce27722c6346f06ea897177805b0f6e016137797e8fd8ea36870e0e",
+        "cases": [
+          {
+            "case": "BR-EVIDENCE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-EVIDENCE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "d91dddcdfe0a50eaebf7c922e364c5f0caea6ee71ae477ecb4fbb4a48f736e2a",
+        "results_sha256": "87a2c1c5600e2ebabf857fdbdf1d3448968bc479fb986a516fd21b80bdefaaad",
+        "scope_sha256": "dafa0b67cce27722c6346f06ea897177805b0f6e016137797e8fd8ea36870e0e",
+        "cases": [
+          {
+            "case": "BR-EVIDENCE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-EVIDENCE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.13": {
+    "state": "DONE",
+    "owner": "gov17",
+    "executor": {
+      "name": "gov17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-docs.md",
+        "scripts/check-platform-docs.py",
+        "scripts/governance-docs.py",
+        "scripts/test-governance-docs.py",
+        "scripts/test-governance-mermaid.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "a944a056e1e96560efcce9ed744d27c9156bb3c3f53a3f947197884d25162914",
+    "results": [
+      {
+        "case": "BR-DOCSYNC-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "os cinco pontos indicam a mesma revisão de conteúdo e o diagrama representa os caminhos normais e excepcionais",
+        "observed": "test_BR_DOCSYNC_OK (__main__.Scenarios.test_BR_DOCSYNC_OK) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-DOCSYNC-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7",
+        "expected": "falhar com documento ou verificação afetada antes da integração",
+        "observed": "test_BR_DOCSYNC_EX (__main__.Scenarios.test_BR_DOCSYNC_EX) ... ok",
+        "artifact": "wave-7/7docs.log",
+        "sha256": "308fc45480bc02e5d99679de9f536c195a7d2fa785c567e643d4755ba15ff7b5",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      ".github/workflows/openspec-coverage.yml": "7d3b3f386ab510301e5aa7a3b125e30230998cf81807283c69aab8b44682e801",
+      "AGENTS.md": "e6085d7e8f2de1d69d0961f998613135e1e5c6b8fbf070d1236c9f6c12e56e82",
+      "README.md": "29963fd18e3d256deeb0e87ade48fb2793cc6c9f5368fd002ee1f96402b69997",
+      "docs/canonical-docs-index.md": "ec2c8d9733125163375e006eab27333442633ee84b93348bb7fa1ee634dd34b8",
+      "docs/governance/authority.json": "e5c5a70163f8a7e7b2f677d259ccbfe6c9e58354c7350390581642c5a9fe272e",
+      "docs/governance/index.md": "06d869f4c0ecfe5c36b652c376d8940d66f1acbd7bf32f5f7cccc4b88fe6685c",
+      "docs/platform/governance-docs.md": "6f27e67eac01675db9cfe79cb7e2b932c97a28b2518feabf778a89e981cbd0f3",
+      "docs/platform/next-waves.md": "8c6e3c836abb58265399cae5f4c62122b6aff3be914777ca61e565e19903bf77",
+      "llms-full.txt": "34ad32b548ab6b69b815c38476aa937770a320960928baf3959added3a682d64",
+      "llms.txt": "2ae13040fa62993429b138dd7b355964964965b0128d1b1ecf3d405fe5b2eea7",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-mermaid.mjs": "b93f4838c4727b83dbca686485f0e8d5edf40fb9a519eb1ceaf9bcc738333238",
+      "scripts/check-platform-docs.py": "a1daa5d75fcb7e500f7a850284109ca3c110096dbced1b22529b8e3d20f892f2",
+      "scripts/governance-docs.py": "48ea32c82332185aacd38c26f29d45533d1d714f8b7036058202edc5e43bd489",
+      "scripts/test-governance-docs.py": "dda6496bdee38be4b8f9814e38dc533d735eb9dcce5260d3ba7fb6bef751ae91",
+      "scripts/test-governance-mermaid.py": "57676d757b347735f63aa3d53aa3f31e7eae6186fadac0df605f7d9698373b9f"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "a944a056e1e96560efcce9ed744d27c9156bb3c3f53a3f947197884d25162914",
+        "results_sha256": "d93bc9741e379c2859671b06ac288d57777c215f92ff5e796ec4ce4910e7e896",
+        "scope_sha256": "f2aec1b80c4786f089ec6a0214e2a108ef4e45e1c6b2d538ea4a7bb875ae1ee0",
+        "cases": [
+          {
+            "case": "BR-DOCSYNC-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-DOCSYNC-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "a944a056e1e96560efcce9ed744d27c9156bb3c3f53a3f947197884d25162914",
+        "results_sha256": "d93bc9741e379c2859671b06ac288d57777c215f92ff5e796ec4ce4910e7e896",
+        "scope_sha256": "f2aec1b80c4786f089ec6a0214e2a108ef4e45e1c6b2d538ea4a7bb875ae1ee0",
+        "cases": [
+          {
+            "case": "BR-DOCSYNC-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-DOCSYNC-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.14": {
+    "state": "DONE",
+    "owner": "gov27",
+    "executor": {
+      "name": "gov27",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov27",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-proof.md",
+        "scripts/check-progress.py",
+        "scripts/test-governance-proof.py",
+        "scripts/test-progress.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "4c46e6ec45eb7d7b03f65a8e96e37c717d97e0efd5500fc1b948a81dda0f43d5",
+    "results": [
+      {
+        "case": "BR-AGENTROLE-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "entregar ao revisor diff, regras, cenários e provas e vincular o parecer à revisão examinada",
+        "observed": "test_BR_AGENTROLE_OK_EX (__main__.GovernanceProof.test_BR_AGENTROLE_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-AGENTROLE-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "sinalizar bloqueio com responsável e motivo, sem troca silenciosa de modelo ou aceite",
+        "observed": "test_BR_AGENTROLE_OK_EX (__main__.GovernanceProof.test_BR_AGENTROLE_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
+      "scripts/test-governance-proof.py": "de2637990c31f59f142fd289c7306476ddf9cc32bbb60f448e0101fd1dca0bdc",
+      "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "4c46e6ec45eb7d7b03f65a8e96e37c717d97e0efd5500fc1b948a81dda0f43d5",
+        "results_sha256": "95f32773e22269182fa46ba54fd26850b7fdb1ceb56d756266369029f4ccbed5",
+        "scope_sha256": "dafa0b67cce27722c6346f06ea897177805b0f6e016137797e8fd8ea36870e0e",
+        "cases": [
+          {
+            "case": "BR-AGENTROLE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-AGENTROLE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "4c46e6ec45eb7d7b03f65a8e96e37c717d97e0efd5500fc1b948a81dda0f43d5",
+        "results_sha256": "95f32773e22269182fa46ba54fd26850b7fdb1ceb56d756266369029f4ccbed5",
+        "scope_sha256": "dafa0b67cce27722c6346f06ea897177805b0f6e016137797e8fd8ea36870e0e",
+        "cases": [
+          {
+            "case": "BR-AGENTROLE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-AGENTROLE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-platform-baseline/4.15": {
+    "state": "DONE",
+    "owner": "gov27",
+    "executor": {
+      "name": "gov27",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "gov27",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/platform/governance-proof.md",
+        "scripts/check-progress.py",
+        "scripts/test-governance-proof.py",
+        "scripts/test-progress.py"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "5bb9c30cc4b82b4c446963d926ee4e75af9b82b99522e88e1d36de0afcb1cee2",
+    "results": [
+      {
+        "case": "BR-AGENTPROOF-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "registrar as duas decisões e manter a prova funcional separada da aprovação de specs",
+        "observed": "test_BR_AGENTPROOF_OK_EX (__main__.GovernanceProof.test_BR_AGENTPROOF_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-AGENTPROOF-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-governance-proof.py -v",
+        "expected": "impedir encerramento, encaminhar correção e repetir revisão independente sobre o novo diff",
+        "observed": "test_BR_AGENTPROOF_OK_EX (__main__.GovernanceProof.test_BR_AGENTPROOF_OK_EX) ... ok",
+        "artifact": "wave-7/7proof.log",
+        "sha256": "ca32e59b9b42c84de9e7a506e8b6a495eb4cc39406430ca3b857c4ef3813055d",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
+      "scripts/test-governance-proof.py": "de2637990c31f59f142fd289c7306476ddf9cc32bbb60f448e0101fd1dca0bdc",
+      "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "5bb9c30cc4b82b4c446963d926ee4e75af9b82b99522e88e1d36de0afcb1cee2",
+        "results_sha256": "d1dbc198dd301203013b3bd73145dc2406e2271171efc8925e9912892247fdd2",
+        "scope_sha256": "dafa0b67cce27722c6346f06ea897177805b0f6e016137797e8fd8ea36870e0e",
+        "cases": [
+          {
+            "case": "BR-AGENTPROOF-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-AGENTPROOF-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "5bb9c30cc4b82b4c446963d926ee4e75af9b82b99522e88e1d36de0afcb1cee2",
+        "results_sha256": "d1dbc198dd301203013b3bd73145dc2406e2271171efc8925e9912892247fdd2",
+        "scope_sha256": "dafa0b67cce27722c6346f06ea897177805b0f6e016137797e8fd8ea36870e0e",
+        "cases": [
+          {
+            "case": "BR-AGENTPROOF-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-AGENTPROOF-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-pglite-agent-labs/3.1": {
+    "state": "DONE",
+    "owner": "lab17",
+    "executor": {
+      "name": "lab17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "lab17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/testing/karval-pglite.md",
+        "packages/karval-pglite/lab.mjs",
+        "packages/karval-pglite/test/cancel.py",
+        "packages/karval-pglite/test/isolation.test.mjs",
+        "packages/karval-pglite/test/scenarios.test.mjs"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "64772f7625b01d14d8ac7e239e248e53153e0078e01903b5a8ccb6fb1665cfdb",
+    "results": [
+      {
+        "case": "BR-ISOLATE-OK",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "recursos são distintos e contagens iniciais idênticas",
+        "observed": "✔ BR-ISOLATE-OK (11013.36373ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-ISOLATE-EX",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "recusar sem tocar no outro laboratório",
+        "observed": "✔ BR-ISOLATE-EX (8956.065773ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/testing/capability-matrix.md": "246befa97549b7bcbb58cabf5c0a94f89971704216282eb69a3ea0a2dfa77d63",
+      "docs/testing/karval-assets.md": "c7fa2d5f1cd3bad66b9b9ace4f9152a860533c48658be66f5893c129eb9bed75",
+      "docs/testing/karval-pglite.md": "a44d8c455d56840bfbc48df79bb49644203131468178f0634db3d4e5b7821d5b",
+      "openspec/changes/add-pglite-agent-labs/specs/agent-labs/spec.md": "918316c6ab6ce7b9f7cd577b8e3b56bc16c197e839ed3838cc58de6ff25bb2fa",
+      "packages/karval-pglite/.node-version": "c4ade2e66069e99fbaf073fd79df2ce24302e5f5965423bcf5ed04e1022f91d4",
+      "packages/karval-pglite/assets.mjs": "ddbf9f79997307dad66dc578612dfc93a0a44b720af6664ba146f8fd864fecfc",
+      "packages/karval-pglite/assets/seed.sql": "d17da6cd380960d66476585f71b5a7121ad650a31542790b5fc9298b98b552fe",
+      "packages/karval-pglite/lab.mjs": "1c8e22daf49c3b2c350362e4df53079bd5788541734b8b160d9ade09db18da44",
+      "packages/karval-pglite/manifest.json": "0463fb85db3554ffa9d1086de1b3d4f40162af0d6a30b020ede53e383b8217f6",
+      "packages/karval-pglite/package-lock.json": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64",
+      "packages/karval-pglite/package.json": "14bde2aee7a782966a5f588d21a51eaa1733ff5a1151099591f0668a4d85902e",
+      "packages/karval-pglite/requirements-test.txt": "96304aafe8c805b2af6783a17a2adbe299139b74c122cc176cd35554885232fa",
+      "packages/karval-pglite/test/assets.test.mjs": "3e083b7b1cc45b9a3817ec1630e6f616df5f6f5a20d02f080bf5f816a0120abb",
+      "packages/karval-pglite/test/cancel.py": "46a3cab8d71044c8312175c8f138203160b911a985ec8005b6fa10b2fcc6df14",
+      "packages/karval-pglite/test/client.py": "064a3f4c6b6544648514afd178a57d48e484969c25fe54495c48cef5eace8956",
+      "packages/karval-pglite/test/isolation.test.mjs": "be6e295230716af77b2b28cff271fccbe50059806f2e145bb0c5dd40fca7458e",
+      "packages/karval-pglite/test/offline.test.mjs": "aac171e149ae6e9fbb6209c7ebb461cb115780813f105a5732e5b5a89f7c0d6d",
+      "packages/karval-pglite/test/scenarios.test.mjs": "dbe1b2631d848859aaee6b31c11a9f678979d08ffbcae634f99197fd80478f3b"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "64772f7625b01d14d8ac7e239e248e53153e0078e01903b5a8ccb6fb1665cfdb",
+        "results_sha256": "c07b4cd1c884ba4fe86578c88d675991eee7d4f20740f31bef01ef0d1a7813fb",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-ISOLATE-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-ISOLATE-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "64772f7625b01d14d8ac7e239e248e53153e0078e01903b5a8ccb6fb1665cfdb",
+        "results_sha256": "c07b4cd1c884ba4fe86578c88d675991eee7d4f20740f31bef01ef0d1a7813fb",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-ISOLATE-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-ISOLATE-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-pglite-agent-labs/3.2": {
+    "state": "DONE",
+    "owner": "lab17",
+    "executor": {
+      "name": "lab17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "lab17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/testing/karval-pglite.md",
+        "packages/karval-pglite/lab.mjs",
+        "packages/karval-pglite/test/cancel.py",
+        "packages/karval-pglite/test/isolation.test.mjs",
+        "packages/karval-pglite/test/scenarios.test.mjs"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "43448ee6b11743046b88fe0ee9ada39689da32f03bac3ead6fbde6a392ffb644",
+    "results": [
+      {
+        "case": "BR-SEED-OK",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "restaurar dados sintéticos em nova base e comparar contagens",
+        "observed": "✔ BR-SEED-OK (3227.068231ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-SEED-EX",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "descartar a cópia incompatível e reconstruir a partir de seed",
+        "observed": "✔ BR-SEED-EX (2657.736531ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/testing/capability-matrix.md": "246befa97549b7bcbb58cabf5c0a94f89971704216282eb69a3ea0a2dfa77d63",
+      "docs/testing/karval-assets.md": "c7fa2d5f1cd3bad66b9b9ace4f9152a860533c48658be66f5893c129eb9bed75",
+      "docs/testing/karval-pglite.md": "a44d8c455d56840bfbc48df79bb49644203131468178f0634db3d4e5b7821d5b",
+      "openspec/changes/add-pglite-agent-labs/specs/agent-labs/spec.md": "918316c6ab6ce7b9f7cd577b8e3b56bc16c197e839ed3838cc58de6ff25bb2fa",
+      "packages/karval-pglite/.node-version": "c4ade2e66069e99fbaf073fd79df2ce24302e5f5965423bcf5ed04e1022f91d4",
+      "packages/karval-pglite/assets.mjs": "ddbf9f79997307dad66dc578612dfc93a0a44b720af6664ba146f8fd864fecfc",
+      "packages/karval-pglite/assets/seed.sql": "d17da6cd380960d66476585f71b5a7121ad650a31542790b5fc9298b98b552fe",
+      "packages/karval-pglite/lab.mjs": "1c8e22daf49c3b2c350362e4df53079bd5788541734b8b160d9ade09db18da44",
+      "packages/karval-pglite/manifest.json": "0463fb85db3554ffa9d1086de1b3d4f40162af0d6a30b020ede53e383b8217f6",
+      "packages/karval-pglite/package-lock.json": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64",
+      "packages/karval-pglite/package.json": "14bde2aee7a782966a5f588d21a51eaa1733ff5a1151099591f0668a4d85902e",
+      "packages/karval-pglite/requirements-test.txt": "96304aafe8c805b2af6783a17a2adbe299139b74c122cc176cd35554885232fa",
+      "packages/karval-pglite/test/assets.test.mjs": "3e083b7b1cc45b9a3817ec1630e6f616df5f6f5a20d02f080bf5f816a0120abb",
+      "packages/karval-pglite/test/cancel.py": "46a3cab8d71044c8312175c8f138203160b911a985ec8005b6fa10b2fcc6df14",
+      "packages/karval-pglite/test/client.py": "064a3f4c6b6544648514afd178a57d48e484969c25fe54495c48cef5eace8956",
+      "packages/karval-pglite/test/isolation.test.mjs": "be6e295230716af77b2b28cff271fccbe50059806f2e145bb0c5dd40fca7458e",
+      "packages/karval-pglite/test/offline.test.mjs": "aac171e149ae6e9fbb6209c7ebb461cb115780813f105a5732e5b5a89f7c0d6d",
+      "packages/karval-pglite/test/scenarios.test.mjs": "dbe1b2631d848859aaee6b31c11a9f678979d08ffbcae634f99197fd80478f3b"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "43448ee6b11743046b88fe0ee9ada39689da32f03bac3ead6fbde6a392ffb644",
+        "results_sha256": "5f5b834f943d3d59c2d348fa9167415ad4a22fc951344b91914e3f0561cac66c",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-SEED-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-SEED-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "43448ee6b11743046b88fe0ee9ada39689da32f03bac3ead6fbde6a392ffb644",
+        "results_sha256": "5f5b834f943d3d59c2d348fa9167415ad4a22fc951344b91914e3f0561cac66c",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-SEED-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-SEED-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-pglite-agent-labs/3.3": {
+    "state": "DONE",
+    "owner": "lab17",
+    "executor": {
+      "name": "lab17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "lab17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/testing/karval-pglite.md",
+        "packages/karval-pglite/lab.mjs",
+        "packages/karval-pglite/test/cancel.py",
+        "packages/karval-pglite/test/isolation.test.mjs",
+        "packages/karval-pglite/test/scenarios.test.mjs"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "39df0baa10a1ffae15cb547b8880ef7fe26a7a5c7a46634e779f9707d358028a",
+    "results": [
+      {
+        "case": "BR-SOCKET-OK",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "comparar valores após commit e rollback",
+        "observed": "✔ BR-SOCKET-OK: Psycopg round-trip, transações e isolamento (13762.742958ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-SOCKET-EX",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "registrar incompatibilidade e redirecionar prova a T2",
+        "observed": "✔ BR-SOCKET-EX: cancelamento requer PG18 (1363.208951ms); cancelamento não interrompeu consulta: REQUIRES_PG18, prova pendente em T2.",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/testing/capability-matrix.md": "246befa97549b7bcbb58cabf5c0a94f89971704216282eb69a3ea0a2dfa77d63",
+      "docs/testing/karval-assets.md": "c7fa2d5f1cd3bad66b9b9ace4f9152a860533c48658be66f5893c129eb9bed75",
+      "docs/testing/karval-pglite.md": "a44d8c455d56840bfbc48df79bb49644203131468178f0634db3d4e5b7821d5b",
+      "openspec/changes/add-pglite-agent-labs/specs/agent-labs/spec.md": "918316c6ab6ce7b9f7cd577b8e3b56bc16c197e839ed3838cc58de6ff25bb2fa",
+      "packages/karval-pglite/.node-version": "c4ade2e66069e99fbaf073fd79df2ce24302e5f5965423bcf5ed04e1022f91d4",
+      "packages/karval-pglite/assets.mjs": "ddbf9f79997307dad66dc578612dfc93a0a44b720af6664ba146f8fd864fecfc",
+      "packages/karval-pglite/assets/seed.sql": "d17da6cd380960d66476585f71b5a7121ad650a31542790b5fc9298b98b552fe",
+      "packages/karval-pglite/lab.mjs": "1c8e22daf49c3b2c350362e4df53079bd5788541734b8b160d9ade09db18da44",
+      "packages/karval-pglite/manifest.json": "0463fb85db3554ffa9d1086de1b3d4f40162af0d6a30b020ede53e383b8217f6",
+      "packages/karval-pglite/package-lock.json": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64",
+      "packages/karval-pglite/package.json": "14bde2aee7a782966a5f588d21a51eaa1733ff5a1151099591f0668a4d85902e",
+      "packages/karval-pglite/requirements-test.txt": "96304aafe8c805b2af6783a17a2adbe299139b74c122cc176cd35554885232fa",
+      "packages/karval-pglite/test/assets.test.mjs": "3e083b7b1cc45b9a3817ec1630e6f616df5f6f5a20d02f080bf5f816a0120abb",
+      "packages/karval-pglite/test/cancel.py": "46a3cab8d71044c8312175c8f138203160b911a985ec8005b6fa10b2fcc6df14",
+      "packages/karval-pglite/test/client.py": "064a3f4c6b6544648514afd178a57d48e484969c25fe54495c48cef5eace8956",
+      "packages/karval-pglite/test/isolation.test.mjs": "be6e295230716af77b2b28cff271fccbe50059806f2e145bb0c5dd40fca7458e",
+      "packages/karval-pglite/test/offline.test.mjs": "aac171e149ae6e9fbb6209c7ebb461cb115780813f105a5732e5b5a89f7c0d6d",
+      "packages/karval-pglite/test/scenarios.test.mjs": "dbe1b2631d848859aaee6b31c11a9f678979d08ffbcae634f99197fd80478f3b"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "39df0baa10a1ffae15cb547b8880ef7fe26a7a5c7a46634e779f9707d358028a",
+        "results_sha256": "a715660b5d787713a7e60c76031b7b08b865b4a8d47d0495bc20a99b8a8e5815",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-SOCKET-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-SOCKET-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "39df0baa10a1ffae15cb547b8880ef7fe26a7a5c7a46634e779f9707d358028a",
+        "results_sha256": "a715660b5d787713a7e60c76031b7b08b865b4a8d47d0495bc20a99b8a8e5815",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-SOCKET-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-SOCKET-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-pglite-agent-labs/3.7": {
+    "state": "DONE",
+    "owner": "lab17",
+    "executor": {
+      "name": "lab17",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "lab17",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/testing/karval-pglite.md",
+        "packages/karval-pglite/lab.mjs",
+        "packages/karval-pglite/test/cancel.py",
+        "packages/karval-pglite/test/isolation.test.mjs",
+        "packages/karval-pglite/test/scenarios.test.mjs"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "2dd37cbbcdaf1ac0f29eaf31031b6429883e0e894b90cce8c21d8c5126924bfc",
+    "results": [
+      {
+        "case": "BR-LABEARLY-OK",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "executa fixture T1 e registra nível",
+        "observed": "✔ BR-LABEARLY-OK (2912.693964ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-LABEARLY-EX",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "manter T2 aberto sem promover T1",
+        "observed": "✔ BR-LABEARLY-EX (1.37194ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/testing/capability-matrix.md": "246befa97549b7bcbb58cabf5c0a94f89971704216282eb69a3ea0a2dfa77d63",
+      "docs/testing/karval-assets.md": "c7fa2d5f1cd3bad66b9b9ace4f9152a860533c48658be66f5893c129eb9bed75",
+      "docs/testing/karval-pglite.md": "a44d8c455d56840bfbc48df79bb49644203131468178f0634db3d4e5b7821d5b",
+      "openspec/changes/add-pglite-agent-labs/specs/agent-labs/spec.md": "918316c6ab6ce7b9f7cd577b8e3b56bc16c197e839ed3838cc58de6ff25bb2fa",
+      "packages/karval-pglite/.node-version": "c4ade2e66069e99fbaf073fd79df2ce24302e5f5965423bcf5ed04e1022f91d4",
+      "packages/karval-pglite/assets.mjs": "ddbf9f79997307dad66dc578612dfc93a0a44b720af6664ba146f8fd864fecfc",
+      "packages/karval-pglite/assets/seed.sql": "d17da6cd380960d66476585f71b5a7121ad650a31542790b5fc9298b98b552fe",
+      "packages/karval-pglite/lab.mjs": "1c8e22daf49c3b2c350362e4df53079bd5788541734b8b160d9ade09db18da44",
+      "packages/karval-pglite/manifest.json": "0463fb85db3554ffa9d1086de1b3d4f40162af0d6a30b020ede53e383b8217f6",
+      "packages/karval-pglite/package-lock.json": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64",
+      "packages/karval-pglite/package.json": "14bde2aee7a782966a5f588d21a51eaa1733ff5a1151099591f0668a4d85902e",
+      "packages/karval-pglite/requirements-test.txt": "96304aafe8c805b2af6783a17a2adbe299139b74c122cc176cd35554885232fa",
+      "packages/karval-pglite/test/assets.test.mjs": "3e083b7b1cc45b9a3817ec1630e6f616df5f6f5a20d02f080bf5f816a0120abb",
+      "packages/karval-pglite/test/cancel.py": "46a3cab8d71044c8312175c8f138203160b911a985ec8005b6fa10b2fcc6df14",
+      "packages/karval-pglite/test/client.py": "064a3f4c6b6544648514afd178a57d48e484969c25fe54495c48cef5eace8956",
+      "packages/karval-pglite/test/isolation.test.mjs": "be6e295230716af77b2b28cff271fccbe50059806f2e145bb0c5dd40fca7458e",
+      "packages/karval-pglite/test/offline.test.mjs": "aac171e149ae6e9fbb6209c7ebb461cb115780813f105a5732e5b5a89f7c0d6d",
+      "packages/karval-pglite/test/scenarios.test.mjs": "dbe1b2631d848859aaee6b31c11a9f678979d08ffbcae634f99197fd80478f3b"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "2dd37cbbcdaf1ac0f29eaf31031b6429883e0e894b90cce8c21d8c5126924bfc",
+        "results_sha256": "5f2240a9d5123c37298c84dba93b9bb4d2f402f03aab2f0ebe5db4919a9ffb5e",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-LABEARLY-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-LABEARLY-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "2dd37cbbcdaf1ac0f29eaf31031b6429883e0e894b90cce8c21d8c5126924bfc",
+        "results_sha256": "5f2240a9d5123c37298c84dba93b9bb4d2f402f03aab2f0ebe5db4919a9ffb5e",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-LABEARLY-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-LABEARLY-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-pglite-agent-labs/3.8": {
+    "state": "DONE",
+    "owner": "lab27",
+    "executor": {
+      "name": "lab27",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "lab27",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/testing/karval-assets.md",
+        "packages/karval-pglite/assets.mjs",
+        "packages/karval-pglite/manifest.json",
+        "packages/karval-pglite/test/assets.test.mjs"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "5e31ca4f0c626cc659abafa8775ee1bfac7e677d6b63bb2e18493d12b69f3ece",
+    "results": [
+      {
+        "case": "BR-KARVALPKG-OK",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "registrar versões e integridade e reproduzir a inicialização",
+        "observed": "✔ BR-KARVALPKG-OK T1: pins e integridade registrados, inicializações reproduzíveis (6568.257181ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-KARVALPKG-EX",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "falhar sem promover evidência",
+        "observed": "✔ BR-KARVALPKG-EX T1: dependência divergente falha antes da inicialização (27.416039ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/testing/capability-matrix.md": "246befa97549b7bcbb58cabf5c0a94f89971704216282eb69a3ea0a2dfa77d63",
+      "docs/testing/karval-assets.md": "c7fa2d5f1cd3bad66b9b9ace4f9152a860533c48658be66f5893c129eb9bed75",
+      "docs/testing/karval-pglite.md": "a44d8c455d56840bfbc48df79bb49644203131468178f0634db3d4e5b7821d5b",
+      "openspec/changes/add-pglite-agent-labs/specs/agent-labs/spec.md": "918316c6ab6ce7b9f7cd577b8e3b56bc16c197e839ed3838cc58de6ff25bb2fa",
+      "packages/karval-pglite/.node-version": "c4ade2e66069e99fbaf073fd79df2ce24302e5f5965423bcf5ed04e1022f91d4",
+      "packages/karval-pglite/assets.mjs": "ddbf9f79997307dad66dc578612dfc93a0a44b720af6664ba146f8fd864fecfc",
+      "packages/karval-pglite/assets/seed.sql": "d17da6cd380960d66476585f71b5a7121ad650a31542790b5fc9298b98b552fe",
+      "packages/karval-pglite/lab.mjs": "1c8e22daf49c3b2c350362e4df53079bd5788541734b8b160d9ade09db18da44",
+      "packages/karval-pglite/manifest.json": "0463fb85db3554ffa9d1086de1b3d4f40162af0d6a30b020ede53e383b8217f6",
+      "packages/karval-pglite/package-lock.json": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64",
+      "packages/karval-pglite/package.json": "14bde2aee7a782966a5f588d21a51eaa1733ff5a1151099591f0668a4d85902e",
+      "packages/karval-pglite/requirements-test.txt": "96304aafe8c805b2af6783a17a2adbe299139b74c122cc176cd35554885232fa",
+      "packages/karval-pglite/test/assets.test.mjs": "3e083b7b1cc45b9a3817ec1630e6f616df5f6f5a20d02f080bf5f816a0120abb",
+      "packages/karval-pglite/test/cancel.py": "46a3cab8d71044c8312175c8f138203160b911a985ec8005b6fa10b2fcc6df14",
+      "packages/karval-pglite/test/client.py": "064a3f4c6b6544648514afd178a57d48e484969c25fe54495c48cef5eace8956",
+      "packages/karval-pglite/test/isolation.test.mjs": "be6e295230716af77b2b28cff271fccbe50059806f2e145bb0c5dd40fca7458e",
+      "packages/karval-pglite/test/offline.test.mjs": "aac171e149ae6e9fbb6209c7ebb461cb115780813f105a5732e5b5a89f7c0d6d",
+      "packages/karval-pglite/test/scenarios.test.mjs": "dbe1b2631d848859aaee6b31c11a9f678979d08ffbcae634f99197fd80478f3b"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "5e31ca4f0c626cc659abafa8775ee1bfac7e677d6b63bb2e18493d12b69f3ece",
+        "results_sha256": "695709520784a218b3b82f5ac9741a60693d2e706081abc0b84e999e18d58733",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-KARVALPKG-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-KARVALPKG-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "5e31ca4f0c626cc659abafa8775ee1bfac7e677d6b63bb2e18493d12b69f3ece",
+        "results_sha256": "695709520784a218b3b82f5ac9741a60693d2e706081abc0b84e999e18d58733",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-KARVALPKG-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-KARVALPKG-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-pglite-agent-labs/3.9": {
+    "state": "DONE",
+    "owner": "lab27",
+    "executor": {
+      "name": "lab27",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "lab27",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/testing/karval-assets.md",
+        "packages/karval-pglite/assets.mjs",
+        "packages/karval-pglite/manifest.json",
+        "packages/karval-pglite/test/assets.test.mjs"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "15fc651268d5d79aad986c50f439634916f57aff262d942c3e8b429e38a6c6e9",
+    "results": [
+      {
+        "case": "BR-LABASSET-OK",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "aplicar os assets e registrar identidade e resultado",
+        "observed": "✔ BR-LABASSET-OK T1: identidade rastreada e SQL aplicado (1991.760372ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-LABASSET-EX",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "interromper a inicialização e registrar o erro",
+        "observed": "✔ BR-LABASSET-EX T1: asset ausente e divergente falham (18.132712ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/testing/capability-matrix.md": "246befa97549b7bcbb58cabf5c0a94f89971704216282eb69a3ea0a2dfa77d63",
+      "docs/testing/karval-assets.md": "c7fa2d5f1cd3bad66b9b9ace4f9152a860533c48658be66f5893c129eb9bed75",
+      "docs/testing/karval-pglite.md": "a44d8c455d56840bfbc48df79bb49644203131468178f0634db3d4e5b7821d5b",
+      "openspec/changes/add-pglite-agent-labs/specs/agent-labs/spec.md": "918316c6ab6ce7b9f7cd577b8e3b56bc16c197e839ed3838cc58de6ff25bb2fa",
+      "packages/karval-pglite/.node-version": "c4ade2e66069e99fbaf073fd79df2ce24302e5f5965423bcf5ed04e1022f91d4",
+      "packages/karval-pglite/assets.mjs": "ddbf9f79997307dad66dc578612dfc93a0a44b720af6664ba146f8fd864fecfc",
+      "packages/karval-pglite/assets/seed.sql": "d17da6cd380960d66476585f71b5a7121ad650a31542790b5fc9298b98b552fe",
+      "packages/karval-pglite/lab.mjs": "1c8e22daf49c3b2c350362e4df53079bd5788541734b8b160d9ade09db18da44",
+      "packages/karval-pglite/manifest.json": "0463fb85db3554ffa9d1086de1b3d4f40162af0d6a30b020ede53e383b8217f6",
+      "packages/karval-pglite/package-lock.json": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64",
+      "packages/karval-pglite/package.json": "14bde2aee7a782966a5f588d21a51eaa1733ff5a1151099591f0668a4d85902e",
+      "packages/karval-pglite/requirements-test.txt": "96304aafe8c805b2af6783a17a2adbe299139b74c122cc176cd35554885232fa",
+      "packages/karval-pglite/test/assets.test.mjs": "3e083b7b1cc45b9a3817ec1630e6f616df5f6f5a20d02f080bf5f816a0120abb",
+      "packages/karval-pglite/test/cancel.py": "46a3cab8d71044c8312175c8f138203160b911a985ec8005b6fa10b2fcc6df14",
+      "packages/karval-pglite/test/client.py": "064a3f4c6b6544648514afd178a57d48e484969c25fe54495c48cef5eace8956",
+      "packages/karval-pglite/test/isolation.test.mjs": "be6e295230716af77b2b28cff271fccbe50059806f2e145bb0c5dd40fca7458e",
+      "packages/karval-pglite/test/offline.test.mjs": "aac171e149ae6e9fbb6209c7ebb461cb115780813f105a5732e5b5a89f7c0d6d",
+      "packages/karval-pglite/test/scenarios.test.mjs": "dbe1b2631d848859aaee6b31c11a9f678979d08ffbcae634f99197fd80478f3b"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "15fc651268d5d79aad986c50f439634916f57aff262d942c3e8b429e38a6c6e9",
+        "results_sha256": "2aab672c715f0cdc9b359d10831a5139a0584a92ee409e22878e19eb252a4c10",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-LABASSET-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-LABASSET-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "15fc651268d5d79aad986c50f439634916f57aff262d942c3e8b429e38a6c6e9",
+        "results_sha256": "2aab672c715f0cdc9b359d10831a5139a0584a92ee409e22878e19eb252a4c10",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-LABASSET-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-LABASSET-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "add-pglite-agent-labs/3.10": {
+    "state": "DONE",
+    "owner": "lab27",
+    "executor": {
+      "name": "lab27",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "round"
+    },
+    "reservation": {
+      "owner": "lab27",
+      "worktree": "round",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/testing/karval-assets.md",
+        "packages/karval-pglite/assets.mjs",
+        "packages/karval-pglite/manifest.json",
+        "packages/karval-pglite/test/assets.test.mjs"
+      ]
+    },
+    "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+    "fingerprint": "1bb89e55e8e87b760f493d8c4c5fbf6c0ed893ff747cae7e092875b424e3088c",
+    "results": [
+      {
+        "case": "BR-LABPRELOAD-OK",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "inicializar com a composição registrada e verificar cada biblioteca exigida",
+        "observed": "✔ BR-LABPRELOAD-OK T1: duas bibliotecas reais, persistência e reinício (2731.403709ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      },
+      {
+        "case": "BR-LABPRELOAD-EX",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci --ignore-scripts && npm test",
+        "expected": "falhar explicitamente e remeter a capacidade à prova T2",
+        "observed": "✔ BR-LABPRELOAD-EX T1: conflito e biblioteca não carregada falham (1702.123654ms)",
+        "artifact": "wave-7/7lab.log",
+        "sha256": "5c25311c8a10af48b086014c47146bbcb648ba4b9ca53e31524af22406816f9f",
+        "environment": "Linux; Python 3.12.16; Node 24.24.0; Psycopg 3.2.13; PGlite 0.5.17"
+      }
+    ],
+    "scope": {
+      "docs/testing/capability-matrix.md": "246befa97549b7bcbb58cabf5c0a94f89971704216282eb69a3ea0a2dfa77d63",
+      "docs/testing/karval-assets.md": "c7fa2d5f1cd3bad66b9b9ace4f9152a860533c48658be66f5893c129eb9bed75",
+      "docs/testing/karval-pglite.md": "a44d8c455d56840bfbc48df79bb49644203131468178f0634db3d4e5b7821d5b",
+      "openspec/changes/add-pglite-agent-labs/specs/agent-labs/spec.md": "918316c6ab6ce7b9f7cd577b8e3b56bc16c197e839ed3838cc58de6ff25bb2fa",
+      "packages/karval-pglite/.node-version": "c4ade2e66069e99fbaf073fd79df2ce24302e5f5965423bcf5ed04e1022f91d4",
+      "packages/karval-pglite/assets.mjs": "ddbf9f79997307dad66dc578612dfc93a0a44b720af6664ba146f8fd864fecfc",
+      "packages/karval-pglite/assets/seed.sql": "d17da6cd380960d66476585f71b5a7121ad650a31542790b5fc9298b98b552fe",
+      "packages/karval-pglite/lab.mjs": "1c8e22daf49c3b2c350362e4df53079bd5788541734b8b160d9ade09db18da44",
+      "packages/karval-pglite/manifest.json": "0463fb85db3554ffa9d1086de1b3d4f40162af0d6a30b020ede53e383b8217f6",
+      "packages/karval-pglite/package-lock.json": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64",
+      "packages/karval-pglite/package.json": "14bde2aee7a782966a5f588d21a51eaa1733ff5a1151099591f0668a4d85902e",
+      "packages/karval-pglite/requirements-test.txt": "96304aafe8c805b2af6783a17a2adbe299139b74c122cc176cd35554885232fa",
+      "packages/karval-pglite/test/assets.test.mjs": "3e083b7b1cc45b9a3817ec1630e6f616df5f6f5a20d02f080bf5f816a0120abb",
+      "packages/karval-pglite/test/cancel.py": "46a3cab8d71044c8312175c8f138203160b911a985ec8005b6fa10b2fcc6df14",
+      "packages/karval-pglite/test/client.py": "064a3f4c6b6544648514afd178a57d48e484969c25fe54495c48cef5eace8956",
+      "packages/karval-pglite/test/isolation.test.mjs": "be6e295230716af77b2b28cff271fccbe50059806f2e145bb0c5dd40fca7458e",
+      "packages/karval-pglite/test/offline.test.mjs": "aac171e149ae6e9fbb6209c7ebb461cb115780813f105a5732e5b5a89f7c0d6d",
+      "packages/karval-pglite/test/scenarios.test.mjs": "dbe1b2631d848859aaee6b31c11a9f678979d08ffbcae634f99197fd80478f3b"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "reviewtech7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "1bb89e55e8e87b760f493d8c4c5fbf6c0ed893ff747cae7e092875b424e3088c",
+        "results_sha256": "4e2c669d7a601fd533dac47c2e0a216794179a8836753349db6a824a490082b8",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-LABPRELOAD-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-LABPRELOAD-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "reviewsem7",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "e353a9a6170b061afeab33cc7813a9aefbb4f8b7",
+        "fingerprint": "1bb89e55e8e87b760f493d8c4c5fbf6c0ed893ff747cae7e092875b424e3088c",
+        "results_sha256": "4e2c669d7a601fd533dac47c2e0a216794179a8836753349db6a824a490082b8",
+        "scope_sha256": "1f1b48b6a4fea92c6e89359328496a3e9cd651db6368a4e0143cbc7ab8f2fbb2",
+        "cases": [
+          {
+            "case": "BR-LABPRELOAD-OK",
+            "level": "T1",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-LABPRELOAD-EX",
+            "level": "T1",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
   }
 }
