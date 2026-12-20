@@ -10,6 +10,8 @@ A fachada api.* já oferece diagnóstico. Falta um exemplo de produto com contra
 - API-B · Mock e runtime — usar os mesmos routers e modelos para fixture e gateway real.
 - API-C · SDKs reproduzíveis — derivar clientes Python, TypeScript e Dart de uma única especificação aprovada.
 
+- Especificar estados de existência, isolamento de escopo, fixtures componíveis e validação Pydantic v2; automatizar geração e detecção de drift dos SDKs. Ver [catálogo proposto](../../../docs/contracts/mock-existence.md).
+
 ## Capabilities
 
 ### New Capabilities

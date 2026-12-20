@@ -1,7 +1,28 @@
 # PG18 Database-Centric Platform — Canonical Docs Index
 
+<!-- pg18:authority -->
+[OpenSpec](../openspec/README.md) · [ADRs](governance/index.md) · [Wave 0.3](wave-0-3.md) · [Mocks](contracts/mock-existence.md) · [PGlite Karval](testing/capability-matrix.md)
+
+RC1 local, base DDL e experimentos Prop4You têm aceites separados.
+Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
+
+| Capacidade | Responsável | Estado | Evidência | SHA-256 da fonte (12) |
+|---|---|---|---|---|
+| [Plano de implementação OpenSpec](../openspec/README.md) | Coordenação | proposed | Pendente | `472ad335d75a` |
+| [Instância única e federação futura](governance/adrs/0001-instancia-federacao.md) | Coordenação | accepted | [Ver](../openspec/changes/add-platform-baseline/specs/platform-governance/spec.md) | `3be8d8453eb5` |
+| [Autoridade SQL e contrato HTTP](governance/adrs/0002-autoridade-sql-http.md) | Coordenação | accepted | [Ver](../openspec/coverage/decisions.md) | `e3ced77f9eb7` |
+| [Extensões e camadas DDL](governance/adrs/0003-extensoes-camadas.md) | Infraestrutura e Banco de dados | accepted | [Ver](../database/ddl/base/README.md) | `54f559e588a0` |
+| [RC1 pura PostgreSQL 18](releases/18.0.0.001-karval-pure-rc1.md) | Infraestrutura | local-rc | [Ver](pg18-rc1-final-report.md) | `9acc025f0f90` |
+| [Substrato DDL base reutilizável](../database/ddl/base/README.md) | Banco de dados | accepted | [Ver](reports/pg18-ddl-base-lab-proof.md) | `1fb6bc57ef3c` |
+| [DDL Prop4You e provas experimentais](../database/ddl/projects/prop4you/README.md) | Banco de dados | experimental | [Ver](reports/prop4you-sourcehub-matrix-ddl-lab-proof.md) | `aec9179230dc` |
+| [Contratos e integração FastAPI](../openspec/changes/add-fastapi-contracts/proposal.md) | API | proposed | Pendente | `5e3a04934130` |
+| [Prova local PostgREST JWT e RLS](pg18-rc-publish-postgrest-rls-final-report.md) | API | experimental | [Ver](pg18-rc-publish-postgrest-rls-final-report.md) | `235b86053fe9` |
+| [PGlite Karval](testing/capability-matrix.md) | DevEx e QA | proposed | Pendente | `246befa97549` |
+| [Existência de dados e SDKs](contracts/mock-existence.md) | API | proposed | Pendente | `113630977459` |
+<!-- /pg18:authority -->
+
 Status: ACTIVE_INDEX
-Date: 2026-06-13
+Index review: 2026-12-20
 Purpose: make the project knowledge map explicit for Thor/Hermes, humans and non-Hermes agents.
 
 ## 1. Start here
@@ -115,7 +136,6 @@ docs/releases/<version>.md
 
 ## 8. Current implementation plan
 
-Implementation plan · [OpenSpec](../openspec/README.md) governs the PG18/FastAPI backlog. Before implementation, follow [Wave 0.1](../openspec/coverage/README.md), then start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
 
 ## 9. Agent rule
 

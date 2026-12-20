@@ -51,6 +51,18 @@ Wave 2A (contratos/mock/SDK) pode iniciar após governança. Wave 2B (aceite rea
 
 - [ ] 4.22 [BR-SSECONTRACT] Versionar protocolo SSE. Provar BR-SSECONTRACT-OK e BR-SSECONTRACT-EX em T0. Fase 2A + 2B; decisões D07, D13.
 
+- [ ] 4.23 [BR-EXISTENCE] Distinguir estados observáveis de existência. Provar BR-EXISTENCE-OK e BR-EXISTENCE-EX em T0. Fase 2A + 2B; decisões D02, D09, D13.
+
+- [ ] 4.24 [BR-EXISTSCOPE] Restringir observação ao escopo autorizado. Provar BR-EXISTSCOPE-OK e BR-EXISTSCOPE-EX em T2. Fase 2A + 2B; decisões D02, D03, D13.
+
+- [ ] 4.25 [BR-EXISTLIFE] Preservar ciclo e relações nas consultas. Provar BR-EXISTLIFE-OK e BR-EXISTLIFE-EX em T2. Fase 2A + 2B; decisões D03, D04, D05, D13.
+
+- [ ] 4.26 [BR-FIXTURECAT] Catalogar fixtures determinísticas e cenários. Provar BR-FIXTURECAT-OK e BR-FIXTURECAT-EX em T0. Fase 2A + 2B; decisões D01, D03, D13, D15.
+
+- [ ] 4.27 [BR-PYDVALID] Validar contratos com Pydantic v2. Provar BR-PYDVALID-OK e BR-PYDVALID-EX em T0. Fase 2A + 2B; decisões D02, D13.
+
+- [ ] 4.28 [BR-SDKDRIFT] Automatizar geração e detectar divergências. Provar BR-SDKDRIFT-OK e BR-SDKDRIFT-EX em T0. Fase 2A + 2B; decisões D01, D02, D13.
+
 ## 5. Encerramento
 
 - [ ] 5.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate add-fastapi-contracts --strict --no-interactive`.

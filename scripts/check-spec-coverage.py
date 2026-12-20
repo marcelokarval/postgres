@@ -11,7 +11,7 @@ ORIGINS = {f"DIST-{i:02}" for i in range(1, 11)} | set(
     "DDL-01 DDL-02 EVT-01 EVT-02 EVT-03 QUE-01 QUE-02 QUE-03 QUE-04 "
     "WF-01 API-01 DEV-01 AI-01".split()
 )
-PIN = "7b4692d60ec0b516b707582c59c59fe7e538df610d103a011f2ed0e4dc3c364e"
+PIN = "063f8d507dd7086dd267a7bc3ba47bb74c53a355a13278d572ede82d18eb2d69"
 BASELINE_PIN = "9fef37f5759923ab67c1e67870fd09f9f4b0cb1af16864e1e3a70cccf0cac449"
 DECISIONS_PIN = "e0d64a3c8965f95b67fbac59b3e0194ae50eef865994c7f88c57a491c8808b13"
 
@@ -36,6 +36,11 @@ def build(root):
     require(hashlib.sha256(old_raw).hexdigest() == BASELINE_PIN, "Historical scope changed")
     old = json.loads(old_raw, object_pairs_hook=unique)
     require(all(baseline.get(k) == v for k, v in old.items()), "Original mapping removed or changed")
+    prior_raw = (root / "coverage/scope-v2.json").read_bytes()
+    require(hashlib.sha256(prior_raw).hexdigest() ==
+            "7b4692d60ec0b516b707582c59c59fe7e538df610d103a011f2ed0e4dc3c364e", "Wave 0.1 drift")
+    prior = json.loads(prior_raw, object_pairs_hook=unique)
+    require(all(baseline.get(k) == v for k, v in prior.items()), "Wave 0.1 mapping removed or changed")
     decision_raw = (root / "coverage/decisions.json").read_bytes()
     require(hashlib.sha256(decision_raw).hexdigest() == DECISIONS_PIN, "Approved decisions changed")
     approval = json.loads(decision_raw, object_pairs_hook=unique)
@@ -54,7 +59,7 @@ def build(root):
     parents = set()
     found = {}
     tasks = set()
-    lines = ["# Matriz de rastreabilidade • Wave 0.1", "",
+    lines = ["# Matriz de rastreabilidade • Wave 0.3", "",
              "Gerada por scripts/check-spec-coverage.py. IDs OK e EX são testes planejados.",
              "Revisão autoral documental por ID e hash; evidências funcionais continuam pendentes.", "",
              "| Auditoria | Requisito | Regra | Decisões | Cenários e testes previstos | Tarefa | Nível inicial | Fase | Revisão |",

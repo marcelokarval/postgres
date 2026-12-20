@@ -25,6 +25,12 @@ Laboratório rápido 1-lab após governança; paridade completa Wave 4 depende d
 
 - [ ] 3.7 [BR-LABEARLY] Antecipar laboratório rápido. Provar BR-LABEARLY-OK e BR-LABEARLY-EX em T1. Fase 1-lab + 4; decisões D14, D01.
 
+- [ ] 3.8 [BR-KARVALPKG] Empacotar laboratório interno. Provar BR-KARVALPKG-OK e BR-KARVALPKG-EX em T1. Fase 1-lab + 4; decisões D01, D14, D15.
+- [ ] 3.9 [BR-LABASSET] Rastrear assets SQL. Provar BR-LABASSET-OK e BR-LABASSET-EX em T1. Fase 1-lab + 4; decisões D10, D14.
+- [ ] 3.10 [BR-LABPRELOAD] Compor preload do laboratório. Provar BR-LABPRELOAD-OK e BR-LABPRELOAD-EX em T1. Fase 1-lab + 4; decisões D14, D15.
+- [ ] 3.11 [BR-LABMANIFEST] Identificar ambiente e dados. Provar BR-LABMANIFEST-OK e BR-LABMANIFEST-EX em T1. Fase 1-lab + 4; decisões D14, D15.
+- [ ] 3.12 [BR-LABPARITY] Provar paridade por teste. Provar BR-LABPARITY-OK e BR-LABPARITY-EX em T2. Fase 1-lab + 4; decisões D10, D14, D15.
+
 ## 4. Encerramento
 
 - [ ] 4.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate add-pglite-agent-labs --strict --no-interactive`.

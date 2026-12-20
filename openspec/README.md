@@ -1,5 +1,7 @@
 # Plano PG18 Karval • execução por agentes
 
+[Adendo Wave 0.3](../docs/wave-0-3.md) · [Autoridade documental](../docs/governance/index.md) · [Matriz atual](coverage/matrix.md)
+
 **Pré-requisito para iniciar qualquer frente** — execute a [Wave 0.1](coverage/README.md) e consulte a [matriz por regra](coverage/matrix.md). O estado ready do CLI indica que os artefatos existem. A execução depende também dos checks de cobertura e progresso, da revisão das regras e das dependências da tabela.
 
 Base da auditoria [5984926d](https://github.com/marcelokarval/postgres/tree/5984926d77cfc89e5e6648cbd2b48ff94969b056) no develop. As propostas abaixo representam trabalho pendente. A RC1 tem evidência local. Não há aceite de produção. O plano cobre as seis frentes do diagnóstico de 19/12/2026. Os IDs de auditoria permanecem nas propostas.

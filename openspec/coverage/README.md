@@ -1,5 +1,7 @@
 # Wave 0.1 • Cobertura anterior à implementação
 
+[Wave 0.3 e escopo atual](../../docs/wave-0-3.md) · As contagens da Wave 0.1 abaixo são históricas. O catálogo ativo é scope.json e a versão anterior está em scope-v2.json.
+
 [Ver matriz](matrix.md) · [Catálogo fechado](scope.json) · [Ordem de integração](../README.md) · [Decisões aprovadas](decisions.md) · [Segunda homologação](semantic-homologation.md) · [Registro por regra](semantic-review.json)
 
 A revisão de 19/12/2026 decompõe o plano 1ade0fe em regras verificáveis; após ratificação D01–D18, conserva 110 regras e acrescenta 46, totalizando 156. A Wave 0.1 é uma etapa documental transversal às oito mudanças, antes de iniciar GOV-01. As caixas da seção Wave 0.1 em cada tasks.md são provas a realizar durante a implementação da frente correspondente. A numeração do grupo Encerramento avançou uma posição. A identidade estável é o ID da regra, com escopo da mudança para tarefas numeradas.

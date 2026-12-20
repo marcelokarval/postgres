@@ -1492,6 +1492,193 @@
       "review_note": "Após recuperar ponto anterior, manter processamento suspenso até reconciliar operações e efeitos externos já confirmados usando referências duráveis e registros autorizados.",
       "phase": "5",
       "sha256": "edb9c7201089c22246b03aa2a90d7009a24ff00b2f1264adfc0c73e815209871"
+    },
+    "BR-EXISTENCE": {
+      "decisions": [
+        "D02",
+        "D09",
+        "D13"
+      ],
+      "disposition": "added",
+      "review_note": "Cada contrato de leitura declara existência autorizada, ausência confirmada e estado desconhecido; lista vazia confirmada não equivale a falha de consulta, campo omitido não equivale automaticamente a null e nenhum estado desconhecido é convertido em ausência.",
+      "phase": "2A + 2B",
+      "sha256": "840016bf16370bf4cd2a2526eb60c588eab5c948ceccf53d472f1dd289893bd8"
+    },
+    "BR-EXISTSCOPE": {
+      "decisions": [
+        "D02",
+        "D03",
+        "D13"
+      ],
+      "disposition": "added",
+      "review_note": "Classificar escopo global, organização, workspace e compartilhamento controlado por contrato; derivar principal e escopo de claims validadas e negar por padrão. Uma referência inexistente e uma não visível ao principal produzem a mesma resposta pública 404, sem detalhes ou metadados que revelem existência em outro escopo.",
+      "phase": "2A + 2B",
+      "sha256": "2a8ee8ad8a4572652d9107d0d3ecc1426e08f1006c28c23c9ec3ffa4d05d4c78"
+    },
+    "BR-EXISTLIFE": {
+      "decisions": [
+        "D03",
+        "D04",
+        "D05",
+        "D13"
+      ],
+      "disposition": "added",
+      "review_note": "Contratos de existência e fixtures declaram visibilidade de ativo, inativo, excluído e restaurado, bem como vínculos autorizados, ausentes ou desconhecidos; restauração retorna inativo e ativação exige comando separado. Referências não são reutilizadas e relações nunca revelam recurso não autorizado.",
+      "phase": "2A + 2B",
+      "sha256": "cc1c91bdf2c4d40fba9a6131afdf17cc4b4797727ef14e2e2ad2588efd91fa91"
+    },
+    "BR-FIXTURECAT": {
+      "decisions": [
+        "D01",
+        "D03",
+        "D13",
+        "D15"
+      ],
+      "disposition": "added",
+      "review_note": "Compor fixtures reutilizáveis por contrato, estado, escopo e relação, com seed e relógio controlados, isolamento por sessão e manifesto versionado que identifica cenário, perfil, volume, pré-condições, operação e resultado esperado; não incluir dados reais nem tratar volume sintético como prova de desempenho.",
+      "phase": "2A + 2B",
+      "sha256": "d1db242d808be55b05e8d7f584cbfe152f28a56cdfdc754e5584445a49239660"
+    },
+    "BR-PYDVALID": {
+      "decisions": [
+        "D02",
+        "D13"
+      ],
+      "disposition": "added",
+      "review_note": "Usar modelos Pydantic v2 componíveis para entrada, saída e fixtures; declarar campos obrigatórios, opcionais, nullabilidade e limites explicitamente, validar exemplos e serialização e exportar snapshot OpenAPI determinístico aprovado. Invariantes persistentes permanecem no PostgreSQL.",
+      "phase": "2A + 2B",
+      "sha256": "22df128b8fd39fa46ce49241af87db16bc04b435e4fcc963fd4e08ebdedc2724"
+    },
+    "BR-SDKDRIFT": {
+      "decisions": [
+        "D01",
+        "D02",
+        "D13"
+      ],
+      "disposition": "added",
+      "review_note": "Automatizar geração Python, TypeScript e Dart a partir do mesmo snapshot aprovado com ferramentas, versões, configuração e comandos fixados; comparar saída regenerada normalizada, compilar e testar estados de existência e erros por cliente. Wave 2A prova mock e Wave 2B prova integração real antes do encerramento.",
+      "phase": "2A + 2B",
+      "sha256": "99d324303eb8012dcb698bcc687c614e47c097451372b83066bbad38596f2452"
+    },
+    "BR-KARVALPKG": {
+      "decisions": [
+        "D01",
+        "D14",
+        "D15"
+      ],
+      "disposition": "added",
+      "review_note": "O pacote interno Karval PGlite fixa versões exatas de Node, engine, plugins e lockfile, registra integridade e permite reprodução isolada; sua distribuição não substitui a imagem PG18.",
+      "phase": "1-lab + 4",
+      "sha256": "f8d599fed3814d51a72010f83371015c6aee717e7f979df9e21e8491bf924ea1"
+    },
+    "BR-LABASSET": {
+      "decisions": [
+        "D10",
+        "D14"
+      ],
+      "disposition": "added",
+      "review_note": "Os assets SQL próprios, incluindo pgmq e pgjwt quando usados, têm origem, versão, licença e hash registrados; carregamento ausente ou divergente falha explicitamente.",
+      "phase": "1-lab + 4",
+      "sha256": "35d109140b4802315b3eeaf25ee0ffad5f77d80ba97e5c9e8833644b81371848"
+    },
+    "BR-LABPRELOAD": {
+      "decisions": [
+        "D14",
+        "D15"
+      ],
+      "disposition": "added",
+      "review_note": "Compor deterministicamente as bibliotecas de preload exigidas pelos plugins, preservando todas as solicitações e identificando conflitos; a composição não comprova operação de workers PG18.",
+      "phase": "1-lab + 4",
+      "sha256": "1298084365871eadee955b202157eb61ccb34f957463b0b926c6f58d993dfcbc"
+    },
+    "BR-LABMANIFEST": {
+      "decisions": [
+        "D14",
+        "D15"
+      ],
+      "disposition": "added",
+      "review_note": "Manifesto versionado registra versões e hashes do engine, plugins, assets, configuração, DDL e fixtures, além de requisitos e classificação por teste; dados de laboratório são sintéticos e isolados por tarefa.",
+      "phase": "1-lab + 4",
+      "sha256": "04976e03a969ce2a791bac797d9844a3682c36f570c4d5ec7771e5afc9051ada"
+    },
+    "BR-LABPARITY": {
+      "decisions": [
+        "D10",
+        "D14",
+        "D15"
+      ],
+      "disposition": "added",
+      "review_note": "Comparar o mesmo DDL e fixtures elegíveis em T1 e PG18 real por digest, com versões de extensão e resultados normalizados; diferenças de versão ou ambiente permanecem explícitas e suporte parcial não promove capacidade.",
+      "phase": "1-lab + 4",
+      "sha256": "dd433a3147a4dd164d3ac31a4e3c8873097e12854ff9b5b182c47e5453663eec"
+    },
+    "BR-DOCSYNC": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "added",
+      "review_note": "Toda alteração de comportamento inclui no mesmo PR o impacto em docs e regenera as cinco entradas a partir das fontes com responsável, estado e evidência. Mudança de fluxo exige revisar os Mermaid e validar sua sintaxe.",
+      "phase": "0",
+      "sha256": "831fa44739efa84f438244b109f9d8873d2ecb1bddd005189022d7d6686bc606"
+    },
+    "BR-AGENTROLE": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "added",
+      "review_note": "Para esta wave reservar escopo e worktree antes da execução. Terra 6.1 high implementa e Sol 6.2 high revisa em contexto independente, sem herdar o raciocínio do autor. Registrar identidade, modelo, esforço, SHA e veredito.",
+      "phase": "0",
+      "sha256": "8ba2a9636a0875bef337e1a29461d27df69c679803184af7c5f7231c3395a29e"
+    },
+    "BR-AGENTPROOF": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "added",
+      "review_note": "Exigir parecer técnico e parecer semântico independentes antes do aceite desta wave. Divergência ou mudança de conteúdo relevante reabre os cenários afetados.",
+      "phase": "0",
+      "sha256": "e2e6f3ace95e78a97b26f16569618e73737006fdf5496a470896bd163b992552"
+    },
+    "BR-CISTEPS": {
+      "decisions": [
+        "D15",
+        "D16",
+        "D17"
+      ],
+      "disposition": "added",
+      "review_note": "Exibir preparação, cache, build, provas e evidências com SHA, início, fim, duração e resultado. Emitir progresso periódico, CPU, memória e disco disponíveis. Permitir apenas campos sanitizados, sem credenciais, payloads ou dados pessoais.",
+      "phase": "1",
+      "sha256": "bf02bc4792db3829b175ae8f8492d9aa4e775e576a390a68eed6ba1186ec142f"
+    },
+    "BR-CICACHE": {
+      "decisions": [
+        "D15",
+        "D17"
+      ],
+      "disposition": "added",
+      "review_note": "Verificar origem e chave por entradas fixadas, lock, plataforma e arquitetura. Comparar artefatos e manifestos com e sem cache. Não depender de credenciais ou cache privado upstream, guardar segredos nem dispensar provas.",
+      "phase": "1",
+      "sha256": "3526fbb687eebf4a11840455694578de6937e0d01b1d497de9184d547c51a13c"
+    },
+    "BR-CILIMIT": {
+      "decisions": [
+        "D15",
+        "D17"
+      ],
+      "disposition": "added",
+      "review_note": "Declarar timeout configurável por job conforme o perfil, limitado a 360 minutos, e política de concorrência por workflow e ref que preserve execuções necessárias à promoção; cancelar somente execuções comprovadamente obsoletas quando a política permitir, sem tratar cancelamento como PASS.",
+      "phase": "1",
+      "sha256": "eb98cad3ef6c965f6c09108eba428b9c6c69f5fb8687f396d3da4046b32ccca2"
+    },
+    "BR-CIKVM": {
+      "decisions": [
+        "D15",
+        "D17"
+      ],
+      "disposition": "added",
+      "review_note": "Homologar no runner KVM compatível os caminhos cold e warm, etapas, recursos e política de duração e concorrência, registrando SHA, ambiente, comandos, resultados e evidências sanitizadas; falhas de infraestrutura, timeout, cancelamento e ausência de runner permanecem identificados e não equivalem a sucesso.",
+      "phase": "1",
+      "sha256": "3b7ce4bac795c01889af25d6a15786d39a1ba4752f1949508f54d982dfeca197"
     }
   },
   "parents": {

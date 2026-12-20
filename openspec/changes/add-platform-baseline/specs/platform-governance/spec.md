@@ -262,3 +262,57 @@ Decisões ratificadas: D17.
 
 - **WHEN** agente tenta encerrar task sem prova
 - **THEN** manter aberta
+
+### Requirement: BR-DOCSYNC Sincronizar as entradas a cada alteração
+
+A plataforma SHALL cumprir a seguinte regra. Toda alteração de comportamento inclui no mesmo PR o impacto em docs e regenera as cinco entradas a partir das fontes com responsável, estado e evidência. Mudança de fluxo exige revisar os Mermaid e validar sua sintaxe.
+
+Origem `AI-01` · requisito `GOV-01` · nível T0.
+
+Decisões ratificadas: D17.
+
+#### Scenario: BR-DOCSYNC-OK Aceite
+
+- **WHEN** a fonte ou o fluxo de decisão muda e os resumos e diagramas são regenerados
+- **THEN** os cinco pontos indicam a mesma revisão de conteúdo e o diagrama representa os caminhos normais e excepcionais
+
+#### Scenario: BR-DOCSYNC-EX Exceção
+
+- **WHEN** uma alteração de contrato não inclui documentação, o resumo diverge ou o Mermaid é inválido
+- **THEN** falhar com documento ou verificação afetada antes da integração
+
+### Requirement: BR-AGENTROLE Distribuir autoria e revisão
+
+A plataforma SHALL cumprir a seguinte regra. Para esta wave reservar escopo e worktree antes da execução. Terra 6.1 high implementa e Sol 6.2 high revisa em contexto independente, sem herdar o raciocínio do autor. Registrar identidade, modelo, esforço, SHA e veredito.
+
+Origem `AI-01` · requisito `GOV-03` · nível T0.
+
+Decisões ratificadas: D17.
+
+#### Scenario: BR-AGENTROLE-OK Aceite
+
+- **WHEN** a tarefa está liberada e autor e revisor trabalham em contextos independentes
+- **THEN** entregar ao revisor diff, regras, cenários e provas e vincular o parecer à revisão examinada
+
+#### Scenario: BR-AGENTROLE-EX Exceção
+
+- **WHEN** o modelo designado está indisponível, o autor tenta se aprovar ou duas reservas colidem
+- **THEN** sinalizar bloqueio com responsável e motivo, sem troca silenciosa de modelo ou aceite
+
+### Requirement: BR-AGENTPROOF Revalidar os dois pareceres
+
+A plataforma SHALL cumprir a seguinte regra. Exigir parecer técnico e parecer semântico independentes antes do aceite desta wave. Divergência ou mudança de conteúdo relevante reabre os cenários afetados.
+
+Origem `AI-01` · requisito `GOV-03` · nível T0.
+
+Decisões ratificadas: D17.
+
+#### Scenario: BR-AGENTPROOF-OK Aceite
+
+- **WHEN** os revisores confrontam implementação e escopo com o mesmo SHA e a mesma evidência
+- **THEN** registrar as duas decisões e manter a prova funcional separada da aprovação de specs
+
+#### Scenario: BR-AGENTPROOF-EX Exceção
+
+- **WHEN** um parecer aponta contradição ou refere outro SHA
+- **THEN** impedir encerramento, encaminhar correção e repetir revisão independente sobre o novo diff

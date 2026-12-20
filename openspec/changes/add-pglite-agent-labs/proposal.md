@@ -8,6 +8,7 @@ O laboratório existente usa Swarm. Precisamos de um ambiente rápido isolado e 
 
 - LAB-A · Worktrees isolados — fornecer init, seed, test e teardown restritos ao recurso da tarefa.
 - LAB-B · Matriz de paridade — classificar suporte por teste e reportar versão do engine e das extensões.
+- Pacote interno Karval PGlite com dependências pinadas, assets SQL rastreáveis, manifesto de capacidades e dados sintéticos isolados; o pacote é laboratório, não substituto da imagem PG18.
 
 ## Capabilities
 

@@ -39,6 +39,11 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 
 - [ ] 4.14 [BR-CIREF] Preservar checks herdados do fork. Provar BR-CIREF-OK e BR-CIREF-EX em T0. Fase 1; decisões D17.
 
+- [ ] 4.15 [BR-CISTEPS] Expor etapas e diagnóstico da CI. Provar BR-CISTEPS-OK e BR-CISTEPS-EX em T0. Fase 1; decisões D15, D16, D17.
+- [ ] 4.16 [BR-CICACHE] Reutilizar cache reprodutível. Provar BR-CICACHE-OK e BR-CICACHE-EX em T2. Fase 1; decisões D15, D17.
+- [ ] 4.17 [BR-CILIMIT] Configurar duração e concorrência da CI. Provar BR-CILIMIT-OK e BR-CILIMIT-EX em T0. Fase 1; decisões D15, D17.
+- [ ] 4.18 [BR-CIKVM] Homologar execução real em KVM. Provar BR-CIKVM-OK e BR-CIKVM-EX em T2. Fase 1; decisões D15, D17.
+
 ## 5. Encerramento
 
 - [ ] 5.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate harden-pg18-distribution --strict --no-interactive`.

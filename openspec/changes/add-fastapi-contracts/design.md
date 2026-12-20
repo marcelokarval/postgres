@@ -16,6 +16,10 @@ Exemplo sintético fora da imagem. FastAPI + Pydantic e Psycopg 3 async. O gatew
 
 Arquivos existentes ou destinos propostos — examples/fastapi/, docs/integrations/fastapi.md, docs/contracts/, .github/workflows/integration-contracts.yml.
 
+### Existência e geração
+
+O catálogo de [existência e fixtures](../../../docs/contracts/mock-existence.md) especifica os estados visível, ausência, desconhecido e invisibilidade, exemplos por operação e manifesto componível. Modelos Pydantic v2 validam entradas, saídas e fixtures antes de exportar o snapshot aprovado. O mesmo snapshot e ferramentas fixadas alimentam a geração automatizada dos três SDKs; CI detecta drift e exercita os cenários em mock (2A) e PG18 (2B). A política por contrato define null, omissão, ciclo e relações sem revelar escopos não autorizados; indisponibilidade não vira vazio. Perfis são funcionais, não prova de desempenho.
+
 ## Risks / Trade-offs
 
 - API-A · Se uma nova versão remove campo obrigatório ou altera operationId sem versão compatível, a CI falha e identifica a operação.

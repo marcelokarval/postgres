@@ -56,7 +56,7 @@ class ProgressTests(unittest.TestCase):
     def test_initial(self):
         tasks = self.evaluate()
         self.assertEqual([k for k, v in tasks.items() if v["state"] == "READY"], [FIRST])
-        self.assertEqual(len(tasks), 236)
+        self.assertEqual(len(tasks), 254)
 
     def test_all_checked(self):
         for path in self.root.glob("changes/**/tasks.md"):

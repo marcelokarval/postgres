@@ -38,6 +38,12 @@ Pré-requisitos de integração — -. Ver [protocolo de execução](../../READM
 
 - [ ] 4.12 [BR-EVIDENCE] Separar estados de evidência. Provar BR-EVIDENCE-OK e BR-EVIDENCE-EX em T0. Fase 0; decisões D17.
 
+- [ ] 4.13 [BR-DOCSYNC] Sincronizar as entradas a cada alteração. Provar BR-DOCSYNC-OK e BR-DOCSYNC-EX em T0. Fase 0; decisões D17.
+
+- [ ] 4.14 [BR-AGENTROLE] Distribuir autoria e revisão. Provar BR-AGENTROLE-OK e BR-AGENTROLE-EX em T0. Fase 0; decisões D17.
+
+- [ ] 4.15 [BR-AGENTPROOF] Revalidar os dois pareceres. Provar BR-AGENTPROOF-OK e BR-AGENTPROOF-EX em T0. Fase 0; decisões D17.
+
 ## 5. Encerramento
 
 - [ ] 5.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate add-platform-baseline --strict --no-interactive`.

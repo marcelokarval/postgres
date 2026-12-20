@@ -1,5 +1,7 @@
 # Wave 0.2 • Execução e evidências
 
+[Wave 0.3](../../docs/wave-0-3.md) · O manifesto atual contém 254 tarefas. O total de 236 abaixo descreve a Wave 0.2.
+
 Esta etapa implementa controles transversais das decisões D01, D14, D17 e D18. Não encerra nenhuma das 236 tarefas do plano. A revisão de 19/12/2026 é histórica. O estado corrente das tarefas vem dos arquivos tasks.md e de [progress.json](progress.json). O registro semantic-review.json descreve o conteúdo revisado antes da implementação. A nota normativa deve coincidir com a regra. Um hash detecta mudança, sem certificar a verdade de uma prova.
 
 ## Seleção de trabalho

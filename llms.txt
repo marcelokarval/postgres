@@ -1,6 +1,25 @@
 # Supabase Postgres PG18 Fork
 
-Implementation plan · [OpenSpec](openspec/README.md) governs the PG18/FastAPI backlog. Before implementation, follow [Wave 0.1](openspec/coverage/README.md), then start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
+<!-- pg18:authority -->
+[OpenSpec](openspec/README.md) · [ADRs](docs/governance/index.md) · [Wave 0.3](docs/wave-0-3.md) · [Mocks](docs/contracts/mock-existence.md) · [PGlite Karval](docs/testing/capability-matrix.md)
+
+RC1 local, base DDL e experimentos Prop4You têm aceites separados.
+Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
+
+| Capacidade | Responsável | Estado | Evidência | SHA-256 da fonte (12) |
+|---|---|---|---|---|
+| [Plano de implementação OpenSpec](openspec/README.md) | Coordenação | proposed | Pendente | `472ad335d75a` |
+| [Instância única e federação futura](docs/governance/adrs/0001-instancia-federacao.md) | Coordenação | accepted | [Ver](openspec/changes/add-platform-baseline/specs/platform-governance/spec.md) | `3be8d8453eb5` |
+| [Autoridade SQL e contrato HTTP](docs/governance/adrs/0002-autoridade-sql-http.md) | Coordenação | accepted | [Ver](openspec/coverage/decisions.md) | `e3ced77f9eb7` |
+| [Extensões e camadas DDL](docs/governance/adrs/0003-extensoes-camadas.md) | Infraestrutura e Banco de dados | accepted | [Ver](database/ddl/base/README.md) | `54f559e588a0` |
+| [RC1 pura PostgreSQL 18](docs/releases/18.0.0.001-karval-pure-rc1.md) | Infraestrutura | local-rc | [Ver](docs/pg18-rc1-final-report.md) | `9acc025f0f90` |
+| [Substrato DDL base reutilizável](database/ddl/base/README.md) | Banco de dados | accepted | [Ver](docs/reports/pg18-ddl-base-lab-proof.md) | `1fb6bc57ef3c` |
+| [DDL Prop4You e provas experimentais](database/ddl/projects/prop4you/README.md) | Banco de dados | experimental | [Ver](docs/reports/prop4you-sourcehub-matrix-ddl-lab-proof.md) | `aec9179230dc` |
+| [Contratos e integração FastAPI](openspec/changes/add-fastapi-contracts/proposal.md) | API | proposed | Pendente | `5e3a04934130` |
+| [Prova local PostgREST JWT e RLS](docs/pg18-rc-publish-postgrest-rls-final-report.md) | API | experimental | [Ver](docs/pg18-rc-publish-postgrest-rls-final-report.md) | `235b86053fe9` |
+| [PGlite Karval](docs/testing/capability-matrix.md) | DevEx e QA | proposed | Pendente | `246befa97549` |
+| [Existência de dados e SDKs](docs/contracts/mock-existence.md) | API | proposed | Pendente | `113630977459` |
+<!-- /pg18:authority -->
 
 > Concise LLM entrypoint for the PostgreSQL 18 database-centric fork of `supabase/postgres`.
 
@@ -12,7 +31,7 @@ This is an image/build recipe and local proof repository. It is not the full Sup
 
 ## Current release-candidate state
 
-- Branch context: `karval/pg18-bootstrap`
+- Branch context: `develop`
 - Accepted PG18 RC digest: `sha256:c477d5146ea51f235b811c093363c3ed5d8a342dbed8efac7635a1b9779e2f9f`
 - Digest-pinned image: `registry.arthuragrelli.com/supabase-postgres@sha256:c477d5146ea51f235b811c093363c3ed5d8a342dbed8efac7635a1b9779e2f9f`
 - Durable local stack: `docker/pg18-postgrest-rls/`
