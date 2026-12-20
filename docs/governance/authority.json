@@ -21,5 +21,9 @@
   {"id":"platform-inventory","title":"Inventário da plataforma","owner":"Infraestrutura","status":"experimental","source":"docs/platform/inventory/README.md","evidence":null},
   {"id":"pglite-guide","title":"Guia PGlite Karval","owner":"DevEx e QA","status":"proposed","source":"docs/testing/karval-pglite.md","evidence":null},
   {"id":"fastapi-mock-guide","title":"Guia de mock FastAPI","owner":"API","status":"proposed","source":"docs/contracts/fastapi-mock.md","evidence":null},
-  {"id":"sdk-2a-guide","title":"Guia SDK 2A","owner":"API","status":"proposed","source":"docs/contracts/sdk-2a.md","evidence":null}
+  {"id":"sdk-2a-guide","title":"Guia SDK 2A","owner":"API","status":"proposed","source":"docs/contracts/sdk-2a.md","evidence":null},
+  {"id":"next-waves","title":"Guia das próximas ondas","owner":"Coordenação","status":"proposed","source":"docs/platform/next-waves.md","evidence":null},
+  {"id":"karval-assets","title":"Assets do laboratório Karval","owner":"DevEx e QA","status":"proposed","source":"docs/testing/karval-assets.md","evidence":null},
+  {"id":"governance-docs","title":"Governança de documentação","owner":"Coordenação","status":"proposed","source":"docs/platform/governance-docs.md","evidence":null},
+  {"id":"governance-proof","title":"Evidências de governança","owner":"Coordenação","status":"proposed","source":"docs/platform/governance-proof.md","evidence":null}
 ]

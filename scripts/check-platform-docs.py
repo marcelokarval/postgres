@@ -130,7 +130,8 @@ def impact(paths):
                   "openspec/changes/harden-pg18-distribution/"),
         "events": ("openspec/changes/deliver-durable-events/", "workers/"),
         "governance": ("openspec/changes/add-platform-baseline/", "openspec/changes/verify-platform-",
-                       "scripts/check-platform-docs", "scripts/check-progress", "scripts/check-spec-coverage"),
+                       "scripts/check-platform-docs", "scripts/governance-docs", "scripts/test-governance-",
+                       "scripts/check-progress", "scripts/check-spec-coverage"),
     }
     required = {key for key, prefixes in areas.items() if any(p.startswith(prefixes) for p in paths)}
     covered = set()

@@ -11,6 +11,8 @@ const pages = ['README.md', 'AGENTS.md', 'docs/canonical-docs-index.md',
   'docs/wave-0-3.md', 'docs/contracts/mock-existence.md', 'docs/testing/capability-matrix.md',
   'docs/platform/agents/README.md', 'docs/platform/inventory/README.md',
   'docs/testing/karval-pglite.md', 'docs/contracts/fastapi-mock.md', 'docs/contracts/sdk-2a.md',
+  'docs/platform/next-waves.md', 'docs/testing/karval-assets.md',
+  'docs/platform/governance-docs.md', 'docs/platform/governance-proof.md',
   ...readdirSync('docs/governance', {recursive: true})
     .filter(p => p.endsWith('.md')).map(p => 'docs/governance/' + p)]
 let total = 0

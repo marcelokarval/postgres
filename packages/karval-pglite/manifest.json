@@ -20,8 +20,9 @@
   "seed": {
     "file": "assets/seed.sql",
     "origin": "Karval, fixture sintética deste pacote",
-    "license": "mesma do repositório",
-    "sha256": "d17da6cd380960d66476585f71b5a7121ad650a31542790b5fc9298b98b552fe"
+    "license": "PostgreSQL",
+    "sha256": "d17da6cd380960d66476585f71b5a7121ad650a31542790b5fc9298b98b552fe",
+    "version": "1.0.0"
   },
   "classifications": {
     "socket-roundtrip": "UNVERIFIED",

@@ -20,7 +20,7 @@ async function serve(ws, name) {
   return child;
 }
 async function stop(p) { const done = new Promise(resolve => p.once('exit', resolve)); p.kill('SIGTERM'); await done; }
-test('isolamento, cliente Psycopg, reinício e teardown', {timeout:120000}, async () => {
+test('BR-SOCKET-OK: Psycopg round-trip, transações e isolamento', {timeout:120000}, async (t) => {
  const ws = await fs.mkdtemp(path.join(os.tmpdir(),'kv-')); let a,b;
  try {
   for (const name of ['a','b']) { const r = run('init',ws,name); assert.equal(r.status, 0, r.stderr); }
@@ -31,6 +31,11 @@ test('isolamento, cliente Psycopg, reinício e teardown', {timeout:120000}, asyn
    const r=spawnSync('python3',[path.join(root,'test/client.py'),host,port],{encoding:'utf8',env:process.env});
    assert.equal(r.status,0,r.stderr); console.log(r.stdout.trim());
   }
+  await t.test('BR-SOCKET-EX: cancelamento requer PG18', () => {
+   const [host, port] = a.endpoint.split(':');
+   const r = spawnSync('python3',[path.join(root,'test/cancel.py'),host,port],{encoding:'utf8',env:process.env,timeout:10000});
+   assert.equal(r.status,0,r.stderr); console.log(r.stdout.trim());
+  });
   assert.notEqual(run('teardown',ws,'a').status,0, 'deve recusar laboratório ativo');
   await stop(a); a=null;
   a=await serve(ws,'a');

@@ -32,8 +32,10 @@ class ProgressTests(unittest.TestCase):
 
     def fixture(self):
         def git(*args):
-            return subprocess.check_output(["git", *args], cwd=self.root).decode().strip()
+            return subprocess.check_output(["git", *args], cwd=self.root.parent).decode().strip()
         git("init", "-q")
+        (self.root.parent / "reviewed.txt").write_text("reviewed source")
+        git("add", "reviewed.txt")
         git("-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
             "commit", "--allow-empty", "-qm", "fixture")
         sha = git("rev-parse", "HEAD")
@@ -45,6 +47,16 @@ class ProgressTests(unittest.TestCase):
                       results=[dict(case=FIRST, level="T0", status="PASS", environment="fixture",
                                     command="test", expected="ok", observed="ok", artifact="proof.txt",
                                     sha256=hashlib.sha256(artifact.read_bytes()).hexdigest())])
+        record.pop("reviewer")
+        record.pop("reviewed_commit")
+        record.pop("verdict")
+        record["scope"] = {"reviewed.txt": hashlib.sha256(b"reviewed source").hexdigest()}
+        record["reviews"] = [dict(kind=kind, reviewer=name, model="Sol 6.2", effort="high",
+                                  verdict="APPROVED", commit=sha,
+                                  fingerprint=record["fingerprint"],
+                                  results_sha256=gate["digest"](record["results"]),
+                                  scope_sha256=gate["digest"](record["scope"]))
+                             for kind, name in (("technical", "reviewer1"), ("semantic", "reviewer2"))]
         self.records[FIRST] = record
         self.path.write_text(self.path.read_text().replace("[ ] 1.1 ", "[x] 1.1 "))
         return record
@@ -106,8 +118,8 @@ class ProgressTests(unittest.TestCase):
 
     def test_invalid_completion(self):
         record = self.fixture()
-        for key, value in [("reviewer", "AUTHOR"), ("commit", "0"*40), ("results", []),
-                           ("fingerprint", "old"), ("verdict", "PENDING")]:
+        for key, value in [("reviews", []), ("commit", "0"*40), ("results", []),
+                           ("fingerprint", "old")]:
             original = record[key]
             record[key] = value
             with self.subTest(key=key), self.assertRaises(ValueError):

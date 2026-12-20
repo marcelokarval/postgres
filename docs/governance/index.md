@@ -38,3 +38,5 @@ flowchart TD
     T2["T2: PostgreSQL 18 real"] --> R
     R --> A["Revisar evidência e aceite"]
 ```
+
+Os guias de [próximas ondas](../platform/next-waves.md), [assets Karval](../testing/karval-assets.md), [documentação de governança](../platform/governance-docs.md) e [provas de governança](../platform/governance-proof.md) detalham o trabalho proposto e seus limites de evidência.

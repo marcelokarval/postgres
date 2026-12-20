@@ -13,6 +13,14 @@ EVENT, OPS = "deliver-durable-events", "verify-platform-readiness"
 W1 = ["make-ddl-installs-atomic", "enforce-domain-invariants", "harden-pg18-distribution"]
 
 
+# Exact immutable snapshots, not a general exemption for old-shaped records.
+LEGACY = {'add-platform-baseline/1.1': 'f383510f6307a20659cb1e53543f070471f23d5ddbbb08315638222d316dad2f', 'add-platform-baseline/1.2': '2622f4a85557dc20d3ce5c8a87aef63fb99f4635eba4803b104f7b9f028da6f6', 'add-platform-baseline/1.3': 'c884e5e7028f54eef9af6449bbae27ccb2b53717dd0498009492207906ce9ee9', 'add-platform-baseline/2.1': 'c4c3c40f5dcd0f35c0a5ce0e8a062ec7c83e9c56b81303d886547c129e8a7741', 'add-platform-baseline/2.2': '2795ce1c5826f27290f0a7c550dd3466411dac80197a410dafd4682c812e647e', 'add-platform-baseline/2.3': 'f73dfa95d3279586373b820388459c29ca9340cc56937029cfe9fd59141464ac', 'add-platform-baseline/3.1': '7b5ad3da45b436ebcfac5baaae9ee4e503839e851bcb1f9042477b1f8d421cc8', 'add-platform-baseline/3.2': '2001b4bcff8aab20a819199b313686ed26ac1a87e87f2278b05771d21c2de61c', 'add-platform-baseline/3.3': '72b669e5ada21c1b599f1a5cd295f2fbb3e37052468be1c97801830cc9fe6471', 'add-fastapi-contracts/1.1': 'cd8934a6974dc606ba2c9e012c9fc41d8eabe5d16099b3617b8038213bfa2f88', 'add-fastapi-contracts/1.2': 'bed47fb0e1c6cf700277ac050fbb14327bcf137fc086333ed1488546e4a69c25', 'add-fastapi-contracts/2.1': 'cd38cce812d7ec88de52c7945202985cb91880a6a9918ef7bad272381636c080', 'add-pglite-agent-labs/1.1': 'f1744a123696d8f2c335647c961b3f4f084dc42893e09760687677d90cb39d3a', 'add-pglite-agent-labs/1.2': 'e5d5e97d6d68e623c3c27d335b1cc67fc0394c1a88232fc3d020ea2039ba8c64', 'add-pglite-agent-labs/1.3': 'aef2a4c75080eea352553a40e3d992f719428de3e8c16a6a44fa56e0bf700d35', 'add-fastapi-contracts/3.1': '471312fa8133572718818e3b5b7280a470825e3c030be630e36dd5d9d166134c'}
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False).encode()).hexdigest()
+
+
 def require(ok, label):
     if not ok:
         raise ValueError(label)
@@ -109,7 +117,7 @@ def plan(root):
     return tasks
 
 
-def validate_record(root, task, record):
+def validate_record(root, task, record, key=None):
     state = record["state"]
     require(state in {"IN_PROGRESS", "IMPLEMENTED", "VERIFIED", "REVIEWED", "DONE", "BLOCKED"}, state)
     require(record.get("fingerprint") == task["fingerprint"], "stale evidence")
@@ -137,10 +145,53 @@ def validate_record(root, task, record):
         require(artifact.is_relative_to(root.resolve() / "evidence") and artifact.is_file()
                 and artifact.stat().st_size > 0, "missing artifact")
         require(hashlib.sha256(artifact.read_bytes()).hexdigest() == result.get("sha256"), "artifact drift")
-    if state in {"REVIEWED", "DONE"}:
+    if state in {"REVIEWED", "DONE"} and LEGACY.get(key) == digest(record):
         reviewer = record.get("reviewer", "").strip().casefold()
         require(reviewer and reviewer != record["owner"].strip().casefold(), "independent reviewer")
         require(record.get("reviewed_commit") == sha and record.get("verdict") == "APPROVED", "review")
+    elif state in {"REVIEWED", "DONE"}:
+        # The reviewed paths are an explicit boundary; compare both Git and worktree.
+        scope = record.get("scope")
+        require(isinstance(scope, dict) and scope, "review scope")
+        repo = root.parent.resolve()
+        if key:
+            matches = [(rid, entry) for rid, entry in read(root / "coverage/scope.json").items()
+                       if entry[3] + "/" + entry[5] == key]
+            if matches:
+                _, entry = matches[0]
+                base = root / "changes" / entry[3]
+                if not base.exists():
+                    archived = list((root / "changes/archive").glob("????-??-??-" + entry[3]))
+                    require(len(archived) == 1, "rule scope")
+                    base = archived[0]
+                spec_path = (base / "specs" / entry[4] / "spec.md").relative_to(repo).as_posix()
+                require(spec_path in scope, "rule spec missing from scope")
+        for path, expected_hash in scope.items():
+            require(isinstance(path, str) and path and not Path(path).is_absolute(), "scope path")
+            target = (repo / path).resolve()
+            require(target.is_relative_to(repo) and target.is_file(), "scope path")
+            require(isinstance(expected_hash, str) and re.fullmatch("[0-9a-f]{64}", expected_hash), "scope hash")
+            committed = subprocess.run(["git", "show", sha + ":" + path], cwd=repo, capture_output=True)
+            require(committed.returncode == 0 and hashlib.sha256(committed.stdout).hexdigest() == expected_hash,
+                    "scope commit drift")
+            require(hashlib.sha256(target.read_bytes()).hexdigest() == expected_hash, "scope worktree drift")
+        opinions = record.get("reviews")
+        require(isinstance(opinions, list) and len(opinions) == 2, "two reviews required")
+        require(all(isinstance(opinion, dict) for opinion in opinions), "review format")
+        require({opinion.get("kind") for opinion in opinions} == {"technical", "semantic"}, "review kinds")
+        names = []
+        for opinion in opinions:
+            for field in ("reviewer", "model", "effort"):
+                require(isinstance(opinion.get(field), str) and opinion[field].strip(), "review " + field)
+            names.append(opinion["reviewer"].strip().casefold())
+            require(opinion["model"].strip().casefold() == "sol 6.2" and
+                    opinion["effort"].strip().casefold() == "high", "designated review model unavailable")
+            require(opinion.get("verdict") == "APPROVED", "review verdict")
+            require(opinion.get("commit") == sha, "review commit")
+            require(opinion.get("fingerprint") == task["fingerprint"], "review fingerprint")
+            require(opinion.get("results_sha256") == digest(results), "review evidence")
+            require(opinion.get("scope_sha256") == digest(scope), "review scope binding")
+        require(len(set(names + [record["owner"].strip().casefold()])) == 3, "independent reviewers")
 
 
 def evaluate(root):
@@ -152,7 +203,7 @@ def evaluate(root):
         ready = all(tasks[d]["checked"] for d in task["requires"])
         state = "READY" if ready else "TODO"
         if record is not None:
-            validate_record(root, task, record)
+            validate_record(root, task, record, key)
             state = record["state"]
             require(ready or state == "BLOCKED", key + " dependencies incomplete")
         require(task["checked"] == (state == "DONE"), key + " checkbox/evidence mismatch")

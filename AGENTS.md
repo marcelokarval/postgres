@@ -28,9 +28,13 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Prontidão da plataforma](openspec/changes/verify-platform-readiness/proposal.md) | Operações e QA | proposed | Pendente | `7379d6cc29ec` |
 | [Guias de agentes](docs/platform/agents/README.md) | DevEx e QA | proposed | Pendente | `a1ab4bd049b0` |
 | [Inventário da plataforma](docs/platform/inventory/README.md) | Infraestrutura | experimental | Pendente | `68b2c9277bca` |
-| [Guia PGlite Karval](docs/testing/karval-pglite.md) | DevEx e QA | proposed | Pendente | `99958711e5a7` |
+| [Guia PGlite Karval](docs/testing/karval-pglite.md) | DevEx e QA | proposed | Pendente | `a44d8c455d56` |
 | [Guia de mock FastAPI](docs/contracts/fastapi-mock.md) | API | proposed | Pendente | `127e6c9e831a` |
 | [Guia SDK 2A](docs/contracts/sdk-2a.md) | API | proposed | Pendente | `0d62ca68210c` |
+| [Guia das próximas ondas](docs/platform/next-waves.md) | Coordenação | proposed | Pendente | `33aa4c1b1ebe` |
+| [Assets do laboratório Karval](docs/testing/karval-assets.md) | DevEx e QA | proposed | Pendente | `ab5113bf036d` |
+| [Governança de documentação](docs/platform/governance-docs.md) | Coordenação | proposed | Pendente | `6f27e67eac01` |
+| [Evidências de governança](docs/platform/governance-proof.md) | Coordenação | proposed | Pendente | `4f91f7e8de28` |
 <!-- /pg18:authority -->
 
 Status: ACTIVE_ENTRYPOINT
