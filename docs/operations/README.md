@@ -9,3 +9,7 @@
 - [Migração de domínio](domain-migration.md)
 - [Identidade de domínio](domain-identity.md)
 - [Ações GitHub para PG18](../governance/pg18-actions.md)
+- [Perfil Swarm](swarm-profile.md)
+- [DDL atômico](ddl-atomic.md)
+- [Candidato tenant](tenant.md)
+- [Candidato JSONB](jsonb.md)

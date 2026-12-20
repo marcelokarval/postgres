@@ -75,6 +75,22 @@ class ImpactTests(unittest.TestCase):
                 self.assertEqual(impact.classify(path), expected)
                 self.assertEqual(impact.report([path], 'head', 'base')['unclassified'], [])
 
+    def test_new_candidate_and_control_paths(self):
+        cases = {
+            'scripts/swarm-profile.py': {'image'},
+            'scripts/test-swarm-profile.py': {'image'},
+            'scripts/ddl-atomic.py': {'ddl'},
+            'scripts/test-ddl-atomic.py': {'ddl'},
+            'database/candidates/tenant/nested/example.sql': {'ddl', 'integration'},
+            'database/candidates/jsonb/nested/example.sql': {'ddl', 'integration'},
+            'packages/karval-pglite/tenant-candidate.mjs': {'ddl', 'integration'},
+            'packages/karval-pglite/jsonb-candidate.mjs': {'ddl', 'integration'},
+        }
+        for path, expected in cases.items():
+            with self.subTest(path=path):
+                self.assertEqual(impact.classify(path), expected)
+                self.assertEqual(impact.report([path], 'head', 'base')['unclassified'], [])
+
     def test_unknown_does_not_become_success(self):
         result = impact.report(['new-unknown/path'], 'head', 'base')
         self.assertEqual(result['unclassified'], ['new-unknown/path'])
