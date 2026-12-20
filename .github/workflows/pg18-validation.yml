@@ -56,10 +56,16 @@ jobs:
         uses: ./.github/actions/nix-install-ephemeral
 
       - name: Restore Nix store cache
-        uses: nix-community/cache-nix-action/restore@135667ec418502fa5a3598af6fb9eb733888ce6a # v6; upstream commit verified
+        id: cache_restore
+        continue-on-error: true
+        uses: nix-community/cache-nix-action/restore@7df957e333c1e5da7721f60227dbba6d06080569 # v7; upstream commit verified
         with:
           primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-final
           restore-prefixes-first-match: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+
+      - name: Report cache restore failure
+        if: ${{ steps.cache_restore.outcome == 'failure' }}
+        run: echo '::warning::Nix cache restore failed; validation will continue.'
 
       - name: Source audit
         id: sources
@@ -84,12 +90,6 @@ jobs:
           name: pg18-full-logs
           path: tmp/pg18-validation/
           if-no-files-found: warn
-
-      - name: Save full build cache
-        if: ${{ success() && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/develop' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch'))) }}
-        uses: nix-community/cache-nix-action/save@135667ec418502fa5a3598af6fb9eb733888ce6a # v6
-        with:
-          primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-full
 
       - name: Build slim PG18
         id: slim
@@ -116,10 +116,16 @@ jobs:
           if-no-files-found: warn
 
       - name: Save completed Nix store cache
+        id: cache_save
+        continue-on-error: true
         if: ${{ success() && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/develop' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch'))) }}
-        uses: nix-community/cache-nix-action/save@135667ec418502fa5a3598af6fb9eb733888ce6a # v6
+        uses: nix-community/cache-nix-action/save@7df957e333c1e5da7721f60227dbba6d06080569 # v7
         with:
           primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-final
+
+      - name: Report cache save failure
+        if: ${{ steps.cache_save.outcome == 'failure' }}
+        run: echo '::warning::Nix cache save failed; future runs may build cold.'
 
   pg18-docker-runtime:
     name: PG18 docker runtime

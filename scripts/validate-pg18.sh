@@ -117,7 +117,17 @@ run_step() {
   local started=$SECONDS
   log "START $name"
   metrics "$name start"
-  ( while sleep 60; do metrics "$name heartbeat"; done ) &
+  (
+    sleep_pid=
+    trap '[[ -z "$sleep_pid" ]] || kill "$sleep_pid" 2>/dev/null || true; exit 0' TERM INT
+    while :; do
+      sleep 60 &
+      sleep_pid=$!
+      wait "$sleep_pid" || exit 0
+      sleep_pid=
+      metrics "$name heartbeat elapsed_seconds=$((SECONDS - started))"
+    done
+  ) &
   local heartbeat_pid=$!
   set +e
   (
