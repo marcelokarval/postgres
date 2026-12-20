@@ -26,9 +26,11 @@ def main():
     admin = f'pg18_guard_{args.kind}_{args.id}'
     target = f'pg18_lab_{args.kind}_{args.id}'
     marker = f'ddl-lab:{args.kind}:{args.id}'
+    create_privilege = "OR NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = current_user AND (rolcreatedb OR rolsuper))" if args.action == 'reset' else ''
     sql = f"""
 DO $$ BEGIN
   IF current_database() <> '{admin}' OR inet_server_addr() IS DISTINCT FROM '127.0.0.1'::inet
+     {create_privilege}
      OR NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = current_database()
                     AND pg_get_userbyid(datdba) = current_user
                     AND shobj_description(oid, 'pg_database') = '{marker}:guard')
@@ -40,7 +42,7 @@ END $$;
 DROP DATABASE {target};
 """
     if args.action == 'reset':
-        sql += f"CREATE DATABASE {target} OWNER {user};\nCOMMENT ON DATABASE {target} IS '{marker}:target';\n"
+        sql += f"CREATE DATABASE {target};\nCOMMENT ON DATABASE {target} IS '{marker}:target';\n"
     result = subprocess.run(['psql', '-X', '-v', 'ON_ERROR_STOP=1', '-h', '127.0.0.1', '-p', '54318', '-U', user, '-d', admin], input=sql, text=True, env=env)
     return result.returncode
 

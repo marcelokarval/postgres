@@ -145,7 +145,7 @@ def native(options, limit):
                 raise RuntimeError(str(exc) + ': ' + logfile.read_text(errors='replace')[-2000:]) from exc
             started = True
             pid = int((data / 'postmaster.pid').read_text().splitlines()[0])
-            conninfo = dict(host='127.0.0.1', port=port, user='swarm_test', password=password,
+            conninfo = dict(host='127.0.0.1', hostaddr='127.0.0.1', port=port, user='swarm_test', password=password,
                             dbname='postgres', connect_timeout=5)
             with psycopg.connect(**conninfo, autocommit=True) as conn:
                 with conn.cursor() as cur:
@@ -251,6 +251,12 @@ def main():
         options, limit = profile()
         print('T0: perfil local gerado; excesso de buffers e tag mutável rejeitados', flush=True)
         if not args.offline:
+            # libpq and PostgreSQL utilities consult PG* variables (including
+            # service files, hostaddr and connection options). No inherited
+            # connection configuration should influence this private cluster.
+            for key in tuple(os.environ):
+                if key.startswith('PG'):
+                    del os.environ[key]
             native(options, limit)
     except (RuntimeError, OSError, ValueError, ImportError, yaml.YAMLError) as exc:
         print(f'FAIL: {exc}', file=sys.stderr)

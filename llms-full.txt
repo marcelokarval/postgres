@@ -36,7 +36,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Governança de documentação](docs/platform/governance-docs.md) | Coordenação | proposed | Pendente | `6f27e67eac01` |
 | [Evidências de governança](docs/platform/governance-proof.md) | Coordenação | proposed | Pendente | `ab6516799c53` |
 | [Resultados da Wave 0](docs/governance/encerramento-wave-0.md) | Coordenação | proposed | Pendente | `4a953d072520` |
-| [Guia de ações PG18](docs/governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `9cf1b18e4f29` |
+| [Guia de ações PG18](docs/governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `a4dedc986a99` |
 <!-- /pg18:authority -->
 
 This file is a fuller repository context packet for agents and LLMs. The concise discovery file is `llms.txt`.
@@ -297,7 +297,7 @@ Read `docs/database-centric-app-model.md` before designing Prop4You or other app
 
 The active base DDL package includes `database/ddl/base/0002_extensions.sql`. Extension binaries/control files are provided by the PG18 image/cluster, but `CREATE EXTENSION` is per database, so ordered DDL owns target-database extension enablement and records results in `base.extension_install_results`.
 
-`pg18_ddl_lab` is the canonical clean local proof database for DDL/script development. Re-run `LAB_DB=pg18_ddl_lab scripts/proof-ddl-base-lab.sh` to drop/recreate it, apply/reapply the base package, and exercise public refs, lifecycle, JSONB guards, search normalization, audit log, realtime outbox/acks, and API facade. The latest proof is `docs/reports/pg18-ddl-base-lab-proof.md`.
+DDL/script proofs require an isolated, pre-provisioned lab and a unique `LAB_ID`; reset and cleanup require explicit `--reset`. Follow [the DDL lab guard guide](docs/operations/ddl-lab-guard.md) before running `scripts/proof-ddl-base-lab.sh` to apply/reapply the base package and exercise public refs, lifecycle, JSONB guards, search normalization, audit log, realtime outbox/acks, and API facade. Earlier proof evidence is in `docs/reports/pg18-ddl-base-lab-proof.md`.
 
 Default multi-product cron policy: keep `cron.database_name=postgres`. Product databases such as `p4y`, lead-capture DBs, and labs should not require direct `CREATE EXTENSION pg_cron`; they record `skipped_by_cron_database_name` locally and are scheduled from `postgres` with `cron.schedule_in_database(...)`, calling stable functions inside the target DB. See `docs/pg18-multidb-cron-policy.md`.
 

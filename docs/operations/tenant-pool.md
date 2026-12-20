@@ -2,7 +2,7 @@
 
 <!-- impact: ddl lab -->
 
-O laboratório de `enforce-domain-invariants/2.2` adiciona [0014_pool.sql](../../database/candidates/tenant/0014_pool.sql), isolado e fora do instalador. Não modifica nem protege as tabelas existentes. Complemente com a classificação e os limites em [tenant.md](tenant.md). A execução requer instalador privilegiado e banco descartável; os nomes dos papéis são exclusivos do laboratório.
+O laboratório de `enforce-domain-invariants/2.2` adiciona [0014_pool.sql](../../database/candidates/tenant/0014_pool.sql), isolado e fora do instalador. Não modifica nem protege as tabelas existentes. Complemente com a classificação e os limites em [tenant.md](tenant.md). A execução nativa requer instalador privilegiado e cluster descartável: os papéis são globais ao cluster, mesmo quando o teste usa um banco específico. Os nomes dos papéis são exclusivos do laboratório.
 
 ## Fronteira de confiança
 
@@ -27,4 +27,4 @@ Na raiz, instale as dependências de `packages/karval-pglite` e execute:
 node packages/karval-pglite/pool-candidate.mjs
 ```
 
-O runner cria banco PGlite efêmero e executa [test_pool.sql](../../database/candidates/tenant/test_pool.sql): papéis efetivos, A/B na mesma conexão após commit e rollback, view, comando, status e auditoria; ausência de contexto, vínculo inválido, tentativa de troca, inicialização repetida, GUC forjada, privilégios negados e escrita cruzada sob RLS. O teste faz commits e deve ser usado apenas em banco descartável. A prova local não comprova autenticação real do adaptador, pool de rede, concorrência, revogação em tempo real nem paridade PostgreSQL 18. A execução independente em PG18 nativo e a prova ponta a ponta da tarefa 2.3 continuam necessárias antes de qualquer alegação de aceite T2 ou uso operacional.
+O runner cria banco PGlite efêmero e executa [test_pool.sql](../../database/candidates/tenant/test_pool.sql): papéis efetivos, A/B na mesma conexão após commit e rollback, view, comando, status e auditoria; ausência de contexto, vínculo inválido, tentativa de troca, inicialização repetida, GUC forjada, privilégios negados e escrita cruzada sob RLS. O teste faz commits; em PostgreSQL nativo, use-o apenas em cluster descartável, pois os papéis criados são globais ao cluster. A prova local não comprova autenticação real do adaptador, pool de rede, concorrência, revogação em tempo real nem paridade PostgreSQL 18. A execução independente em PG18 nativo e a prova ponta a ponta da tarefa 2.3 continuam necessárias antes de qualquer alegação de aceite T2 ou uso operacional.

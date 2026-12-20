@@ -36,7 +36,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Governança de documentação](platform/governance-docs.md) | Coordenação | proposed | Pendente | `6f27e67eac01` |
 | [Evidências de governança](platform/governance-proof.md) | Coordenação | proposed | Pendente | `ab6516799c53` |
 | [Resultados da Wave 0](governance/encerramento-wave-0.md) | Coordenação | proposed | Pendente | `4a953d072520` |
-| [Guia de ações PG18](governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `9cf1b18e4f29` |
+| [Guia de ações PG18](governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `a4dedc986a99` |
 <!-- /pg18:authority -->
 
 Status: ACTIVE_INDEX
@@ -196,8 +196,9 @@ Then read the domain-specific doc for the task.
 - `docker/postgres18.portainer.stack.yml` — secret-free canonical Portainer stack file for local postgres18.
 ## DDL base live lab proof
 
-- `scripts/proof-ddl-base-lab.sh` — re-runnable lab proof: clean DB, extensions, DDL base apply/reapply and functional tests.
-- `docs/reports/pg18-ddl-base-lab-proof.md` — latest evidence for `pg18_ddl_lab` on local postgres18 Swarm.
+- `scripts/proof-ddl-base-lab.sh` — guarded lab proof: extensions, DDL base apply/reapply and functional tests.
+- [DDL lab guard guide](operations/ddl-lab-guard.md) — isolated lab pre-provisioning, unique `LAB_ID`, and explicit `--reset` requirements.
+- `docs/reports/pg18-ddl-base-lab-proof.md` — historical evidence for `pg18_ddl_lab` on local postgres18 Swarm; it predates the current guarded lab procedure.
 - `docs/pg18-multidb-cron-policy.md` — active pg_cron policy: `postgres` as central scheduler with `cron.schedule_in_database(...)` for product DBs.
 - `README.md`, `AGENTS.md`, `llms.txt`, `llms-full.txt` — database-centric documentation discipline: implementation changes must update relevant docs in the same cycle.
 - `docs/database-centric-app-model.md` — canonical methodology for database-centric apps/modules, Django BaseModel-to-DDL contract translation, Prop4You examples, and app completion checklist.

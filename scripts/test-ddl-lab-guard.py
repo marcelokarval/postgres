@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Offline guard tests: psql is always a recording double."""
 import os
+import secrets
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -48,6 +50,15 @@ class GuardTests(unittest.TestCase):
         self.assertNotIn('pg_terminate_backend', sql)
         self.assertIn('pg18_guard_base_' + LAB_ID, (self.dir / 'args').read_text())
 
+    def test_reserved_user_and_createdb_check(self):
+        self.env['PGUSER'] = 'select'
+        self.assertEqual(self.call('--kind','base','--id',LAB_ID,'--action','reset','--reset').returncode, 0)
+        sql = (self.dir / 'sql').read_text()
+        self.assertIn('rolcreatedb OR rolsuper', sql)
+        self.assertLess(sql.index('rolcreatedb'), sql.index('DROP DATABASE'))
+        self.assertIn('CREATE DATABASE pg18_lab_base_' + LAB_ID + ';', sql)
+        self.assertNotIn('OWNER select', sql)
+
     def test_cleanup_uses_same_checks_without_create(self):
         self.assertEqual(self.call('--kind','prop4you','--id',LAB_ID,'--action','cleanup','--reset').returncode, 0)
         sql = (self.dir / 'sql').read_text()
@@ -60,6 +71,27 @@ class GuardTests(unittest.TestCase):
             result = subprocess.run([str(ROOT / 'scripts' / name)], env=self.env, capture_output=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse((self.dir / 'sql').exists())
+
+
+    def test_lfg_callers_require_reset_and_stop_on_guard_failure(self):
+        scripts = sorted((ROOT / 'scripts').glob('proof-prop4you-lfg-*.sh'))
+        self.assertEqual(len(scripts), 3)
+        fake = self.dir / 'psql'
+        fake.write_text(f'#!/bin/sh\nprintf "%s\\n" "$@" > "{self.dir}/args"\ncat > "{self.dir}/sql"\nexit 1\n')
+        lab_id = secrets.token_hex(8)
+        report_dir = ROOT / 'docs/reports/ddl-labs' / ('prop4you-' + lab_id)
+        self.addCleanup(lambda: shutil.rmtree(report_dir, ignore_errors=True))
+        for script in scripts:
+            self.env['LAB_ID'] = lab_id
+            self.assertNotEqual(subprocess.run([str(script)], env=self.env, cwd=ROOT, capture_output=True).returncode, 0)
+            self.assertFalse((self.dir / 'args').exists())
+            result = subprocess.run([str(script), '--reset'], env=self.env, cwd=ROOT, capture_output=True)
+            self.assertNotEqual(result.returncode, 0, script.name)
+            args = (self.dir / 'args').read_text()
+            self.assertIn('pg18_guard_prop4you_' + lab_id, args)
+            self.assertNotIn('pg18_lab_prop4you_' + lab_id, args)
+            (self.dir / 'args').unlink()
+            (self.dir / 'sql').unlink()
 
 
 if __name__ == '__main__':

@@ -36,7 +36,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Governança de documentação](docs/platform/governance-docs.md) | Coordenação | proposed | Pendente | `6f27e67eac01` |
 | [Evidências de governança](docs/platform/governance-proof.md) | Coordenação | proposed | Pendente | `ab6516799c53` |
 | [Resultados da Wave 0](docs/governance/encerramento-wave-0.md) | Coordenação | proposed | Pendente | `4a953d072520` |
-| [Guia de ações PG18](docs/governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `9cf1b18e4f29` |
+| [Guia de ações PG18](docs/governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `a4dedc986a99` |
 <!-- /pg18:authority -->
 
 This repository is a fork of `supabase/postgres` focused on carrying the Supabase/Postgres image recipe forward to PostgreSQL 18 while preserving the curated extension surface used by the PostgreSQL 17 image, with newer compatible extension versions where available.
@@ -319,10 +319,12 @@ This fork is based on Supabase Postgres: PostgreSQL with a curated extension set
 Current live lab and extension policy:
 
 ```text
-scripts/proof-ddl-base-lab.sh          clean DB proof runner for pg18_ddl_lab
+scripts/proof-ddl-base-lab.sh          isolated, guarded DDL proof runner
 docs/reports/pg18-ddl-base-lab-proof.md latest lab proof evidence
 docs/pg18-multidb-cron-policy.md      central postgres scheduler policy
 ```
+
+DDL proofs require an isolated, pre-provisioned lab and a unique `LAB_ID`; reset and cleanup require explicit `--reset`. Follow the [DDL lab guard guide](docs/operations/ddl-lab-guard.md) before running them.
 
 The base DDL package now owns target-database extension enablement through `0002_extensions.sql`. `pg_cron` remains centralized in database `postgres` for multi-product/multi-db scheduling; product databases should expose stable functions and be scheduled with `cron.schedule_in_database(...)`.
 

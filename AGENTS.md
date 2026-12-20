@@ -36,7 +36,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Governança de documentação](docs/platform/governance-docs.md) | Coordenação | proposed | Pendente | `6f27e67eac01` |
 | [Evidências de governança](docs/platform/governance-proof.md) | Coordenação | proposed | Pendente | `ab6516799c53` |
 | [Resultados da Wave 0](docs/governance/encerramento-wave-0.md) | Coordenação | proposed | Pendente | `4a953d072520` |
-| [Guia de ações PG18](docs/governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `9cf1b18e4f29` |
+| [Guia de ações PG18](docs/governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `a4dedc986a99` |
 <!-- /pg18:authority -->
 
 Status: ACTIVE_ENTRYPOINT
@@ -255,7 +255,7 @@ Key current rules:
 - Public references use prefix registry + uuid7 pointer semantics, not the old random 24-character suffix.
 - Preserve the PG18 extension inventory; do not regress image extensions from DDL work.
 - Base DDL now includes `database/ddl/base/0002_extensions.sql`; extension enablement is target-database DDL-owned and recorded in `base.extension_install_results`.
-- `pg18_ddl_lab` is the canonical local clean database for DDL/script proof runs via `scripts/proof-ddl-base-lab.sh`.
+- DDL/script proofs require an isolated, pre-provisioned lab and a unique `LAB_ID`; reset and cleanup require explicit `--reset`. Follow [the DDL lab guard guide](docs/operations/ddl-lab-guard.md) before running `scripts/proof-ddl-base-lab.sh`.
 - Multi-product cron policy: keep `cron.database_name=postgres`; product DBs such as `p4y` or lead-capture DBs use `cron.schedule_in_database(...)` from `postgres` and record `pg_cron` as `skipped_by_cron_database_name` locally.
 - Database-centric methodology: every DDL/runtime/script/policy change must evolve the relevant documentation in the same work cycle. Update the nearest entrypoint (`AGENTS.md`, `README.md`, `llms.txt`, `llms-full.txt`), the canonical index, and task/proof docs when the change affects future operators.
 - Database-centric app modeling is canonicalized in `docs/database-centric-app-model.md`: apps are DDL modules/schemas/tables/functions, not Django packages; BaseModel inheritance becomes explicit DDL contracts.

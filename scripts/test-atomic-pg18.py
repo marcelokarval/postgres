@@ -6,12 +6,18 @@ import importlib.util
 import json
 import multiprocessing as mp
 import os
+import secrets
 from pathlib import Path
 import socket
 import subprocess
 import tempfile
 import time
 import unittest
+
+# Clear libpq defaults before any connection, including in spawned workers.
+for key in list(os.environ):
+    if key.startswith('PG'):
+        del os.environ[key]
 
 import psycopg
 
@@ -22,21 +28,21 @@ spec.loader.exec_module(a)
 SQL = 'CREATE TABLE public.atomic_effect (id integer PRIMARY KEY); INSERT INTO public.atomic_effect VALUES (1);'
 
 
-def connect(port, database='postgres', name='atomic-test'):
+def connect(port, password, database='postgres', name='atomic-test'):
     # Explicit host/hostaddr and credentials: no external destination is accepted.
     return psycopg.connect(host='127.0.0.1', hostaddr='127.0.0.1', port=port,
-                           dbname=database, user='atomic_lab', application_name=name,
+                           dbname=database, user='atomic_lab', password=password, application_name=name,
                            autocommit=True, connect_timeout=5, sslmode='disable', gssencmode='disable')
 
 
-def worker(port, database, manifest, queue, name):
+def worker(port, password, database, manifest, queue, name):
     try:
         all_plan, selected, content = a.prepare(manifest, ['base'], 'base')
-        with connect(port, database, name) as conn:
+        with connect(port, password, database, name) as conn:
             a.install(conn, manifest, ['base'], 'base', all_plan, selected, content)
         queue.put(None)
     except Exception as exc:
-        queue.put(repr(exc))
+        queue.put(type(exc).__name__)
 
 
 class AtomicPG18(unittest.TestCase):
@@ -49,15 +55,24 @@ class AtomicPG18(unittest.TestCase):
         cls.fixture = None
         cls.env = {k: v for k, v in os.environ.items() if not k.startswith('PG')}
         try:
-            subprocess.run(['initdb', '-D', str(cls.data), '-U', 'atomic_lab', '--auth=reject', '--no-locale', '--encoding=UTF8'], env=cls.env, check=True, capture_output=True)
-            (cls.data / 'pg_hba.conf').write_text('host all all 127.0.0.1/32 trust\n')
+            cls.password = secrets.token_urlsafe(32)
+            pwfile = Path(cls.temp.name) / 'password'
+            fd = os.open(pwfile, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, 'w') as f:
+                f.write(cls.password + '\n')
+            subprocess.run(['initdb', '-D', str(cls.data), '-U', 'atomic_lab',
+                            '--auth-local=reject', '--auth-host=scram-sha-256',
+                            '--pwfile', str(pwfile), '--no-locale', '--encoding=UTF8'],
+                           env=cls.env, check=True, capture_output=True)
+            pwfile.unlink()
+            (cls.data / 'pg_hba.conf').write_text('host all all 127.0.0.1/32 scram-sha-256\n')
             with socket.socket() as sock:
                 sock.bind(('127.0.0.1', 0))
                 cls.port = sock.getsockname()[1]
             options = f'-c listen_addresses=127.0.0.1 -c port={cls.port} -c unix_socket_directories= -c max_connections=20'
             subprocess.run(['pg_ctl', '-D', str(cls.data), '-l', str(cls.log), '-o', options, '-w', 'start'], env=cls.env, check=True, capture_output=True)
             cls.started = True
-            with connect(cls.port) as conn:
+            with connect(cls.port, cls.password) as conn:
                 version = conn.execute("SELECT current_setting('server_version_num')::int").fetchone()[0]
                 if version // 10000 != 18:
                     raise RuntimeError(f'PostgreSQL 18 necessário; versão detectada: {version}')
@@ -104,7 +119,7 @@ class AtomicPG18(unittest.TestCase):
         self.assertEqual(conn.execute('SELECT package_id, path, checksum, error FROM base.ddl_atomic_attempts').fetchall(), attempts)
 
     def test_rollback_and_reapply(self):
-        with connect(self.port, 'rollback_lab') as conn:
+        with connect(self.port, self.password, 'rollback_lab') as conn:
             # Bootstrap alone, then fail the applied-ledger insert after the DDL and legacy insert.
             plan, selected, content = a.prepare(self.manifest, ['base'], 'base')
             a.install(conn, self.manifest, ['base'], 'base', plan, selected[:1], content)
@@ -127,11 +142,11 @@ class AtomicPG18(unittest.TestCase):
         ctx = mp.get_context('spawn')
         queue = ctx.Queue()
         processes = []
-        with connect(self.port, 'concurrent_lab', 'coordinator') as conn:
+        with connect(self.port, self.password, 'concurrent_lab', 'coordinator') as conn:
             conn.execute('SELECT pg_advisory_lock(%s)', (a.LOCK_KEY,))
             try:
                 for n in range(2):
-                    p = ctx.Process(target=worker, args=(self.port, 'concurrent_lab', self.manifest, queue, f'atomic-worker-{n}'))
+                    p = ctx.Process(target=worker, args=(self.port, self.password, 'concurrent_lab', self.manifest, queue, f'atomic-worker-{n}'))
                     p.start()
                     processes.append(p)
                 deadline = time.monotonic() + 15
@@ -161,8 +176,4 @@ class AtomicPG18(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    # libpq options from a developer's environment must not change the target.
-    for key in list(os.environ):
-        if key.startswith('PG'):
-            del os.environ[key]
     unittest.main(verbosity=2)
