@@ -16,7 +16,7 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 
 ## 3. DIST-C CI por impacto
 
-- [ ] 3.1 Mapear caminhos e jobs de imagem, DDL e integração na CI sem exigir Nix em todo PR de documentação.
+- [x] 3.1 Mapear caminhos e jobs de imagem, DDL e integração na CI sem exigir Nix em todo PR de documentação.
 - [ ] 3.2 Testar matriz de paths e resultado negativo de skip em runner compatível.
 - [ ] 3.3 Comprovar os dois cenários DIST-C e anexar evidência de que o workflow inclui testes correspondentes, SHA, versão e logs sanitizados.
 

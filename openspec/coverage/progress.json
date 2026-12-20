@@ -3090,5 +3090,248 @@
         ]
       }
     ]
+  },
+  "harden-pg18-distribution/3.1": {
+    "state": "DONE",
+    "owner": "dist9",
+    "executor": {
+      "name": "dist9",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "waveone"
+    },
+    "reservation": {
+      "owner": "dist9",
+      "worktree": "waveone",
+      "phase": "before-implementation",
+      "paths": [
+        ".github/workflows/ci.yml",
+        "docs/operations/README.md",
+        "docs/operations/pg18-impact.md",
+        "scripts/pg18-ci-impact.py",
+        "scripts/test-pg18-ci-impact.py"
+      ]
+    },
+    "commit": "2dfdb733eea8a95a7f1d51605e159be4e4c7c00d",
+    "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
+    "results": [
+      {
+        "case": "harden-pg18-distribution/3.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-pg18-ci-impact.py && openspec validate --all --strict --no-interactive",
+        "expected": "Mapear caminhos e jobs de imagem, DDL e integração na CI sem exigir Nix em todo PR de documentação.",
+        "observed": "PASS dist9; PASS validate",
+        "artifact": "wave-1-start/checks.txt",
+        "sha256": "0f9a82e8bafebee0a668d0603f4cdf91666bf0b1301a82ad4e1990aba58ac947",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      ".github/workflows/ci.yml": "4fa52c187388ad01902c8c22df89d1d9a6ab4013a2dfc71c2a2558600bc1156a",
+      "docs/operations/README.md": "56872e782501a286977b568bfb1794435cb95b579f7def5ff8dc2ed7d07af80a",
+      "docs/operations/pg18-impact.md": "037faf8a5b3010587c4ed4574acc0b5abbf060965616402d67da59f167031a5a",
+      "openspec/changes/harden-pg18-distribution/specs/pg18-distribution/spec.md": "bd49525fafe6cc2152c966262255cae37fe102d8d03dadc9d530253947fced8c",
+      "scripts/pg18-ci-impact.py": "8c59c9dd53e077b9e94fc9a6146c8ddd832b7d792305af9d3171ec21667f584f",
+      "scripts/test-pg18-ci-impact.py": "4d18002a163972c8dd5cae93155779cc7a2f5dc700c56b733cd2475ac26f2479"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech9",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "2dfdb733eea8a95a7f1d51605e159be4e4c7c00d",
+        "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
+        "results_sha256": "7fbcb9517a6ba6b81c99a92dd2aa703f1eabe919236d08e890377463d6e3e22f",
+        "scope_sha256": "2a58dc708c68e9cac084feb92d46f382ad033a5e41f1246387a4822deff7c19f",
+        "cases": [
+          {
+            "case": "harden-pg18-distribution/3.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem9",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "2dfdb733eea8a95a7f1d51605e159be4e4c7c00d",
+        "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
+        "results_sha256": "7fbcb9517a6ba6b81c99a92dd2aa703f1eabe919236d08e890377463d6e3e22f",
+        "scope_sha256": "2a58dc708c68e9cac084feb92d46f382ad033a5e41f1246387a4822deff7c19f",
+        "cases": [
+          {
+            "case": "harden-pg18-distribution/3.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "make-ddl-installs-atomic/1.1": {
+    "state": "DONE",
+    "owner": "ddl9",
+    "executor": {
+      "name": "ddl9",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "waveone"
+    },
+    "reservation": {
+      "owner": "ddl9",
+      "worktree": "waveone",
+      "phase": "before-implementation",
+      "paths": [
+        "database/ddl/manifest.json",
+        "docs/operations/ddl-plan.md",
+        "scripts/ddl-plan.py",
+        "scripts/test-ddl-plan.py"
+      ]
+    },
+    "commit": "2dfdb733eea8a95a7f1d51605e159be4e4c7c00d",
+    "fingerprint": "afd6bcdbe2056a513e5be9f0e11f00b7f71ff29e596181617e023eea5d260e96",
+    "results": [
+      {
+        "case": "make-ddl-installs-atomic/1.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-ddl-plan.py && openspec validate --all --strict --no-interactive",
+        "expected": "Definir manifesto com package_id, versão, depends_on, arquivos, capacidade e modo transacional, incluindo bootstrap base.",
+        "observed": "PASS ddl9; PASS validate",
+        "artifact": "wave-1-start/checks.txt",
+        "sha256": "0f9a82e8bafebee0a668d0603f4cdf91666bf0b1301a82ad4e1990aba58ac947",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      "database/ddl/manifest.json": "518ea4a8fea54007d64d5b70e347a43d13ec9b07c3877c6e6ea207789ff44c38",
+      "docs/operations/ddl-plan.md": "e91a831f7edaa83801e85436f44ca635e7fe38d209700e324df1d2275832a259",
+      "openspec/changes/make-ddl-installs-atomic/specs/ddl-installation/spec.md": "256b357ccec7c2f35a18ac9a9d345a1f6bd18061a8bb39c4f07529254fe140c9",
+      "scripts/ddl-plan.py": "49b5c944b5e5ec1eb41eed77cb4ed7f4133daa82447daab98f830f3a1e89cc47",
+      "scripts/test-ddl-plan.py": "852ffd71d84a40650c69771f422766a522f733e56eb90b36ffbb4a24bdee7118"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech9",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "2dfdb733eea8a95a7f1d51605e159be4e4c7c00d",
+        "fingerprint": "afd6bcdbe2056a513e5be9f0e11f00b7f71ff29e596181617e023eea5d260e96",
+        "results_sha256": "f4eb0a760acfe4235c1428b1ad05e962f40ccfab8389d7eccb35bba41e67258d",
+        "scope_sha256": "6f2c27d998f7a80ac9cd1f053aed5af06069a6108ecec3ae776e23ad7396d941",
+        "cases": [
+          {
+            "case": "make-ddl-installs-atomic/1.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem9",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "2dfdb733eea8a95a7f1d51605e159be4e4c7c00d",
+        "fingerprint": "afd6bcdbe2056a513e5be9f0e11f00b7f71ff29e596181617e023eea5d260e96",
+        "results_sha256": "f4eb0a760acfe4235c1428b1ad05e962f40ccfab8389d7eccb35bba41e67258d",
+        "scope_sha256": "6f2c27d998f7a80ac9cd1f053aed5af06069a6108ecec3ae776e23ad7396d941",
+        "cases": [
+          {
+            "case": "make-ddl-installs-atomic/1.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "enforce-domain-invariants/1.1": {
+    "state": "DONE",
+    "owner": "domain9",
+    "executor": {
+      "name": "domain9",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "waveone"
+    },
+    "reservation": {
+      "owner": "domain9",
+      "worktree": "waveone",
+      "phase": "before-implementation",
+      "paths": [
+        "database/ddl/domain-identity.json",
+        "docs/operations/domain-identity.md",
+        "scripts/test-domain-identity.py"
+      ]
+    },
+    "commit": "2dfdb733eea8a95a7f1d51605e159be4e4c7c00d",
+    "fingerprint": "64d5527397711d762eec0a7b2fbe0bb4d7a003583f23ca71f543aee971d2943c",
+    "results": [
+      {
+        "case": "enforce-domain-invariants/1.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-domain-identity.py && openspec validate --all --strict --no-interactive",
+        "expected": "Especificar compatibilidade de IDs legados, exclusão lógica, restauração e política de ator ausente.",
+        "observed": "PASS domain9; PASS validate",
+        "artifact": "wave-1-start/checks.txt",
+        "sha256": "0f9a82e8bafebee0a668d0603f4cdf91666bf0b1301a82ad4e1990aba58ac947",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      "database/ddl/domain-identity.json": "88440678f09d19d56aaafd149ac3d42b29b35b3fa3a1ac538ee1b7609e52b500",
+      "docs/operations/domain-identity.md": "19a194413a7c1e490c3cd4a515b043f3053ba3d3a1630c4dec9db8fedf12135d",
+      "openspec/changes/enforce-domain-invariants/specs/domain-invariants/spec.md": "56bb6385f22e67f746a45e8a9829682e7b08f7c054181ff383610bdeb9498a10",
+      "scripts/test-domain-identity.py": "956c331557972c3fc4976bc4565cffdaa668011c652f2586b6004939950957d6"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech9",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "2dfdb733eea8a95a7f1d51605e159be4e4c7c00d",
+        "fingerprint": "64d5527397711d762eec0a7b2fbe0bb4d7a003583f23ca71f543aee971d2943c",
+        "results_sha256": "21f2cc78e5cfea7d98dac66779eccdeb10fe8e8539f538ab1dc99b40f2beb442",
+        "scope_sha256": "f5996a8465cebccfc69883a13608cd1d2ab1c9bdbc13d23aef3f5ab086b1b6d2",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/1.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem9",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "2dfdb733eea8a95a7f1d51605e159be4e4c7c00d",
+        "fingerprint": "64d5527397711d762eec0a7b2fbe0bb4d7a003583f23ca71f543aee971d2943c",
+        "results_sha256": "21f2cc78e5cfea7d98dac66779eccdeb10fe8e8539f538ab1dc99b40f2beb442",
+        "scope_sha256": "f5996a8465cebccfc69883a13608cd1d2ab1c9bdbc13d23aef3f5ab086b1b6d2",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/1.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
   }
 }

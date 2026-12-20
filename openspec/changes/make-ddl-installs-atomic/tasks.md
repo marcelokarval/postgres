@@ -4,7 +4,7 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 
 ## 1. DDL-A Plano determinístico
 
-- [ ] 1.1 Definir manifesto com package_id, versão, depends_on, arquivos, capacidade e modo transacional, incluindo bootstrap base.
+- [x] 1.1 Definir manifesto com package_id, versão, depends_on, arquivos, capacidade e modo transacional, incluindo bootstrap base.
 - [ ] 1.2 Testar ciclos, dependência ausente, checksum alterado, histórico legado e --schema.
 - [ ] 1.3 Comprovar os dois cenários DDL-A e anexar evidência de que dry-run lista arquivos qualificados em ordem estável sem abrir conexão.
 
