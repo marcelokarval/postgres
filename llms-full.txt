@@ -95,6 +95,7 @@ Canonical documentation map: `docs/canonical-docs-index.md`. Read it before muta
 | `docs/pg18-realtime-websocket-architecture.md` | Living realtime architecture. |
 | `docs/pg18-realtime-v2-llms-prd.md` | Current PRD for realtime v2 + LLM docs. |
 | `docs/pg18-realtime-v2-llms-tasks.md` | Current task ledger. |
+| `docs/pg18-nix-sources.md` | PG18 fixed-output source checks and failure handling. |
 | `docs/pg18-full-parity-final-report.md` | Current PG18 full-parity final source. |
 | `docs/pg18-full-parity-acceptance.md` | Current PG18 acceptance matrix. |
 | `docs/pg18-rc-publish-postgrest-rls-final-report.md` | PostgREST/RLS/realtime proof report. |

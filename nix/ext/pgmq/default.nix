@@ -27,18 +27,20 @@ let
       supportedVersions;
   versionsBuilt = if latestOnly then [ latestVersion ] else versions;
   numberOfVersionsBuilt = builtins.length versionsBuilt;
-  packages = builtins.attrValues (lib.mapAttrs (name: value: build name value.hash) versionsToUse);
+  packages = builtins.attrValues (
+    lib.mapAttrs (name: value: build name value.hash (value.rev or "v${name}")) versionsToUse
+  );
 
   # Build function for individual versions
   build =
-    version: hash:
+    version: hash: revision:
     stdenv.mkDerivation rec {
       inherit pname version;
       buildInputs = [ postgresql ];
       src = fetchFromGitHub {
-        owner = "tembo-io";
+        owner = "pgmq";
         repo = pname;
-        rev = "v${version}";
+        rev = revision;
         inherit hash;
       };
 
@@ -90,7 +92,7 @@ let
 
       meta = with lib; {
         description = "A lightweight message queue. Like AWS SQS and RSMQ but on Postgres.";
-        homepage = "https://github.com/tembo-io/pgmq";
+        homepage = "https://github.com/pgmq/pgmq";
         maintainers = with maintainers; [ olirice ];
         inherit (postgresql.meta) platforms;
         license = licenses.postgresql;

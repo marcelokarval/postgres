@@ -34,6 +34,7 @@ Primary acceptance docs:
 
 - `AGENTS.md`
 - `docs/canonical-docs-index.md`
+- [PG18 Nix source audit](docs/pg18-nix-sources.md)
 - `docs/pg18-full-parity-final-report.md`
 - `docs/pg18-full-parity-acceptance.md`
 - `docs/pg18-full-parity-prd.md`

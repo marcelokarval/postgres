@@ -9,6 +9,7 @@ RUN apt-get update \
         docker.io \
         git \
         jq \
+        python3 \
         sudo \
         xz-utils \
     && rm -rf /var/lib/apt/lists/*

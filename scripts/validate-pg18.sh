@@ -125,6 +125,8 @@ if [[ "$RUN_DOCKER_BUILD" == true ]]; then
 fi
 
 if [[ "$RUN_NIX_BUILDS" == true ]]; then
+  require_cmd python3
+  run_step 00-sources python3 scripts/check-pg18-sources.py
   run_step 01-psql_18_bin nix build .#psql_18/bin -L
   run_step 02-psql_18_slim_bin nix build .#psql_18_slim/bin -L
 

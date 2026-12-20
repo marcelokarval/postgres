@@ -24,16 +24,16 @@ let
   versionsBuilt = if latestOnly then [ latestVersion ] else versions;
   numberOfVersionsBuilt = builtins.length versionsBuilt;
   build =
-    version: hash:
+    version: hash: revision:
     stdenv.mkDerivation rec {
       inherit pname version;
 
       buildInputs = [ postgresql ];
 
       src = fetchFromGitHub {
-        owner = "olirice";
+        owner = "supabase";
         repo = pname;
-        rev = "v${version}";
+        rev = revision;
         inherit hash;
       };
 
@@ -66,12 +66,14 @@ let
 
       meta = with lib; {
         description = "Recommend indexes to improve query performance in PostgreSQL";
-        homepage = "https://github.com/olirice/index_advisor";
+        homepage = "https://github.com/supabase/index_advisor";
         license = licenses.postgresql;
         inherit (postgresql.meta) platforms;
       };
     };
-  packages = builtins.attrValues (lib.mapAttrs (name: value: build name value.hash) versionsToUse);
+  packages = builtins.attrValues (
+    lib.mapAttrs (name: value: build name value.hash (value.rev or "v${name}")) versionsToUse
+  );
 in
 pkgs.buildEnv {
   name = pname;

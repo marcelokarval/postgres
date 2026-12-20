@@ -33,6 +33,7 @@ Meaning of pure:
 
 Use these for image, extension, Nix, Docker, KVM and RC acceptance truth:
 
+- [PG18 Nix source audit](pg18-nix-sources.md)
 - `docs/pg18-full-parity-final-report.md`
 - `docs/pg18-full-parity-acceptance.md`
 - `docs/pg18-full-parity-prd.md`

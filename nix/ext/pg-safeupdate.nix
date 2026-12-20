@@ -12,7 +12,7 @@
 let
   pname = "safeupdate";
   build =
-    version: hash:
+    version: hash: revision:
     stdenv.mkDerivation rec {
       inherit pname version;
 
@@ -20,8 +20,8 @@ let
 
       src = fetchFromGitHub {
         owner = "eradman";
-        repo = pname;
-        rev = version;
+        repo = "pg-safeupdate";
+        rev = revision;
         inherit hash;
       };
 
@@ -58,7 +58,9 @@ let
       supportedVersions;
   versionsBuilt = if latestOnly then [ latestVersion ] else versions;
   numberOfVersionsBuilt = builtins.length versionsBuilt;
-  packages = builtins.attrValues (lib.mapAttrs (name: value: build name value.hash) versionsToUse);
+  packages = builtins.attrValues (
+    lib.mapAttrs (name: value: build name value.hash (value.rev or name)) versionsToUse
+  );
 in
 pkgs.buildEnv {
   name = pname;

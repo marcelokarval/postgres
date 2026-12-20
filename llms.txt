@@ -34,6 +34,7 @@ This is an image/build recipe and local proof repository. It is not the full Sup
 - Current PRD: `docs/pg18-realtime-v2-llms-prd.md`
 - Current task ledger: `docs/pg18-realtime-v2-llms-tasks.md`
 - PG18 acceptance: `docs/pg18-full-parity-acceptance.md`
+- PG18 Nix source audit: `docs/pg18-nix-sources.md`
 - PG18 final report: `docs/pg18-full-parity-final-report.md`
 - PostgREST/RLS final report: `docs/pg18-rc-publish-postgrest-rls-final-report.md`
 

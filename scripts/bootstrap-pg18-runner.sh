@@ -149,7 +149,7 @@ EOF
 ensure_base_packages() {
   if command -v apt-get >/dev/null 2>&1; then
     run_root apt-get update
-    run_root apt-get install -y ca-certificates curl git xz-utils jq
+    run_root apt-get install -y ca-certificates curl git xz-utils jq python3
   else
     log "WARN apt-get not found; skipping base package installation"
   fi
