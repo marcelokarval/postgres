@@ -1,1 +1,79 @@
-{}
+{
+  "add-platform-baseline/1.1": {
+    "state": "DONE",
+    "owner": "governanca (Terra 6.1 high)",
+    "commit": "50e99d34cdb3763748fdf11d2697a0018e346beb",
+    "reviewed_commit": "50e99d34cdb3763748fdf11d2697a0018e346beb",
+    "reviewer": "rev_tecnica + rev_semantica (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "bd19503a57ad9b8f0b251e1642a7423ba4a7c45a658fc8e32d20f7aaef4bda30",
+    "results": [
+      {
+        "case": "add-platform-baseline/1.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/check-platform-docs.py",
+        "expected": "Catálogo completo, fontes existentes, ADRs e evidências para estados aceitos",
+        "observed": "18 capacidades e três ADRs com separação da RC1, base e Prop4You",
+        "artifact": "gov-01/checks.txt",
+        "sha256": "2019af4c45c732cbde845c48ed996baa75316b065707bf16b541fbc472c646cd",
+        "environment": "Linux x86_64, Python 3.12.16, Node 24.24.0, Mermaid 11.12.2"
+      }
+    ]
+  },
+  "add-platform-baseline/1.2": {
+    "state": "DONE",
+    "owner": "Codex coordenação",
+    "commit": "50e99d34cdb3763748fdf11d2697a0018e346beb",
+    "reviewed_commit": "50e99d34cdb3763748fdf11d2697a0018e346beb",
+    "reviewer": "rev_tecnica + rev_semantica (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "815b3709ecd9e6f619c18c336aa6b028584556db1541ee476a06a5eea090b8c6",
+    "results": [
+      {
+        "case": "add-platform-baseline/1.2",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/check-platform-docs.py --write && git diff --exit-code && python3 scripts/test-platform-docs.py -v",
+        "expected": "Regeneração idempotente e falha nas fixtures inconsistentes",
+        "observed": "Cinco sumários idênticos à revisão testada, oito testes passaram",
+        "artifact": "gov-01/checks.txt",
+        "sha256": "2019af4c45c732cbde845c48ed996baa75316b065707bf16b541fbc472c646cd",
+        "environment": "Linux x86_64, Python 3.12.16, Node 24.24.0, Mermaid 11.12.2"
+      }
+    ]
+  },
+  "add-platform-baseline/1.3": {
+    "state": "DONE",
+    "owner": "Codex coordenação",
+    "commit": "50e99d34cdb3763748fdf11d2697a0018e346beb",
+    "reviewed_commit": "50e99d34cdb3763748fdf11d2697a0018e346beb",
+    "reviewer": "rev_tecnica + rev_semantica (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "6b250080ac67ec64a66bf85f6e13767d83aeb7b26fd79f0635ae15ddf998aec5",
+    "results": [
+      {
+        "case": "GOV-01-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py DocumentTests.test_all_entries_and_links",
+        "expected": "Cinco pontos de entrada convergem no plano e distinguem RC1, DDL base e experimentos",
+        "observed": "Cinco entradas sincronizadas, 18 capacidades e 13 páginas verificadas",
+        "artifact": "gov-01/checks.txt",
+        "sha256": "2019af4c45c732cbde845c48ed996baa75316b065707bf16b541fbc472c646cd",
+        "environment": "Linux x86_64, Python 3.12.16, Node 24.24.0, Mermaid 11.12.2"
+      },
+      {
+        "case": "GOV-01-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-platform-docs.py -v",
+        "expected": "Rejeitar link quebrado, referência ausente, resumo obsoleto, capacidade removida ou aceite sem evidência",
+        "observed": "Casos negativos rejeitados com caminho ou campo, oito testes passaram",
+        "artifact": "gov-01/checks.txt",
+        "sha256": "2019af4c45c732cbde845c48ed996baa75316b065707bf16b541fbc472c646cd",
+        "environment": "Linux x86_64, Python 3.12.16, Node 24.24.0, Mermaid 11.12.2"
+      }
+    ]
+  }
+}
