@@ -2,6 +2,8 @@
 
 Em 20/12/2026, o responsável confirmou o PGlite Karval no escopo e pediu que os mocks descrevam regras e informação de existência. Esta revisão propõe o detalhamento técnico. As [18 decisões originais](../openspec/coverage/decisions.md) permanecem intactas.
 
+<!-- impact: contracts lab infra governance -->
+
 ## O que mudou
 
 A [linha de base de 156 regras](../openspec/coverage/scope-v2.json) já previa isolamento do mock, modelos compartilhados, idempotência, paginação, SDKs gerados e provas T0, T1 e T2. Faltava especificar como representar o conhecimento disponível sobre um dado e como verificar se a resposta preserva essa informação. A nova [matriz](../openspec/coverage/matrix.md) preserva todos os IDs anteriores e acrescenta 18 regras, cada uma com cenário de aceite e exceção. São 174 regras, 348 cenários específicos, 48 gerais e 254 tarefas. O progresso funcional vem do [registro de evidências](../openspec/coverage/progress.md).
@@ -15,7 +17,7 @@ A [linha de base de 156 regras](../openspec/coverage/scope-v2.json) já previa i
 
 ## Decisão de leitura
 
-O exemplo trata uma consulta por referência após autenticação e autorização do endpoint. Quem pode consultar o endpoint não recebe informação sobre a existência de dados de outro workspace. O estado interno da fixture não integra a resposta pública.
+O exemplo trata uma consulta por referência após autenticação e autorização do endpoint. Quem pode consultar o endpoint não recebe informação sobre a existência de dados de outro workspace sem concessão. O estado interno da fixture não integra a resposta pública.
 
 ```mermaid
 flowchart TD
@@ -49,7 +51,7 @@ Os exemplos contratuais precisam passar no mock e no cliente gerado antes do mar
 
 Na revisão de c6b0cdf, docs/ continha 337 arquivos Markdown e nenhum bloco Mermaid. O índice indicava junho de 2026. Os dois arquivos llms ainda apontavam para uma branch de bootstrap. A atualização do PR #4 incluiu o guia Nix e o README, mas não mudou AGENTS.md em relação ao #3. Essa amostra mostra manutenção manual desigual, sem estabelecer frequência para todo o histórico.
 
-Atualize a fonte e o catálogo no mesmo PR que altera uma capacidade. Registre em docs/ o impacto ou a justificativa de ausência de impacto. A verificação de diff cobre os caminhos listados em [check-platform-docs.py](../scripts/check-platform-docs.py). A presença de uma página alterada não comprova precisão semântica. O revisor deve confrontar cada fluxo modificado com seu diagrama, regra e exceção e conferir o resultado renderizado.
+Atualize a fonte e o catálogo no mesmo PR que altera uma capacidade. Registre em docs/ o impacto ou a justificativa de ausência de impacto. A verificação de diff cobre os caminhos listados em [check-platform-docs.py](../scripts/check-platform-docs.py). Inclua na página alterada um marcador HTML como `<!-- impact: contracts lab -->` com as áreas afetadas entre `contracts lab ddl infra events governance`. O teste verifica as áreas declaradas e não interpreta a prosa. Fora dos caminhos monitorados, exigir a mesma atualização em revisão independente. A presença de uma página alterada não comprova precisão semântica. O revisor deve confrontar cada fluxo modificado com seu diagrama, regra e exceção e conferir o resultado renderizado.
 
 ```bash
 python3 scripts/check-platform-docs.py --write
@@ -59,7 +61,7 @@ python3 scripts/check-spec-coverage.py
 python3 scripts/check-progress.py
 ```
 
-Os sumários mostram o prefixo SHA-256 do conteúdo da fonte. O SHA Git das provas de execução é separado. O verificador de links cobre destinos locais de links Markdown diretos nos cinco pontos de entrada, guias desta wave, páginas de governança e índice OpenSpec. Não verifica âncoras, URLs externas nem todo o acervo histórico. A CI analisa sintaxe Mermaid nos guias gerenciados.
+Os sumários mostram o prefixo SHA-256 do conteúdo da fonte. O SHA Git das provas de execução é separado. O verificador de links cobre destinos locais de links Markdown diretos, definições de referência e âncoras simples nos cinco pontos de entrada, guias desta wave, páginas de governança e índice OpenSpec. Não verifica HTML, URLs externas nem todo o acervo histórico. A CI analisa sintaxe Mermaid nos guias gerenciados.
 
 ## Revisão
 

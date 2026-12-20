@@ -20,7 +20,7 @@ OPENSPEC_TELEMETRY=0 npx --yes @fission-ai/openspec@2.4.1 validate --all --stric
 
 O segundo comando emite o manifesto JSON com ready, tasks, IDs qualificados change/número, títulos, dependências, fases, cenários, níveis mínimos e fingerprint. A primeira tarefa é add-platform-baseline/1.1. O grafo exige 1.1 → 1.2 → 1.3 antes de 1-lab e 2A. As outras frentes da Wave 1 exigem encerramento completo da governança. GOV-02 e GOV-03 avançam em paralelo após GOV-01.
 
-O marco 2A termina em add-fastapi-contracts/3.1 após 1.1, 1.2 e 2.1 da mesma mudança. Wave 3 exige esse marco e a conclusão das três frentes da Wave 1. A integração 2B e as provas conjuntas T0/T2 da API exigem encerramento da Wave 3. A Wave 4 exige LAB-A 1.3, distribuição e instalador. A Wave 5 exige 2B, 3 e 4. Cada fechamento exige todas as tarefas da sua mudança. A ordem no manifesto determina elegibilidade. Para trabalhar em paralelo, reservar arquivos conforme AGENTS.md e evitar edições concorrentes no mesmo catálogo.
+O manifesto 3.1 inclui em T0 os pares OK/EX das regras de contrato T0 e os cenários simulados de mock, paridade, escopo e ciclo. As tarefas 4.N continuam abertas até as provas T0 e T2 na 2B. O marco 2A termina em add-fastapi-contracts/3.1 após 1.1, 1.2 e 2.1 da mesma mudança. Wave 3 exige esse marco e a conclusão das três frentes da Wave 1. A integração 2B e as provas conjuntas T0/T2 da API exigem encerramento da Wave 3. A Wave 4 exige LAB-A 1.3, distribuição e instalador. A Wave 5 exige 2B, 3 e 4. Cada fechamento exige todas as tarefas da sua mudança. A ordem no manifesto determina elegibilidade. Para trabalhar em paralelo, reservar arquivos conforme AGENTS.md e evitar edições concorrentes no mesmo catálogo.
 
 ## Registro de evidências
 

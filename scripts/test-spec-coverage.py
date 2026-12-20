@@ -14,6 +14,10 @@ class CoverageTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "openspec"
         shutil.copytree(gate["ROOT"], self.root)
+        # Test structural defects independently of the clone's Git ancestry.
+        (self.root / "coverage/progress.json").write_text("{}")
+        for task_file in self.root.glob("changes/**/tasks.md"):
+            task_file.write_text(task_file.read_text().replace("[x]", "[ ]").replace("[X]", "[ ]"))
         base = self.root / "changes/enforce-domain-invariants"
         if not base.exists():
             base = next((self.root / "changes/archive").glob("*-enforce-domain-invariants"))

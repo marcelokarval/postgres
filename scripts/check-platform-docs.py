@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRIES = ("README.md", "AGENTS.md", "llms.txt", "llms-full.txt", "docs/canonical-docs-index.md")
@@ -45,6 +46,18 @@ def catalog(root):
             path = target(root, row.get(field), f"{CATALOG} {key} {field}")
             if path.relative_to(root).as_posix() in ENTRIES:
                 raise ValueError(f"{key} {field}: circular entry point")
+    required = {"plan-openspec", "pg18-pure-rc1", "ddl-base", "prop4you-ddl",
+                "architecture-single-instance", "architecture-sql-http", "architecture-extensions",
+                "karval-pglite", "mock-existence", "postgrest-proof"}
+    if not required <= seen:
+        raise ValueError(f"{CATALOG}: missing capabilities {required - seen}")
+    changes = {str(f.relative_to(root)) for f in (root / "openspec/changes").glob("*/proposal.md")}
+    missing = changes - {row["source"] for row in rows}
+    if missing:
+        raise ValueError(f"{CATALOG}: unclassified proposals {missing}")
+    states = {r["id"]: r["status"] for r in rows}
+    if states["pg18-pure-rc1"] != "local-rc" or states["prop4you-ddl"] != "experimental":
+        raise ValueError(f"{CATALOG}: RC1 and Prop4You scope drift")
     return rows
 
 
@@ -84,23 +97,46 @@ def check(root, write=False):
     for name in sorted(pages):
         page = target(root, name, "page")
         text = page.read_text()
-        for url in re.findall(r"\]\(([^)]+)\)", text):
-            path = url.split("#")[0]
-            if path and not path.startswith(("https://", "http://", "mailto:")):
-                target(root, str(Path(name).parent / path), f"{name} link")
+        refs = dict(re.findall(r"^\[([^\]]+)\]:\s*(\S+)", text, re.M))
+        for label, ref in re.findall(r"\[([^\]]+)\]\[([^\]]*)\]", text):
+            if (ref or label) not in refs:
+                raise ValueError(f"{name} missing link definition {ref or label}")
+        for url in [*refs.values(), *re.findall(r"\]\(([^)]+)\)", text)]:
+            if url.startswith(("https://", "http://", "mailto:")):
+                continue
+            path, _, fragment = unquote(url).partition("#")
+            linked = target(root, str(Path(name).parent / path), f"{name} link") if path else page
+            if fragment:
+                titles = re.findall(r"^#{1,6}\s+(.+)$", linked.read_text(), re.M)
+                anchors = {re.sub(r"[^\w -]", "", t.lower()).replace(" ", "-") for t in titles}
+                if fragment not in anchors:
+                    raise ValueError(f"{name} missing anchor {url}")
         if name in (GUIDES[0], GUIDES[1]) and "```mermaid\n" not in text:
             raise ValueError(f"{name}: missing Mermaid")
     print(f"GOV-01: {len(rows)} capabilities, {len(ENTRIES)} entry points, {len(pages)} pages")
 
 
 def impact(paths):
-    sensitive = ("database/ddl/", "examples/fastapi/", "examples/pglite/", "packages/karval-pglite/",
-                 "nix/ext/", "nix/packages/", "openspec/changes/", ".github/workflows/",
-                 "scripts/validate-pg18", "scripts/check-pg18", "Dockerfile-18")
-    if any(p.startswith(sensitive) for p in paths) and not any(
-        p.startswith("docs/") and p.endswith(".md") and (ROOT / p).is_file() for p in paths
-    ):
-        raise ValueError("Document the change or its lack of user impact in docs/ in this PR")
+    areas = {
+        "contracts": ("examples/fastapi/", "packages/sdk", "openspec/changes/add-fastapi-contracts/"),
+        "lab": ("examples/pglite/", "packages/karval-pglite/", "openspec/changes/add-pglite-agent-labs/"),
+        "ddl": ("database/ddl/", "openspec/changes/make-ddl-", "openspec/changes/enforce-domain-"),
+        "infra": ("nix/", "flake.", "docker/", "Dockerfile", ".github/workflows/",
+                  ".github/actions/", "scripts/validate-pg18", "scripts/check-pg18", "scripts/promote-pg18",
+                  "scripts/bootstrap-pg18", "scripts/triage-pg18", "scripts/smoke-pg18",
+                  "openspec/changes/harden-pg18-distribution/"),
+        "events": ("openspec/changes/deliver-durable-events/", "workers/"),
+        "governance": ("openspec/changes/add-platform-baseline/", "openspec/changes/verify-platform-",
+                       "scripts/check-platform-docs", "scripts/check-progress", "scripts/check-spec-coverage"),
+    }
+    required = {key for key, prefixes in areas.items() if any(p.startswith(prefixes) for p in paths)}
+    covered = set()
+    for name in paths:
+        if name.startswith("docs/") and name.endswith(".md") and (ROOT / name).is_file():
+            for tags in re.findall(r"^<!-- impact: ([a-z ]+) -->$", (ROOT / name).read_text(), re.M):
+                covered.update(tags.split())
+    if required - covered:
+        raise ValueError(f"Document impact in docs/ for {sorted(required - covered)}")
 
 
 if __name__ == "__main__":

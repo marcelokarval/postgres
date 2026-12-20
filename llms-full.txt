@@ -19,6 +19,13 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Prova local PostgREST JWT e RLS](docs/pg18-rc-publish-postgrest-rls-final-report.md) | API | experimental | [Ver](docs/pg18-rc-publish-postgrest-rls-final-report.md) | `235b86053fe9` |
 | [PGlite Karval](docs/testing/capability-matrix.md) | DevEx e QA | proposed | Pendente | `246befa97549` |
 | [Existência de dados e SDKs](docs/contracts/mock-existence.md) | API | proposed | Pendente | `113630977459` |
+| [Governança da plataforma](openspec/changes/add-platform-baseline/proposal.md) | Coordenação | proposed | Pendente | `d83f1ff13a49` |
+| [Laboratório T1 e paridade T2](openspec/changes/add-pglite-agent-labs/proposal.md) | DevEx e QA | proposed | Pendente | `7ae39b6a9824` |
+| [Distribuição PG18](openspec/changes/harden-pg18-distribution/proposal.md) | Infraestrutura | proposed | Pendente | `06a1e0295b3b` |
+| [Instalação atômica](openspec/changes/make-ddl-installs-atomic/proposal.md) | Ferramentas SQL | proposed | Pendente | `2d91651f3e6a` |
+| [Invariantes de domínio](openspec/changes/enforce-domain-invariants/proposal.md) | Banco de dados | proposed | Pendente | `27c3713defc5` |
+| [Eventos duráveis](openspec/changes/deliver-durable-events/proposal.md) | Assíncrono | proposed | Pendente | `41ae31468734` |
+| [Prontidão da plataforma](openspec/changes/verify-platform-readiness/proposal.md) | Operações e QA | proposed | Pendente | `7379d6cc29ec` |
 <!-- /pg18:authority -->
 
 This file is a fuller repository context packet for agents and LLMs. The concise discovery file is `llms.txt`.

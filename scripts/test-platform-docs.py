@@ -65,10 +65,28 @@ class DocumentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "README.md link.*missing.md"):
             gate["check"](self.root)
 
+    def test_reference_and_anchor(self):
+        page = self.root / "README.md"
+        original = page.read_text()
+        for broken in ("[a][missing]", "[a]: missing.md", "[a](#missing-anchor)"):
+            with self.subTest(broken=broken):
+                page.write_text(original + "\n" + broken + "\n")
+                with self.assertRaisesRegex(ValueError, "README.md"):
+                    gate["check"](self.root)
+
+    def test_removed_capability(self):
+        self.rows = [r for r in self.rows if r["id"] != "ddl-base"]
+        self.catalog.write_text(json.dumps(self.rows))
+        with self.assertRaisesRegex(ValueError, "ddl-base"):
+            gate["catalog"](self.root)
+
     def test_documentation_impact(self):
-        gate["impact"](["openspec/changes/a/tasks.md", "docs/wave-0-3.md"])
+        gate["impact"](["openspec/changes/add-fastapi-contracts/tasks.md", "docs/wave-0-3.md"])
         with self.assertRaisesRegex(ValueError, "docs/"):
             gate["impact"](["database/ddl/base/0002_extensions.sql"])
+        for path in ("flake.nix", "docker/postgres18.portainer.stack.yml"):
+            with self.assertRaisesRegex(ValueError, "infra"):
+                gate["impact"]([path, "docs/canonical-docs-index.md"])
 
 
 if __name__ == "__main__":

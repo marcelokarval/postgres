@@ -85,6 +85,15 @@ class ProgressTests(unittest.TestCase):
         self.assertTrue(any(d.startswith(gate["EVENT"] + "/")
                             for d in self.tasks[gate["API"] + "/1.3"]["requires"]))
 
+    def test_pre_transport_contract_evidence(self):
+        api = gate["API"]
+        milestone = self.tasks[api + "/3.1"]
+        self.assertEqual(milestone["levels"], ["T0"])
+        for rule in ("EXISTENCE", "EXISTSCOPE", "EXISTLIFE", "FIXTURECAT", "PYDVALID", "SDKDRIFT"):
+            for case in ("OK", "EX"):
+                self.assertIn(f"BR-{rule}-{case}", milestone["cases"])
+        self.assertEqual(self.tasks[api + "/4.28"]["levels"], ["T0", "T2"])
+
     def test_late_start(self):
         key = GOV + "/1.2"
         self.records[key] = dict(state="IN_PROGRESS", owner="A", fingerprint=self.tasks[key]["fingerprint"])
