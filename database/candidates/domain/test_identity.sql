@@ -1,6 +1,8 @@
 -- Run after base/0004_public_id.sql and candidate 0011; no persistent fixture data.
 begin;
-select base.register_public_id_prefix('tc', 'domain_candidate', 'entity', 'test');
+select base.register_public_id_prefix('tc', 'domain_candidate', 'entity', 'test', 'id');
+select base.register_public_id_prefix('td', 'domain_candidate', 'other', 'test', 'id');
+select base.register_public_id_prefix('te', 'domain_candidate', 'entity', 'test', 'other_id');
 do $$
 declare
   a constant uuid := 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -9,6 +11,14 @@ declare
   id2 constant uuid := '018f0000-0000-7000-8000-000000000002';
   r domain_candidate.entity; n integer; old_time timestamptz;
 begin
+  begin
+    perform domain_candidate.create_entity('td', id2, 'bad', 'x', a);
+    raise exception 'expected invalid_reference for relation';
+  exception when raise_exception then if sqlerrm <> 'invalid_reference' then raise; end if; end;
+  begin
+    perform domain_candidate.create_entity('te', id2, 'bad', 'x', a);
+    raise exception 'expected invalid_reference for column';
+  exception when raise_exception then if sqlerrm <> 'invalid_reference' then raise; end if; end;
   perform domain_candidate.create_entity('tc', id1, 'key', 'initial', a);
   begin
     perform domain_candidate.create_entity('tc', a, 'bad', 'x', a);
@@ -59,8 +69,8 @@ begin
   select count(*) into n from domain_candidate.audit where entity_id = id1;
   if r.deleted or r.version <> 2 or n <> 1 then raise exception 'rollback failed'; end if;
   r := domain_candidate.mutate(id1, 2, b, 'delete');
-  if not r.deleted or r.active or r.deleted_by <> b or r.deleted_at <> transaction_timestamp()
-     or r.deactivated_at <> r.deleted_at or r.version <> 3 then raise exception 'delete mismatch'; end if;
+  if not r.deleted or r.active or r.deleted_by is distinct from b or r.deleted_at is distinct from transaction_timestamp()
+     or r.deactivated_at is distinct from r.deleted_at or r.version <> 3 then raise exception 'delete mismatch'; end if;
   select count(*) into n from domain_candidate.audit where entity_id = id1 and operation = 'delete' and prior_state->>'deleted' = 'false';
   if n <> 1 then raise exception 'missing prestate'; end if;
   select count(*) into n from domain_candidate.audit where prior_state ? 'value' or prior_state ? 'natural_key';
@@ -78,8 +88,8 @@ begin
   perform domain_candidate.mutate(id2, 1, a, 'delete');
   r := domain_candidate.mutate(id1, 3, b, 'restore');
   if r.id <> id1 or r.deleted or r.active or r.deleted_at is not null or r.deleted_by is not null
-     or r.deactivated_at <> old_time or r.version <> 4 then raise exception 'restore mismatch'; end if;
+     or r.deactivated_at is distinct from old_time or r.version <> 4 then raise exception 'restore mismatch'; end if;
   r := domain_candidate.mutate(id1, 4, b, 'delete');
-  if r.deactivated_at <> old_time then raise exception 'inactive interval lost'; end if;
+  if r.deactivated_at is distinct from old_time then raise exception 'inactive interval lost'; end if;
 end $$;
 rollback;

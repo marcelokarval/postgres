@@ -18,6 +18,7 @@ class CandidateContract(unittest.TestCase):
         self.assertIn('before update or delete on base.public_id_prefix_registry', sql)
         self.assertIn('immutable_prefix', sql)
         self.assertIn('inactive_prefix', sql)
+        self.assertIn("'domain_candidate'::name, 'entity'::name, 'id'::name", sql)
         self.assertIn("substring(p_id::text from 15 for 1) <> '7'", sql)
         self.assertIn("substring(p_id::text from 20 for 1) not in", sql)
 
@@ -36,6 +37,7 @@ class CandidateContract(unittest.TestCase):
         self.assertRegex(sql, r'\bbegin\s*;')
         self.assertRegex(sql, r'\brollback\s*;\s*$')
         for fragment in ('legacy reference lost', 'invalid_reference', 'inactive_prefix',
+                         'expected invalid_reference for relation', 'expected invalid_reference for column',
                          'immutable_prefix', 'identity_required', 'version_conflict',
                          'rollback failed', 'restore_conflict', 'invalid_transition',
                          'missing prestate', 'audit leaked content', 'inactive interval lost', 'no-op incremented'):

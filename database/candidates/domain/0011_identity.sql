@@ -22,16 +22,20 @@ for each row execute function domain_candidate.guard_prefix_mapping();
 
 create or replace function domain_candidate.validate_new_ref(p_prefix text, p_id uuid)
 returns void language plpgsql as $$
-declare v_active boolean;
+declare v_registry base.public_id_prefix_registry%rowtype;
 begin
   if p_prefix is null or p_id is null or p_prefix !~ '^[a-z][a-z0-9]{1,31}$'
      or substring(p_id::text from 15 for 1) <> '7'
      or substring(p_id::text from 20 for 1) not in ('8','9','a','b') then
     raise exception 'invalid_reference' using errcode = 'P0001';
   end if;
-  select active into v_active from base.public_id_prefix_registry where prefix = p_prefix for share;
+  select * into v_registry from base.public_id_prefix_registry where prefix = p_prefix for share;
   if not found then raise exception 'invalid_reference' using errcode = 'P0001'; end if;
-  if not v_active then raise exception 'inactive_prefix' using errcode = 'P0001'; end if;
+  if (v_registry.schema_name, v_registry.table_name, v_registry.id_column)
+     is distinct from ('domain_candidate'::name, 'entity'::name, 'id'::name) then
+    raise exception 'invalid_reference' using errcode = 'P0001';
+  end if;
+  if not v_registry.active then raise exception 'inactive_prefix' using errcode = 'P0001'; end if;
 end $$;
 
 -- A deliberately isolated exemplar; not a replacement for existing domain entities.
