@@ -1,0 +1,439 @@
+{
+  "manifest_version": 1,
+  "tracking_schema": "base",
+  "packages": [
+    {
+      "package_id": "base",
+      "version": "1.0.0",
+      "depends_on": [],
+      "capabilities": [
+        "postgresql-18"
+      ],
+      "files": [
+        {
+          "path": "database/ddl/base/0001_install_tracking.sql",
+          "sha256": "83f7ab11950d41c1506ec4133953c518417aa4247488e0fc6640d0a367b32207",
+          "depends_on": [],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ],
+          "bootstrap": true
+        },
+        {
+          "path": "database/ddl/base/0002_extensions.sql",
+          "sha256": "46e569501453884124a3e7d170f4900c4ce3fa0493250a4d989ea0b8bd507c10",
+          "depends_on": [
+            "database/ddl/base/0001_install_tracking.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/base/0003_base_schemas_roles_context.sql",
+          "sha256": "c95d7768e1f3a5570e8142f2cc4edbf1d0d01ec689330717ab37f9ff6c255083",
+          "depends_on": [
+            "database/ddl/base/0002_extensions.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/base/0004_public_id.sql",
+          "sha256": "57733096abf815ba365afc01c019120220a5d1adebe5d3f0e549783fcdee6d42",
+          "depends_on": [
+            "database/ddl/base/0003_base_schemas_roles_context.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/base/0005_lifecycle_columns_triggers.sql",
+          "sha256": "2145b302e85818423f48b3e46d1d411d1e343245d0e73100971a1751a17d0efd",
+          "depends_on": [
+            "database/ddl/base/0004_public_id.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/base/0006_jsonb_contract_helpers.sql",
+          "sha256": "30f6a89f26edc29494f70d4e8b28a7d656db160055386202b601fac702b4a5f0",
+          "depends_on": [
+            "database/ddl/base/0005_lifecycle_columns_triggers.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/base/0007_search_normalization.sql",
+          "sha256": "525bd3d6cb7fc5f5c8928830ccb577c80ad042d2643f23453414f47ce99920a3",
+          "depends_on": [
+            "database/ddl/base/0006_jsonb_contract_helpers.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/base/0008_audit_log.sql",
+          "sha256": "e8556a101b1971e39fe5fa448d9f4f8d2d2ef26a9a0a46cdad62de1b1d62203f",
+          "depends_on": [
+            "database/ddl/base/0007_search_normalization.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/base/0009_realtime_base.sql",
+          "sha256": "18d97d5b4f70f8985f4024be65d33e4e957c2c051bcb0a08ffe27f897090720d",
+          "depends_on": [
+            "database/ddl/base/0008_audit_log.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/base/0010_api_base.sql",
+          "sha256": "69088b12f3f3f7e1bd68c6d45c29239af9fbb66be66982110e52e92a94a44264",
+          "depends_on": [
+            "database/ddl/base/0009_realtime_base.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        }
+      ]
+    },
+    {
+      "package_id": "prop4you",
+      "version": "1.0.0",
+      "depends_on": [
+        "base"
+      ],
+      "capabilities": [
+        "postgresql-18"
+      ],
+      "files": [
+        {
+          "path": "database/ddl/projects/prop4you/0001_schemas.sql",
+          "sha256": "f25981516ca5e28116d7283d476644db7e5691a31c9793a25d5109a40dc2d097",
+          "depends_on": [],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        }
+      ]
+    },
+    {
+      "package_id": "prop4you/providers",
+      "version": "1.0.0",
+      "depends_on": [
+        "prop4you"
+      ],
+      "capabilities": [
+        "postgresql-18"
+      ],
+      "files": [
+        {
+          "path": "database/ddl/projects/prop4you/providers/0001_provider_registry.sql",
+          "sha256": "1f4eb17bd40b4f5b178b5b9648ae0c223ee526f8de8982e137e42d765054840a",
+          "depends_on": [
+            "database/ddl/projects/prop4you/0001_schemas.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        }
+      ]
+    },
+    {
+      "package_id": "prop4you/sourcehub",
+      "version": "1.0.0",
+      "depends_on": [
+        "prop4you"
+      ],
+      "capabilities": [
+        "postgresql-18"
+      ],
+      "files": [
+        {
+          "path": "database/ddl/projects/prop4you/sourcehub/0001_sourcehub_corpus.sql",
+          "sha256": "e8b523c48e804457b2a6879e69689dd8495f7bc8f5eb2c16ffa80c5d6918e6ce",
+          "depends_on": [
+            "database/ddl/projects/prop4you/0001_schemas.sql",
+            "database/ddl/projects/prop4you/providers/0001_provider_registry.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/sourcehub/0002_translated_dto_publications.sql",
+          "sha256": "ae96635e5a1cb8040aebbe4390a593c966a96f8bb0449cad84c08c44f2a725ba",
+          "depends_on": [
+            "database/ddl/projects/prop4you/sourcehub/0001_sourcehub_corpus.sql",
+            "database/ddl/projects/prop4you/matrix/0005_field_mapping_set_artifacts.sql",
+            "database/ddl/projects/prop4you/leadfinder/0001_canonical_dictionary.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        }
+      ]
+    },
+    {
+      "package_id": "prop4you/matrix",
+      "version": "1.0.0",
+      "depends_on": [
+        "prop4you"
+      ],
+      "capabilities": [
+        "postgresql-18"
+      ],
+      "files": [
+        {
+          "path": "database/ddl/projects/prop4you/matrix/0001_semantic_dictionary.sql",
+          "sha256": "0487766058c2c7fe02b829fec9dd7c00a24de308edd37b76fad12447a9001d25",
+          "depends_on": [
+            "database/ddl/projects/prop4you/0001_schemas.sql",
+            "database/ddl/projects/prop4you/providers/0001_provider_registry.sql",
+            "database/ddl/projects/prop4you/sourcehub/0001_sourcehub_corpus.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/matrix/0002_mapping_sessions.sql",
+          "sha256": "69cdbb4a6b3534dd13dba00973c044dcd3cd27dd91c9d85966d22b4f9b7430d0",
+          "depends_on": [
+            "database/ddl/projects/prop4you/matrix/0001_semantic_dictionary.sql",
+            "database/ddl/projects/prop4you/0001_schemas.sql",
+            "database/ddl/projects/prop4you/providers/0001_provider_registry.sql",
+            "database/ddl/projects/prop4you/sourcehub/0001_sourcehub_corpus.sql",
+            "database/ddl/projects/prop4you/leadfinder/0001_canonical_dictionary.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/matrix/0003_raw_path_extractors.sql",
+          "sha256": "452fc425462f5dab6dd921088d3aa8e042652520e4c4392614f66b2b94278256",
+          "depends_on": [
+            "database/ddl/projects/prop4you/matrix/0002_mapping_sessions.sql",
+            "database/ddl/projects/prop4you/0001_schemas.sql",
+            "database/ddl/projects/prop4you/providers/0001_provider_registry.sql",
+            "database/ddl/projects/prop4you/sourcehub/0001_sourcehub_corpus.sql",
+            "database/ddl/projects/prop4you/matrix/0001_semantic_dictionary.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/matrix/0004_quality_report_artifacts.sql",
+          "sha256": "b2b16e28efe8a9c2ee166ec0620e17eaaf50389f66b3dab40b8b9bd1c73ea24f",
+          "depends_on": [
+            "database/ddl/projects/prop4you/matrix/0003_raw_path_extractors.sql",
+            "database/ddl/projects/prop4you/0001_schemas.sql",
+            "database/ddl/projects/prop4you/providers/0001_provider_registry.sql",
+            "database/ddl/projects/prop4you/sourcehub/0001_sourcehub_corpus.sql",
+            "database/ddl/projects/prop4you/leadfinder/0001_canonical_dictionary.sql",
+            "database/ddl/projects/prop4you/matrix/0002_mapping_sessions.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/matrix/0005_field_mapping_set_artifacts.sql",
+          "sha256": "0ff4d672c841e7b1b21f384b05f959e51c8ea3a15f6aa605f9fec607dfdb7e00",
+          "depends_on": [
+            "database/ddl/projects/prop4you/matrix/0004_quality_report_artifacts.sql",
+            "database/ddl/projects/prop4you/matrix/0002_mapping_sessions.sql",
+            "database/ddl/projects/prop4you/leadfinder/0002_raw_evidence_gap_bridge.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        }
+      ]
+    },
+    {
+      "package_id": "prop4you/leadfinder",
+      "version": "1.0.0",
+      "depends_on": [
+        "prop4you"
+      ],
+      "capabilities": [
+        "postgresql-18"
+      ],
+      "files": [
+        {
+          "path": "database/ddl/projects/prop4you/leadfinder/0001_canonical_dictionary.sql",
+          "sha256": "db16691e68daa0aa9c258fe247b810333469102b2234d742589aa428a6ad4b0e",
+          "depends_on": [
+            "database/ddl/projects/prop4you/0001_schemas.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/leadfinder/0002_raw_evidence_gap_bridge.sql",
+          "sha256": "e90afae49961f4aa8c59b88be85f49c60e01477a11b09584e8edd178ef930449",
+          "depends_on": [
+            "database/ddl/projects/prop4you/leadfinder/0001_canonical_dictionary.sql",
+            "database/ddl/projects/prop4you/0001_schemas.sql",
+            "database/ddl/projects/prop4you/matrix/0003_raw_path_extractors.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/leadfinder/0003_prepare_dictionary_promotions.sql",
+          "sha256": "5207d836065b517eda2d9890502f9323ab31ac5261f878b627c53e5613b8c3d3",
+          "depends_on": [
+            "database/ddl/projects/prop4you/leadfinder/0002_raw_evidence_gap_bridge.sql",
+            "database/ddl/projects/prop4you/matrix/0005_field_mapping_set_artifacts.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/leadfinder/0004_dictionary_promotion_review_apply.sql",
+          "sha256": "875ad9b114ec7dc904e8502e3113ed2f2a85a7a411cda06a3707f7cc54175240",
+          "depends_on": [
+            "database/ddl/projects/prop4you/leadfinder/0003_prepare_dictionary_promotions.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        }
+      ]
+    },
+    {
+      "package_id": "prop4you/leadfinder_group",
+      "version": "1.0.0",
+      "depends_on": [
+        "prop4you"
+      ],
+      "capabilities": [
+        "postgresql-18"
+      ],
+      "files": [
+        {
+          "path": "database/ddl/projects/prop4you/leadfinder_group/0001_staging_candidates.sql",
+          "sha256": "4526f8e26769c21d88c636ed3c6edaad36c5b2de49f6aaab0af8a8a48fd68d08",
+          "depends_on": [
+            "database/ddl/projects/prop4you/sourcehub/0002_translated_dto_publications.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/leadfinder_group/0002_materialization_runs.sql",
+          "sha256": "f0ce499c5f68edba16cda11a3e647cfe2fb7c3aecfc74a3645be423b80564192",
+          "depends_on": [
+            "database/ddl/projects/prop4you/leadfinder_group/0001_staging_candidates.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/leadfinder_group/0003_operational_minimum.sql",
+          "sha256": "26b11ff57b6f7790f7ba03613cf68b49e1713c65c56694134c02b621be85ee9d",
+          "depends_on": [
+            "database/ddl/projects/prop4you/leadfinder_group/0002_materialization_runs.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/leadfinder_group/0004_user_feedback_markers.sql",
+          "sha256": "5c56e30529c89cefcecf536d9b8f38c99ab6bba05dc8f75e86860897e8e5ef19",
+          "depends_on": [
+            "database/ddl/projects/prop4you/leadfinder_group/0003_operational_minimum.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/leadfinder_group/0005_canonical_jsonschema_registry.sql",
+          "sha256": "7e5b5c81e18d45d0202d1ee6f5c6e18d820c518e23ff7a79a324763ea9124be4",
+          "depends_on": [
+            "database/ddl/projects/prop4you/leadfinder_group/0004_user_feedback_markers.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql",
+          "sha256": "6613e736047cd9157ae4c7f06fc653e0fb223453cc3c9ed21d51ad9b91f5b6f1",
+          "depends_on": [
+            "database/ddl/projects/prop4you/leadfinder_group/0005_canonical_jsonschema_registry.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18"
+          ]
+        },
+        {
+          "path": "database/ddl/projects/prop4you/leadfinder_group/0007_systemarea_autocomplete_geography_projection.sql",
+          "sha256": "63f3cef6de395d90eca29e6965465c6f1897be1d40b6f79c6f0e7339618a467e",
+          "depends_on": [
+            "database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql"
+          ],
+          "transaction": "transactional",
+          "capabilities": [
+            "postgresql-18",
+            "postgis"
+          ]
+        }
+      ]
+    }
+  ]
+}

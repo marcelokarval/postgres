@@ -1,0 +1,20 @@
+# Impacto de mudanças na CI PG18
+
+<!-- impact: infra -->
+
+A CI calcula o diff com histórico completo e informa base, SHA do checkout, caminhos, áreas e verificações necessárias. Para PR usa o SHA base e o checkout da execução (normalmente o merge de teste); merge group usa sua base, push usa `before`. SHA base ausente, nulo ou indisponível bloqueia o relatório. Em execução manual não há diff presumido: todas as áreas são selecionadas. Renomeações são tratadas como remoção e adição. Caminho não classificado bloqueia o job para revisão do mapa.
+
+| Área | Caminhos | Verificações selecionadas |
+|---|---|---|
+| Imagem | Dockerfile-18, flake, nix, instalador Nix efêmero e scripts de validação indicados no mapa | `pg18-validation.yml`: `pg18-build-and-checks` e `pg18-docker-runtime` |
+| DDL | `database/ddl/` e scripts DDL indicados no mapa | `ci.yml:check-release-version` (T0); instalação DDL e regressão de domínio em PG18 ainda sem job CI próprio |
+| Integração | `examples/fastapi/`, `packages/karval-pglite/` | `openspec-coverage.yml:mock-and-lab` e integração PG18 ainda sem job CI próprio |
+| Bridge | scripts de smoke realtime e PostgREST indicados no mapa | integração bridge em PG18 ainda sem job CI próprio |
+| Documentação | `docs/`, `nix/docs/` e entradas de documentação raiz declaradas | `ci.yml:check-release-version` e `openspec-coverage.yml:traceability`; `docs/` não seleciona Nix |
+| Controle | script e teste de impacto, `ci.yml`, arquivos de governança OpenSpec e arquivos CI declarados no mapa | `ci.yml:check-release-version` e `openspec-coverage.yml:traceability` |
+
+O filtro real `nix/**` também dispara o workflow de imagem para `nix/docs/`: essas mudanças selecionam imagem e documentação. Já `docker/pg18-self-hosted-runner/` seleciona imagem no relatório, mas não consta no filtro automático do workflow hospedado; a validação self-hosted é manual.
+
+O mapa exato está em `scripts/pg18-ci-impact.py`. A saída identifica requisitos, não resultados: jobs ausentes, não disparados, cancelados ou pulados são omissões, não PASS. Os filtros do workflow de imagem continuam independentes e podem não disparar para todo caminho selecionado. É necessária evidência da execução no SHA e perfil corretos; este relatório não é gate de promoção nem comprova T2. Testes T0 rodam em `ci.yml`, incluindo os testes do plano DDL e identidade; não substituem instalação ou regressão em PG18.
+
+Consulte [operações de Actions](../governance/pg18-actions.md). O guia descreve o SHA `74abba3d31dbb3f30436345414350774c9ef34ac` do PR #4; esse SHA de infraestrutura ainda está pendente de integração nesta linha. Confira o workflow existente no SHA executado, sem atribuir a ele as configurações futuras do #4.

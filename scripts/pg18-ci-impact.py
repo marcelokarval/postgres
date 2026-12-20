@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Report required checks for changed paths; selection is not execution evidence."""
+import json
+import os
+import subprocess
+import sys
+
+IMAGE_FILES = {'Dockerfile-18', 'flake.nix', 'flake.lock', 'scripts/validate-pg18.sh',
+               'scripts/check-pg18-sources.py', 'scripts/triage-pg18-failure.sh',
+               'scripts/promote-pg18-safe-outs.sh', '.github/workflows/pg18-validation.yml'}
+DDL_SCRIPTS = {'scripts/apply-ddl-package.sh', 'scripts/proof-ddl-base-lab.sh',
+               'scripts/proof-prop4you-ddl-lab.sh', 'scripts/ddl-plan.py',
+               'scripts/test-ddl-plan.py', 'scripts/test-domain-identity.py'}
+BRIDGE_SCRIPTS = {'scripts/smoke-pg18-realtime-v2.sh', 'scripts/smoke-pg18-postgrest-rls-stack.sh',
+                  'scripts/proof-pg18-postgrest-web.sh', 'scripts/serve-pg18-postgrest-web-proof.py'}
+CONTROL = {'scripts/pg18-ci-impact.py', 'scripts/test-pg18-ci-impact.py', '.github/workflows/ci.yml'}
+KNOWN_CONTROL = {
+    '.github/actionlint.yaml',
+    '.github/actionlint.yml',
+    '.github/actions/build-ami/action.yml',
+    '.github/actions/check-docker-image-changes/action.yml',
+    '.github/actions/nix-build-retry/action.yml',
+    '.github/actions/nix-install-ephemeral/action.yml',
+    '.github/actions/nix-install-self-hosted/action.yml',
+    '.github/actions/shared-checkout/action.yml',
+    '.github/workflows/ami-release-nix-single.yml',
+    '.github/workflows/ami-release-nix.yml',
+    '.github/workflows/base-image-nightly.yml',
+    '.github/workflows/check-shellscripts.yml',
+    '.github/workflows/ci.yml',
+    '.github/workflows/cli-release.yml',
+    '.github/workflows/cli-smoke-test.yml',
+    '.github/workflows/docker-image-test.yml',
+    '.github/workflows/dockerhub-release-matrix.yml',
+    '.github/workflows/manual-docker-release.yml',
+    '.github/workflows/mirror-postgrest.yml',
+    '.github/workflows/mirror.yml',
+    '.github/workflows/nix-build.yml',
+    '.github/workflows/nix-dependency-analysis.yml',
+    '.github/workflows/nix-eval.yml',
+    '.github/workflows/openspec-coverage.yml',
+    '.github/workflows/pg18-validation-self-hosted.yml',
+    '.github/workflows/pg18-validation.yml',
+    '.github/workflows/publish-migrations-prod.yml',
+    '.github/workflows/publish-migrations-staging.yml',
+    '.github/workflows/publish-nix-pgupgrade-bin-flake-version.yml',
+    '.github/workflows/publish-nix-pgupgrade-scripts.yml',
+    '.github/workflows/qemu-image-build.yml',
+    '.github/workflows/test.yml',
+    '.github/workflows/testinfra-ami-build.yml',
+    '.github/workflows/update-flake-lock-non-critical.yml',
+    '.github/workflows/update-flake-lock.yml',
+    'scripts/bootstrap-pg18-runner.sh',
+    'scripts/check-mermaid.mjs',
+    'scripts/check-platform-docs.py',
+    'scripts/check-progress.py',
+    'scripts/check-spec-coverage.py',
+    'scripts/check-workflows.py',
+    'scripts/governance-docs.py',
+    'scripts/onboarding-reservations.py',
+    'scripts/platform-inventory.py',
+    'scripts/test-governance-docs.py',
+    'scripts/test-governance-mermaid.py',
+    'scripts/test-governance-proof.py',
+    'scripts/test-onboarding.py',
+    'scripts/test-pg18-sources.py',
+    'scripts/test-platform-docs.py',
+    'scripts/test-platform-inventory.py',
+    'scripts/test-progress.py',
+    'scripts/test-spec-coverage.py',
+    'scripts/test-workflows.py',
+}
+CHECKS = {
+    'image': ['pg18-validation.yml:pg18-build-and-checks', 'pg18-validation.yml:pg18-docker-runtime'],
+    'ddl': ['ci.yml:check-release-version', 'DDL installation (no CI job)', 'domain regression (no PG18 CI job)'],
+    'integration': ['openspec-coverage.yml:mock-and-lab', 'PG18 integration (no CI job)'],
+    'bridge': ['bridge PG18 integration (no CI job)'],
+    'docs': ['ci.yml:check-release-version', 'openspec-coverage.yml:traceability'],
+    'control': ['ci.yml:check-release-version', 'openspec-coverage.yml:traceability'],
+}
+
+def classify(path):
+    areas = set()
+    if path in IMAGE_FILES or path.startswith('nix/') or path.startswith(('.github/actions/nix-install-ephemeral/', 'docker/pg18-self-hosted-runner/')):
+        areas.add('image')
+    if path.startswith('database/ddl/') or path in DDL_SCRIPTS:
+        areas.add('ddl')
+    if path.startswith(('examples/fastapi/', 'packages/karval-pglite/')):
+        areas.add('integration')
+    if path in BRIDGE_SCRIPTS:
+        areas.add('bridge')
+    if path.startswith(('docs/', 'nix/docs/')) or path in {'README.md', 'llms.txt', 'llms-full.txt', 'AGENTS.md', 'qemu_artifact.md'}:
+        areas.add('docs')
+    if path in CONTROL or path in KNOWN_CONTROL or path.startswith(('openspec/changes/', 'openspec/coverage/', 'openspec/evidence/')) or path == 'openspec/README.md':
+        areas.add('control')
+    return areas
+
+def report(paths, sha, base):
+    mapping = {p: sorted(classify(p)) for p in sorted(set(paths))}
+    areas = sorted({area for values in mapping.values() for area in values})
+    return {'sha': sha, 'base': base, 'paths': mapping, 'areas': areas,
+            'required': sorted({check for area in areas for check in CHECKS[area]}),
+            'unclassified': [p for p, values in mapping.items() if not values],
+            'status': 'selection only; execution and omissions require independent evidence'}
+
+def git(*args):
+    return subprocess.check_output(['git', *args])
+
+def main():
+    try:
+        sha = git('rev-parse', 'HEAD').decode().strip()
+        event_name = os.environ['GITHUB_EVENT_NAME']
+        with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as event_file:
+            event = json.load(event_file)
+        if event_name == 'pull_request':
+            base = event['pull_request']['base']['sha']
+        elif event_name == 'merge_group':
+            base = event['merge_group']['base_sha']
+        elif event_name == 'push':
+            base = event['before']
+        elif event_name == 'workflow_dispatch':
+            # A manual run has no change set; explicitly request all categories.
+            result = report([], sha, None)
+            result.update(areas=sorted(CHECKS), required=sorted({v for checks in CHECKS.values() for v in checks}),
+                          status='manual run: all categories selected; execution not verified')
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        else:
+            raise ValueError('unsupported event')
+        if not isinstance(base, str) or len(base) != 40 or any(c not in '0123456789abcdef' for c in base) or base == '0' * 40:
+            raise ValueError('missing or invalid base SHA; cannot establish impact')
+        data = git('diff', '--name-only', '-z', '--no-renames', base, sha, '--')
+        paths = [os.fsdecode(p) for p in data.split(b'\0') if p]
+        result = report(paths, sha, base)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 1 if result['unclassified'] else 0
+    except (KeyError, OSError, ValueError, subprocess.CalledProcessError) as exc:
+        print(f'impact BLOCKED: {exc}', file=sys.stderr)
+        return 2
+
+if __name__ == '__main__':
+    sys.exit(main())

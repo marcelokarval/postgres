@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "status": "proposed-t0",
+  "scope": "DOM-A identity and lifecycle contract; no database enforcement claimed",
+  "errors": ["invalid_reference", "inactive_prefix", "identity_required", "actor_override", "version_conflict", "restore_conflict", "not_found"],
+  "policy": {
+    "new_ids": "UUIDv7 with an active registered immutable prefix/entity mapping",
+    "legacy_ids": "Previously issued valid prefix/UUID references, including non-v7 UUIDs, remain resolvable with their historical mapping even when the prefix is inactive; no new non-v7 references. Opaque legacy identifiers need an explicit durable alias mapping, not reinterpretation as UUID.",
+    "actor": "Every effective mutation requires a validated human, service, scheduler or authorized import principal. Reject absent principal and caller-selected actor; preserve creator and distinguish historical origin from execution identity.",
+    "version": "Compare expected version atomically; each effective mutation increments exactly once; conflict, rollback and idempotent replay do not increment.",
+    "deletion": "Use database transaction time and validated actor, deactivate, preserve identity and history; same scoped principal, operation, key and canonical intent replay original result. A changed target under the same key conflicts.",
+    "restoration": "Check declared entity natural-key policy atomically; retain identity, clear deletion fields, restore inactive, audit in transaction and increment once. Activation is separate.",
+    "scope": "Delete and restore use the same authorized scope; out-of-scope targets are indistinguishable from absent targets. Dependents are restricted by default; purge is separate."
+  },
+  "cases": [
+    {"id":"new-v7", "op":"create", "prefix_active":true, "uuid_version":7, "actor":"A", "expect":"ok"},
+    {"id":"new-v4", "op":"create", "prefix_active":true, "uuid_version":4, "actor":"A", "expect":"invalid_reference"},
+    {"id":"new-inactive", "op":"create", "prefix_active":false, "uuid_version":7, "actor":"A", "expect":"inactive_prefix"},
+    {"id":"legacy-v4-inactive", "op":"resolve", "known":true, "prefix_active":false, "uuid_version":4, "expect":"ok"},
+    {"id":"unknown-reference", "op":"resolve", "known":false, "prefix_active":true, "uuid_version":7, "expect":"not_found"},
+    {"id":"edit-by-b", "op":"edit", "actor":"B", "expected_version":1, "expect":"ok"},
+    {"id":"actor-missing", "op":"edit", "actor":null, "expected_version":1, "expect":"identity_required"},
+    {"id":"actor-spoof", "op":"edit", "actor":"B", "claimed_actor":"C", "expected_version":1, "expect":"actor_override"},
+    {"id":"stale-edit", "op":"edit", "actor":"B", "expected_version":0, "expect":"version_conflict"},
+    {"id":"delete", "op":"delete", "actor":"B", "expected_version":1, "expect":"ok"},
+    {"id":"delete-wrong-scope", "op":"delete", "actor":"B", "expected_version":1, "in_scope":false, "expect":"not_found"},
+    {"id":"restore", "op":"restore", "actor":"B", "expected_version":1, "deleted":true, "expect":"ok"},
+    {"id":"restore-occupied", "op":"restore", "actor":"B", "expected_version":1, "deleted":true, "key_available":false, "expect":"restore_conflict"},
+    {"id":"restore-stale", "op":"restore", "actor":"B", "expected_version":0, "deleted":true, "expect":"version_conflict"}
+  ]
+}

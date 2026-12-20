@@ -13,6 +13,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+      - name: Report impact and run T0 checks
+        run: |
+          python3 scripts/test-pg18-ci-impact.py
+          python3 scripts/test-ddl-plan.py
+          python3 scripts/test-domain-identity.py
+          python3 scripts/pg18-ci-impact.py
       - name: Check PG18 build targets
         run: |
           grep -A1 '"18" = {' nix/config.nix | grep -F 'version = "18.'
