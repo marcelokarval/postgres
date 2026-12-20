@@ -1,0 +1,35 @@
+# Karval PGlite: laboratório local T1
+
+<!-- impact: lab -->
+
+O pacote `packages/karval-pglite` fornece uma base sintética persistente por tarefa, servida em TCP `127.0.0.1` por porta dinâmica com no máximo um cliente. É laboratório, não imagem PostgreSQL de produção nem prova de paridade T2. O socket Unix foi recusado com `EPERM` neste ambiente; o teste utiliza o protocolo PostgreSQL sobre TCP local.
+
+## Uso
+
+Requer Node **24.24.0**, npm e um workspace local confiável por tarefa. Não exponha a porta nem coloque dados reais: o servidor local não oferece uma fronteira de segurança entre usuários locais. Exemplo, na raiz do repositório:
+
+```bash
+cd packages/karval-pglite
+npm ci
+node lab.mjs init /caminho/para/worktree tarefa-123
+node lab.mjs serve /caminho/para/worktree tarefa-123
+# O JSON informa socket: 127.0.0.1:PORTA; Ctrl-C encerra o serviço.
+node lab.mjs teardown /caminho/para/worktree tarefa-123
+```
+
+O diretório fica em `WORKSPACE/.karval-pglite/TAREFA`, criado exclusivamente com marcador de posse e modo privado. Os nomes de tarefa aceitam letras, números, hífen e sublinhado; não aceitam caminhos. Inicialização não substitui laboratório existente. O teardown exige marcador válido, diretório real dentro do workspace informado e um lock exclusivo; recusa laboratório ativo ou sem marcador. Não execute com workspace controlado por usuário hostil. Se o processo morrer abruptamente, o diretório `active` pode permanecer; confirme que nenhum processo usa o laboratório antes de removê-lo manualmente. A limpeza destrói os dados daquele laboratório.
+
+O perfil padrão `core` carrega pgcrypto; `vector` adiciona pgvector. Para ambos, passe o mesmo perfil a `init` e `serve`, por exemplo `node lab.mjs init /caminho/para/worktree tarefa-123 vector`. O seed SQL sintético, hash, versões e perfis estão em `manifest.json`; integridades npm estão no lockfile, cujo hash é verificado ao iniciar. Execute `npm ci` para conferir o lockfile antes de usar. Um manifesto ou perfil divergente impede servir uma base existente: faça teardown após preservar o que for necessário e inicialize de novo. Não há implementação de snapshots.
+
+A fixture é um asset próprio deste pacote; a extensão pgmq, pgjwt, o DDL base da plataforma e outros plugins não são instalados. Nenhuma composição de preload é implementada; use PG18 real para testes que a exijam. A instalação de pgcrypto/pgvector não constitui declaração de suporte integral dessas extensões. Não há credenciais nem dados reais no seed.
+
+## Provas locais e limites
+
+```bash
+cd packages/karval-pglite
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-test.txt
+PATH="$PWD/.venv/bin:$PATH" npm test
+```
+
+Em ambiente local com Node 24.24.0, PGlite 0.5.17, socket 0.2.20 e Psycopg 3.2.13, os testes exercitaram duas instâncias e portas distintas, seed idêntico, criação do mesmo UUID em ambas, reinicialização e persistência, recusa de teardown ativo/sem marcador e limpeza apenas da própria instância. Pelo socket TCP, Psycopg executou prepared statements e parâmetros, UUID, JSONB e timestamptz, commit, rollback e erro de chave duplicada. O teste offline também iniciou o perfil vector, sem validar suas operações. São provas pontuais T1; cancelamento, snapshots, falhas de preload e matriz de capacidades permanecem pendentes. Concorrência, locks, workers, scheduler, restore, I/O e desempenho exigem PG18 real; comparações T2, imagens por digest e paridade ainda não foram realizadas. O pacote não altera a classificação geral da [matriz exploratória](capability-matrix.md).

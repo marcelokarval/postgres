@@ -12,7 +12,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Instância única e federação futura](governance/adrs/0001-instancia-federacao.md) | Coordenação | accepted | [Ver](../openspec/changes/add-platform-baseline/specs/platform-governance/spec.md) | `3be8d8453eb5` |
 | [Autoridade SQL e contrato HTTP](governance/adrs/0002-autoridade-sql-http.md) | Coordenação | accepted | [Ver](../openspec/coverage/decisions.md) | `e3ced77f9eb7` |
 | [Extensões e camadas DDL](governance/adrs/0003-extensoes-camadas.md) | Infraestrutura e Banco de dados | accepted | [Ver](../database/ddl/base/README.md) | `54f559e588a0` |
-| [RC1 pura PostgreSQL 18](releases/18.0.0.001-karval-pure-rc1.md) | Infraestrutura | local-rc | [Ver](pg18-rc1-final-report.md) | `9acc025f0f90` |
+| [RC1 pura PostgreSQL 18](releases/18.0.0.001-karval-pure-rc1.md) | Infraestrutura | local-rc | [Ver](pg18-rc-publish-postgrest-rls-final-report.md) | `9acc025f0f90` |
 | [Substrato DDL base reutilizável](../database/ddl/base/README.md) | Banco de dados | accepted | [Ver](reports/pg18-ddl-base-lab-proof.md) | `1fb6bc57ef3c` |
 | [DDL Prop4You e provas experimentais](../database/ddl/projects/prop4you/README.md) | Banco de dados | experimental | [Ver](reports/prop4you-sourcehub-matrix-ddl-lab-proof.md) | `aec9179230dc` |
 | [Contratos e integração FastAPI](../openspec/changes/add-fastapi-contracts/proposal.md) | API | proposed | Pendente | `5e3a04934130` |
@@ -26,6 +26,11 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Invariantes de domínio](../openspec/changes/enforce-domain-invariants/proposal.md) | Banco de dados | proposed | Pendente | `27c3713defc5` |
 | [Eventos duráveis](../openspec/changes/deliver-durable-events/proposal.md) | Assíncrono | proposed | Pendente | `41ae31468734` |
 | [Prontidão da plataforma](../openspec/changes/verify-platform-readiness/proposal.md) | Operações e QA | proposed | Pendente | `7379d6cc29ec` |
+| [Guias de agentes](platform/agents/README.md) | DevEx e QA | proposed | Pendente | `a1ab4bd049b0` |
+| [Inventário da plataforma](platform/inventory/README.md) | Infraestrutura | experimental | Pendente | `68b2c9277bca` |
+| [Guia PGlite Karval](testing/karval-pglite.md) | DevEx e QA | proposed | Pendente | `807cf951f931` |
+| [Guia de mock FastAPI](contracts/fastapi-mock.md) | API | proposed | Pendente | `1b74af608b61` |
+| [Guia SDK 2A](contracts/sdk-2a.md) | API | proposed | Pendente | `d1c31fc12107` |
 <!-- /pg18:authority -->
 
 Status: ACTIVE_INDEX

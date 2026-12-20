@@ -1,0 +1,522 @@
+{
+  "version": 1,
+  "components": {
+    "empty": {
+      "items": []
+    },
+    "visible": {
+      "items": [
+        {
+          "id": "visible",
+          "workspace": "workspace-a",
+          "name": "Visível"
+        }
+      ]
+    },
+    "hidden": {
+      "items": [
+        {
+          "id": "hidden",
+          "workspace": "workspace-b",
+          "name": "Oculto"
+        }
+      ]
+    },
+    "shared": {
+      "items": [
+        {
+          "id": "shared",
+          "workspace": "workspace-b",
+          "name": "Compartilhado",
+          "grants": [
+            "workspace-a"
+          ]
+        }
+      ]
+    },
+    "inactive": {
+      "items": [
+        {
+          "id": "inactive",
+          "workspace": "workspace-a",
+          "name": "Inativo",
+          "state": "inactive"
+        }
+      ]
+    },
+    "deleted": {
+      "items": [
+        {
+          "id": "deleted",
+          "workspace": "workspace-a",
+          "name": "Excluído",
+          "state": "deleted"
+        }
+      ]
+    },
+    "linked_visible": {
+      "items": [
+        {
+          "id": "source",
+          "workspace": "workspace-a",
+          "name": "Origem",
+          "relation": "visible"
+        }
+      ]
+    },
+    "linked_hidden": {
+      "items": [
+        {
+          "id": "source",
+          "workspace": "workspace-a",
+          "name": "Origem",
+          "relation": "hidden"
+        }
+      ]
+    },
+    "pagination": {
+      "items": [
+        {
+          "id": "page0",
+          "workspace": "workspace-a",
+          "name": "Página 0"
+        },
+        {
+          "id": "page1",
+          "workspace": "workspace-a",
+          "name": "Página 1"
+        },
+        {
+          "id": "page2",
+          "workspace": "workspace-a",
+          "name": "Página 2"
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "create.new",
+      "contract": "v1",
+      "operation": "createItem",
+      "profile": "empty",
+      "volume": 0,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "empty"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 201,
+        "code": null
+      }
+    },
+    {
+      "id": "create.conflict",
+      "contract": "v1",
+      "operation": "createItem",
+      "profile": "empty",
+      "volume": 0,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "empty"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 409,
+        "code": "conflict"
+      }
+    },
+    {
+      "id": "list.empty",
+      "contract": "v1",
+      "operation": "listItems",
+      "profile": "empty",
+      "volume": 0,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "empty"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 200,
+        "code": null
+      }
+    },
+    {
+      "id": "list.pages",
+      "contract": "v1",
+      "operation": "listItems",
+      "profile": "pagination",
+      "volume": 3,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "pagination"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 200,
+        "code": null
+      }
+    },
+    {
+      "id": "item.visible",
+      "contract": "v1",
+      "operation": "getItem",
+      "profile": "minimal",
+      "volume": 1,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "visible"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 200,
+        "code": null
+      }
+    },
+    {
+      "id": "item.hidden",
+      "contract": "v1",
+      "operation": "getItem",
+      "profile": "minimal",
+      "volume": 1,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "hidden"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 404,
+        "code": "not_found"
+      }
+    },
+    {
+      "id": "item.missing",
+      "contract": "v1",
+      "operation": "getItem",
+      "profile": "empty",
+      "volume": 0,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "empty"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 404,
+        "code": "not_found"
+      }
+    },
+    {
+      "id": "item.unknown",
+      "contract": "v1",
+      "operation": "getItem",
+      "profile": "minimal",
+      "volume": 1,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "visible"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 503,
+        "code": "unavailable"
+      }
+    },
+    {
+      "id": "item.shared",
+      "contract": "v1",
+      "operation": "getItem",
+      "profile": "minimal",
+      "volume": 1,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "shared"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 200,
+        "code": null
+      }
+    },
+    {
+      "id": "lifecycle.inactive",
+      "contract": "v1",
+      "operation": "getItem",
+      "profile": "minimal",
+      "volume": 1,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "inactive"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 200,
+        "code": null
+      }
+    },
+    {
+      "id": "lifecycle.deleted",
+      "contract": "v1",
+      "operation": "getItem",
+      "profile": "minimal",
+      "volume": 1,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "deleted"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 404,
+        "code": "not_found"
+      }
+    },
+    {
+      "id": "lifecycle.restored",
+      "contract": "v1",
+      "operation": "restore",
+      "profile": "minimal",
+      "volume": 1,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "deleted"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 200,
+        "code": null
+      }
+    },
+    {
+      "id": "relation.visible",
+      "contract": "v1",
+      "operation": "relation",
+      "profile": "minimal",
+      "volume": 2,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "linked_visible",
+        "visible"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 200,
+        "code": null
+      }
+    },
+    {
+      "id": "relation.hidden",
+      "contract": "v1",
+      "operation": "relation",
+      "profile": "minimal",
+      "volume": 2,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "linked_hidden",
+        "hidden"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 200,
+        "code": null
+      }
+    },
+    {
+      "id": "relation.unknown",
+      "contract": "v1",
+      "operation": "relation",
+      "profile": "minimal",
+      "volume": 2,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "linked_visible",
+        "visible"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 503,
+        "code": "unavailable"
+      }
+    },
+    {
+      "id": "operation.pending",
+      "contract": "v1",
+      "operation": "getOperation",
+      "profile": "minimal",
+      "volume": 1,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "visible"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 200,
+        "code": null
+      }
+    },
+    {
+      "id": "operation.hidden",
+      "contract": "v1",
+      "operation": "getOperation",
+      "profile": "minimal",
+      "volume": 1,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "hidden"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 404,
+        "code": "not_found"
+      }
+    },
+    {
+      "id": "operation.missing",
+      "contract": "v1",
+      "operation": "getOperation",
+      "profile": "empty",
+      "volume": 0,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "empty"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 404,
+        "code": "not_found"
+      }
+    },
+    {
+      "id": "operation.unknown",
+      "contract": "v1",
+      "operation": "getOperation",
+      "profile": "empty",
+      "volume": 0,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "empty"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 503,
+        "code": "unavailable"
+      }
+    },
+    {
+      "id": "operation.terminal",
+      "contract": "v1",
+      "operation": "getOperation",
+      "profile": "minimal",
+      "volume": 1,
+      "seed": 42,
+      "clock": "2026-01-01T00:00:00Z",
+      "principal": "mock-a",
+      "scope": "workspace-a",
+      "components": [
+        "visible"
+      ],
+      "preconditions": [
+        "synthetic"
+      ],
+      "expect": {
+        "status": 200,
+        "code": null
+      }
+    }
+  ]
+}

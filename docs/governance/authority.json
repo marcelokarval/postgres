@@ -3,7 +3,7 @@
   {"id":"architecture-single-instance","title":"Instância única e federação futura","owner":"Coordenação","status":"accepted","source":"docs/governance/adrs/0001-instancia-federacao.md","evidence":"openspec/changes/add-platform-baseline/specs/platform-governance/spec.md"},
   {"id":"architecture-sql-http","title":"Autoridade SQL e contrato HTTP","owner":"Coordenação","status":"accepted","source":"docs/governance/adrs/0002-autoridade-sql-http.md","evidence":"openspec/coverage/decisions.md"},
   {"id":"architecture-extensions","title":"Extensões e camadas DDL","owner":"Infraestrutura e Banco de dados","status":"accepted","source":"docs/governance/adrs/0003-extensoes-camadas.md","evidence":"database/ddl/base/README.md"},
-  {"id":"pg18-pure-rc1","title":"RC1 pura PostgreSQL 18","owner":"Infraestrutura","status":"local-rc","source":"docs/releases/18.0.0.001-karval-pure-rc1.md","evidence":"docs/pg18-rc1-final-report.md"},
+  {"id":"pg18-pure-rc1","title":"RC1 pura PostgreSQL 18","owner":"Infraestrutura","status":"local-rc","source":"docs/releases/18.0.0.001-karval-pure-rc1.md","evidence":"docs/pg18-rc-publish-postgrest-rls-final-report.md"},
   {"id":"ddl-base","title":"Substrato DDL base reutilizável","owner":"Banco de dados","status":"accepted","source":"database/ddl/base/README.md","evidence":"docs/reports/pg18-ddl-base-lab-proof.md"},
   {"id":"prop4you-ddl","title":"DDL Prop4You e provas experimentais","owner":"Banco de dados","status":"experimental","source":"database/ddl/projects/prop4you/README.md","evidence":"docs/reports/prop4you-sourcehub-matrix-ddl-lab-proof.md"},
   {"id":"fastapi-contracts","title":"Contratos e integração FastAPI","owner":"API","status":"proposed","source":"openspec/changes/add-fastapi-contracts/proposal.md","evidence":null},
@@ -16,5 +16,10 @@
   {"id":"make-ddl-installs-atomic","title":"Instalação atômica","owner":"Ferramentas SQL","status":"proposed","source":"openspec/changes/make-ddl-installs-atomic/proposal.md","evidence":null},
   {"id":"enforce-domain-invariants","title":"Invariantes de domínio","owner":"Banco de dados","status":"proposed","source":"openspec/changes/enforce-domain-invariants/proposal.md","evidence":null},
   {"id":"deliver-durable-events","title":"Eventos duráveis","owner":"Assíncrono","status":"proposed","source":"openspec/changes/deliver-durable-events/proposal.md","evidence":null},
-  {"id":"verify-platform-readiness","title":"Prontidão da plataforma","owner":"Operações e QA","status":"proposed","source":"openspec/changes/verify-platform-readiness/proposal.md","evidence":null}
+  {"id":"verify-platform-readiness","title":"Prontidão da plataforma","owner":"Operações e QA","status":"proposed","source":"openspec/changes/verify-platform-readiness/proposal.md","evidence":null},
+  {"id":"agent-guides","title":"Guias de agentes","owner":"DevEx e QA","status":"proposed","source":"docs/platform/agents/README.md","evidence":null},
+  {"id":"platform-inventory","title":"Inventário da plataforma","owner":"Infraestrutura","status":"experimental","source":"docs/platform/inventory/README.md","evidence":null},
+  {"id":"pglite-guide","title":"Guia PGlite Karval","owner":"DevEx e QA","status":"proposed","source":"docs/testing/karval-pglite.md","evidence":null},
+  {"id":"fastapi-mock-guide","title":"Guia de mock FastAPI","owner":"API","status":"proposed","source":"docs/contracts/fastapi-mock.md","evidence":null},
+  {"id":"sdk-2a-guide","title":"Guia SDK 2A","owner":"API","status":"proposed","source":"docs/contracts/sdk-2a.md","evidence":null}
 ]

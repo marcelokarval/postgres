@@ -27,9 +27,32 @@ jobs:
         run: |
           python3 scripts/check-platform-docs.py ${BASE_SHA:+--base "$BASE_SHA"}
           python3 scripts/test-platform-docs.py
+          python3 scripts/test-platform-inventory.py
+          python3 scripts/test-onboarding.py
       - name: Parse managed Mermaid diagrams
         run: |
           deps="$RUNNER_TEMP/pg18-docs"
           npm install --prefix "$deps" --ignore-scripts --no-fund --no-audit mermaid@11.12.2 jsdom@26.1.0
           cp scripts/check-mermaid.mjs "$deps/"
           node "$deps/check-mermaid.mjs"
+  mock-and-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Install Node and Python dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/node24" --no-fund --no-audit node@24.24.0
+          echo "$RUNNER_TEMP/node24/node_modules/.bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/pg18-venv"
+          "$RUNNER_TEMP/pg18-venv/bin/pip" install -r examples/fastapi/requirements.txt 'psycopg[binary]==3.2.13'
+          echo "$RUNNER_TEMP/pg18-venv/bin" >> "$GITHUB_PATH"
+      - name: Test PGlite laboratory
+        working-directory: packages/karval-pglite
+        run: |
+          npm ci --ignore-scripts
+          npm test
+      - name: Test FastAPI mock and OpenAPI snapshot
+        run: |
+          python3 -m unittest discover -s examples/fastapi/tests -v
+          python examples/fastapi/scripts/openapi.py

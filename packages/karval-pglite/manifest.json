@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "node": "24.24.0",
+  "engine": "@electric-sql/pglite@0.5.17",
+  "socket": "@electric-sql/pglite-socket@0.2.20",
+  "profiles": {
+    "core": [
+      "pgcrypto"
+    ],
+    "vector": [
+      "pgcrypto",
+      "vector"
+    ]
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.17",
+    "@electric-sql/pglite-pgvector": "0.0.18",
+    "@electric-sql/pglite-socket": "0.2.20"
+  },
+  "seed": {
+    "file": "assets/seed.sql",
+    "origin": "Karval, fixture sintética deste pacote",
+    "license": "mesma do repositório",
+    "sha256": "d17da6cd380960d66476585f71b5a7121ad650a31542790b5fc9298b98b552fe"
+  },
+  "classifications": {
+    "socket-roundtrip": "UNVERIFIED",
+    "paridade-pg18": "UNVERIFIED",
+    "concorrencia-workers-restore-io": "REQUIRES_PG18"
+  },
+  "lockfileSha256": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64"
+}

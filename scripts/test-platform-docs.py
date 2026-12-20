@@ -17,7 +17,7 @@ class DocumentTests(unittest.TestCase):
         self.root = Path(tmp.name)
         self.catalog = self.root / gate["CATALOG"]
         self.rows = gate["catalog"](gate["ROOT"])
-        pages = set(gate["ENTRIES"] + gate["GUIDES"] + (gate["PLAN"],))
+        pages = set(gate["ENTRIES"] + gate["GUIDES"] + gate["PLATFORM_GUIDES"] + (gate["PLAN"],))
         pages.update(str(p.relative_to(gate["ROOT"])) for p in
                      (gate["ROOT"] / "docs/governance").rglob("*.md"))
         files = {row[field] for row in self.rows for field in ("source", "evidence") if row.get(field)}

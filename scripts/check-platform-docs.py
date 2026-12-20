@@ -16,6 +16,9 @@ END = "<!-- /pg18:authority -->"
 PLAN = "openspec/README.md"
 GUIDES = ("docs/governance/index.md", "docs/wave-0-3.md",
           "docs/contracts/mock-existence.md", "docs/testing/capability-matrix.md")
+PLATFORM_GUIDES = ("docs/platform/agents/README.md", "docs/platform/inventory/README.md",
+                   "docs/testing/karval-pglite.md", "docs/contracts/fastapi-mock.md",
+                   "docs/contracts/sdk-2a.md")
 
 
 def target(root, value, field):
@@ -92,7 +95,7 @@ def check(root, write=False):
             file.write_text(updated)
         elif text != updated:
             raise ValueError(f"{name}: stale summary, run scripts/check-platform-docs.py --write")
-    pages = set(ENTRIES + GUIDES + (PLAN,))
+    pages = set(ENTRIES + GUIDES + PLATFORM_GUIDES + (PLAN,))
     pages.update(str(p.relative_to(root)) for p in (root / "docs/governance").rglob("*.md"))
     for name in sorted(pages):
         page = target(root, name, "page")
