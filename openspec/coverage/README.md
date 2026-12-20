@@ -14,6 +14,7 @@ python3 scripts/test-spec-coverage.py
 python3 scripts/test-progress.py
 python3 scripts/check-progress.py --json
 python3 scripts/check-workflows.py  # PyYAML 6.0.3
+python3 scripts/test-workflows.py
 OPENSPEC_TELEMETRY=0 npx --yes @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
 ```
 

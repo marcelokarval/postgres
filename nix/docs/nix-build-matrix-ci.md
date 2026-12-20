@@ -1,5 +1,7 @@
 # Nix Matrix CI
 
+> Historical upstream procedure. This fork uses [PG18 validation](../../openspec/coverage/progress.md#ci-do-fork) and does not publish AMIs.
+
 ## Incident Q/A
 
 Something broke the Nix CI, you need a quick and dirty fix to unblock you as fast as possible, follow these guides.

@@ -12,6 +12,9 @@ on:
     paths:
       - 'Dockerfile-18'
       - 'nix/**'
+      - 'flake.nix'
+      - 'flake.lock'
+      - '.github/actions/nix-install-ephemeral/**'
       - 'scripts/validate-pg18.sh'
       - 'scripts/triage-pg18-failure.sh'
       - 'scripts/promote-pg18-safe-outs.sh'
@@ -23,6 +26,9 @@ on:
     paths:
       - 'Dockerfile-18'
       - 'nix/**'
+      - 'flake.nix'
+      - 'flake.lock'
+      - '.github/actions/nix-install-ephemeral/**'
       - 'scripts/validate-pg18.sh'
       - 'scripts/triage-pg18-failure.sh'
       - 'scripts/promote-pg18-safe-outs.sh'
@@ -46,8 +52,6 @@ jobs:
 
       - name: Install Nix
         uses: ./.github/actions/nix-install-ephemeral
-        with:
-          push-to-cache: 'false'
 
       - name: Run PG18 build/check validation
         run: scripts/validate-pg18.sh --skip-docker-build --skip-docker-test
@@ -73,8 +77,6 @@ jobs:
 
       - name: Install Nix
         uses: ./.github/actions/nix-install-ephemeral
-        with:
-          push-to-cache: 'false'
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0

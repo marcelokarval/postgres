@@ -1,5 +1,7 @@
 # QEMU artifact
 
+> Historical upstream procedure. QEMU publishing is disabled in this fork. See [PG18 validation](openspec/coverage/progress.md#ci-do-fork).
+
 We build a container image that contains a QEMU qcow2 disk image. Container images are a convenient mechanism to ship the disk image to the nodes where they're needed.
 
 Given the size of the image, the first VM using it on a node might take a while to come up, while the image is being pulled down. The image can be pre-fetched to avoid this; we might also switch to other deployment mechanisms in the future.

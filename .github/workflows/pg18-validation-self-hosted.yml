@@ -19,7 +19,7 @@ concurrency:
 jobs:
   pg18-build-and-checks:
     name: PG18 build + checks (self-hosted)
-    runs-on: [self-hosted, blacksmith-4vcpu-ubuntu-2404]
+    runs-on: [self-hosted, karval-pg18-x64]
     timeout-minutes: 180
     steps:
       - name: Checkout repo
@@ -44,7 +44,7 @@ jobs:
     name: PG18 docker runtime (self-hosted)
     needs: pg18-build-and-checks
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.docker_test }}
-    runs-on: [self-hosted, blacksmith-4vcpu-ubuntu-2404]
+    runs-on: [self-hosted, karval-pg18-x64]
     timeout-minutes: 180
     steps:
       - name: Checkout repo

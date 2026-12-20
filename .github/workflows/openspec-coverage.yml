@@ -1,7 +1,6 @@
 name: OpenSpec coverage
 on:
   pull_request:
-    branches: [develop]
   push:
     branches: [develop]
   workflow_dispatch:
@@ -22,4 +21,3 @@ jobs:
       - run: npx --yes @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
       - run: python3 scripts/check-progress.py --json > "$RUNNER_TEMP/ready.json"
       - run: python3 scripts/test-progress.py
-      - run: python3 -m pip install PyYAML==6.0.3 && python3 scripts/check-workflows.py

@@ -12,6 +12,7 @@ python3 scripts/check-progress.py --json
 python3 scripts/test-spec-coverage.py
 python3 scripts/test-progress.py
 python3 scripts/check-workflows.py
+python3 scripts/test-workflows.py
 OPENSPEC_TELEMETRY=0 npx --yes @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
 ```
 
@@ -54,15 +55,20 @@ Os artefatos ficam em openspec/evidence/. T2 exige também image com digest sha2
 
 ## CI do fork
 
-[Inventário dos 27 workflows](workflows.json) classifica eventos, runners e ocorrências do checkout upstream. O check falha em caso de alteração não inventariada e emite aviso sobre a dívida herdada. A aprovação deste controle valida a correspondência com a baseline, sem certificar funcionamento dos jobs ou autorizar publicação.
+O [inventário](workflows.json) cobre seis workflows com leitura do repositório. Ao alterar eventos ou runners, atualizar o inventário e executar os dois comandos de validação de workflows acima. Validar também com `actionlint .github/workflows/*.yml`.
 
-A etapa de governança altera somente o workflow OpenSpec coverage. Permanecem 31 referências a shared-checkout@HEAD em 14 arquivos. O checkout falhou em QEMU no push de 9775c0f. Os runners especializados de CLI Smoke, Docker e Nix exigem validação de disponibilidade. O inventário não corrige filas nem executa deploy. Antes de integrar, revisar os disparos em develop, incluindo staging de migrations e QEMU para mudanças em scripts. Um merge pode disparar esses workflows.
+| Workflow | Responsabilidade |
+| --- | --- |
+| ci.yml | Confere alvos PG18, inventário, referências de actions fixadas por SHA, permissões e dependências de jobs. |
+| check-shellscripts.yml | Executa ShellCheck nos scripts administrativos e verifica erros nos scripts PG18. |
+| openspec-coverage.yml | Valida rastreabilidade, progresso e OpenSpec estrito. |
+| pg18-validation.yml | Em mudanças nos caminhos monitorados ou por disparo manual, roda Nix, extensões e Dockerfile-18 no Linux x64. |
+| pg18-validation-self-hosted.yml | Só manual, em ref confiável no [runner local](../../docs/pg18-self-hosted-runner.md). |
+| update-flake-lock.yml | Só manual. Baixar o artefato candidate-flake-lock, revisar o diff e propor o novo flake.lock em PR próprio. |
 
-### Plano separado de infraestrutura
+Foram retirados 21 workflows herdados. AMI, QEMU, testinfra, espelhamento, releases DockerHub, CLI, migrations e pg_upgrade dependiam da infraestrutura ou do processo de distribuição do upstream. As matrizes de banco, CLI, Docker e Nix antigas foram substituídas pela cobertura específica de PG18 x64. A atualização secundária do lock perdeu o agendamento. A validação atual não cobre publicação, PG15/17 ou ARM.
 
-1. Owner de infraestrutura classifica e aprova destinos e gatilhos de AMI Nix, DockerHub, mirror PostgREST, migrations staging, pg_upgrade e QEMU. Propor disparo manual para receitas de publicação herdadas. Revisar os efeitos sobre releases e as chamadas indiretas de testinfra.
-2. Após aprovação explícita do escopo operacional, substituir o checkout por versão fixada, preservar branch, tags e profundidade e revisar permissões por job. Separar verificações de PR das ações de publicação, criação de recursos e escrita em caches.
-3. Validar a disponibilidade dos runners Linux por classe antes de migrar as matrizes. Provar checkout e validação sem credenciais de publicação, depois reavaliar as execuções pendentes. Nenhuma fila ou falha equivale a PASS. Atualizar o inventário em conjunto com os workflows.
+Antes do merge em develop, conferir regras de proteção que exijam nomes de jobs removidos. Execuções antigas permanecem no histórico. O cache público NixOS pode exigir compilação local de dependências antes disponíveis no S3. Confirmar os dois jobs PG18 no GitHub. Fila, timeout e validação estática não comprovam o runtime.
 
 ## Regras de promoção
 

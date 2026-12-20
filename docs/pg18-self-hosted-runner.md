@@ -25,8 +25,10 @@ This is useful when:
 
 ## Workflow behavior
 
+Use manual dispatch on a trusted ref only. Add the karval-pg18-x64 label to existing Linux x86_64 runners before dispatching.
+
 The self-hosted workflow mirrors the hosted lane, but runs on:
-- `[self-hosted, blacksmith-4vcpu-ubuntu-2404]`
+- `[self-hosted, karval-pg18-x64]`
 
 It has two jobs:
 1. build + checks
@@ -46,7 +48,7 @@ It layers on top:
 - Docker CLI
 - curl/git/jq/sudo/xz-utils
 - single-user Nix 2.34.6 for the runner account
-- Nix config aligned to the repo cache/substituter settings
+- Nix with the public NixOS binary cache
 
 ## Security/operational note
 

@@ -1,60 +1,24 @@
 name: Check merge requirements
-
 on:
   pull_request:
   merge_group:
-
+  push:
+    branches: [develop]
+  workflow_dispatch:
 permissions:
   contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
   check-release-version:
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
-    runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repo
-        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
-          fetch-tags: true
-
-      - name: Load postgres_release values
-        id: load_postgres_release
-        uses: mikefarah/yq@master
-        with:
-          args: eval '.postgres_release' ansible/vars.yml
-        # The output will be available as steps.load_postgres_release.outputs.stdout
-
-      - name: Run checks
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Check PG18 build targets
         run: |
-          POSTGRES_RELEASES="${{ steps.load_postgres_release.outputs.stdout }}"
-
-          # Iterate through each release
-          for release in $(echo "$POSTGRES_RELEASES" | yq eval 'keys | .[]' -); do
-            VERSION=$(echo "$POSTGRES_RELEASES" | yq eval ".\"$release\"" -)
-            if [[ "$release" == "postgresorioledb-17" ]]; then
-              # Check for suffix after -orioledb
-              if [[ "$VERSION" =~ -orioledb(.*) ]]; then
-                SUFFIX="${BASH_REMATCH[1]}"
-                if [[ -n "$SUFFIX" ]]; then
-                  echo "We no longer allow merging versions with suffixes after -orioledb."
-                  exit 1
-                fi
-              fi
-            else
-              # Check for suffix after version digits
-              if [[ "$VERSION" =~ ([0-9]+\.[0-9]+\.[0-9]+)(.*) ]]; then
-                SUFFIX="${BASH_REMATCH[2]}"
-                if [[ -n "$SUFFIX" ]]; then
-                  echo "We no longer allow merging versions with suffixes after version $VERSION."
-                  exit 1
-                fi
-              fi
-            fi
-          done
+          grep -A1 '"18" = {' nix/config.nix | grep -F 'version = "18.'
+          grep -F 'path:.#psql_18_slim/bin' Dockerfile-18
+      - name: Verify workflow inventory and policy
+        run: |
+          python3 -m pip install PyYAML==6.0.3
+          python3 scripts/check-workflows.py
+          python3 scripts/test-workflows.py

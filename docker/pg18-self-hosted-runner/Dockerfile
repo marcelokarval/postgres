@@ -13,11 +13,11 @@ RUN apt-get update \
         xz-utils \
     && rm -rf /var/lib/apt/lists/*
 
-RUN mkdir -p /etc/nix /etc/nix/aws \
+RUN mkdir -p /etc/nix \
     && printf '%s\n' \
         'experimental-features = nix-command flakes' \
-        'substituters = https://cache.nixos.org https://nix-postgres-artifacts.s3.amazonaws.com' \
-        'trusted-public-keys = nix-postgres-artifacts:dGZlQOvKcNEjvT7QEAJbcV6b6uk7VF/hWMjhYleiaLI= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=' \
+        'substituters = https://cache.nixos.org' \
+        'trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=' \
         > /etc/nix/nix.conf
 
 RUN runner_name="$(getent passwd 1000 | cut -d: -f1 || true)" \
@@ -28,8 +28,8 @@ RUN runner_name="$(getent passwd 1000 | cut -d: -f1 || true)" \
     && su - "$runner_name" -c 'curl -L https://releases.nixos.org/nix/nix-2.34.6/install | sh -s -- --no-daemon' \
     && printf '%s\n' \
         'experimental-features = nix-command flakes' \
-        'substituters = https://cache.nixos.org https://nix-postgres-artifacts.s3.amazonaws.com' \
-        'trusted-public-keys = nix-postgres-artifacts:dGZlQOvKcNEjvT7QEAJbcV6b6uk7VF/hWMjhYleiaLI= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=' \
+        'substituters = https://cache.nixos.org' \
+        'trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=' \
         > "$runner_home/.config/nix/nix.conf" \
     && chown "$runner_name":"$runner_name" "$runner_home/.config/nix/nix.conf"
 
