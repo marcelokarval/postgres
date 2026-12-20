@@ -33,6 +33,7 @@ class ImpactTests(unittest.TestCase):
         self.assertEqual(result['areas'], ['bridge', 'image', 'integration'])
         self.assertIn('pg18-validation.yml:pg18-docker-runtime', result['required'])
         self.assertIn('bridge PG18 integration (no CI job)', result['required'])
+        self.assertIn('ci.yml:check-release-version', result['required'])
 
     def test_existing_runtime_proofs_and_release_groups(self):
         cases = {
@@ -59,6 +60,20 @@ class ImpactTests(unittest.TestCase):
                      'docker/unclassified/service.yml']:
             with self.subTest(path=path):
                 self.assertEqual(impact.classify(path), set())
+
+    def test_wave_one_paths(self):
+        cases = {
+            'scripts/pg18-check-results.py': {'control'},
+            'scripts/test-pg18-check-results.py': {'control'},
+            'scripts/ddl-history.py': {'ddl'},
+            'scripts/test-ddl-history.py': {'ddl'},
+            'scripts/test-domain-migration.py': {'ddl'},
+            'database/candidates/domain/example.sql': {'ddl', 'integration'},
+        }
+        for path, expected in cases.items():
+            with self.subTest(path=path):
+                self.assertEqual(impact.classify(path), expected)
+                self.assertEqual(impact.report([path], 'head', 'base')['unclassified'], [])
 
     def test_unknown_does_not_become_success(self):
         result = impact.report(['new-unknown/path'], 'head', 'base')

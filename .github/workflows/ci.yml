@@ -20,7 +20,19 @@ jobs:
           python3 scripts/test-pg18-ci-impact.py
           python3 scripts/test-ddl-plan.py
           python3 scripts/test-domain-identity.py
+          python3 scripts/test-pg18-check-results.py
+          python3 scripts/test-ddl-history.py
+          python3 scripts/test-domain-migration.py
           python3 scripts/pg18-ci-impact.py
+      - name: Install Node 24
+        run: |
+          npm install --prefix "$RUNNER_TEMP/node24" --no-fund --no-audit node@24.24.0
+          echo "$RUNNER_TEMP/node24/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Install PGlite dependencies
+        working-directory: packages/karval-pglite
+        run: npm ci --ignore-scripts
+      - name: Test domain candidate in PGlite
+        run: node packages/karval-pglite/domain-candidate.mjs
       - name: Check PG18 build targets
         run: |
           grep -A1 '"18" = {' nix/config.nix | grep -F 'version = "18.'
