@@ -5,102 +5,29 @@ set -euo pipefail
 # Applies base DDL + current experimental Prop4You provider/sourcehub/matrix/leadfinder package into a clean lab DB.
 # Does not call providers and does not create raw/fake/redacted payload fixtures.
 
-LAB_DB="${LAB_DB:-pg18_prop4you_ddl_lab}"
-PGHOST="${PGHOST:-127.0.0.1}"
-PGPORT="${PGPORT:-54318}"
-PGUSER="${PGUSER:-supabase_admin}"
-ADMIN_DB="${ADMIN_DB:-postgres}"
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BASE_DDL_DIR="$PROJECT_ROOT/database/ddl/base"
-P4Y_DDL_DIR="$PROJECT_ROOT/database/ddl/projects/prop4you"
-REPORT_PATH="$PROJECT_ROOT/docs/reports/prop4you-sourcehub-matrix-ddl-lab-proof.md"
-DRY_RUN="${DRY_RUN:-0}"
-KEEP_DB="${KEEP_DB:-0}"
-
-usage() {
-  cat <<USAGE
-Usage: LAB_DB=pg18_prop4you_ddl_lab scripts/proof-prop4you-ddl-lab.sh
-
-Environment:
-  PGHOST     default 127.0.0.1
-  PGPORT     default 54318
-  PGUSER     default supabase_admin
-  PGPASSWORD required unless pgpass/env already handles auth
-  LAB_DB     default pg18_prop4you_ddl_lab
-  DRY_RUN    1 prints apply order and exits without DB mutation
-  KEEP_DB    1 preserves lab DB after success for manual inspection
-
-Scope:
-  - drops/recreates only LAB_DB;
-  - applies database/ddl/base/*.sql;
-  - applies current Prop4You experimental DDL;
-  - validates provider/sourcehub/matrix objects and comments;
-  - writes docs/reports/prop4you-sourcehub-matrix-ddl-lab-proof.md.
-USAGE
-}
-
-if [[ "${1:-}" == "--help" ]]; then
-  usage
-  exit 0
-fi
-
-mapfile -t base_files < <(find "$BASE_DDL_DIR" -maxdepth 1 -type f -name '*.sql' | sort)
-apply_files=(
-  "${base_files[@]}"
-  "$P4Y_DDL_DIR/0001_schemas.sql"
-  "$P4Y_DDL_DIR/providers/0001_provider_registry.sql"
-  "$P4Y_DDL_DIR/sourcehub/0001_sourcehub_corpus.sql"
-  "$P4Y_DDL_DIR/matrix/0001_semantic_dictionary.sql"
-  "$P4Y_DDL_DIR/leadfinder/0001_canonical_dictionary.sql"
-  "$P4Y_DDL_DIR/matrix/0002_mapping_sessions.sql"
-  "$P4Y_DDL_DIR/matrix/0003_raw_path_extractors.sql"
-  "$P4Y_DDL_DIR/leadfinder/0002_raw_evidence_gap_bridge.sql"
-  "$P4Y_DDL_DIR/matrix/0004_quality_report_artifacts.sql"
-  "$P4Y_DDL_DIR/matrix/0005_field_mapping_set_artifacts.sql"
-  "$P4Y_DDL_DIR/leadfinder/0003_prepare_dictionary_promotions.sql"
-  "$P4Y_DDL_DIR/sourcehub/0002_translated_dto_publications.sql"
-  "$P4Y_DDL_DIR/leadfinder_group/0001_staging_candidates.sql"
-  "$P4Y_DDL_DIR/leadfinder_group/0002_materialization_runs.sql"
-  "$P4Y_DDL_DIR/leadfinder_group/0003_operational_minimum.sql"
-  "$P4Y_DDL_DIR/leadfinder_group/0004_user_feedback_markers.sql"
-  "$P4Y_DDL_DIR/leadfinder_group/0005_canonical_jsonschema_registry.sql"
-  "$P4Y_DDL_DIR/leadfinder_group/0006_projection_candidate_review_board.sql"
-  "$P4Y_DDL_DIR/leadfinder_group/0007_systemarea_autocomplete_geography_projection.sql"
-  "$P4Y_DDL_DIR/leadfinder/0004_dictionary_promotion_review_apply.sql"
-)
-
-for f in "${apply_files[@]}"; do
-  if [[ ! -f "$f" ]]; then
-    echo "missing required DDL file: $f" >&2
-    exit 1
-  fi
-done
-
-if [[ "$DRY_RUN" == "1" ]]; then
-  echo "prop4you_ddl_lab_dry_run_ok"
-  printf '%s\n' "${apply_files[@]}"
-  exit 0
-fi
-
-if [[ -z "${PGPASSWORD:-}" ]]; then
-  echo "PGPASSWORD must be set for lab proof" >&2
+if [[ "${1:-}" != "--reset" || $# != 1 || ! "${LAB_ID:-}" =~ ^[a-f0-9]{16}$ ]]; then
+  echo "Usage: LAB_ID=<16 lowercase hex> PGUSER=<owner> PGPASSWORD=<password> $0 --reset" >&2
   exit 2
 fi
-
-psql_admin=(psql -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$ADMIN_DB" -v ON_ERROR_STOP=1 -q)
-psql_lab=(psql -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$LAB_DB" -v ON_ERROR_STOP=1 -q)
-
-"${psql_admin[@]}" <<SQL
-select pg_terminate_backend(pid)
-from pg_stat_activity
-where datname = '${LAB_DB}' and pid <> pg_backend_pid();
-drop database if exists ${LAB_DB};
-create database ${LAB_DB};
-SQL
-
+: "${PGUSER:?PGUSER required}" "${PGPASSWORD:?PGPASSWORD required}"
+LAB_DB="pg18_lab_prop4you_$LAB_ID"
+for var in ${!PG@}; do
+  case "$var" in PGUSER|PGPASSWORD) ;; *) unset "$var" ;; esac
+done
+unset DATABASE_URL
+export PGHOST=127.0.0.1 PGPORT=54318 PGUSER PGPASSWORD PGDATABASE="$LAB_DB"
+REPORT_PATH="$PROJECT_ROOT/docs/reports/ddl-labs/prop4you-$LAB_ID/prop4you-sourcehub-matrix-ddl-lab-proof.md"
+KEEP_DB="${KEEP_DB:-0}"
+[[ "$KEEP_DB" == 0 || "$KEEP_DB" == 1 ]] || { echo 'invalid KEEP_DB' >&2; exit 2; }
+# The planner validates hashes and resolves dependencies before any mutation.
+PLAN="$(python3 "$PROJECT_ROOT/scripts/ddl-plan.py" --package prop4you/providers --package prop4you/sourcehub --package prop4you/matrix --package prop4you/leadfinder --package prop4you/leadfinder_group)"
+mapfile -t apply_files < <(printf '%s\n' "$PLAN" | awk '{print $2}')
+python3 "$PROJECT_ROOT/scripts/ddl-lab-guard.py" --kind prop4you --id "$LAB_ID" --action reset --reset
+psql_lab=(psql -X -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$LAB_DB" -v ON_ERROR_STOP=1 -q)
 for f in "${apply_files[@]}"; do
-  echo "applying $(realpath --relative-to="$PROJECT_ROOT" "$f")"
-  "${psql_lab[@]}" -f "$f"
+  echo "applying $f"
+  "${psql_lab[@]}" -f "$PROJECT_ROOT/$f"
 done
 
 validation_sql=$(cat <<'SQL'
@@ -236,12 +163,7 @@ It does not prove final Prop4You property/owner tables, provider runtime calls, 
 REPORT
 
 if [[ "$KEEP_DB" != "1" ]]; then
-  "${psql_admin[@]}" <<SQL
-select pg_terminate_backend(pid)
-from pg_stat_activity
-where datname = '${LAB_DB}' and pid <> pg_backend_pid();
-drop database if exists ${LAB_DB};
-SQL
+  python3 "$PROJECT_ROOT/scripts/ddl-lab-guard.py" --kind prop4you --id "$LAB_ID" --action cleanup --reset
 fi
 
 echo "prop4you_ddl_lab_proof_ok"

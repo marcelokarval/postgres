@@ -26,6 +26,8 @@ jobs:
           python3 scripts/test-ddl-history.py
           python3 scripts/test-domain-migration.py
           python3 scripts/test-swarm-profile.py
+          python3 scripts/test-swarm-load.py --offline
+          python3 scripts/test-ddl-lab-guard.py
           python3 scripts/test-ddl-atomic.py
           python3 scripts/pg18-ci-impact.py
       - name: Install Node 24
@@ -41,6 +43,8 @@ jobs:
         run: |
           node packages/karval-pglite/tenant-candidate.mjs
           node packages/karval-pglite/jsonb-candidate.mjs
+          node packages/karval-pglite/pool-candidate.mjs
+          node packages/karval-pglite/envelope-candidate.mjs
       - name: Check PG18 build targets
         run: |
           grep -A1 '"18" = {' nix/config.nix | grep -F 'version = "18.'

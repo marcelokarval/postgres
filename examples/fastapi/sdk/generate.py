@@ -2,11 +2,15 @@
 """Generate from the repository snapshot, or compare a fresh generation with the checked-in tree."""
 import argparse
 import hashlib
+import datetime
+import email.utils
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -15,6 +19,10 @@ SDK = Path(__file__).resolve().parent
 VERSION = '7.14.0'
 SHA256 = 'e03186835022ca02da4aa95e3967b6a3b6d44c2e5f7606e6d5c22466f519c757'
 URL = f'https://repo.maven.apache.org/maven2/org/openapitools/openapi-generator-cli/{VERSION}/openapi-generator-cli-{VERSION}.jar'
+FALLBACK_URL = URL.replace('repo.maven.apache.org/maven2/', 'repo1.maven.org/maven2/')
+RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+ATTEMPTS = 3
+MAX_DELAY = 10
 JAR = Path(os.environ.get('OPENAPI_GENERATOR_JAR', f'/tmp/openapi-generator-cli-{VERSION}.jar'))
 TARGETS = {
     'python': ('python', 'packageName=karval_sdk,projectName=karval-sdk,packageVersion=0.1.0,hideGenerationTimestamp=true'),
@@ -22,15 +30,65 @@ TARGETS = {
     'dart': ('dart', 'pubName=karval_sdk,pubVersion=0.1.0,hideGenerationTimestamp=true'),
 }
 
+def retry_delay(error, attempt):
+    """Bound server-requested delay, accepting both HTTP Retry-After forms."""
+    value = error.headers.get('Retry-After') if isinstance(error, urllib.error.HTTPError) and error.headers else None
+    if value:
+        try:
+            delay = int(value)
+        except ValueError:
+            try:
+                date = email.utils.parsedate_to_datetime(value)
+                if date.tzinfo is None:
+                    date = date.replace(tzinfo=datetime.timezone.utc)
+                delay = (date - datetime.datetime.now(datetime.timezone.utc)).total_seconds()
+            except (TypeError, ValueError, OverflowError):
+                delay = 2 ** attempt
+        return min(MAX_DELAY, max(0, delay))
+    return min(MAX_DELAY, 2 ** attempt)
+
+
+def transient(error):
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code in RETRYABLE_STATUS
+    if isinstance(error, urllib.error.URLError):
+        return isinstance(error.reason, (TimeoutError, ConnectionError))
+    return isinstance(error, (TimeoutError, ConnectionError))
+
+
 def ensure_jar():
-    if not JAR.exists():
-        with urllib.request.urlopen(URL, timeout=120) as response:
-            data = response.read()
-        if hashlib.sha256(data).hexdigest() != SHA256:
-            raise SystemExit('Generator download SHA-256 mismatch')
-        JAR.write_bytes(data)
-    if hashlib.sha256(JAR.read_bytes()).hexdigest() != SHA256:
-        raise SystemExit(f'Generator SHA-256 mismatch: {JAR}')
+    if JAR.exists():
+        if hashlib.sha256(JAR.read_bytes()).hexdigest() != SHA256:
+            raise SystemExit(f'Generator SHA-256 mismatch: {JAR}')
+        return
+
+    for url in (URL, FALLBACK_URL):
+        for attempt in range(ATTEMPTS):
+            try:
+                with urllib.request.urlopen(url, timeout=120) as response:
+                    data = response.read()
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+                if not transient(error):
+                    raise
+                if attempt + 1 < ATTEMPTS:
+                    time.sleep(retry_delay(error, attempt))
+                    continue
+                if url == FALLBACK_URL:
+                    raise
+                break
+            if hashlib.sha256(data).hexdigest() != SHA256:
+                raise SystemExit('Generator download SHA-256 mismatch')
+            # The temporary file shares the destination filesystem for atomic replacement.
+            temp_name = None
+            try:
+                with tempfile.NamedTemporaryFile(dir=JAR.parent, prefix=f'.{JAR.name}.', delete=False) as temp:
+                    temp_name = temp.name
+                    temp.write(data)
+                os.replace(temp_name, JAR)
+            finally:
+                if temp_name is not None and os.path.exists(temp_name):
+                    os.unlink(temp_name)
+            return
 
 def files(root):
     return {p.relative_to(root): p.read_bytes() for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc'}

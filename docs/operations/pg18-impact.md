@@ -1,6 +1,6 @@
 # Impacto de mudanças na CI PG18
 
-<!-- impact: infra ddl lab -->
+<!-- impact: infra ddl lab contracts -->
 
 A CI calcula o diff com histórico completo e informa base, SHA do checkout, caminhos, áreas e verificações necessárias. Para PR usa o SHA base e o checkout da execução (normalmente o merge de teste); merge group usa sua base, push usa `before`. SHA base ausente, nulo ou indisponível bloqueia o relatório. Em execução manual não há diff presumido: todas as áreas são selecionadas. Renomeações são tratadas como remoção e adição. Caminho não classificado bloqueia o job para revisão do mapa.
 
@@ -18,3 +18,5 @@ O filtro real `nix/**` também dispara o workflow de imagem para `nix/docs/`: es
 O mapa exato está em `scripts/pg18-ci-impact.py`. A saída identifica requisitos, não resultados: jobs ausentes, não disparados, cancelados ou pulados são omissões, não PASS. Os filtros do workflow de imagem continuam independentes e podem não disparar para todo caminho selecionado. É necessária evidência da execução no SHA e perfil corretos; este relatório não é gate de promoção nem comprova T2. Testes T0 rodam em `ci.yml`, incluindo os testes do perfil Swarm, DDL atômico, plano DDL, identidade, resultados, histórico e migração de domínio. O mesmo job instala Node 24.24.0, executa `npm ci --ignore-scripts` em `packages/karval-pglite/` e roda os candidatos de domínio, tenant e JSONB em PGlite a partir da raiz; essas verificações não substituem instalação ou regressão em PG18.
 
 Consulte [operações de Actions](../governance/pg18-actions.md). O guia descreve o SHA `74abba3d31dbb3f30436345414350774c9ef34ac` do PR #4; esse SHA de infraestrutura ainda está pendente de integração nesta linha. Confira o workflow existente no SHA executado, sem atribuir a ele as configurações futuras do #4.
+
+O mapa também classifica teste de carga Swarm como imagem; guarda de laboratório e teste atômico nativo como DDL; os candidatos pool e envelope como DDL e integração; e os arquivos de SDK como integração. Guias de operação são documentação. O T0 executa carga Swarm em modo offline, guarda DDL e candidatos pool e envelope em PGlite. A descoberta de testes FastAPI, incluindo download do SDK, já roda em `openspec-coverage.yml:mock-and-lab`. Provas nativas PG18, incluindo carga e atomicidade, dependem de runner preparado e permanecem pendentes de execução em CI; PGlite e testes offline não são evidência de execução PG18.

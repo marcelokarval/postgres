@@ -13,7 +13,7 @@ IMAGE_FILES = {'Dockerfile-18', 'flake.nix', 'flake.lock', 'scripts/validate-pg1
                'scripts/smoke-pg18-full-parity.sh', 'ci/extensions-diff.sh',
                'ci/postgresql-diff.sh', 'docker/postgres18.portainer.stack.yml',
                'scripts/enable-kvm-preflight.sh', 'cloud-init/pg18-runner-user-data.tpl.yaml',
-               'scripts/swarm-profile.py', 'scripts/test-swarm-profile.py'}
+               'scripts/swarm-profile.py', 'scripts/test-swarm-profile.py', 'scripts/test-swarm-load.py'}
 DDL_SCRIPTS = {'scripts/apply-ddl-package.sh', 'scripts/proof-ddl-base-lab.sh',
                'scripts/proof-prop4you-ddl-lab.sh', 'scripts/ddl-plan.py',
                'scripts/test-ddl-plan.py', 'scripts/test-domain-identity.py',
@@ -21,6 +21,8 @@ DDL_SCRIPTS = {'scripts/apply-ddl-package.sh', 'scripts/proof-ddl-base-lab.sh',
                'scripts/test-domain-migration.py', 'scripts/ddl-atomic.py',
                'scripts/test-ddl-atomic.py', 'packages/karval-pglite/tenant-candidate.mjs',
                'packages/karval-pglite/jsonb-candidate.mjs',
+               'packages/karval-pglite/pool-candidate.mjs', 'packages/karval-pglite/envelope-candidate.mjs',
+               'scripts/ddl-lab-guard.py', 'scripts/test-ddl-lab-guard.py', 'scripts/test-atomic-pg18.py',
                'scripts/proof-prop4you-lfg-jsonschema-registry.sh',
                'scripts/proof-prop4you-lfg-projection-candidate-board.sh',
                'scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh',

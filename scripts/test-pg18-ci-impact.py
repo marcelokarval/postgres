@@ -91,6 +91,31 @@ class ImpactTests(unittest.TestCase):
                 self.assertEqual(impact.classify(path), expected)
                 self.assertEqual(impact.report([path], 'head', 'base')['unclassified'], [])
 
+    def test_new_work_paths(self):
+        cases = {
+            'scripts/test-swarm-load.py': {'image'},
+            'scripts/test-atomic-pg18.py': {'ddl'},
+            'scripts/ddl-lab-guard.py': {'ddl'},
+            'scripts/test-ddl-lab-guard.py': {'ddl'},
+            'scripts/proof-ddl-base-lab.sh': {'ddl', 'integration'},
+            'scripts/proof-prop4you-ddl-lab.sh': {'ddl', 'integration'},
+            'packages/karval-pglite/pool-candidate.mjs': {'ddl', 'integration'},
+            'packages/karval-pglite/envelope-candidate.mjs': {'ddl', 'integration'},
+            'database/candidates/tenant/0014_pool.sql': {'ddl', 'integration'},
+            'database/candidates/tenant/test_pool.sql': {'ddl', 'integration'},
+            'database/candidates/jsonb/0015_envelope.sql': {'ddl', 'integration'},
+            'database/candidates/jsonb/test_envelope.sql': {'ddl', 'integration'},
+            'examples/fastapi/sdk/generate.py': {'integration'},
+            'examples/fastapi/tests/test_sdk_download.py': {'integration'},
+            **{f'docs/operations/{name}.md': {'docs'} for name in (
+                'swarm-load', 'atomic-pg18', 'ddl-lab-guard', 'tenant-pool',
+                'jsonb-envelope', 'sdk-download', 'pg18-run-50615368170')},
+        }
+        for path, expected in cases.items():
+            with self.subTest(path=path):
+                self.assertEqual(impact.classify(path), expected)
+                self.assertFalse(impact.report([path], 'head', 'base')['unclassified'])
+
     def test_unknown_does_not_become_success(self):
         result = impact.report(['new-unknown/path'], 'head', 'base')
         self.assertEqual(result['unclassified'], ['new-unknown/path'])
