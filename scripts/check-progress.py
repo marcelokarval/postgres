@@ -80,9 +80,9 @@ def plan(root):
                 if num == "3.1":
                     deps.append(API + "/2.1")
                     # The mock milestone carries scenario evidence before real jobs exist.
-                    early = {rid: reviews["rules"][rid]["sha256"] for rid, info in scope.items()
-                             if info[3] == API and (info[2] == "T0" or rid in {
-                                 "BR-MOCK", "BR-PARITY", "BR-EXISTSCOPE", "BR-EXISTLIFE"})}
+                    mock_rules = ("BR-EXISTENCE", "BR-EXISTSCOPE", "BR-EXISTLIFE", "BR-FIXTURECAT",
+                                  "BR-PYDVALID", "BR-SDKDRIFT", "BR-MOCK")
+                    early = {rid: reviews["rules"][rid]["sha256"] for rid in mock_rules}
                     cases += [rid + suffix for rid in sorted(early) for suffix in ("-OK", "-EX")]
                     digest = hashlib.sha256(json.dumps([digest, early], sort_keys=True).encode()).hexdigest()
             elif group == LAB:

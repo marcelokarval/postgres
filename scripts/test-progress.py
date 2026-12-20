@@ -92,6 +92,10 @@ class ProgressTests(unittest.TestCase):
         for rule in ("EXISTENCE", "EXISTSCOPE", "EXISTLIFE", "FIXTURECAT", "PYDVALID", "SDKDRIFT"):
             for case in ("OK", "EX"):
                 self.assertIn(f"BR-{rule}-{case}", milestone["cases"])
+        self.assertEqual(len(milestone["cases"]), 15)
+        for rule in ("PARITY", "ASYNC", "GEN"):
+            for case in ("OK", "EX"):
+                self.assertNotIn(f"BR-{rule}-{case}", milestone["cases"])
         self.assertEqual(self.tasks[api + "/4.28"]["levels"], ["T0", "T2"])
 
     def test_late_start(self):
