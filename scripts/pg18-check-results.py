@@ -15,6 +15,15 @@ SHA = re.compile(r'[0-9a-f]{40}\Z')
 STATES = {'PASS', 'FAIL', 'SKIPPED', 'BLOCKED', 'CANCELLED', 'TIMEOUT'}
 
 
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f'chave JSON duplicada: {key}')
+        obj[key] = value
+    return obj
+
+
 def evaluate(paths, sha, base, profile, records):
     if not SHA.fullmatch(sha) or not SHA.fullmatch(base) or sha == '0' * 40 or base == '0' * 40:
         raise ValueError('SHA e base devem ter 40 dígitos hexadecimais não nulos')
@@ -77,7 +86,7 @@ def main():
         import os
         paths = [os.fsdecode(p) for p in data.split(b'\0') if p]
         with open(args.results, encoding='utf-8') as file:
-            payload = json.load(file)
+            payload = json.load(file, object_pairs_hook=unique_object)
         if not isinstance(payload, dict) or set(payload) != {'results'}:
             raise ValueError('JSON deve conter apenas results')
         result = evaluate(paths, args.sha, args.base, args.profile, payload['results'])

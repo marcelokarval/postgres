@@ -97,6 +97,29 @@ class HistoryTests(unittest.TestCase):
             self.assertNotEqual(failed.returncode, 0)
             self.assertEqual(failed.stdout, '')
 
+    def test_cli_rejects_duplicate_json_keys_at_all_levels(self):
+        with tempfile.TemporaryDirectory() as d:
+            manifest_path = Path(d) / 'manifest.json'
+            history_path = Path(d) / 'history.json'
+            original_manifest = json.dumps(self.manifest)
+            original_history = json.dumps(self.export)
+            cmd = [sys.executable, str(ROOT / 'scripts/ddl-history.py'), '--dry-run',
+                   '--package', 'base', '--history', str(history_path), '--manifest', str(manifest_path)]
+            cases = [
+                ('history root', original_manifest, original_history.replace('"ledger_version": 0', '"ledger_version": 0, "ledger_version": 0', 1)),
+                ('history row', original_manifest, original_history.replace('"status": "applied"', '"status": "failed", "status": "applied"', 1)),
+                ('manifest root', original_manifest.replace('"manifest_version": 1', '"manifest_version": 1, "manifest_version": 1', 1), original_history),
+                ('manifest entry', original_manifest.replace('"transaction": "transactional"', '"transaction": "invalid", "transaction": "transactional"', 1), original_history),
+            ]
+            for label, manifest, exported in cases:
+                with self.subTest(label=label):
+                    manifest_path.write_text(manifest)
+                    history_path.write_text(exported)
+                    result = subprocess.run(cmd, capture_output=True, text=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, '')
+                    self.assertIn('chave JSON duplicada', result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

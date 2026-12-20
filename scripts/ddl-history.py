@@ -13,6 +13,15 @@ planner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(planner)
 
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f'chave JSON duplicada: {key}')
+        result[key] = value
+    return result
+
+
 def validate(manifest, root, targets, schema, history):
     if schema != manifest.get('tracking_schema') or schema != 'base':
         raise ValueError('schema de tracking incompatível')
@@ -68,8 +77,8 @@ def main():
     parser.add_argument('--history', type=Path, required=True, help='exportação JSON do ledger legado')
     args = parser.parse_args()
     try:
-        manifest = json.loads(args.manifest.read_text())
-        history = json.loads(args.history.read_text())
+        manifest = json.loads(args.manifest.read_text(), object_pairs_hook=unique_object)
+        history = json.loads(args.history.read_text(), object_pairs_hook=unique_object)
         selected, mapped, attempts = validate(manifest, ROOT, args.package, args.schema, history)
         versions = {p['package_id']: p['version'] for p in manifest['packages']}
         print(f'tracking_schema={args.schema} ledger_version=0')
