@@ -24,4 +24,4 @@ Nenhuma spec anterior no OpenSpec.
 
 examples/fastapi/, docs/integrations/fastapi.md, docs/contracts/, .github/workflows/integration-contracts.yml.
 
-Auditoria API-01 · Wave 2 · API e contratos. Consulte [design](design.md) e [tarefas](tasks.md).
+Auditoria API-01 · Wave 2A (contrato/mock/SDK) e 2B (integração após Wave 3) · API e contratos. Consulte [design](design.md) e [tarefas](tasks.md).

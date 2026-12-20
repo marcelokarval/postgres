@@ -1,0 +1,1523 @@
+{
+  "reviewer": "Codex (revisão autoral; revisão independente futura nas provas)",
+  "approved_decisions": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18"
+  ],
+  "functional_evidence": "PENDING",
+  "rules": {
+    "BR-ROUTES": {
+      "decisions": [
+        "D13",
+        "D01"
+      ],
+      "disposition": "revised",
+      "review_note": "Publicar operações v1 com IDs estáveis, schemas, status, exemplos de criação, leitura, listagem e operação longa; bloquear quebra incompatível.",
+      "phase": "2A + 2B",
+      "sha256": "150e1cea31eefd2247a1115d6e5b2e0b1e61fda8999351b926a6de334688d452"
+    },
+    "BR-PAGE": {
+      "decisions": [
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "Cursor opaco vinculado a ordenação total, filtro, escopo e versão; paginação de leitura atual explicita que alterações concorrentes podem mudar o conjunto.",
+      "phase": "2A + 2B",
+      "sha256": "08e1e666de450e104189d4ed189eaca0e808b71c9b6cb56946dd9812deb2d0be"
+    },
+    "BR-IDEM": {
+      "decisions": [
+        "D06",
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "Escopo de chave inclui principal autorizado, tenant/workspace e operação; alvo faz parte da intenção; comparar intenção canonicalizada, persistir resultado atômico e revalidar acesso no replay.",
+      "phase": "2A + 2B",
+      "sha256": "21d84979a3e71eda94212be0fa50585f26cd897c2fae9f0dcf2a0c613e4d4454"
+    },
+    "BR-ERROR": {
+      "decisions": [
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "Mapear erros conhecidos a 401/403/404/409/422/429/503 e 500 sanitizado para inesperados; envelope público uniforme com code, message e request_id.",
+      "phase": "2A + 2B",
+      "sha256": "8b19b3f259f483224b3a68deedcd6b72f937687f490a3633cd9233e291899b57"
+    },
+    "BR-ASYNC": {
+      "decisions": [
+        "D01",
+        "D08"
+      ],
+      "disposition": "revised",
+      "review_note": "Wave 2A publica 202 simulado e contrato consultável; 202 real exige intenção e despacho duráveis confirmados na integração Wave 2B após Wave 3.",
+      "phase": "2A + 2B",
+      "sha256": "45c6cfbeaf9cbf4f519e904b29033c7c59bcde009d11ca54acca124891a868bd"
+    },
+    "BR-AUTH": {
+      "decisions": [
+        "D03",
+        "D02"
+      ],
+      "disposition": "revised",
+      "review_note": "Validar principal, organização, workspace, papel e permissão de endpoint antes do gateway; RLS e transições persistentes continuam no banco.",
+      "phase": "2A + 2B",
+      "sha256": "71864992ced3c4468b6718e141bac93dbac24ca9a530ed3760e815880f024f51"
+    },
+    "BR-UOW": {
+      "decisions": [
+        "D02",
+        "D06"
+      ],
+      "disposition": "revised",
+      "review_note": "Serviço possui unidade transacional: contexto e comando na mesma conexão, commit antes da resposta, rollback e limpeza em erro; commit incerto exige replay por identidade.",
+      "phase": "2A + 2B",
+      "sha256": "8e830e201d27b009629b26e35a822a728e3796cd72ed018dda7fd13fb032568b"
+    },
+    "BR-MOCK": {
+      "decisions": [
+        "D01",
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "Mock e real compartilham routers, modelos e contratos; fixtures isoladas por sessão, reset restrito e produção recusa mock.",
+      "phase": "2A + 2B",
+      "sha256": "f6d4581138eaff3c77421423e73357790cbc4979d148496a3754a5c0ae5c9e74"
+    },
+    "BR-PARITY": {
+      "decisions": [
+        "D13",
+        "D02"
+      ],
+      "disposition": "revised",
+      "review_note": "Executar mesmas sequências contratuais e comparar status, schemas e efeitos observáveis; normalizar somente identidade e relógio conforme contrato.",
+      "phase": "2A + 2B",
+      "sha256": "4994669c18891f55ee25e8e8d0f688902adfaeb86515fe43f17443bf0891bd48"
+    },
+    "BR-MODULE": {
+      "decisions": [
+        "D02",
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "Routers coordenam contrato, serviço e gateway injetável; invariantes persistentes ficam no SQL; startup não aplica DDL.",
+      "phase": "2A + 2B",
+      "sha256": "796d50e1eef0aa0335a6a6eb89c25d460bf14ff3721b656ff51187badab66183"
+    },
+    "BR-PYSDK": {
+      "decisions": [
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "Gerar Python tipado do snapshot; preservar UUID, prefixo, fuso, nullabilidade e erros com request_id.",
+      "phase": "2A + 2B",
+      "sha256": "ef1f36ea6be510a97fd21677a7e2c786993f9bc2872f4338ff0fd03a8a7d5fd2"
+    },
+    "BR-TSSDK": {
+      "decisions": [
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "Gerar TypeScript strict do snapshot; paginação por next_cursor sem cast manual e sem duplicar regras de domínio.",
+      "phase": "2A + 2B",
+      "sha256": "5769b80ebd629734a0d42b39a8944bda6a408aa8f22b37a5c3b34996f841f290"
+    },
+    "BR-DARTSDK": {
+      "decisions": [
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "Gerar Dart do snapshot; preservar campos opcionais, status e tipos; versão desconhecida requer tratamento explícito.",
+      "phase": "2A + 2B",
+      "sha256": "fd7cae411813f12aa80ae96eca05d03246f6bf64b7efadb297a7b1aa76816e82"
+    },
+    "BR-GEN": {
+      "decisions": [
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "Fixar versões e entradas dos geradores, comparar saída normalizada; compilar e testar os três SDKs em mock e no gate real separado.",
+      "phase": "2A + 2B",
+      "sha256": "bd01d0730ce00d645e94b679310f8acac69333b365f7c0ce45a393f63f0d4f76"
+    },
+    "BR-STREAM": {
+      "decisions": [
+        "D07",
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "SSE de referência usa cursor versionado, replay autorizado, dedupe e ressincronização documentada quando retenção expira.",
+      "phase": "2A + 2B",
+      "sha256": "6640f55c3e5b9cdb1fa4decf1830f9f1d463af86e6d7a99a9ef6cb3c25f838b2"
+    },
+    "BR-LIMIT": {
+      "decisions": [
+        "D13",
+        "D03"
+      ],
+      "disposition": "revised",
+      "review_note": "Definir cota por escopo e endpoint, compartilhada entre réplicas; excesso retorna 429 e Retry-After sem mutação; valores por perfil.",
+      "phase": "2A + 2B",
+      "sha256": "6bfb7589a4f2ba9f90bd059f04cda30b4f015839e8cc2641bc14a9f464132b5e"
+    },
+    "BR-KEYRACE": {
+      "decisions": [
+        "D06"
+      ],
+      "disposition": "added",
+      "review_note": "Unicidade por escopo, principal, operação e chave, com alvo no conteúdo canônico; concorrentes consultam resultado confirmado ou retornam conflito de intenção; nenhuma execução duplicada.",
+      "phase": "2A + 2B",
+      "sha256": "235bb37837f3a0704fb9ca84f34df5379c6c565e479f61682a25160754e87b37"
+    },
+    "BR-KEYTTL": {
+      "decisions": [
+        "D06",
+        "D16"
+      ],
+      "disposition": "added",
+      "review_note": "Prazo de chave e contrato de reapresentação são explícitos por operação; não expirar se pendência ou efeito incerto; manter referência durável para operações irreversíveis.",
+      "phase": "2A + 2B",
+      "sha256": "7b51234c4b925c5a718500485312fb1d5598faeecd76aa7eaa0b246cfe84972c"
+    },
+    "BR-LOSTCOMMIT": {
+      "decisions": [
+        "D06",
+        "D02"
+      ],
+      "disposition": "added",
+      "review_note": "Se resposta ou conexão se perde durante commit, não declarar rollback confirmado; consultar resultado pela identidade com autorização e reconciliar antes de repetir.",
+      "phase": "2A + 2B",
+      "sha256": "10523d16358847b280a2ea5dab0db51c8c6fe03651eab61fa816d13f058dc038"
+    },
+    "BR-COMPONENTS": {
+      "decisions": [
+        "D13"
+      ],
+      "disposition": "added",
+      "review_note": "Catalogar primitives PublicRef, Version, RequestContext interno; compounds Lifecycle, CursorPage, Error, AuditMetadata, Operation e EventEnvelope; enriquecidos compõem schemas de domínio sem alterar base.",
+      "phase": "2A + 2B",
+      "sha256": "eb4ab81db19726cbbff75202a2cdc0b27a058d12fa33891db083e615b4834018"
+    },
+    "BR-APISTAGE": {
+      "decisions": [
+        "D01"
+      ],
+      "disposition": "added",
+      "review_note": "Wave 2A entrega mock, snapshot e SDKs sem depender de jobs reais; Wave 3 entrega transporte; Wave 2B comprova chamadas reais e encerra change API após ambas.",
+      "phase": "2A + 2B",
+      "sha256": "2166244c13939e7f2527e65db6bce8ae95a9ba610f009c0cd1cc11506a0847eb"
+    },
+    "BR-SSECONTRACT": {
+      "decisions": [
+        "D07",
+        "D13"
+      ],
+      "disposition": "added",
+      "review_note": "Documentar IDs, tipos, cursor, fluxo de resync e erros em contrato suplementar versionado; OpenAPI descreve entrada e resposta HTTP.",
+      "phase": "2A + 2B",
+      "sha256": "dabc1a7f0f62fba5e2215c8fb97bc932ca0d485e557beac43204c494d22ba81a"
+    },
+    "BR-ISOLATE": {
+      "decisions": [
+        "D14"
+      ],
+      "disposition": "revised",
+      "review_note": "Laboratório rápido usa recurso exclusivo por worktree e tarefa, marker, porta e diretório; teardown só do recurso possuído.",
+      "phase": "1-lab + 4",
+      "sha256": "f7777bcbc7c46c346ccc353bafa26804d409a183292103412777da91500a861d"
+    },
+    "BR-SEED": {
+      "decisions": [
+        "D14"
+      ],
+      "disposition": "revised",
+      "review_note": "Fixar fixtures sintéticas, manifesto, engine e hash; snapshots incompatíveis são descartados e recriados de seed.",
+      "phase": "1-lab + 4",
+      "sha256": "12cf34bb8d7266cba5b990ec12f8e4a84ac9a6e307a26743dccda493ff6854c5"
+    },
+    "BR-SOCKET": {
+      "decisions": [
+        "D14"
+      ],
+      "disposition": "revised",
+      "review_note": "Provar prepare/bind, round-trip, parâmetros, transação, erro e cancelamento com Psycopg; incompatibilidade remete teste a T2.",
+      "phase": "1-lab + 4",
+      "sha256": "37428f7900244166b795845aab2f1847f78b3928a30d8617b4a26628a2e94e2d"
+    },
+    "BR-CAP": {
+      "decisions": [
+        "D14",
+        "D15"
+      ],
+      "disposition": "revised",
+      "review_note": "Classificar suporte por teste e versão em SUPPORTED, REQUIRES_PG18, NOT_NEEDED ou UNVERIFIED; suporte parcial não promove capacidade.",
+      "phase": "1-lab + 4",
+      "sha256": "2380850fd6dc94f8932e1ec7ee9b757baab5ec1859e4b04c0eac35f82196ed65"
+    },
+    "BR-DIFF": {
+      "decisions": [
+        "D14"
+      ],
+      "disposition": "revised",
+      "review_note": "Comparar DDL elegível e fixtures iguais; divergência semântica obrigatória bloqueia, diferença ambiental documentada remete prova a T2.",
+      "phase": "1-lab + 4",
+      "sha256": "39580bcadc0fd6fff0ad29685123c11eebb604a1aae75a87a2773cd4cf7cf627"
+    },
+    "BR-PROMOTE": {
+      "decisions": [
+        "D14"
+      ],
+      "disposition": "revised",
+      "review_note": "Locks, concorrência, workers, restore, I/O e desempenho real exigem PG18 por digest; multiplexação PGlite não comprova.",
+      "phase": "1-lab + 4",
+      "sha256": "5651c249231d4a7e75cb942015264376b793d076c58c70e8abd21fd776f7f291"
+    },
+    "BR-LABEARLY": {
+      "decisions": [
+        "D14",
+        "D01"
+      ],
+      "disposition": "added",
+      "review_note": "Após governança, init/seed e T1 elegíveis podem avançar em paralelo com Wave 1; aceite de paridade completa continua dependente de DDL e imagem.",
+      "phase": "1-lab + 4",
+      "sha256": "2906a6f41fc71b600726628ee515f05ec0a38c88b71ddf6ecea5ce85690af931"
+    },
+    "BR-MAP": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Derivar cinco entradas canônicas do catálogo com estado, owner, link, SHA e evidência; divergências bloqueiam publicação documental.",
+      "phase": "0",
+      "sha256": "d7c6e390a26cbb8e700b8702660d7b2ed10d0d0643ee707b9d1461b9191e5e4c"
+    },
+    "BR-ADR": {
+      "decisions": [
+        "D02",
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Manter uma instância, FDW futuro e fronteiras aprovadas; mudança de topologia exige ADR com métrica e aprovação posterior.",
+      "phase": "0",
+      "sha256": "f6c519bd7a801b6d250daa065bfd111bf2e233a6596c9790f9b468253e7c370a"
+    },
+    "BR-BASELINE": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Distinguir evidência histórica de prova atual por SHA, digest, ambiente e versão; ausência de runner fica BLOCKED.",
+      "phase": "0",
+      "sha256": "4eeb1f47acf01864a95dc7dcaaf2083fa41034eeea60bd4e66cdd910b83c21a9"
+    },
+    "BR-TRACE": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Vincular origem, decisão aprovada, regra, cenários, tarefa, nível e revisão semântica versionada; invalidar revisão quando conteúdo muda.",
+      "phase": "0",
+      "sha256": "2afbb11505f4a57ab4c8888384e3c8cbedd95c2d72a885b121e72f66ea617ff2"
+    },
+    "BR-READY": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Selecionar tarefa com dependências, owner, arquivos, critérios, prova e estado; conflito de edição exige divisão explícita.",
+      "phase": "0",
+      "sha256": "45271f088b556ee9d0539d3bd6fa779535bee8567a2da87dd09c45935da0e2b9"
+    },
+    "BR-GUIDE": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Disponibilizar guias portáveis com pré-requisitos, comandos, contratos e caminhos reais para clone limpo.",
+      "phase": "0",
+      "sha256": "5eac45f021a181afd43adcf1643add4ecffd852787187fdab1b58db378d8e885"
+    },
+    "BR-DONE": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Concluir tarefa somente com evidência de todos os cenários obrigatórios, nível exigido, revisão independente e SHA; documental aprovado não equivale a PASS funcional.",
+      "phase": "0",
+      "sha256": "ba764e719324037142f6fc239121c5539449920c5b366be66f94d8ac7b7efe7d"
+    },
+    "BR-NAMING": {
+      "decisions": [
+        "D10",
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Reservar prefixo numérico por pacote, nomes estáveis e snake_case; nunca renumerar migration já aplicada.",
+      "phase": "0",
+      "sha256": "785610bf32af2e39fc79fe6287d8ddbb7034e60a9f671c18b791d7454a15f101"
+    },
+    "BR-REVIEW": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Revisor independente verifica diff, regra e evidência por cenário; alteração relevante invalida aceite anterior.",
+      "phase": "0",
+      "sha256": "9790ded0c9041c5304440f42230292f9b8abb893684870fd102a73eddf02c2f3"
+    },
+    "BR-SEMANTIC": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "added",
+      "review_note": "Cada ID liga decisões aprovadas, justificativa semântica e hash do conteúdo de regra e cenários; revisão muda quando conteúdo muda; cobertura não implica testes executados.",
+      "phase": "0",
+      "sha256": "a029b8db36caef9c98a96444ef9e1d6f1518f10f89c5e68c7e3674861f0f0072"
+    },
+    "BR-SCOPECHANGE": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "added",
+      "review_note": "Preservar baseline de IDs anterior, registrar adições e remoções justificadas, decisão de owner e revisão por diff; hash sozinho não autoriza redução.",
+      "phase": "0",
+      "sha256": "5fb5b491d13a3b2ba6db7d8e1a33ac51e6bfd59e92f50ac93371e08d6987ac2f"
+    },
+    "BR-EVIDENCE": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "added",
+      "review_note": "Registrar status documental e de implementação separadamente de PASS/FAIL/BLOCKED dos testes; cada cenário exige SHA, nível, comando, esperado, observado e revisor.",
+      "phase": "0",
+      "sha256": "3cc259c641728aeef81f99c2f6535e0c66555b2e286d68ca418e13b652d6a68f"
+    },
+    "BR-QUEUE": {
+      "decisions": [
+        "D08",
+        "D15"
+      ],
+      "disposition": "revised",
+      "review_note": "Exigir smoke real da versão PGMQ no perfil jobs antes de habilitar producers e consumidores.",
+      "phase": "3",
+      "sha256": "b54cc18127a49a6ebf40cc32b269dc374b67828330c0b526e1b1abe8e721c4f3"
+    },
+    "BR-SEND": {
+      "decisions": [
+        "D01",
+        "D08"
+      ],
+      "disposition": "revised",
+      "review_note": "Confirmar domínio, intenção, auditoria, evento, destinos e envio obrigatório elegível em um commit; tarefa futura tem registro durável e despacho posterior transacional.",
+      "phase": "3",
+      "sha256": "75f79f736ccf834498c198fc805011126f24b93e781d0cffd216477d8e0d4fcc"
+    },
+    "BR-ENV": {
+      "decisions": [
+        "D07",
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "Envelope mínimo versionado contém event_id, tipo, data, escopo, correlação e referência; consumidor desconhecido coloca em quarentena.",
+      "phase": "3",
+      "sha256": "c653e13b44c56f374db224a69d67ce53d6ed55c67988f2f75264243e7d587909"
+    },
+    "BR-FAN": {
+      "decisions": [
+        "D07"
+      ],
+      "disposition": "revised",
+      "review_note": "Materializar destinatários obrigatórios elegíveis no momento da publicação; cada destino tem progresso próprio e política de retenção.",
+      "phase": "3",
+      "sha256": "7179d39b357567308f01737d929979ccf21d6469842350d152d31d743c7dfaf9"
+    },
+    "BR-CURSOR": {
+      "decisions": [
+        "D07"
+      ],
+      "disposition": "revised",
+      "review_note": "Separar UUID do progresso; reconciliar entregas pendentes por destino inclusive commits fora de ordem; cursor versionado expira com ressincronização.",
+      "phase": "3",
+      "sha256": "c081bed2f1714ad7c4be7b03fc881c4a664bb0739b9513f0b58779a8c732d84b"
+    },
+    "BR-ACK": {
+      "decisions": [
+        "D07",
+        "D03"
+      ],
+      "disposition": "revised",
+      "review_note": "Confirmar por evento e destino autorizado; duplicata preserva confirmação inicial; cursor só avança sobre posição confirmada, sem excluir pendências.",
+      "phase": "3",
+      "sha256": "e16da2623a2b2226a896891f77a8dda2a3062f5ab690481467cfea799b831009"
+    },
+    "BR-RECONNECT": {
+      "decisions": [
+        "D07"
+      ],
+      "disposition": "revised",
+      "review_note": "Reassinar e reconciliar pendências duráveis antes de declarar sincronização; limitar buffer por consumidor.",
+      "phase": "3",
+      "sha256": "1b0327536cfb2774afd8c66eb0c9a245b2f42e06c7b21a56c240a1e945b7d2f9"
+    },
+    "BR-SCOPE": {
+      "decisions": [
+        "D03",
+        "D07"
+      ],
+      "disposition": "revised",
+      "review_note": "Revalidar o escopo do assinante para replay e ao vivo, cessar entrega revogada e registrar decisão de descarte conforme retenção.",
+      "phase": "3",
+      "sha256": "11c3a21877076045f7f649c0726aeb16161ac519b825840e5346297aa6e30403"
+    },
+    "BR-STATE": {
+      "decisions": [
+        "D08",
+        "D09"
+      ],
+      "disposition": "revised",
+      "review_note": "Separar intenção e transporte; transições de intenção usam versão, tentativa e resultado confirmado; cancelado sem efeito é terminal.",
+      "phase": "3",
+      "sha256": "2adb6efd9eebb2ea20e4f330f04c361e84621b3d6b0de9a7784e6df31bac81bc"
+    },
+    "BR-PRIO": {
+      "decisions": [
+        "D08"
+      ],
+      "disposition": "revised",
+      "review_note": "Despachante único seleciona elegíveis por not_before, prioridade e desempate estável, com limite de espera definido; PGMQ transporta a decisão.",
+      "phase": "3",
+      "sha256": "b3a2213b2582850819d3c47e105273f790413d4d38d1ebf4c23a58f50f80f4af"
+    },
+    "BR-LEASE": {
+      "decisions": [
+        "D08",
+        "D09"
+      ],
+      "disposition": "revised",
+      "review_note": "Cada reserva tem tentativa e versão de posse; renovar antes da expiração; confirmação exige posse atual e reconciliação se expirada.",
+      "phase": "3",
+      "sha256": "0299aea164ca868ed17258c7b8a2bbfc4f3ed9ac2488f9296024c4447218ad31"
+    },
+    "BR-RETRY": {
+      "decisions": [
+        "D09"
+      ],
+      "disposition": "revised",
+      "review_note": "Contabilizar cada tentativa iniciada uma vez, aplicar backoff limitado e jitter a falha transitória confirmada; desconhecida segue reconciliação.",
+      "phase": "3",
+      "sha256": "d7b96e0e9929a95d9bb1c553a112e56e15c7f7ecb6d50073fd7bbe92ab17eb52"
+    },
+    "BR-DLQ": {
+      "decisions": [
+        "D09"
+      ],
+      "disposition": "revised",
+      "review_note": "Persistir diagnóstico minimizado, tentativa, intenção e destino antes de arquivar transporte; DLQ não implica falha definitiva se efeito desconhecido.",
+      "phase": "3",
+      "sha256": "29aefa004653d218b391653109c65eabcf706d1b15fffaeaf93d510b7500d070"
+    },
+    "BR-REDRIVE": {
+      "decisions": [
+        "D06",
+        "D09"
+      ],
+      "disposition": "revised",
+      "review_note": "Reprocessamento autorizado cria geração e tentativa próprias, preservando identidade do efeito original; bloquear paralelismo e repetição de efeito já confirmado.",
+      "phase": "3",
+      "sha256": "5f446f35bbe47e9fd04f255a0881cde7b5a3335556937a15fdce4ba31fc0a19b"
+    },
+    "BR-EFFECT": {
+      "decisions": [
+        "D09",
+        "D06"
+      ],
+      "disposition": "revised",
+      "review_note": "Classificar resultado como sucesso, falha transitória, definitiva ou desconhecido; reconciliar desconhecido por chave antes de decidir retry ou revisão.",
+      "phase": "3",
+      "sha256": "f842f1ca46518e42ca5fbf88a2bb4c1e07c3d74e29ea2649fd7bb05d821b87fa"
+    },
+    "BR-EXTERNAL": {
+      "decisions": [
+        "D09"
+      ],
+      "disposition": "revised",
+      "review_note": "Persistir correlação e aceite de workflow sem concluir intenção; timeout e retorno sem execution_id seguem reconciliação.",
+      "phase": "3",
+      "sha256": "c6739239677aa611c0d5508cdf1f154912de39af793786d557726d6ac13acf63"
+    },
+    "BR-CALLBACK": {
+      "decisions": [
+        "D09",
+        "D03"
+      ],
+      "disposition": "revised",
+      "review_note": "Associar callback autenticado à intenção, execução e geração atuais; conclusão terminal única; duplicatas e eventos tardios preservam estado.",
+      "phase": "3",
+      "sha256": "5447d9efe44977faf0f3cf86379fe74e27a6e3b954edea3eba4a872ff5f24cc8"
+    },
+    "BR-CRON": {
+      "decisions": [
+        "D08"
+      ],
+      "disposition": "revised",
+      "review_note": "Registrar agendamento único por banco e chave, destino, janela, orçamento e política de sobreposição; reconciliar atrasos e falhas.",
+      "phase": "3",
+      "sha256": "41a897173ea77441e585c1cecdeeb9c01ab60e81d555c3c2a7ddea7c21dabb4f"
+    },
+    "BR-CANCEL": {
+      "decisions": [
+        "D08",
+        "D09"
+      ],
+      "disposition": "revised",
+      "review_note": "Cancelar antes de efeito confirmado e sem trabalho em curso; durante efeito incerto registrar pedido de cancelamento e reconciliar sem declarar cancelado prematuramente.",
+      "phase": "3",
+      "sha256": "46966400d0a473eaa7f2d8f0e76dc6ecb5c435b0d339a25c4ffa69e3a08084b1"
+    },
+    "BR-METRICS": {
+      "decisions": [
+        "D15",
+        "D09"
+      ],
+      "disposition": "revised",
+      "review_note": "Medir backlog por destino e classe, idade elegível, tentativas, expiradas, DLQ e reconciliações; alertar segundo orçamento.",
+      "phase": "3",
+      "sha256": "5af3e43c7ecf48d54ff45e982d01857cf52fd66551a60fd608868154fc6eab6d"
+    },
+    "BR-SCHEDULE": {
+      "decisions": [
+        "D08"
+      ],
+      "disposition": "added",
+      "review_note": "Intenção futura persiste sem reserva prematura; despachante serializa seleção e envio no mesmo commit com registro único de geração e destino.",
+      "phase": "3",
+      "sha256": "4f672d7b2c06b6c261e5263d1487a76d9468201604538f928a6b3f393aa731ba"
+    },
+    "BR-DESTREG": {
+      "decisions": [
+        "D07"
+      ],
+      "disposition": "added",
+      "review_note": "Registro de inscrições é versionado; publicação captura destinos obrigatórios; novas inscrições têm regra explícita de início e revogação preserva decisão histórica.",
+      "phase": "3",
+      "sha256": "764182b85c4acbdd1caa8eab6ea46fa395ae76a485a6cc0e6ae91848a725b35a"
+    },
+    "BR-RESYNC": {
+      "decisions": [
+        "D07",
+        "D13"
+      ],
+      "disposition": "added",
+      "review_note": "Cursor expirado sinaliza necessidade de snapshot autorizado e checkpoint consistente, depois replay e dedupe; cliente não recebe sucesso silencioso.",
+      "phase": "3",
+      "sha256": "fb963b2ec91beb1504b1d2239f87f3167754599093d82a1f0add44aedd7f9a2e"
+    },
+    "BR-EVVERSION": {
+      "decisions": [
+        "D07",
+        "D13"
+      ],
+      "disposition": "added",
+      "review_note": "Versionar schemas e manter adaptadores explícitos para versões suportadas; versões desconhecidas seguem quarentena sem efeito.",
+      "phase": "3",
+      "sha256": "fc786d297ed6e5c542d0efa54f34127be4c0a0920109ab9c18782743c063bea3"
+    },
+    "BR-ATTEMPT": {
+      "decisions": [
+        "D08",
+        "D09"
+      ],
+      "disposition": "added",
+      "review_note": "Vincular tentativa a posse e versão; perda de reserva impede confirmar transição por tentativa anterior, resultado externo tardio segue reconciliação.",
+      "phase": "3",
+      "sha256": "c505f95af1878eb2a599542ac11af20e3400e6ff0d82e955fbb58845d03598ae"
+    },
+    "BR-FAIRNESS": {
+      "decisions": [
+        "D08",
+        "D15"
+      ],
+      "disposition": "added",
+      "review_note": "Perfil define limite de idade da intenção elegível; ao exceder, selecionar pelo critério de envelhecimento aprovado e registrar indicador.",
+      "phase": "3",
+      "sha256": "0a71418c6d38df50b2085ae7d73e5bc8db3b5e2109c4bcda94184c4c1f41c9a4"
+    },
+    "BR-TRANSITIONS": {
+      "decisions": [
+        "D08",
+        "D09"
+      ],
+      "disposition": "added",
+      "review_note": "Estados preservam queued, ready, in_progress, blocked e terminais; retry_wait, waiting_external e reconciling são explicitamente versionados; transporte tem status separado.",
+      "phase": "3",
+      "sha256": "ec9c85f0a39493020d5f8efa916090302a0cf424b1a439d9968c474e8a3f6304"
+    },
+    "BR-WFWAIT": {
+      "decisions": [
+        "D09"
+      ],
+      "disposition": "added",
+      "review_note": "Aceite sem conclusão entra waiting_external com prazo, referência e próxima reconciliação; ausência de confirmação ao prazo vira reconciling.",
+      "phase": "3",
+      "sha256": "a2a9830ad9931bdc197738a4a7fe5537284b2a3b19cddebae6c664638295e847"
+    },
+    "BR-CANCELRACE": {
+      "decisions": [
+        "D09"
+      ],
+      "disposition": "added",
+      "review_note": "Cancelamento antes do efeito termina cancelado; durante efeito em andamento é pedido pendente; efeito confirmado mantém resultado e eventual compensação é nova decisão.",
+      "phase": "3",
+      "sha256": "1e4391d2bfd5c5eeb32b0e8aa5068f7940c374539b5b110e6009745b5d52d17f"
+    },
+    "BR-UUID": {
+      "decisions": [
+        "D05"
+      ],
+      "disposition": "revised",
+      "review_note": "Gerar UUIDv7 para novas referências, manter mapeamento prefixo/entidade imutável; registros legados válidos permanecem resolvíveis, prefixo inativo impede novas criações.",
+      "phase": "1",
+      "sha256": "32ba737c67ab299d0e69c2a73bacfa9c22d31cfb6ab1a4a916edb1cbf3048792"
+    },
+    "BR-ACTOR": {
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "disposition": "revised",
+      "review_note": "Criador permanece imutável; toda mutação registra principal humano, serviço, scheduler ou importação autorizada, com identidade de execução e origem histórica distintas.",
+      "phase": "1",
+      "sha256": "1299528c14ae133a4158faf827fe73a542d99310ba7a726cd0ad0dc8352ddbc3"
+    },
+    "BR-VERSION": {
+      "decisions": [
+        "D02",
+        "D04"
+      ],
+      "disposition": "revised",
+      "review_note": "Cada mutação efetiva incrementa versão uma vez por mecanismo único e compare-and-swap; repetição idempotente e falha não incrementam.",
+      "phase": "1",
+      "sha256": "6fa7cbc9d8a5f4a85a6ecb3234e9aa7874c9f7bdfa8acf1ee1b616712f98e0d4"
+    },
+    "BR-SD01": {
+      "decisions": [
+        "D04"
+      ],
+      "disposition": "revised",
+      "review_note": "Criar entidades com deleted=false, campos de exclusão nulos e estado active conforme contrato de criação.",
+      "phase": "1",
+      "sha256": "de8ef432251f6945da61ce2b5411d2e83f806e2d4f5504b5c5737c4fbe794c10"
+    },
+    "BR-SD02": {
+      "decisions": [
+        "D04"
+      ],
+      "disposition": "revised",
+      "review_note": "Registrar deleted_at pelo relógio transacional do banco; rollback preserva integralmente estado anterior.",
+      "phase": "1",
+      "sha256": "dfb7b1ba016e3471c1985f84bd7257d689e2c452565d0f98c49727e3b56570e6"
+    },
+    "BR-SD03": {
+      "decisions": [
+        "D04",
+        "D03"
+      ],
+      "disposition": "revised",
+      "review_note": "Preencher deleted_by com principal validado, nunca com autoria escolhida pelo cliente.",
+      "phase": "1",
+      "sha256": "c51e3f6f9dcbc7337a383e203cba3303abd62d7350fca0b83d050c1f8c2d81fb"
+    },
+    "BR-SD04": {
+      "decisions": [
+        "D04"
+      ],
+      "disposition": "revised",
+      "review_note": "Excluir seta deleted=true, active=false e fecha intervalo de atividade se ativo; preserva evidência anterior; ativação exige restauração prévia.",
+      "phase": "1",
+      "sha256": "dd7412147eacde7bec515b7fb5ccd00b7bbbcf3b8dd48ebf840e2be151f60cf7"
+    },
+    "BR-SD05": {
+      "decisions": [
+        "D04",
+        "D03"
+      ],
+      "disposition": "revised",
+      "review_note": "Listagem operacional retorna ativos não excluídos por padrão; filtro inativo, excluído e todos exige contrato e autorização, com contagem sob o mesmo filtro.",
+      "phase": "1",
+      "sha256": "d61fc41d9fb72beceecf479400e26d7d3b95fbc521e5eda37b30114ad267f3f8"
+    },
+    "BR-SD06": {
+      "decisions": [
+        "D06"
+      ],
+      "disposition": "revised",
+      "review_note": "Identificar exclusão por escopo, principal, operação e chave, incluindo alvo na intenção canônica; mesma identidade repete resultado, divergência retorna conflito.",
+      "phase": "1",
+      "sha256": "38438da17066ce66ce8bade1e4280f12e6e79f9dd407b979766e5b08b82b347f"
+    },
+    "BR-SD07": {
+      "decisions": [
+        "D05",
+        "D04"
+      ],
+      "disposition": "revised",
+      "review_note": "Restaurar preserva UUID, respeita política de unicidade declarada por entidade e retorna conflito sem mutação se chave indisponível.",
+      "phase": "1",
+      "sha256": "850e065a7cb23c19e4f00b26b8a7d0e27fe4f61b583c9321d6b47684f9218435"
+    },
+    "BR-SD08": {
+      "decisions": [
+        "D04"
+      ],
+      "disposition": "revised",
+      "review_note": "Restaurar deixa deleted=false, active=false, limpa campos de exclusão e registra histórico e versão; ativação posterior é comando separado.",
+      "phase": "1",
+      "sha256": "53139413655a2c049138b4f209e3db92a296359c7751726bd76e6568c8613001"
+    },
+    "BR-SD09": {
+      "decisions": [
+        "D03"
+      ],
+      "disposition": "revised",
+      "review_note": "Aplicar o mesmo escopo à exclusão e restauração; objeto fora do escopo do principal é tratado como ausente.",
+      "phase": "1",
+      "sha256": "4eb7906b4eb87508ece2d61e0674fac5d2f4f6bff241070fcb4f0da2eeaac1aa"
+    },
+    "BR-SD10": {
+      "decisions": [
+        "D04",
+        "D06"
+      ],
+      "disposition": "revised",
+      "review_note": "Serializar edição, exclusão e restauração por versão vigente; uma transição vence, outra retorna conflito, salvo replay idempotente.",
+      "phase": "1",
+      "sha256": "f92aa926f64e8da4dfb74417521a0c3ede02bb2f0904b2e1792233fd58eef9c4"
+    },
+    "BR-SD11": {
+      "decisions": [
+        "D04",
+        "D05"
+      ],
+      "disposition": "revised",
+      "review_note": "Declarar política por relacionamento; restringir exclusão diante de dependentes ativos por padrão; cascata lógica somente aprovada e atômica.",
+      "phase": "1",
+      "sha256": "d69d024482998f8c173024c30701086674aed0805b303b469c0f4e4600c22044"
+    },
+    "BR-SD12": {
+      "decisions": [
+        "D16"
+      ],
+      "disposition": "revised",
+      "review_note": "Separar expurgo autorizado de exclusão lógica; exigir prazo aprovado, ausência de impedimentos, referencial íntegro e evidência minimizada.",
+      "phase": "1",
+      "sha256": "a1da546367849ef966ccf0ca25e753d4e7eb984c08867a3538ea1eb83fb2124f"
+    },
+    "BR-CTX": {
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "disposition": "revised",
+      "review_note": "Estabelecer contexto validado de principal, organização e workspace conforme classificação do objeto; escopo transacional termina em commit ou rollback.",
+      "phase": "1",
+      "sha256": "6311eb0bac1fccd4eaa4726c569a3415019c125ed942f3949d51677312a2b6c2"
+    },
+    "BR-RLS": {
+      "decisions": [
+        "D03",
+        "D12"
+      ],
+      "disposition": "revised",
+      "review_note": "Aplicar matriz de acesso por papel e classificação em tabelas e superfícies de leitura; testar isolamento com papéis efetivos e fixtures de dois tenants.",
+      "phase": "1",
+      "sha256": "e593985b8ae5d84c809aff544d40efd1fd1d7696328252fe48a70317334c4e80"
+    },
+    "BR-SCHEMA": {
+      "decisions": [
+        "D02",
+        "D03"
+      ],
+      "disposition": "revised",
+      "review_note": "Declarar owner e classificação por entidade, views, RPC, eventos e filas; fachada pública chama somente contratos permitidos.",
+      "phase": "1",
+      "sha256": "320b0c65c9a98191f42740e29cf19d0f9abb484ddafa871419e2a719d7e63386"
+    },
+    "BR-JSON": {
+      "decisions": [
+        "D11"
+      ],
+      "disposition": "revised",
+      "review_note": "Validar schema, tipo, limites de bytes e profundidade por categoria; default 64KiB e dez níveis para metadata base, corpus bruto exige contrato próprio.",
+      "phase": "1",
+      "sha256": "da892353fe601ff71062c5a396b3d2f13c970577e797f0710a7c834c6574860e"
+    },
+    "BR-GATES": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "revised",
+      "review_note": "Validar política com exatamente sete chaves canônicas distintas; candidato incompleto pode existir em revisão, promoção requer todos os sete aprovados.",
+      "phase": "1",
+      "sha256": "72667bbb82f8ef05e6cc8e5788ec4810ac98ce411c5fb0378de1da111c09e757"
+    },
+    "BR-PHONE": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "revised",
+      "review_note": "Normalizar com região explícita quando necessária, validar formato internacional, manter original autorizado e extensão separada; região ambígua impede normalização.",
+      "phase": "1",
+      "sha256": "a879718516382e22f573b8b3ad30a83493820a68c0905721ae687e8a227bed91"
+    },
+    "BR-SCHEMAVER": {
+      "decisions": [
+        "D11",
+        "D18"
+      ],
+      "disposition": "revised",
+      "review_note": "Versão publicada é imutável por ID/hash; ativar, depreciar e evoluir via versão explícita; payload desconhecido permanece em quarentena.",
+      "phase": "1",
+      "sha256": "1c292a177c10ea134c80221e5bdcdff65ed2468dd871097a8428d05b72137ae8"
+    },
+    "BR-LINEAGE": {
+      "decisions": [
+        "D18",
+        "D06"
+      ],
+      "disposition": "revised",
+      "review_note": "Deduplicar por origem, identidade externa, classe e versão definidas pelo provider; armazenar referência e hash; divergência não sobrescreve evidência.",
+      "phase": "1",
+      "sha256": "688dcc43f2037a259e7a42956645505234b64cf4811614f7e20820d16f0714bc"
+    },
+    "BR-MATRIX": {
+      "decisions": [
+        "D18",
+        "D02"
+      ],
+      "disposition": "revised",
+      "review_note": "Matrix prepara evidência e artefato de mudança, LeadFinder é dono do dicionário; aprovação versionada e aplicação com versão esperada.",
+      "phase": "1",
+      "sha256": "3b94880d90aaa81d508941fd34f690bd74c67f9d504dc587cf284350c64b7062"
+    },
+    "BR-LFG": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "revised",
+      "review_note": "Materializar por identidade do DTO e versão, com estados de item e lote; falha parcial deixa lote incompleto e retomada somente pendências.",
+      "phase": "1",
+      "sha256": "e7a2605d12aed431e952e73489e7f697df47bba1b6ecc7e75d9808dad8fb6dee"
+    },
+    "BR-GEO": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "revised",
+      "review_note": "SystemArea é projeção de referência atual, com ownership explícito, aliases deduplicados, SRID e bounds válidos, ordenação determinística e limite.",
+      "phase": "1",
+      "sha256": "88235724c13fc61d9d4ceeb3080eac61f4dd6bee76b10b8931e72c87452d8b4d"
+    },
+    "BR-VIEW": {
+      "decisions": [
+        "D12",
+        "D03"
+      ],
+      "disposition": "revised",
+      "review_note": "Publicar projeções com escopo explícito, acesso controlado, watermark e limite de defasagem; refresh falho mantém versão anterior sinalizada.",
+      "phase": "1",
+      "sha256": "f8e4b6d5f39e69d1caa155949cf149ef10ebc67567107c8ed2d054a1f950bebe"
+    },
+    "BR-AUDIT": {
+      "decisions": [
+        "D02",
+        "D16"
+      ],
+      "disposition": "revised",
+      "review_note": "Auditar transições confirmadas atomicamente com identidade e correlação; tentativas falhas registradas separadamente; conteúdo limitado por finalidade e retenção.",
+      "phase": "1",
+      "sha256": "4143699a3f10eba2c990c8f55a50b8a1ed533ab1c9d73d32b94b4f55b7bf8326"
+    },
+    "BR-INDEX": {
+      "decisions": [
+        "D15",
+        "D12"
+      ],
+      "disposition": "revised",
+      "review_note": "Justificar índices por consultas e fixtures fixadas, medir plano, escrita, latência e recall quando aplicável; sem capacidade obrigatória, bloquear perfil.",
+      "phase": "1",
+      "sha256": "696edd4a9e224a05b567e826e77aa4d9f17d669fc969d126762203b14ece2eba"
+    },
+    "BR-PART": {
+      "decisions": [
+        "D16",
+        "D07"
+      ],
+      "disposition": "revised",
+      "review_note": "Remover partições somente após prazo aprovado, verificação de referências, entregas, bloqueios e backup quando exigido.",
+      "phase": "1",
+      "sha256": "cea0e061a18240f4790a6a4e7876a5a02d310f56ec56c392db6e31f60046f14a"
+    },
+    "BR-TRIGGER": {
+      "decisions": [
+        "D02",
+        "D08"
+      ],
+      "disposition": "revised",
+      "review_note": "Triggers executam efeitos locais transacionais; efeitos de rede ficam em workers via intenção durável.",
+      "phase": "1",
+      "sha256": "bc607f2099afc5f0b7ad42f58f8e43160ed7c38d2bdb1fdb7d8ac9dfe1dd7ba6"
+    },
+    "BR-EMAIL": {
+      "decisions": [
+        "D05",
+        "D18"
+      ],
+      "disposition": "revised",
+      "review_note": "Remover espaços periféricos, normalizar domínio em minúsculas, preservar local-part por padrão e original autorizado; política de equivalência por domínio explícita.",
+      "phase": "1",
+      "sha256": "e79a57c02f74f4e442cdf4fe95ef3fbb670720ccf4d184e5f117852739ef491b"
+    },
+    "BR-RPC": {
+      "decisions": [
+        "D02",
+        "D13"
+      ],
+      "disposition": "revised",
+      "review_note": "Versionar assinaturas SQL e DTOs explícitos; mapear erros estáveis para HTTP; mudanças incompatíveis exigem novo contrato e migração.",
+      "phase": "1",
+      "sha256": "90cb994f3a939814e8b048ba4944ec6759e09e0b0df12faf3f1fd0ad7207087d"
+    },
+    "BR-RETENTION": {
+      "decisions": [
+        "D16"
+      ],
+      "disposition": "revised",
+      "review_note": "Declarar finalidade, prazo, bloqueio, destino de dados e referências por categoria; expurgo mantém apenas auditoria permitida e integridade.",
+      "phase": "1",
+      "sha256": "84ab3138fc9d5aef282af5ac4fd35f081140c11f3ffeb74a1b2eefde827de70e"
+    },
+    "BR-TENANCY": {
+      "decisions": [
+        "D03"
+      ],
+      "disposition": "added",
+      "review_note": "Cada entidade, projeção, evento e fila declara global, organizacional, workspace ou compartilhado controlado, owner e operações permitidas; sem classificação não é exposta.",
+      "phase": "1",
+      "sha256": "3f337922eeff1371ea317b5f5f0725264471d4bf84b857c519e742bcee410903"
+    },
+    "BR-PRINCIPAL": {
+      "decisions": [
+        "D03",
+        "D02"
+      ],
+      "disposition": "added",
+      "review_note": "Cada operação registra principal validado de tipo humano, serviço, scheduler ou importação; atuação delegada registra ambos os sujeitos autorizados.",
+      "phase": "1",
+      "sha256": "0f29edd44f3b039cbcf203999ca25a546111ef3f159f059b9326f7ed2a86d830"
+    },
+    "BR-ACCESS": {
+      "decisions": [
+        "D03"
+      ],
+      "disposition": "added",
+      "review_note": "Cada operação de leitura, escrita, projeção e integração tem papel, escopo, recurso, decisão e teste de acesso; default é negar.",
+      "phase": "1",
+      "sha256": "d86a30fd8b1e212467f3f18e758c7f45149209861296c97e8fd2345a37bdfb6c"
+    },
+    "BR-DEACTIVATE": {
+      "decisions": [
+        "D04"
+      ],
+      "disposition": "added",
+      "review_note": "Desativação mantém deleted=false, fecha período ativo e registra versão; reativação exige comando autorizado separado.",
+      "phase": "1",
+      "sha256": "dece1533d21e87d61d18f72e9cbab8c25422d004697cc569bd71a86b56480ac8"
+    },
+    "BR-PRESTATE": {
+      "decisions": [
+        "D04"
+      ],
+      "disposition": "added",
+      "review_note": "Registrar estado anterior na auditoria de exclusão; restauração sempre volta inativa, preservando ID e histórico; nenhuma reativação implícita.",
+      "phase": "1",
+      "sha256": "38b525ceaeca5880d5cbb8b60011da6f54a6363f8dfdb9a52277fc12eb41327d"
+    },
+    "BR-NATKEY": {
+      "decisions": [
+        "D05"
+      ],
+      "disposition": "added",
+      "review_note": "IDs públicos nunca são reutilizados; chave natural permanente usa unicidade integral, reutilizável usa escopo explícito de registros não excluídos, inclusive inativos.",
+      "phase": "1",
+      "sha256": "6ef23a0f0b0686a168dec0b66015dbf5e8d6d5c838c2abad4f8b1bcec5eef496"
+    },
+    "BR-DEPEND": {
+      "decisions": [
+        "D04",
+        "D05"
+      ],
+      "disposition": "added",
+      "review_note": "Cada relação declara restrict, cascade lógico aprovado ou referência histórica preservada; padrão restrict para dependentes ativos.",
+      "phase": "1",
+      "sha256": "fb49fc18796218552022f05a66f11d2a65834f10927e8d5d5f027fd9c73be1cf"
+    },
+    "BR-PAYCLASS": {
+      "decisions": [
+        "D11"
+      ],
+      "disposition": "added",
+      "review_note": "Registrar limites e schema por metadata, envelope público, evidência bruta e artefato; corpo bruto pode ter referência a armazenamento aprovado; validar antes de processamento custoso.",
+      "phase": "1",
+      "sha256": "fe28fad1b705e3ef8c74c3b6fb6fb24ddff691725a3bda25c8884d515083c518"
+    },
+    "BR-GATEPOL": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "added",
+      "review_note": "Política tem exatamente as sete chaves canônicas de projection-policy.v1 sem nulos, duplicatas ou chaves desconhecidas.",
+      "phase": "1",
+      "sha256": "c0a6a7cf1c1cd399797d0933ed40ca4d2b0c54ddc77fb7f02f32c77447b76e0d"
+    },
+    "BR-GATEEVAL": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "added",
+      "review_note": "Candidato aceita gate not_evaluated, failed ou passed; promoção exige sete passed com evidência válida, revisão e versão vigente.",
+      "phase": "1",
+      "sha256": "b7e288f6d632cd5c86500479b3c684a1ee974fdfa7d82f8e5a65c663832b5d66"
+    },
+    "BR-FEEDBACK": {
+      "decisions": [
+        "D18",
+        "D03"
+      ],
+      "disposition": "added",
+      "review_note": "Para autoaplicação de baixo risco, contar no mínimo três usuários e dois workspaces distintos, votos ativos, sem disputa e com auditoria; outros casos vão a revisão.",
+      "phase": "1",
+      "sha256": "15344273057fb612efe05c361aeaea3d1562041cde8398d59c42c31515cc8674"
+    },
+    "BR-DISPUTE": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "added",
+      "review_note": "Disputa ativa bloqueia autoaplicação; mudança de elegibilidade invalida revisão pendente e abre reavaliação de marcador publicado, sem apagar histórico.",
+      "phase": "1",
+      "sha256": "9912d6e3e3e46321e4895780180d2fd08f1628109f4ce02aad6e8f4747f54f91"
+    },
+    "BR-EXTRACT": {
+      "decisions": [
+        "D18",
+        "D11"
+      ],
+      "disposition": "added",
+      "review_note": "Extratores versionados declaram classes, limites de profundidade, volume, tempo e evidência de origem; batch com falha parcial permanece incompleto.",
+      "phase": "1",
+      "sha256": "4e087b6a219835b25880c36b489c9bb44dc6a51016c801f8fb11ef72774727db"
+    },
+    "BR-PROJREAD": {
+      "decisions": [
+        "D12",
+        "D03"
+      ],
+      "disposition": "added",
+      "review_note": "Projeção expõe apenas linhas e atributos do escopo autorizado, watermark e idade; acesso direto não compõe o contrato público.",
+      "phase": "1",
+      "sha256": "783d78f257cf7431c77b037674ac8fb4b0e085b6b51498ab20bea0ead34a2bde"
+    },
+    "BR-RETENTIONCLASS": {
+      "decisions": [
+        "D16"
+      ],
+      "disposition": "added",
+      "review_note": "Cada categoria tem owner, finalidade, prazo aprovado, bloqueios, destino e evidência; prazo ausente bloqueia expurgo e não declara conformidade.",
+      "phase": "1",
+      "sha256": "bee84a00d3f2b47f0b50e8c274c02cdd874ed73eff93126974230b92a4bf886c"
+    },
+    "BR-GATECORPUS": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "added",
+      "review_note": "Gate representative_corpus_observed exige amostras versionadas e critérios de cobertura por classe/provider; ausência de amostra não aprova.",
+      "phase": "1",
+      "sha256": "44014bbd2a54e3debc829d16e0b63cddf6fcd9d4373212c70849994b0894c0af"
+    },
+    "BR-GATESEM": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "added",
+      "review_note": "Gate matrix_leadfinder_semantic_approval exige decisão de Matrix sobre evidência e aprovação do owner LeadFinder para a mesma versão.",
+      "phase": "1",
+      "sha256": "bde9aeae311c9c91c62fab450eebc54a2d08a0c480235c48357d4c232e376d9f"
+    },
+    "BR-GATESTABLE": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "added",
+      "review_note": "Gate stable_or_intentionally_provider_specific exige evidência de estabilidade entre amostras ou escopo explícito do provider.",
+      "phase": "1",
+      "sha256": "e59b5b64904ea4cb2e284f3029d7e0ef58f2c7edae98180925f505cf41e47bfc"
+    },
+    "BR-GATEREL": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "added",
+      "review_note": "Gate query_join_filter_sort_unique_fk_rls_postgis_or_constraint_need exige caso de consulta ou integridade documentado que justifique projeção relacional.",
+      "phase": "1",
+      "sha256": "aa9e340bb8c3411af6c0a06541d5108c0929ee550b6fea94bc08d52bf615240b"
+    },
+    "BR-GATECAST": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "added",
+      "review_note": "Gate safe_cast_or_coercion_exists exige regra versionada, fixtures válidas e inválidas e tratamento explícito sem perda não aprovada.",
+      "phase": "1",
+      "sha256": "59e1d52febbf69d1c436b303c802ce443575ecef6467098441ef91ecf5f6ec4f"
+    },
+    "BR-GATELINE": {
+      "decisions": [
+        "D18"
+      ],
+      "disposition": "added",
+      "review_note": "Gate durable_lineage_to_raw_json exige referência ao registro de origem e versão/hash e política de retenção compatível.",
+      "phase": "1",
+      "sha256": "688faa3f4ac049ed26bfadd7e8ee392972566ad65d720805ca0bb57dba53a038"
+    },
+    "BR-GATEPII": {
+      "decisions": [
+        "D18",
+        "D16"
+      ],
+      "disposition": "added",
+      "review_note": "Gate privacy_pii_classified exige categoria, finalidade, acesso e política de retenção aprovados antes da projeção.",
+      "phase": "1",
+      "sha256": "4e57e675ca6090ea2a838d5572e5170742ad9704c0a79eddfeab36dc43dd23cd"
+    },
+    "BR-MINOR": {
+      "decisions": [
+        "D15"
+      ],
+      "disposition": "revised",
+      "review_note": "Atualizar apenas a minor da série 18 após ensaio em cópia RC1, regressões SQL e de extensões, preservando volumes e referências; manter linhas legadas separadas.",
+      "phase": "1",
+      "sha256": "d959aa8bf7644966147b59ae9f143b5f75f358bce8785489a2959c8aff6c668d"
+    },
+    "BR-PIN": {
+      "decisions": [
+        "D15"
+      ],
+      "disposition": "revised",
+      "review_note": "Fixar versão, hash de fonte, patch, lock, origem e licença de cada dependência; comparar manifestos em dois runners limpos.",
+      "phase": "1",
+      "sha256": "2c3661daa13cead128f16208e703df0bfa484c0efa7a310b308779991338acd8"
+    },
+    "BR-LIB": {
+      "decisions": [
+        "D15"
+      ],
+      "disposition": "revised",
+      "review_note": "Resolver cada biblioteca obrigatória por derivação e arquitetura declaradas; ausência ou ambiguidade bloqueia o build.",
+      "phase": "1",
+      "sha256": "31497c17a49d249bf897326b85d76f4f674a1639c7698eb4a191a6d13844102a"
+    },
+    "BR-EXT": {
+      "decisions": [
+        "D15"
+      ],
+      "disposition": "revised",
+      "review_note": "Inventariar slim/full por perfil, nome, versão, dependências, preload, disponível, criada e funcional; somente capacidade obrigatória ausente bloqueia o perfil.",
+      "phase": "1",
+      "sha256": "8d2cf812c08109e41acaa171c8b416edefc5877e2693d61eea56170b148997ba"
+    },
+    "BR-RAM": {
+      "decisions": [
+        "D15"
+      ],
+      "disposition": "revised",
+      "review_note": "Declarar teto, reserva e orçamento de memória por perfil incluindo paralelismo, work_mem, manutenção e processos auxiliares; exigir ausência de OOM e margem medida.",
+      "phase": "1",
+      "sha256": "c74db205ce0aa36537c1cc15ad5d2babe10a084c7b904e5b52119551a30f3d99"
+    },
+    "BR-POOL": {
+      "decisions": [
+        "D15",
+        "D07"
+      ],
+      "disposition": "revised",
+      "review_note": "Somar pools de todos os processos, workers e conexões dedicadas com reserva administrativa; LISTEN persistente usa sessão dedicada.",
+      "phase": "1",
+      "sha256": "813b0cab515b172ff3b530e77daafa219f8fe8cd2362a9e20d29af4b12be4079"
+    },
+    "BR-IMG": {
+      "decisions": [
+        "D15"
+      ],
+      "disposition": "revised",
+      "review_note": "Promover somente digest e arquitetura testados, mantendo digest anterior e prova de compatibilidade para retorno.",
+      "phase": "1",
+      "sha256": "6dd7e92cde147cb6d301955bbfd8c4718f72d435348eb7f67355b5d701dd7909"
+    },
+    "BR-LOG": {
+      "decisions": [
+        "D15",
+        "D16"
+      ],
+      "disposition": "revised",
+      "review_note": "Correlacionar erro, duração, restart e request_id quando existente; excluir payload, credenciais e dados pessoais conforme allowlist.",
+      "phase": "1",
+      "sha256": "b2bb7211207febfa4362b15cf5ae7917365291825a720e766a7513de2a9f5b73"
+    },
+    "BR-PATH": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Classificar mudanças de DDL, contratos, provas, build, scripts, bridge e documentação; caminho sem classificação bloqueia aceite.",
+      "phase": "1",
+      "sha256": "664d50443b14220476b6d47dbdee28f1c8c0a208796795979e199b72aabf7baa"
+    },
+    "BR-SKIP": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Registrar resultado de cada check obrigatório por SHA e perfil; SKIPPED e BLOCKED nunca equivalem a PASS.",
+      "phase": "1",
+      "sha256": "9e9e65671825d1379f8cc8f2aae9060349d93fd2c1aada4e1837f611cd7edb74"
+    },
+    "BR-VACUUM": {
+      "decisions": [
+        "D15",
+        "D16"
+      ],
+      "disposition": "revised",
+      "review_note": "Medir churn, tuplas mortas e ocupação por tabela durante janela e carga fixadas; exceder orçamento bloqueia promoção.",
+      "phase": "1",
+      "sha256": "0eb60911dacb1f6be2d86b2d3b92bc4111c4b22e79fda19fda3512d7e3f46b3c"
+    },
+    "BR-WAL": {
+      "decisions": [
+        "D15",
+        "D16"
+      ],
+      "disposition": "revised",
+      "review_note": "Medir WAL, checkpoints, retenção e disco livre sob carga declarada; interromper ensaio antes da reserva mínima.",
+      "phase": "1",
+      "sha256": "1ebfc21909aa3a1ac78127a7323026d47c6c7f3765681ef2dc289937bc260451"
+    },
+    "BR-PROFILE": {
+      "decisions": [
+        "D15"
+      ],
+      "disposition": "added",
+      "review_note": "Cada capacidade tem variante, perfil, versão, estado e prova requerida; jobs exige PGMQ, base pode ser genérica.",
+      "phase": "1",
+      "sha256": "209323da0adf6f4e3e54adc4ab31f3f400cf7440f94c0d82c9e00af49307aed1"
+    },
+    "BR-CIREF": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "added",
+      "review_note": "Checks de PR usam checkout disponível e fixado, preservando ref, histórico e tags; falhas de CI ficam rastreáveis.",
+      "phase": "1",
+      "sha256": "3aa4724c32e39d1cda832e80de59d5579ace1d2e878b43c48fe906b42902f2b8"
+    },
+    "BR-PLAN": {
+      "decisions": [
+        "D10"
+      ],
+      "disposition": "revised",
+      "review_note": "Resolver manifesto versionado por ID qualificado, dependências, ordem, hash, capacidades e modo transacional; dry-run offline sem DDL.",
+      "phase": "1",
+      "sha256": "172283c12df8ef4ae27832027f5603b98b76e84c51ddb142b8971a3ee737a011"
+    },
+    "BR-DRIFT": {
+      "decisions": [
+        "D10"
+      ],
+      "disposition": "revised",
+      "review_note": "Mapear IDs históricos sem reexecutar arquivo aplicado; validar ledger, checksum e dependências antes do primeiro DDL mutante.",
+      "phase": "1",
+      "sha256": "126e2994d4d8a5253bb3b298e016556fa737fd6d37faf178720e73f84df29406"
+    },
+    "BR-LOCK": {
+      "decisions": [
+        "D10"
+      ],
+      "disposition": "revised",
+      "review_note": "Usar lock coordenador por banco e ledger, mantido durante apply; timeout não escreve objetos e o próximo instalador relê estado.",
+      "phase": "1",
+      "sha256": "ff34397e167ec3508e3f35ea00a3a618debbe12484e27ab236784f322cdba079"
+    },
+    "BR-ATOM": {
+      "decisions": [
+        "D10"
+      ],
+      "disposition": "revised",
+      "review_note": "Para arquivo transacional, objetos e sucesso no ledger confirmam na mesma transação; falha reverte ambos e permite retomada.",
+      "phase": "1",
+      "sha256": "90555c927c40f63d679df5568be9bb6d66eb909a9420729159e2122023d08398"
+    },
+    "BR-RESUME": {
+      "decisions": [
+        "D10"
+      ],
+      "disposition": "revised",
+      "review_note": "Para operação não transacional declarar precondição, estado pendente, verificação posterior e procedimento de recuperação; sucesso só após validar resultado.",
+      "phase": "1",
+      "sha256": "b0af395dd8368b3f7f63cde6d4db6ab12e23701fe16ef39c3227ee7e3e917f49"
+    },
+    "BR-RESET": {
+      "decisions": [
+        "D14"
+      ],
+      "disposition": "revised",
+      "review_note": "Limpar somente recurso descartável com marcador, proprietário, destino e consentimento explícito; alvo ambíguo interrompe antes de qualquer limpeza.",
+      "phase": "1",
+      "sha256": "b7a8277b386f109c56da430fb9c458d2477c0f97baae5a7cf4fdac1499eab314"
+    },
+    "BR-REAPPLY": {
+      "decisions": [
+        "D10"
+      ],
+      "disposition": "revised",
+      "review_note": "Reaplicar manifesto completo deve executar zero migrations já confirmadas e conferir todos os hashes e IDs.",
+      "phase": "1",
+      "sha256": "6c8c4d0fb24e8ba30f2b095b0d79437b0b00b9209009c9c6b9a8ce063819b677"
+    },
+    "BR-LEDGER": {
+      "decisions": [
+        "D10"
+      ],
+      "disposition": "added",
+      "review_note": "Manifesto e ledger têm versões explícitas; tentativa falha não é estado aplicado, e mapeamento legado precisa de prova.",
+      "phase": "1",
+      "sha256": "0b5347405eaaa1cb3a038603f35b103cc854b1628ae5a5fd2a0b723052e72c5c"
+    },
+    "BR-NONTRANS": {
+      "decisions": [
+        "D10"
+      ],
+      "disposition": "added",
+      "review_note": "Manter procedimento separado, intenção pendente e pós-condição verificável para cada operação que não cabe em transação.",
+      "phase": "1",
+      "sha256": "a38907b9c4f778d465fbf3eb479cf92e62f83d7a7bbc4911320e3f0b704c9bb0"
+    },
+    "BR-RESTORE": {
+      "decisions": [
+        "D16"
+      ],
+      "disposition": "revised",
+      "review_note": "Ensaiar PITR em destino isolado, validar marcadores e medir RPO pelo dado recuperado e RTO pelo tempo até serviço validado contra metas aprovadas.",
+      "phase": "5",
+      "sha256": "13ca4935d6471eed7abdf6d30117503783ea4b6de02fc87b773df1e21aaba9b0"
+    },
+    "BR-ROLLBACK": {
+      "decisions": [
+        "D16",
+        "D09"
+      ],
+      "disposition": "revised",
+      "review_note": "Restaurar digest e estado compatíveis em cópia; reconciliar intenções e efeitos externos após retorno antes de liberar processamento.",
+      "phase": "5",
+      "sha256": "b1e50e77bb5f40055577b7b95231056237b7a96c36dbcbb1d3e9c62dcfb85ea4"
+    },
+    "BR-LOAD": {
+      "decisions": [
+        "D15",
+        "D16"
+      ],
+      "disposition": "revised",
+      "review_note": "Fixar dataset, carga, janela, ambiente e orçamento antes do teste; medir API, filas, memória, WAL, locks e percentis, bloquear falta ou excesso.",
+      "phase": "5",
+      "sha256": "7dfd8ed8846c036440265d223498ec33f4e0384ffab851b5cf099290285a202f"
+    },
+    "BR-AIO": {
+      "decisions": [
+        "D15"
+      ],
+      "disposition": "revised",
+      "review_note": "Comparar métodos AIO suportados em mesmo disco e carga, registrar configuração e pg_stat_io; limitação de runner não prova equivalência.",
+      "phase": "5",
+      "sha256": "8a3d019120c040a3d037f691f32138c7125d2d67e02d485490d878ae3622e5b0"
+    },
+    "BR-HANDOFF": {
+      "decisions": [
+        "D17"
+      ],
+      "disposition": "revised",
+      "review_note": "Agente novo reproduz laboratório, mock e SDK em clone limpo sem contexto do chat, com tempos e evidências.",
+      "phase": "5",
+      "sha256": "9245e84771d227ae4dc41c55787adffe1bd4c6889dc5480f90e1a7e3c24014c5"
+    },
+    "BR-BACKUP": {
+      "decisions": [
+        "D16"
+      ],
+      "disposition": "revised",
+      "review_note": "Validar cadeia integral/incremental e checksums em restauração isolada antes da abertura de serviço; elo ausente invalida cadeia.",
+      "phase": "5",
+      "sha256": "8ee84669c01fadc244a1467dfdfafe3d6371e2ae8d9023f61f8aff85fc552af2"
+    },
+    "BR-RECOVERYEFFECT": {
+      "decisions": [
+        "D16",
+        "D09"
+      ],
+      "disposition": "added",
+      "review_note": "Após recuperar ponto anterior, manter processamento suspenso até reconciliar operações e efeitos externos já confirmados usando referências duráveis e registros autorizados.",
+      "phase": "5",
+      "sha256": "edb9c7201089c22246b03aa2a90d7009a24ff00b2f1264adfc0c73e815209871"
+    }
+  },
+  "parents": {
+    "EVT-A": "1c4241f80cb863cd72b712bcc6d6a9c6acde831869112815a0fa8d6afc50e1d1",
+    "EVT-B": "fec1cebb27f3d4adfa3c7e023a1019d5bc96d91f328f4f883a0967ae4a630ac6",
+    "QUE-A": "1bfb7f95d83a1df5538376b7f98b4927904e259b18c4bfea01bd6b23447307ea",
+    "WF-A": "99c7a2f0634502339a6967c41d87ac8992f53c3c4d3e1bd3ac1dc13c0367fce9",
+    "DDL-A": "c73edd7c692e3c0d47057f45c8f70e493fcdd76fec6d2dfdcbb820671c371622",
+    "DDL-B": "067cd37ac021da0daf2b2501ff5995a89770c6db5d1e55b6f8adbb54af3d1241",
+    "DDL-C": "2c9f23603000e97f832f21899751021e490ef3d9d7cd3b7d83889adad4c965f7",
+    "LAB-A": "538f7041cca903fec25045006492a6de7945c4fa138eef93ab1b0623f76a50a9",
+    "LAB-B": "16fab13a61150e0c0c9be2ed690a47de2ebba5fbb64102681116e7c18cb8150e",
+    "DIST-A": "947191974c30bddd3ecd5575da351dd98f0cff3d8bbd49a08ec76e781c0333ac",
+    "DIST-B": "d83e539eece4164f703eca3d4069d7621023b5bb70e875c59565b56daed32845",
+    "DIST-C": "a61bbc31fa6b8457d1f89437adcb68d0bd7b2a0ef4bc18fcbc374fe04d2eab41",
+    "API-A": "65678a084652546ae96d9bb786ecc89eb31523b3e8070d63e325b56d157c038f",
+    "API-B": "58ad6fff4c13db904cc34d007e9260691ca520aa672e79d78f1f679161758174",
+    "API-C": "5b1340e4b90a5c9e3105bb4da8614610e2e8d41ed60cdcf6824afb5031f5231e",
+    "OPS-A": "b3a9659ae2ae7205be6f18955c3c881b65075e8c5c260bad00ce0a996b969cc8",
+    "OPS-B": "f396bd85305535e0d0bdb6d52fb96ae6e0a47606c77b7ee85296535573d963c8",
+    "DOM-A": "3b18c7b3524ebcaf64b13a5a3e42e893340c595e6c66dbf4006e2910e1d18a65",
+    "DOM-B": "c86718755e77afe8a29d1508a475fd2e44c6a45e516bb146ccd5751082547f56",
+    "DOM-C": "5c38c61343c1b5f452ef77532fb80e659733d0e4389fb0a1a4613609d2dc7b03",
+    "DOM-D": "bad9b8b4bd932f9adc38dec768a4b25a5fc40dcdcf90e212517146a8636514fd",
+    "GOV-01": "6eb218166a78560d804027fe2524bd07195109033f97c8e880cd6021069bb7be",
+    "GOV-02": "a0fab2de9b409e0d00bacb2d22972f1447b5cb064cfbca34a74b2f0ba857013a",
+    "GOV-03": "c9fa7e047617ccbb7efa1e4436a260dc1a06b5f12915ba70b2920055c4505144"
+  }
+}

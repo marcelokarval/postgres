@@ -1,0 +1,20 @@
+name: OpenSpec coverage
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  traceability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENSPEC_TELEMETRY: '0'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - run: python3 scripts/check-spec-coverage.py
+      - run: python3 scripts/test-spec-coverage.py
+      - run: npx --yes @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive

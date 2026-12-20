@@ -23,4 +23,4 @@ Nenhuma spec anterior no OpenSpec.
 
 examples/pglite/, docs/testing/capability-matrix.md, tests/parity/, .github/workflows/agent-labs.yml.
 
-Auditoria DEV-01 · Wave 4 · DevEx e QA. Consulte [design](design.md) e [tarefas](tasks.md).
+Auditoria DEV-01 · 1-lab e Wave 4 · DevEx e QA. Consulte [design](design.md) e [tarefas](tasks.md).

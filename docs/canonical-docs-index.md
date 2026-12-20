@@ -114,7 +114,7 @@ docs/releases/<version>.md
 
 ## 8. Current implementation plan
 
-Implementation plan · [OpenSpec](../openspec/README.md) governs the PG18/FastAPI backlog. Start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
+Implementation plan · [OpenSpec](../openspec/README.md) governs the PG18/FastAPI backlog. Before implementation, follow [Wave 0.1](../openspec/coverage/README.md), then start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
 
 ## 9. Agent rule
 

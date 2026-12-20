@@ -2,7 +2,7 @@
 
 ## Context
 
-Wave 3 · Assíncrono · EVT-01..03, QUE-01..04, WF-01. Dependências de integração — harden-pg18-distribution, add-fastapi-contracts.
+Wave 3 · Assíncrono · EVT-01..03, QUE-01..04, WF-01. Dependências de integração — harden-pg18-distribution, DDL/invariantes e marco 2A (contrato, mock e SDK). A prova de runtime desta mudança usa harness SQL/worker; HTTP real fica na 2B.
 
 O laboratório usa private.event_outbox com bigserial. A base usa realtime.event_outbox com UUIDv7 e ACK por consumidor. SourceHub persiste intenção de enriquecimento. O instalador de extensões é best-effort.
 

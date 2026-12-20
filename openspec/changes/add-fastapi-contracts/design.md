@@ -2,7 +2,7 @@
 
 ## Context
 
-Wave 2 · API e contratos · API-01. Dependências de integração — make-ddl-installs-atomic, enforce-domain-invariants.
+Wave 2A (contratos) e 2B (integração) · API-01. 2A após governança. 2B após Wave 3, DDL, domínio e imagem.
 
 A fachada api.* já oferece diagnóstico. Falta um exemplo de produto com contrato HTTP, injeção transacional e SDK independente do frontend.
 
@@ -12,7 +12,7 @@ Entregar a capacidade descrita em [spec.md](specs/fastapi-contracts/spec.md) e s
 
 ## Decisions
 
-Exemplo sintético fora da imagem. FastAPI + Pydantic e Psycopg 3 async. O gateway chama SQL parametrizado e mantém contexto e operação na mesma transação. A camada HTTP controla identidade e contratos. A fila da wave 3 usará a operação assíncrona definida aqui.
+Exemplo sintético fora da imagem. FastAPI + Pydantic e Psycopg 3 async. O gateway chama SQL parametrizado e mantém contexto e operação na mesma transação. A camada HTTP controla identidade e contratos. Wave 2A define e simula a operação assíncrona e gera SDKs. Wave 3 implementa a intenção e o transporte com harness próprio. Wave 2B prova 202 real e paridade antes de arquivar. Componentes compartilhados têm catálogo, versão e composição explícita.
 
 Arquivos existentes ou destinos propostos — examples/fastapi/, docs/integrations/fastapi.md, docs/contracts/, .github/workflows/integration-contracts.yml.
 

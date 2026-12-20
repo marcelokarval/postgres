@@ -2,7 +2,7 @@
 
 ## Context
 
-Wave 4 · DevEx e QA · DEV-01. Dependências de integração — make-ddl-installs-atomic, harden-pg18-distribution.
+1-lab (init/seed/T1 elegível após governança) e Wave 4 (paridade completa) · DevEx e QA · DEV-01. Dependências de integração — make-ddl-installs-atomic, harden-pg18-distribution.
 
 O laboratório existente usa Swarm. Precisamos de um ambiente rápido isolado e de um teste de paridade que declare as limitações de cada runtime.
 
