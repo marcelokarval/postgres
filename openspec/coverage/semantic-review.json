@@ -1100,9 +1100,9 @@
         "D18"
       ],
       "disposition": "added",
-      "review_note": "Candidato aceita gate not_evaluated, failed ou passed; promoção exige sete passed com evidência válida, revisão e versão vigente.",
+      "review_note": "Preservar not_evaluated, failed, blocked, passed e not_applicable. Só critérios opcionais admitem not_applicable. Promover somente com sete critérios obrigatórios passed, evaluation_result=pass, evidência atual e revisão aprovada.",
       "phase": "1",
-      "sha256": "b7e288f6d632cd5c86500479b3c684a1ee974fdfa7d82f8e5a65c663832b5d66"
+      "sha256": "917649ea5376dcc185797fa51de37eed88b0c144ce52277ffdc0d1d4b07f254e"
     },
     "BR-FEEDBACK": {
       "decisions": [

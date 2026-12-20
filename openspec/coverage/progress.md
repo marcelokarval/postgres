@@ -1,0 +1,69 @@
+# Wave 0.2 • Execução e evidências
+
+Esta etapa implementa controles transversais das decisões D01, D14, D17 e D18. Não encerra nenhuma das 236 tarefas do plano. A revisão de 19/12/2026 é histórica. O estado corrente das tarefas vem dos arquivos tasks.md e de [progress.json](progress.json). O registro semantic-review.json descreve o conteúdo revisado antes da implementação. A nota normativa deve coincidir com a regra. Um hash detecta mudança, sem certificar a verdade de uma prova.
+
+## Seleção de trabalho
+
+Execute na raiz do clone com Python 3.11+, histórico Git disponível e PyYAML 6.0.3 para a verificação dos workflows.
+
+```bash
+python3 scripts/check-spec-coverage.py
+python3 scripts/check-progress.py --json
+python3 scripts/test-spec-coverage.py
+python3 scripts/test-progress.py
+python3 scripts/check-workflows.py
+OPENSPEC_TELEMETRY=0 npx --yes @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
+```
+
+O segundo comando emite o manifesto JSON com ready, tasks, IDs qualificados change/número, títulos, dependências, fases, cenários, níveis mínimos e fingerprint. A primeira tarefa é add-platform-baseline/1.1. O grafo exige 1.1 → 1.2 → 1.3 antes de 1-lab e 2A. As outras frentes da Wave 1 exigem encerramento completo da governança. GOV-02 e GOV-03 avançam em paralelo após GOV-01.
+
+O marco 2A termina em add-fastapi-contracts/3.1 após 1.1, 1.2 e 2.1 da mesma mudança. Wave 3 exige esse marco e a conclusão das três frentes da Wave 1. A integração 2B e as provas conjuntas T0/T2 da API exigem encerramento da Wave 3. A Wave 4 exige LAB-A 1.3, distribuição e instalador. A Wave 5 exige 2B, 3 e 4. Cada fechamento exige todas as tarefas da sua mudança. A ordem no manifesto determina elegibilidade. Para trabalhar em paralelo, reservar arquivos conforme AGENTS.md e evitar edições concorrentes no mesmo catálogo.
+
+## Registro de evidências
+
+O objeto em progress.json é indexado pelo ID qualificado. Ausência de registro produz TODO se há dependência aberta, READY quando todas foram encerradas. Os outros estados são declarativos. O verificador valida o estado atual e não reconstrói o histórico das transições. Para cada registro, copiar fingerprint do manifesto e indicar owner. BLOCKED requer reason. IN_PROGRESS requer dependências concluídas. IMPLEMENTED acrescenta commit completo existente na história do checkout. VERIFIED exige resultados por cenário e nível. REVIEWED e DONE também exigem reviewer diferente do owner, reviewed_commit igual ao commit de implementação e verdict APPROVED. Somente DONE corresponde a [x]. Se uma dependência for reaberta, revisar seus dependentes.
+
+Exemplo de formato para a primeira tarefa. Os marcadores devem ser substituídos por valores reais. Commitar a implementação antes do relatório que a referencia.
+
+```json
+{
+  "add-platform-baseline/1.1": {
+    "state": "DONE",
+    "owner": "<autor>",
+    "fingerprint": "<manifesto>",
+    "commit": "<SHA Git de 40 caracteres>",
+    "reviewer": "<revisor independente>",
+    "reviewed_commit": "<mesmo SHA>",
+    "verdict": "APPROVED",
+    "results": [{
+      "case": "add-platform-baseline/1.1",
+      "level": "T0",
+      "command": "<comando reproduzível>",
+      "environment": "<ambiente e versões>",
+      "expected": "<critério>",
+      "observed": "<resultado>",
+      "status": "PASS",
+      "artifact": "governance/catalogue.txt",
+      "sha256": "<hash do artefato sanitizado>"
+    }]
+  }
+}
+```
+
+Os artefatos ficam em openspec/evidence/. T2 exige também image com digest sha256 da imagem. Para BRs usar exatamente os pares case/level emitidos. Para requisitos gerais -OK e -EX correspondem a Aceite e Exceção. O relatório narrativo continua seguindo evidence-template.md, incluindo falhas e comandos de limpeza. Registrar provas incompletas como BLOCKED com motivo. Os campos declarados não autenticam pessoas nem reexecutam comandos. Revisar artefatos, origem, escopo de alteração posterior e identidade no PR. Não aceitar somente um arquivo com hash válido.
+
+## CI do fork
+
+[Inventário dos 27 workflows](workflows.json) classifica eventos, runners e ocorrências do checkout upstream. O check falha em caso de alteração não inventariada e emite aviso sobre a dívida herdada. A aprovação deste controle valida a correspondência com a baseline, sem certificar funcionamento dos jobs ou autorizar publicação.
+
+A etapa de governança altera somente o workflow OpenSpec coverage. Permanecem 31 referências a shared-checkout@HEAD em 14 arquivos. O checkout falhou em QEMU no push de 9775c0f. Os runners especializados de CLI Smoke, Docker e Nix exigem validação de disponibilidade. O inventário não corrige filas nem executa deploy. Antes de integrar, revisar os disparos em develop, incluindo staging de migrations e QEMU para mudanças em scripts. Um merge pode disparar esses workflows.
+
+### Plano separado de infraestrutura
+
+1. Owner de infraestrutura classifica e aprova destinos e gatilhos de AMI Nix, DockerHub, mirror PostgREST, migrations staging, pg_upgrade e QEMU. Propor disparo manual para receitas de publicação herdadas. Revisar os efeitos sobre releases e as chamadas indiretas de testinfra.
+2. Após aprovação explícita do escopo operacional, substituir o checkout por versão fixada, preservar branch, tags e profundidade e revisar permissões por job. Separar verificações de PR das ações de publicação, criação de recursos e escrita em caches.
+3. Validar a disponibilidade dos runners Linux por classe antes de migrar as matrizes. Provar checkout e validação sem credenciais de publicação, depois reavaliar as execuções pendentes. Nenhuma fila ou falha equivale a PASS. Atualizar o inventário em conjunto com os workflows.
+
+## Regras de promoção
+
+BR-GATEEVAL segue a constraint do DDL 0006. blocked preserva o candidato pendente. not_applicable é permitido apenas para critérios opcionais. Os sete obrigatórios exigem passed e evaluation_result=pass. Nenhuma migration já aplicada foi alterada.

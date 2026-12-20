@@ -108,7 +108,8 @@ def build(root):
             require(entry["sha256"] == digest, key + " stale semantic review")
             require(entry["disposition"] == ("revised" if key in old else "added"),
                     key + " scope disposition")
-            require(bool(entry["review_note"].strip()), key + " missing review note")
+            require(block.splitlines()[2] == "A plataforma SHALL cumprir a seguinte regra. " + entry["review_note"],
+                    key + " inconsistent review note")
             require("Decisões ratificadas: " + ", ".join(ds) + "." in block,
                     key + " decision trace")
             used_decisions.update(ds)
@@ -145,6 +146,9 @@ def check(root, write=False):
     if write:
         dest.write_text(matrix)
     require(dest.read_text() == matrix, "Stale matrix, rerun with --write")
+    import runpy
+    progress = runpy.run_path(str(Path(__file__).with_name("check-progress.py")))
+    progress["evaluate"](root)
     return matrix.splitlines()[-1]
 
 

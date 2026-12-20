@@ -1,0 +1,316 @@
+{
+  "ami-release-nix-single.yml": {
+    "category": "manual-release-or-infra",
+    "events": [
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "${{ github.event.inputs.arch == 'amd64' && 'blacksmith-2vcpu-ubuntu-2404' || 'large-linux-arm' }}"
+    ],
+    "legacy_checkout": 1
+  },
+  "ami-release-nix.yml": {
+    "category": "legacy-auto-publication",
+    "events": [
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "${{ matrix.arch.runner }}",
+      "blacksmith-4vcpu-ubuntu-2404"
+    ],
+    "legacy_checkout": 2
+  },
+  "base-image-nightly.yml": {
+    "category": "manual-release-or-infra",
+    "events": [
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "blacksmith-4vcpu-ubuntu-2404-arm"
+    ],
+    "legacy_checkout": 1
+  },
+  "check-shellscripts.yml": {
+    "category": "validation",
+    "events": [
+      "merge_group",
+      "pull_request",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "ubuntu-latest"
+    ],
+    "legacy_checkout": 0
+  },
+  "ci.yml": {
+    "category": "validation",
+    "events": [
+      "merge_group",
+      "pull_request"
+    ],
+    "runners": [
+      "ubuntu-latest"
+    ],
+    "legacy_checkout": 0
+  },
+  "cli-release.yml": {
+    "category": "cli-build-and-tag-release",
+    "events": [
+      "pull_request",
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "${{ matrix.runner }}",
+      "ubuntu-latest"
+    ],
+    "legacy_checkout": 0
+  },
+  "cli-smoke-test.yml": {
+    "category": "validation",
+    "events": [
+      "pull_request",
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "blacksmith-2vcpu-ubuntu-2404",
+      "large-linux-arm",
+      "ubuntu-latest"
+    ],
+    "legacy_checkout": 0
+  },
+  "docker-image-test.yml": {
+    "category": "validation",
+    "events": [
+      "pull_request",
+      "push",
+      "workflow_call",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "blacksmith-2vcpu-ubuntu-2404",
+      "large-linux-arm",
+      "ubuntu-latest"
+    ],
+    "legacy_checkout": 0
+  },
+  "dockerhub-release-matrix.yml": {
+    "category": "legacy-auto-publication",
+    "events": [
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "${{ matrix.arch == 'amd64' && 'large-linux-x86' || 'large-linux-arm' }}",
+      "blacksmith-4vcpu-ubuntu-2404",
+      "large-linux-x86"
+    ],
+    "legacy_checkout": 5
+  },
+  "manual-docker-release.yml": {
+    "category": "manual-release-or-infra",
+    "events": [
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "${{ matrix.arch == 'amd64' && 'blacksmith-8vcpu-ubuntu-2404' || 'large-linux-arm' }}",
+      "blacksmith-8vcpu-ubuntu-2404"
+    ],
+    "legacy_checkout": 5
+  },
+  "mirror-postgrest.yml": {
+    "category": "legacy-auto-publication",
+    "events": [
+      "push"
+    ],
+    "runners": [
+      "ubuntu-latest"
+    ],
+    "legacy_checkout": 1
+  },
+  "mirror.yml": {
+    "category": "manual-release-or-infra",
+    "events": [
+      "workflow_call",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "ubuntu-latest"
+    ],
+    "legacy_checkout": 0
+  },
+  "nix-build.yml": {
+    "category": "validation",
+    "events": [
+      "merge_group",
+      "pull_request",
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
+      "${{ matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}"
+    ],
+    "legacy_checkout": 0
+  },
+  "nix-dependency-analysis.yml": {
+    "category": "validation",
+    "events": [
+      "pull_request",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "blacksmith-4vcpu-ubuntu-2404",
+      "blacksmith-4vcpu-ubuntu-2404-arm"
+    ],
+    "legacy_checkout": 2
+  },
+  "nix-eval.yml": {
+    "category": "validation",
+    "events": [
+      "workflow_call"
+    ],
+    "runners": [
+      "blacksmith-32vcpu-ubuntu-2404"
+    ],
+    "legacy_checkout": 0
+  },
+  "openspec-coverage.yml": {
+    "category": "validation",
+    "events": [
+      "pull_request",
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "ubuntu-24.04"
+    ],
+    "legacy_checkout": 0
+  },
+  "pg18-validation-self-hosted.yml": {
+    "category": "validation",
+    "events": [
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "['self-hosted', 'blacksmith-4vcpu-ubuntu-2404']"
+    ],
+    "legacy_checkout": 0
+  },
+  "pg18-validation.yml": {
+    "category": "validation",
+    "events": [
+      "pull_request",
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "ubuntu-24.04"
+    ],
+    "legacy_checkout": 0
+  },
+  "publish-migrations-prod.yml": {
+    "category": "manual-release-or-infra",
+    "events": [
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "blacksmith-2vcpu-ubuntu-2404-arm"
+    ],
+    "legacy_checkout": 1
+  },
+  "publish-migrations-staging.yml": {
+    "category": "legacy-auto-publication",
+    "events": [
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "blacksmith-2vcpu-ubuntu-2404-arm"
+    ],
+    "legacy_checkout": 1
+  },
+  "publish-nix-pgupgrade-bin-flake-version.yml": {
+    "category": "manual-release-or-infra",
+    "events": [
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "blacksmith-2vcpu-ubuntu-2404",
+      "large-linux-x86"
+    ],
+    "legacy_checkout": 3
+  },
+  "publish-nix-pgupgrade-scripts.yml": {
+    "category": "legacy-auto-publication",
+    "events": [
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "blacksmith-2vcpu-ubuntu-2404",
+      "large-linux-x86"
+    ],
+    "legacy_checkout": 3
+  },
+  "qemu-image-build.yml": {
+    "category": "legacy-auto-publication",
+    "events": [
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "arm-native-runner",
+      "ubuntu-latest"
+    ],
+    "legacy_checkout": 2
+  },
+  "test.yml": {
+    "category": "validation",
+    "events": [
+      "workflow_call",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "${{ matrix.runner }}",
+      "blacksmith-4vcpu-ubuntu-2404"
+    ],
+    "legacy_checkout": 2
+  },
+  "testinfra-ami-build.yml": {
+    "category": "legacy-cloud-infra",
+    "events": [
+      "workflow_call",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "${{ matrix.runner }}",
+      "blacksmith-2vcpu-ubuntu-2404"
+    ],
+    "legacy_checkout": 2
+  },
+  "update-flake-lock-non-critical.yml": {
+    "category": "maintenance",
+    "events": [
+      "schedule",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "ubuntu-latest"
+    ],
+    "legacy_checkout": 0
+  },
+  "update-flake-lock.yml": {
+    "category": "maintenance",
+    "events": [
+      "schedule",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "ubuntu-latest"
+    ],
+    "legacy_checkout": 0
+  }
+}

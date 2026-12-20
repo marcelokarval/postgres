@@ -75,9 +75,10 @@ class CoverageTests(unittest.TestCase):
     def test_false_runtime_claim(self):
         self.reject(self.root / "coverage/semantic-review.json", '"PENDING"', '"PASS"')
 
-    def test_task_completion_keeps_trace(self):
+    def test_completion_requires_evidence(self):
         self.tasks.write_text(self.tasks.read_text().replace("[ ]", "[x]", 1))
-        gate["check"](self.root)
+        with self.assertRaises(ValueError):
+            gate["check"](self.root)
 
 
 if __name__ == "__main__":

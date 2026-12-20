@@ -6,11 +6,14 @@ A revisão de 19/12/2026 decompõe o plano 1ade0fe em regras verificáveis; apó
 
 ## Gate de início
 
-Na raiz do clone execute os três comandos. Exija sucesso de todos no mesmo SHA antes de iniciar a implementação. O workflow OpenSpec coverage repete a verificação. Tornar um check obrigatório para merge depende das regras do GitHub. Este plano não altera proteção de branch.
+Na raiz do clone execute os comandos abaixo. A [Wave 0.2](progress.md) acrescenta o controle de evidências e a classificação dos workflows. Exija sucesso de todos no mesmo SHA antes de iniciar a implementação. O workflow OpenSpec coverage repete a verificação. Tornar um check obrigatório para merge depende das regras do GitHub. Este plano não altera proteção de branch.
 
 ```bash
 python3 scripts/check-spec-coverage.py
 python3 scripts/test-spec-coverage.py
+python3 scripts/test-progress.py
+python3 scripts/check-progress.py --json
+python3 scripts/check-workflows.py  # PyYAML 6.0.3
 OPENSPEC_TELEMETRY=0 npx --yes @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
 ```
 

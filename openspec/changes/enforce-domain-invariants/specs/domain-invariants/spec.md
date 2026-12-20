@@ -837,7 +837,7 @@ Decisões ratificadas: D18.
 
 ### Requirement: BR-GATEEVAL Separar candidato de promoção
 
-A plataforma SHALL cumprir a seguinte regra. Candidato aceita gate not_evaluated, failed ou passed; promoção exige sete passed com evidência válida, revisão e versão vigente.
+A plataforma SHALL cumprir a seguinte regra. Preservar not_evaluated, failed, blocked, passed e not_applicable. Só critérios opcionais admitem not_applicable. Promover somente com sete critérios obrigatórios passed, evaluation_result=pass, evidência atual e revisão aprovada.
 
 Origem `DDL-02` · requisito `DOM-C` · nível T2.
 
@@ -850,8 +850,8 @@ Decisões ratificadas: D18.
 
 #### Scenario: BR-GATEEVAL-EX Exceção
 
-- **WHEN** um gate falta, está desatualizado ou não aprovado
-- **THEN** manter candidato pendente, sem projeção publicada
+- **WHEN** um obrigatório está ausente, desatualizado, blocked, failed, not_evaluated ou recebe not_applicable
+- **THEN** recusar not_applicable em obrigatório e manter candidato sem promoção nos demais casos
 
 ### Requirement: BR-FEEDBACK Contabilizar feedback elegível
 
