@@ -46,4 +46,4 @@ Pré-requisitos de integração — -. Ver [protocolo de execução](../../READM
 
 ## 5. Encerramento
 
-- [ ] 5.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate add-platform-baseline --strict --no-interactive`.
+- [x] 5.1 Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate add-platform-baseline --strict --no-interactive`.
