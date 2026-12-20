@@ -6,14 +6,14 @@ A CI calcula o diff com histórico completo e informa base, SHA do checkout, cam
 
 | Área | Caminhos | Verificações selecionadas |
 |---|---|---|
-| Imagem | Dockerfile-18, flake, nix, instalador Nix efêmero e scripts de validação, paridade, promoção e infraestrutura indicados no mapa | `pg18-validation.yml`: `pg18-build-and-checks` e `pg18-docker-runtime` |
+| Imagem | Dockerfile-18, stack Portainer `docker/postgres18.portainer.stack.yml`, flake, nix, instalador Nix efêmero e scripts de validação, paridade, promoção e infraestrutura indicados no mapa | `pg18-validation.yml`: `pg18-build-and-checks` e `pg18-docker-runtime` |
 | DDL | `database/ddl/` e scripts DDL, provas Prop4You e extração indicados no mapa; SQL de inicialização PostgREST | `ci.yml:check-release-version` (T0); instalação DDL e regressão de domínio em PG18 ainda sem job CI próprio |
-| Integração | `examples/fastapi/`, `packages/karval-pglite/`, `docker/pg18-postgrest-rls/`, `tests/pg_upgrade/` e scripts de provas e paridade indicados no mapa | `openspec-coverage.yml:mock-and-lab` e integração PG18 ainda sem job CI próprio |
+| Integração | `examples/fastapi/`, `packages/karval-pglite/`, `docker/pg18-postgrest-rls/`, `tests/pg_upgrade/`, stack Portainer e scripts de provas e paridade indicados no mapa | `openspec-coverage.yml:mock-and-lab` e integração PG18 ainda sem job CI próprio |
 | Bridge | `docker/pg18-postgrest-rls/` e scripts de smoke realtime e PostgREST indicados no mapa | integração bridge em PG18 ainda sem job CI próprio |
 | Documentação | `docs/` (inclusive release), `nix/docs/` e entradas de documentação raiz declaradas | `ci.yml:check-release-version` e `openspec-coverage.yml:traceability`; `docs/` não seleciona Nix |
 | Controle | script e teste de impacto, `ci.yml`, arquivos de governança OpenSpec e arquivos CI declarados no mapa | `ci.yml:check-release-version` e `openspec-coverage.yml:traceability` |
 
-O filtro real `nix/**` também dispara o workflow de imagem para `nix/docs/`: essas mudanças selecionam imagem e documentação. Já `docker/pg18-self-hosted-runner/` seleciona imagem no relatório, mas não consta no filtro automático do workflow hospedado; a validação self-hosted é manual.
+O filtro real `nix/**` também dispara o workflow de imagem para `nix/docs/`: essas mudanças selecionam imagem e documentação. Já `docker/pg18-self-hosted-runner/` seleciona imagem no relatório, mas não consta no filtro automático do workflow hospedado; a validação self-hosted é manual. A stack Portainer, `scripts/enable-kvm-preflight.sh` e `cloud-init/pg18-runner-user-data.tpl.yaml` também não constam dos filtros automáticos do workflow hospedado.
 
 O mapa exato está em `scripts/pg18-ci-impact.py`. A saída identifica requisitos, não resultados: jobs ausentes, não disparados, cancelados ou pulados são omissões, não PASS. Os filtros do workflow de imagem continuam independentes e podem não disparar para todo caminho selecionado. É necessária evidência da execução no SHA e perfil corretos; este relatório não é gate de promoção nem comprova T2. Testes T0 rodam em `ci.yml`, incluindo os testes do plano DDL e identidade; não substituem instalação ou regressão em PG18.
 

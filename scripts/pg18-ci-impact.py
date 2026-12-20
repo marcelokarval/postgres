@@ -11,7 +11,8 @@ IMAGE_FILES = {'Dockerfile-18', 'flake.nix', 'flake.lock', 'scripts/validate-pg1
                'scripts/create-pg18-cloudimg-vm.sh', 'scripts/run-pg18-persistent-nix-validate.sh',
                'scripts/pg18-runtime-status.sh', 'scripts/promote-pg18-stack.sh',
                'scripts/smoke-pg18-full-parity.sh', 'ci/extensions-diff.sh',
-               'ci/postgresql-diff.sh'}
+               'ci/postgresql-diff.sh', 'docker/postgres18.portainer.stack.yml',
+               'scripts/enable-kvm-preflight.sh', 'cloud-init/pg18-runner-user-data.tpl.yaml'}
 DDL_SCRIPTS = {'scripts/apply-ddl-package.sh', 'scripts/proof-ddl-base-lab.sh',
                'scripts/proof-prop4you-ddl-lab.sh', 'scripts/ddl-plan.py',
                'scripts/test-ddl-plan.py', 'scripts/test-domain-identity.py',
@@ -94,7 +95,7 @@ def classify(path):
         areas.add('image')
     if path.startswith(('database/ddl/', 'docker/pg18-postgrest-rls/init/')) or path in DDL_SCRIPTS:
         areas.add('ddl')
-    if path.startswith(('examples/fastapi/', 'packages/karval-pglite/', 'docker/pg18-postgrest-rls/', 'tests/pg_upgrade/')) or path in {'scripts/smoke-pg18-full-parity.sh', 'scripts/proof-prop4you-ddl-lab.sh', 'scripts/proof-ddl-base-lab.sh', 'scripts/proof-prop4you-lfg-jsonschema-registry.sh', 'scripts/proof-prop4you-lfg-projection-candidate-board.sh', 'scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh'}:
+    if path.startswith(('examples/fastapi/', 'packages/karval-pglite/', 'docker/pg18-postgrest-rls/', 'tests/pg_upgrade/')) or path in {'docker/postgres18.portainer.stack.yml', 'scripts/smoke-pg18-full-parity.sh', 'scripts/proof-prop4you-ddl-lab.sh', 'scripts/proof-ddl-base-lab.sh', 'scripts/proof-prop4you-lfg-jsonschema-registry.sh', 'scripts/proof-prop4you-lfg-projection-candidate-board.sh', 'scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh'}:
         areas.add('integration')
     if path in BRIDGE_SCRIPTS or path.startswith('docker/pg18-postgrest-rls/'):
         areas.add('bridge')
