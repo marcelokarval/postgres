@@ -5,7 +5,7 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 ## 1. DOM-A Identidade e autoria
 
 - [x] 1.1 Especificar compatibilidade de IDs legados, exclusão lógica, restauração e política de ator ausente.
-- [ ] 1.2 Adicionar migrations e testar UUID de outra versão, concorrência otimista, restauração e prefixos.
+- [x] 1.2 Adicionar migrations e testar UUID de outra versão, concorrência otimista, restauração e prefixos.
 - [ ] 1.3 Comprovar os dois cenários DOM-A e anexar evidência de que criador permanece A, último ator é B e a versão avança uma vez.
 
 ## 2. DOM-B Contexto e isolamento
