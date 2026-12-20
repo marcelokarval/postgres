@@ -25,5 +25,7 @@
   {"id":"next-waves","title":"Guia das próximas ondas","owner":"Coordenação","status":"proposed","source":"docs/platform/next-waves.md","evidence":null},
   {"id":"karval-assets","title":"Assets do laboratório Karval","owner":"DevEx e QA","status":"proposed","source":"docs/testing/karval-assets.md","evidence":null},
   {"id":"governance-docs","title":"Governança de documentação","owner":"Coordenação","status":"proposed","source":"docs/platform/governance-docs.md","evidence":null},
-  {"id":"governance-proof","title":"Evidências de governança","owner":"Coordenação","status":"proposed","source":"docs/platform/governance-proof.md","evidence":null}
+  {"id":"governance-proof","title":"Evidências de governança","owner":"Coordenação","status":"proposed","source":"docs/platform/governance-proof.md","evidence":null},
+  {"id":"wave-0-results","title":"Resultados da Wave 0","owner":"Coordenação","status":"proposed","source":"docs/governance/encerramento-wave-0.md","evidence":null},
+  {"id":"pg18-actions","title":"Guia de ações PG18","owner":"Infraestrutura","status":"proposed","source":"docs/governance/pg18-actions.md","evidence":null}
 ]

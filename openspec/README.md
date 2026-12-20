@@ -32,7 +32,7 @@ npx --yes @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
 npx --yes @fission-ai/openspec@2.4.1 instructions apply --change add-platform-baseline
 ```
 
-Primeira tarefa — [GOV-01, 1.1](changes/add-platform-baseline/tasks.md). Para cada mudança leia proposal, design, specs e tasks. Se já arquivada, consulte changes/archive e a capacidade em specs. As propostas introduzem os primeiros contratos OpenSpec deste repositório. Fazer merge das specs em openspec/specs via archive apenas depois do aceite da implementação. Registrar a data e atualizar os links deste índice ao arquivar.
+Consulte o [progresso](coverage/progress.md) e selecione a primeira tarefa aberta elegível; o [registro da Wave 0](../docs/governance/encerramento-wave-0.md) apresenta resultados históricos e a sequência de revalidação; consulte o [registro de progresso](coverage/progress.json) para o estado atual de `add-platform-baseline/5.1`. Para cada mudança leia proposal, design, specs e tasks. Se já arquivada, consulte changes/archive e a capacidade em specs. As propostas introduzem os primeiros contratos OpenSpec deste repositório. Fazer merge das specs em openspec/specs via archive apenas depois do aceite da implementação. Registrar a data e atualizar os links deste índice ao arquivar.
 
 ## Paralelismo
 

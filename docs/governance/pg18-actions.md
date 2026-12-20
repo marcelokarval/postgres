@@ -1,0 +1,78 @@
+# Operação do GitHub Actions para PG18
+
+<!-- impact: governance infra -->
+
+Este guia serve a pessoas e agentes. Consulte também [fontes Nix](../pg18-nix-sources.md), [governança](index.md), [laboratório PGlite](../testing/karval-pglite.md) e [SDKs](../contracts/sdk-2a.md). A referência da validação de infraestrutura aqui é a revisão do PR #4, commit `74abba3d31dbb3f30436345414350774c9ef34ac`; confirme o arquivo efetivamente presente no SHA executado, pois uma branch dependente pode ainda não conter o #4. `develop` é a branch principal deste fork.
+
+## Decisão e limites de evidência
+
+O verde do PR #7 cobre a governança, o mock e o laboratório T0/T1 executados naquele SHA; não comprova a validação T2 do PR #4, a imagem PG18 ou o runtime Docker. T0 verifica artefatos; T1 exercita o subconjunto PGlite; T2 exige PG18 real e evidência própria. A RC1 e provas locais anteriores não equivalem a aprovação de CI, produção, VPS ou de outra revisão.
+
+A execução [50568691228](https://github.com/marcelokarval/postgres/actions/runs/50568691228) terminou cancelada após 2h00m12s, compatível com o teto então configurado de 120 minutos. A auditoria das 35 fontes e o build full passaram; o full levou cerca de 70m50s. Após cerca de 48m09s, o slim ainda compilava wrappers quando ocorreu o cancelamento. Os checks e o job Docker não rodaram. Esse resultado justifica ampliar o orçamento e melhorar a visibilidade, mas não comprova que o slim seria bem-sucedido nem que a nova execução terminará dentro do prazo. A execução [50615368170](https://github.com/marcelokarval/postgres/actions/runs/50615368170) estava em andamento quando este guia foi preparado; confira conclusão, tentativa e SHA no GitHub antes de atualizar esse estado. Não há aqui afirmação de sucesso da nova execução ou de cache hit. Timeout é uma hipótese operacional a confirmar no job e log, não prova de defeito no código ou na origem.
+
+```mermaid
+flowchart TD
+    A[Identificar PR, SHA e tentativa] --> B[Consultar jobs e logs]
+    B --> C{Qual validação?}
+    C -->|Governança, mock ou PGlite| D[Verificar T0 e T1]
+    C -->|Imagem PG18| E[Sources, full, slim e checks]
+    E --> F{Fases concluídas?}
+    F -->|Sim| G[Validar runtime Docker T2]
+    F -->|Não| H[Diagnosticar falha ou timeout]
+    G --> I[Registrar evidências por SHA]
+    D --> I
+    H --> J[Corrigir e executar novamente]
+```
+
+## Inventário e execução
+
+| Workflow | Função e condições |
+|---|---|
+| `ci.yml` | Requisitos de merge, alvos PG18, inventário e testes de política; PR, merge group, push em develop e manual. |
+| `check-shellscripts.yml` | ShellCheck dos scripts previstos; confira eventos no arquivo. |
+| `openspec-coverage.yml` | Rastreabilidade, progresso, documentação e Mermaid; em #7 também mock, laboratório PGlite e SDKs. PR, push em develop e manual. |
+| `pg18-validation.yml` | Hosted Ubuntu 24.04: fases Nix e depois Docker; manual e PR/push conforme filtros de caminhos. |
+| `pg18-validation-self-hosted.yml` | Execução manual em `[self-hosted, karval-pg18-x64]`; requer runner próprio disponível e confiável. |
+| `update-flake-lock.yml` | Manutenção manual: gera candidato de lock como artifact para revisão, não faz promoção automática. |
+
+O inventário é versionado em `openspec/coverage/workflows.json`. `scripts/check-workflows.py` compara arquivos, eventos e runners, valida permissões `contents: read`, dependências entre jobs e referências fixadas; `scripts/test-workflows.py` testa essa política. Actions externas usam SHA completo; actions compostas locais também são inspecionadas. A exceção explícita de subactions permite `nix-community/cache-nix-action/restore` e `/save` fixadas em SHA: não aceite referências arbitrárias ou tags mutáveis. O instalador composto efêmero instala Nix 2.34.6 em modo daemon; o composto self-hosted verifica toolchain local. No PR #3, jobs ficaram em fila porque os runners Blacksmith estavam indisponíveis. Foram removidos quatro workflows herdados: `cli-smoke-test`, `docker-image-test`, `nix-build` e `nix-eval`. A remoção inicialmente deixou `openspec/coverage/workflows.json` desatualizado e fez o OpenSpec falhar; o commit `3b2a496` corrigiu o inventário. Para evitar repetição, atualize inventário e workflows juntos e execute os verificadores acima. O workflow hospedado do #4 usa `ubuntu-24.04`; não presuma Blacksmith, e confirme runners e inventário no SHA executado.
+
+No #4, `pg18-build-and-checks` tem **360 minutos** para audit, build full, build slim e checks sequenciais; `pg18-docker-runtime` depende dele e tem **120 minutos próprios**. A mudança de 120 para 360 minutos no build/check responde ao cancelamento observado em build frio; ela não aumenta o limite do job Docker nem prova que 360 minutos sejam suficientes. As fases separadas e uploads imediatos preservam evidências de trabalho concluído quando uma etapa posterior falha. O workflow self-hosted especifica 180 minutos por job. Em `workflow_dispatch`, `docker_test=false` pula Docker: isso não é T2 completo. Em PR, uma nova execução do mesmo grupo pode cancelar a anterior; push/manual segue as regras de concorrência do workflow. Filtros de paths podem fazer uma alteração não disparar o workflow: ausência de execução não significa sucesso.
+
+Com Nix, Python e dependências instalados, na raiz e no SHA correto:
+
+```bash
+python3 scripts/check-workflows.py
+python3 scripts/test-workflows.py
+python3 scripts/test-pg18-sources.py
+scripts/validate-pg18.sh --phase sources --skip-docker-build --skip-docker-test
+scripts/validate-pg18.sh --phase full --skip-docker-build --skip-docker-test
+scripts/validate-pg18.sh --phase slim --skip-docker-build --skip-docker-test
+scripts/validate-pg18.sh --phase checks --skip-docker-build --skip-docker-test
+scripts/validate-pg18.sh --skip-nix-builds
+```
+
+Execute em ordem; uma fase isolada não comprova as anteriores. O último comando exige Docker funcional, constrói `Dockerfile-18` e executa o harness `docker-image-test` com Nix; envolve rede, recursos e um daemon Docker autorizado. Não instale, reinicie ou altere um daemon compartilhado sem escopo explícito. Sem Docker, KVM, rede ou recursos suficientes, registre o bloqueio e não substitua a prova por simulação. O fluxo self-hosted é manual e seu ambiente persistente exige cuidado adicional.
+
+## Diagnóstico, cache e artifacts
+
+```bash
+gh run view 50568691228 --repo marcelokarval/postgres
+gh run view 50615368170 --repo marcelokarval/postgres
+gh run view 50615368170 --repo marcelokarval/postgres --log-failed
+gh run download 50615368170 --repo marcelokarval/postgres --dir /tmp/pg18-artifacts
+```
+
+Confirme PR, head SHA, evento, tentativa, runner, job, passo, resultado e horário antes de comparar runs. Para uma execução ainda ativa, examine os passos visíveis e espere a conclusão para declarar resultado. Logs de `tmp/pg18-validation/` são enviados nos artifacts `pg18-sources-logs`, `pg18-full-logs`, `pg18-slim-logs`, `pg18-checks-logs` e `pg18-docker-runtime-logs`; fases não iniciadas não geram seus artifacts, e cancelamento forçado pode impedir o upload da fase ativa. `summary.txt` e logs nomeados mostram START/DONE/FAIL, código de saída e métricas de disco e memória no início, fim e heartbeat a cada 60 segundos. Heartbeat demonstra atividade do monitor, não progresso nem sucesso do build. O monitor guarda o PID do `sleep 60`, trata TERM/INT, encerra esse filho e aguarda o processo do heartbeat quando o comando termina; isso evita deixar `sleep` órfão e atrasar o fim do passo. Para verificar regressão, execute uma fase curta e outra que falhe em ambiente descartável, confira que o status original é preservado, que há `DONE` ou `FAIL` conforme o caso e que nenhum `sleep` do monitor permaneceu. O marcador de sucesso do script é `DONE`, não `OK`.
+
+O cache v7 usa `restore`/`save` no commit `7df957e333c1e5da7721f60227dbba6d06080569`; a chave inclui Nix, SO, hash do lock, run e tentativa, com prefixo para restauração compatível. A versão v6 apresentava incompatibilidade com a instalação Nix em modo daemon, pois sua abordagem pressupunha instalação single-user; a migração para v7 visa suportar daemon. Verifique a versão no YAML do SHA executado e os logs de restore e save, sem inferir hit ou funcionamento a partir da versão. A compatibilidade do v7 com daemon do instalador oficial ainda precisa de prova na execução real. Restore/save são best effort: falha gera aviso, miss resulta em build frio; quota, escopo de branch, eviction e tempo de transferência podem impedir reuso. Cache de PR fica no escopo do merge ref, não alimenta develop ou outros PRs; develop salva após sucesso em push ou dispatch. Um hit não comprova origem disponível nem dispensa checks; não coloque segredos no store.
+
+Se falhar `00-sources`, examine URL e receita, confira upstream, commit e digest independentemente; não troque hash apenas para silenciar erro. Para build/check, identifique a primeira derivação e erro real, recursos e tempo restante. Para Docker, inspecione build e harness separadamente. Timeout, cancelamento, falta de runner, rede, disco e memória têm causas e ações distintas: registre evidência, corrija a causa e repita o trecho e a execução completa aplicável.
+
+## Dependências, documentação e correções conhecidas
+
+Mantenha PRs dependentes com a base correta e preserve os commits que registros de progresso referenciam. Não use squash em uma cadeia que depende de ancestralidade de SHA: primeiro estabeleça a ordem e uma estratégia que preserve os commits; após cada merge, confirme `git merge-base --is-ancestor <sha> HEAD` e rode `python3 scripts/check-progress.py`. Um checkout sintético ou histórico raso pode produzir `ValueError: unknown commit`; obtenha o histórico completo e confirme ancestralidade antes de alterar evidências. Esse erro também ocorreu neste checkout sintético; não é prova de que a tarefa esteja concluída ou inválida no repositório completo.
+
+O SDK Dart é gerado a partir do OpenAPI com versão e checksum fixados; a correção de campos obrigatórios anuláveis pertence ao template determinístico, não a edições manuais do código gerado. O CI instala Dart verificado, restaura dependências e executa `bash examples/fastapi/scripts/test-sdks.sh`; veja os avisos upstream e limites de null no [guia](../contracts/sdk-2a.md). O PGlite 0.5.17 exige composição específica do preload para múltiplos nomes; falhas bloqueiam o laboratório, preservam a causa e podem exigir PG18. A prova pontual de `pgcrypto` com `pg_stat_statements` não autoriza extrapolação para workers, concorrência ou paridade. Revalide o contorno ao atualizar o engine.
+
+Documente bloqueios com SHA, comando, ambiente, log, causa observada e próxima ação; não promova capacidade por ausência de evidência. Alterações de decisão, dependência ou estado exigem atualizar docs e diagramas pertinentes na mesma mudança, além de verificar o catálogo e as regras de OpenSpec. Nunca exponha segredos nos logs ou artifacts.

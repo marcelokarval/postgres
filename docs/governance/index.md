@@ -40,3 +40,5 @@ flowchart TD
 ```
 
 Os guias de [próximas ondas](../platform/next-waves.md), [assets Karval](../testing/karval-assets.md), [documentação de governança](../platform/governance-docs.md) e [provas de governança](../platform/governance-proof.md) detalham o trabalho proposto e seus limites de evidência.
+
+O [registro de encerramento da Wave 0](encerramento-wave-0.md) reúne resultados históricos, limites e a sequência de revalidação; o estado atual de `add-platform-baseline/5.1` consta do [progresso](../../openspec/coverage/progress.json). O [guia de ações PG18](pg18-actions.md) orienta as operações da distribuição e seus limites.

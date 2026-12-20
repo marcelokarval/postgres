@@ -8,7 +8,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 
 | Capacidade | Responsável | Estado | Evidência | SHA-256 da fonte (12) |
 |---|---|---|---|---|
-| [Plano de implementação OpenSpec](openspec/README.md) | Coordenação | proposed | Pendente | `472ad335d75a` |
+| [Plano de implementação OpenSpec](openspec/README.md) | Coordenação | proposed | Pendente | `f5ea2461a8d9` |
 | [Instância única e federação futura](docs/governance/adrs/0001-instancia-federacao.md) | Coordenação | accepted | [Ver](openspec/changes/add-platform-baseline/specs/platform-governance/spec.md) | `3be8d8453eb5` |
 | [Autoridade SQL e contrato HTTP](docs/governance/adrs/0002-autoridade-sql-http.md) | Coordenação | accepted | [Ver](openspec/coverage/decisions.md) | `e3ced77f9eb7` |
 | [Extensões e camadas DDL](docs/governance/adrs/0003-extensoes-camadas.md) | Infraestrutura e Banco de dados | accepted | [Ver](database/ddl/base/README.md) | `54f559e588a0` |
@@ -35,6 +35,8 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Assets do laboratório Karval](docs/testing/karval-assets.md) | DevEx e QA | proposed | Pendente | `c7fa2d5f1cd3` |
 | [Governança de documentação](docs/platform/governance-docs.md) | Coordenação | proposed | Pendente | `6f27e67eac01` |
 | [Evidências de governança](docs/platform/governance-proof.md) | Coordenação | proposed | Pendente | `ab6516799c53` |
+| [Resultados da Wave 0](docs/governance/encerramento-wave-0.md) | Coordenação | proposed | Pendente | `4a953d072520` |
+| [Guia de ações PG18](docs/governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `9cf1b18e4f29` |
 <!-- /pg18:authority -->
 
 Status: ACTIVE_ENTRYPOINT
