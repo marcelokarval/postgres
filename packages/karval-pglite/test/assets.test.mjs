@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
 import { pg_stat_statements } from '@electric-sql/pglite/contrib/pg_stat_statements';
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
-import { loadAssets, validatePackage, wrapExtensions } from '../assets.mjs';
+import { loadAssets, validatePackage, wrapExtensions, createWithPreload } from '../assets.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(await fs.readFile(path.join(root, 'manifest.json')));
 async function copyFixture() {
@@ -69,5 +69,11 @@ test('BR-LABPRELOAD-EX T1: conflito e biblioteca não carregada falham', {timeou
   await wrap.extensions.a.setup(); await assert.rejects(wrap.extensions.b.setup(),/conflitante.*REQUIRES_PG18/);
   await assert.rejects(wrap.verify({query:async()=>({rows:[{shared_preload_libraries:''}]})}),/não carregado.*REQUIRES_PG18/);
   const missing=wrapExtensions({missing:{name:'missing',setup:async()=>({sharedPreloadLibraries:['karval_missing_library']})}});
-  await assert.rejects(PGlite.create({extensions:missing.extensions}),/failed to initialize/i);
+  await assert.rejects(createWithPreload(PGlite.create.bind(PGlite), undefined, missing), err => {
+    assert.match(err.message,/karval_missing_library.*REQUIRES_PG18/);
+    assert.match(err.cause.message,/failed to initialize/i);
+    return true;
+  });
+  const original=Error('outro erro');
+  await assert.rejects(createWithPreload(async()=>{throw original;}, undefined, wrapExtensions({})), err=>err===original);
 });

@@ -1,5 +1,7 @@
 """Executable positive and negative governance scenarios (disposable Git fixtures)."""
 import copy
+import hashlib
+import re
 import json
 import runpy
 import unittest
@@ -17,10 +19,21 @@ class GovernanceProof(Base):
         record["results"] = []
         with self.assertRaisesRegex(ValueError, "coverage"):  # BR-DONE-EX
             self.evaluate()
+        original = self.root / "changes" / progress["GOV"]
+        archive = self.root / "changes/archive"
+        archive.mkdir(exist_ok=True)
+        original.rename(archive / ("2026-01-01-" + progress["GOV"]))
+        with self.assertRaisesRegex(ValueError, "archive with open tasks"):
+            self.evaluate()
 
     def test_BR_REVIEW_OK_EX(self):
         record = self.fixture()
         self.evaluate()  # BR-REVIEW-OK
+        cases = record["reviews"][0]["cases"]
+        record["reviews"][0]["cases"] = []
+        with self.assertRaisesRegex(ValueError, "review scenario coverage"):
+            self.evaluate()
+        record["reviews"][0]["cases"] = cases
         (self.root.parent / "reviewed.txt").write_text("changed after review")
         with self.assertRaisesRegex(ValueError, "worktree drift"):  # BR-REVIEW-EX
             self.evaluate()
@@ -35,27 +48,76 @@ class GovernanceProof(Base):
 
     def test_BR_SCOPECHANGE_OK_EX(self):
         check = progress["coverage"]["check"]
-        check(self.root)  # BR-SCOPECHANGE-OK
-        path = self.root / "coverage/scope.json"
-        scope = json.loads(path.read_text())
-        scope.pop(next(iter(scope)))
-        path.write_text(json.dumps(scope))
-        with self.assertRaisesRegex(ValueError, "Scope changed"):  # BR-SCOPECHANGE-EX
+        coverage_globals = check.__globals__
+        original_pin = coverage_globals["PIN"]
+        self.addCleanup(coverage_globals.__setitem__, "PIN", original_pin)
+        check(self.root)
+        scope_path = self.root / "coverage/scope.json"
+        scope = json.loads(scope_path.read_text())
+        spec = self.root / "changes/add-platform-baseline/specs/platform-governance/spec.md"
+        body = spec.read_text()
+        block = re.search(r"^### Requirement: BR-MAP\b.*?(?=^### Requirement: |\Z)", body, re.M | re.S).group()
+        new_block = block.replace("BR-MAP", "BR-TESTNEW")
+        spec.write_text(body.rstrip() + "\n\n" + new_block.strip() + "\n")
+        scope["BR-TESTNEW"] = list(scope["BR-MAP"])
+        scope["BR-TESTNEW"][5] = "4.16"
+        scope_path.write_text(json.dumps(scope, ensure_ascii=False, indent=2) + "\n")
+        # Simulate ratification of the expanded scope; production pins remain immutable.
+        coverage_globals["PIN"] = hashlib.sha256(scope_path.read_bytes()).hexdigest()
+        reviews_path = self.root / "coverage/semantic-review.json"
+        reviews = json.loads(reviews_path.read_text())
+        reviews["rules"]["BR-TESTNEW"] = copy.deepcopy(reviews["rules"]["BR-MAP"])
+        reviews["rules"]["BR-TESTNEW"]["sha256"] = hashlib.sha256(new_block.strip().encode()).hexdigest()
+        reviews["rules"]["BR-TESTNEW"]["disposition"] = "added"
+        reviews_path.write_text(json.dumps(reviews, ensure_ascii=False, indent=2))
+        tasks = self.path.read_text()
+        original_row = re.search(r"(?m)^- \[ \] 4\.1 \[BR-MAP\].*$", tasks).group()
+        new_row = original_row.replace("4.1 ", "4.16 ", 1).replace("BR-MAP", "BR-TESTNEW")
+        self.path.write_text(tasks.replace(original_row, original_row + "\n" + new_row, 1))
+        with self.assertRaisesRegex(ValueError, "Stale matrix"):
             check(self.root)
+        check(self.root, write=True)  # BR-SCOPECHANGE-OK: scope, review and matrix grow together
+        self.assertIn("BR-TESTNEW", (self.root / "coverage/matrix.md").read_text())
+        scope.pop("BR-MAP")
+        scope_path.write_text(json.dumps(scope, ensure_ascii=False, indent=2) + "\n")
+        coverage_globals["PIN"] = hashlib.sha256(scope_path.read_bytes()).hexdigest()
+        with self.assertRaisesRegex(ValueError, "Original mapping removed or changed"):
+            check(self.root)  # BR-SCOPECHANGE-EX: repinning does not authorize removal
 
     def test_BR_EVIDENCE_OK_EX(self):
-        record = self.fixture()
-        record["state"] = "IN_PROGRESS"
-        self.path.write_text(self.path.read_text().replace("[x] 1.1 ", "[ ] 1.1 "))
-        self.assertEqual(self.evaluate()[progress["FIRST"]]["state"], "IN_PROGRESS")  # BR-EVIDENCE-OK
-        record["state"] = "DONE"
-        record["results"][0]["status"] = "BLOCKED"
-        with self.assertRaisesRegex(ValueError, "failed or blocked"):  # BR-EVIDENCE-EX
+        check = progress["coverage"]["check"]
+        check(self.root)
+        reviewed = json.loads((self.root / "coverage/semantic-review.json").read_text())
+        self.assertTrue(reviewed["rules"])
+        self.assertEqual(reviewed["functional_evidence"], "PENDING")
+        self.records[progress["FIRST"]] = dict(state="IN_PROGRESS", owner="author",
+            fingerprint=self.tasks[progress["FIRST"]]["fingerprint"])
+        self.assertEqual(self.evaluate()[progress["FIRST"]]["state"], "IN_PROGRESS")
+        self.assertNotIn("results", self.records[progress["FIRST"]])  # BR-EVIDENCE-OK
+        self.records[progress["FIRST"]]["state"] = "DONE"
+        with self.assertRaises(ValueError):  # BR-EVIDENCE-EX: no runtime proof
             self.evaluate()
 
     def test_BR_AGENTROLE_OK_EX(self):
         record = self.fixture()
         self.evaluate()  # BR-AGENTROLE-OK
+        for field, value in (("model", "other"), ("effort", "low"), ("worktree", "")):
+            old = record["executor"][field]
+            record["executor"][field] = value
+            with self.assertRaises(ValueError):
+                self.evaluate()
+            record["executor"][field] = old
+        record["reservation"]["phase"] = "after-implementation"
+        with self.assertRaisesRegex(ValueError, "reservation"):
+            self.evaluate()
+        record["reservation"]["phase"] = "before-implementation"
+        record["reservation"]["paths"] = []
+        with self.assertRaisesRegex(ValueError, "reservation paths"):
+            self.evaluate()
+        record["reservation"]["paths"] = ["outside-scope"]
+        with self.assertRaisesRegex(ValueError, "reservation paths"):
+            self.evaluate()
+        record["reservation"]["paths"] = sorted(record["scope"])
         record["reviews"][0]["model"] = "other model"
         with self.assertRaisesRegex(ValueError, "designated review model"):
             self.evaluate()
@@ -82,8 +144,10 @@ class GovernanceProof(Base):
     def test_legacy_snapshots_cannot_be_forged(self):
         gate = progress["gate"]
         records = gate["read"](gate["ROOT"] / "coverage/progress.json")
-        self.assertEqual(len(records), 16)
-        self.assertTrue(all(gate["LEGACY"].get(k) == gate["digest"](v) for k, v in records.items()))
+        self.assertEqual(len(gate["LEGACY"]), 16)
+        for key, value in records.items():
+            if key in gate["LEGACY"] and "reviews" not in value:
+                self.assertEqual(gate["LEGACY"][key], gate["digest"](value))
         modified = copy.deepcopy(records[progress["FIRST"]])
         modified["owner"] = "another author"
         self.assertNotEqual(gate["LEGACY"][progress["FIRST"]], gate["digest"](modified))

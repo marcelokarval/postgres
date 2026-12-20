@@ -1,5 +1,5 @@
 import { PGlite } from '@electric-sql/pglite';
-import { loadAssets, validatePackage, wrapExtensions } from './assets.mjs';
+import { loadAssets, validatePackage, wrapExtensions, createWithPreload } from './assets.mjs';
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 import { vector } from '@electric-sql/pglite-pgvector';
@@ -79,7 +79,7 @@ if (command === 'init') {
       }
       let version;
       const preload = wrapExtensions(profile === 'vector' ? {pgcrypto, vector} : {pgcrypto});
-      const db = await PGlite.create(path.join(dir, 'data'), {extensions: preload.extensions});
+      const db = await createWithPreload(PGlite.create.bind(PGlite), path.join(dir, 'data'), preload);
       let preloadInfo;
       try {
         preloadInfo = await preload.verify(db);
@@ -123,7 +123,7 @@ if (command === 'init') {
     if (owner.state !== 'ready') throw Error('Inicialização incompleta');
     if (owner.identity !== identity || owner.profile !== profile) throw Error('Manifesto ou perfil divergente: recrie a partir do seed');
     const preload = wrapExtensions(profile === 'vector' ? {pgcrypto, vector} : {pgcrypto});
-    const db = await PGlite.create(path.join(dir, 'data'), {extensions: preload.extensions});
+    const db = await createWithPreload(PGlite.create.bind(PGlite), path.join(dir, 'data'), preload);
     const server = new PGLiteSocketServer({db, host: '127.0.0.1', port: 0, maxConnections: 1});
     try {
       const preloadInfo = await preload.verify(db);

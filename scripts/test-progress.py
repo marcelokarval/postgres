@@ -51,11 +51,16 @@ class ProgressTests(unittest.TestCase):
         record.pop("reviewed_commit")
         record.pop("verdict")
         record["scope"] = {"reviewed.txt": hashlib.sha256(b"reviewed source").hexdigest()}
+        record["executor"] = dict(name="author", model="Terra 6.1", effort="high", worktree="fixture")
+        record["reservation"] = dict(owner="author", worktree="fixture", phase="before-implementation",
+                                     paths=sorted(record["scope"]))
         record["reviews"] = [dict(kind=kind, reviewer=name, model="Sol 6.2", effort="high",
                                   verdict="APPROVED", commit=sha,
                                   fingerprint=record["fingerprint"],
                                   results_sha256=gate["digest"](record["results"]),
-                                  scope_sha256=gate["digest"](record["scope"]))
+                                  scope_sha256=gate["digest"](record["scope"]),
+                                  cases=[dict(case=r["case"], level=r["level"], verdict="APPROVED")
+                                         for r in record["results"]])
                              for kind, name in (("technical", "reviewer1"), ("semantic", "reviewer2"))]
         self.records[FIRST] = record
         self.path.write_text(self.path.read_text().replace("[ ] 1.1 ", "[x] 1.1 "))

@@ -175,6 +175,18 @@ def validate_record(root, task, record, key=None):
             require(committed.returncode == 0 and hashlib.sha256(committed.stdout).hexdigest() == expected_hash,
                     "scope commit drift")
             require(hashlib.sha256(target.read_bytes()).hexdigest() == expected_hash, "scope worktree drift")
+        executor = record.get("executor")
+        require(isinstance(executor, dict), "executor")
+        require(executor.get("name") == record["owner"] and
+                executor.get("model") == "Terra 6.1" and executor.get("effort") == "high", "executor identity")
+        require(isinstance(executor.get("worktree"), str) and executor["worktree"].strip(), "executor worktree")
+        reservation = record.get("reservation")
+        require(isinstance(reservation, dict) and reservation.get("owner") == record["owner"] and
+                reservation.get("worktree") == executor["worktree"] and
+                reservation.get("phase") == "before-implementation", "scope reservation")
+        reserved = reservation.get("paths")
+        require(isinstance(reserved, list) and reserved and all(isinstance(p, str) for p in reserved)
+                and len(reserved) == len(set(reserved)) and set(reserved) <= scope.keys(), "scope reservation paths")
         opinions = record.get("reviews")
         require(isinstance(opinions, list) and len(opinions) == 2, "two reviews required")
         require(all(isinstance(opinion, dict) for opinion in opinions), "review format")
@@ -191,11 +203,21 @@ def validate_record(root, task, record, key=None):
             require(opinion.get("fingerprint") == task["fingerprint"], "review fingerprint")
             require(opinion.get("results_sha256") == digest(results), "review evidence")
             require(opinion.get("scope_sha256") == digest(scope), "review scope binding")
+            cases = opinion.get("cases")
+            require(isinstance(cases, list) and len(cases) == len(expected) and
+                    all(isinstance(c, dict) and c.get("verdict") == "APPROVED" for c in cases) and
+                    {(c.get("case"), c.get("level")) for c in cases} == expected,
+                    "review scenario coverage")
         require(len(set(names + [record["owner"].strip().casefold()])) == 3, "independent reviewers")
 
 
 def evaluate(root):
     tasks = plan(root)
+    for archived in (root / "changes/archive").glob("????-??-??-*"):
+        group = archived.name[11:]
+        group_tasks = [task for key, task in tasks.items() if key.startswith(group + "/")]
+        if group_tasks:
+            require(all(task["checked"] for task in group_tasks), group + " archive with open tasks")
     records = read(root / "coverage/progress.json")
     require(records.keys() <= tasks.keys(), "orphan record")
     for key, task in tasks.items():

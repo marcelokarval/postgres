@@ -60,11 +60,22 @@ export function wrapExtensions(extensions) {
       return {...result, sharedPreloadLibraries: completed === ordered.length ? value : []};
     }};
   }
-  return {extensions: wrapped, async verify(db) {
+  return {extensions: wrapped, requested() { return [...requests.values()].sort(); }, async verify(db) {
     const required = [...requests.values()].sort();
     const rows = (await db.query('SHOW shared_preload_libraries')).rows;
     const actual = (rows[0]?.shared_preload_libraries || '').split(',').map(x => x.trim()).filter(Boolean);
     for (const name of required) if (!actual.includes(name)) throw Error(`Preload não carregado: ${name}; REQUIRES_PG18`);
     return {required, actual};
   }};
+}
+
+// A generic PGlite startup error cannot establish which library caused it.
+export async function createWithPreload(create, dataDir, preload) {
+  try {
+    return await create(dataDir, {extensions: preload.extensions});
+  } catch (cause) {
+    const requested = preload.requested();
+    if (!requested.length) throw cause;
+    throw Error(`Inicialização falhou com preload solicitado (${requested.join(', ')}); causa não determinada; REQUIRES_PG18`, {cause});
+  }
 }
