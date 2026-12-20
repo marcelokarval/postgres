@@ -10,12 +10,15 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const sha = data => createHash('sha256').update(data).digest('hex');
-const manifest = JSON.parse(await fs.readFile(path.join(here, 'manifest.json')));
-const packageInfo = await validatePackage(manifest, here);
-const {seed, identity:assetIdentity} = await loadAssets(manifest, here);
 const [command, workspaceArg, task, profile = 'core', snapshotArg] = process.argv.slice(2);
 if (!['init', 'serve', 'teardown', 'snapshot'].includes(command) || !workspaceArg || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$/.test(task || '')) throw Error('Uso: node lab.mjs init|serve|teardown WORKSPACE TAREFA [core|vector]');
 if (!['core', 'vector'].includes(profile)) throw Error('Perfil desconhecido');
+let manifest, packageInfo, seed, assetIdentity;
+if (command !== 'teardown') {
+  manifest = JSON.parse(await fs.readFile(path.join(here, 'manifest.json')));
+  packageInfo = await validatePackage(manifest, here);
+  ({seed, identity:assetIdentity} = await loadAssets(manifest, here));
+}
 const workspace = await fs.realpath(workspaceArg);
 const root = path.join(workspace, '.karval-pglite');
 const dir = path.join(root, task);
@@ -37,7 +40,7 @@ async function locked(action) {
   await fs.mkdir(lock); // atomic: an active process owns this resource
   try { return await action(); } finally { await fs.rmdir(lock); }
 }
-const identity = sha(JSON.stringify({ manifest, profile }));
+const identity = command === 'teardown' ? undefined : sha(JSON.stringify({ manifest, profile }));
 // Hash file names, lengths and contents in stable order; reject links and special files.
 async function treeHash(dir) {
   const hash = createHash('sha256');

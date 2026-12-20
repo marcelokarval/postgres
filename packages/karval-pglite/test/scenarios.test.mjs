@@ -35,6 +35,18 @@ test('T1 cenários isolados e snapshots', {timeout:180000}, async t=>{
    const unmarked=path.join(a,'.karval-pglite','unmarked'); await fs.mkdir(unmarked); await fs.writeFile(path.join(unmarked,'keep'),'keep');
    assert.notEqual(run('teardown',a,'unmarked').status,0);
    assert.equal(await fs.readFile(path.join(unmarked,'keep'),'utf8'),'keep'); assert.equal(await count(b,'same'),1);
+   const copy=path.join(tmp,'package-copy'); await fs.mkdir(copy); await fs.mkdir(path.join(copy,'assets'));
+   for (const name of ['lab.mjs','assets.mjs','manifest.json','package.json','package-lock.json','assets/seed.sql']) await fs.copyFile(path.join(root,name),path.join(copy,name));
+   await fs.symlink(path.join(root,'node_modules'),path.join(copy,'node_modules'));
+   for (const [i,name] of ['manifest.json','package-lock.json','assets/seed.sql'].entries()) {
+    const task=`broken${i}`, init=run('init',a,task); assert.equal(init.status,0,init.stderr);
+    const file=path.join(copy,name), original=await fs.readFile(file); await fs.writeFile(file,'corrupt');
+    const invoke=(name)=>spawnSync(process.execPath,[path.join(copy,'lab.mjs'),'teardown',a,name],{encoding:'utf8'});
+    assert.notEqual(invoke('unmarked').status,0); assert.equal(await fs.readFile(path.join(unmarked,'keep'),'utf8'),'keep');
+    const removed=invoke(task); assert.equal(removed.status,0,removed.stderr);
+    await fs.writeFile(file,original);
+   }
+   assert.equal(await count(b,'same'),1);
   });
   await t.test('BR-SEED-OK',async()=>{
    const db=await PGlite.create(path.join(a,'.karval-pglite','same','data'),{extensions:{pgcrypto}});
