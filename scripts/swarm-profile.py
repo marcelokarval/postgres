@@ -9,7 +9,25 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'docker/postgres18.portainer.stack.yml'
-DIGEST = re.compile(r'^[a-zA-Z0-9][a-zA-Z0-9._:/-]*@sha256:[0-9a-f]{64}$')
+# Require an explicit registry and a lower-case repository path. This intentionally
+# excludes IPv6 literals and other reference forms outside this supported subset.
+REFERENCE = re.compile(
+    r'^(?P<host>[a-z0-9.-]+)(?::(?P<port>[0-9]+))?/'
+    r'(?P<path>[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*'
+    r'(?:/[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*)*)'
+    r'(?::[A-Za-z0-9_][A-Za-z0-9_.-]{0,127})?@sha256:[0-9a-f]{64}$'
+)
+HOST_LABEL = re.compile(r'^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$')
+
+
+def valid_reference(image):
+    match = REFERENCE.fullmatch(image or '')
+    if not match:
+        return False
+    host = match['host']
+    port = match['port']
+    return (len(host) <= 253 and all(HOST_LABEL.fullmatch(label) for label in host.split('.'))
+            and (port is None or (len(port) <= 5 and 1 <= int(port) <= 65535)))
 # Values are illustrative development limits, not a production recommendation.
 LOCAL = dict(memory_mib=2048, shared_buffers_mib=256, work_mem_mib=2,
              maintenance_work_mem_mib=64, max_connections=40, pool_connections=25,
@@ -34,7 +52,7 @@ def render(args):
             raise ValueError(f'release exige --{key.replace("_", "-")}')
         values[key] = default if value is None else value
     v = values
-    if args.profile == 'release' and (not args.image or not DIGEST.fullmatch(args.image)):
+    if args.profile == 'release' and not valid_reference(args.image):
         raise ValueError('release exige imagem por digest sha256 imutável')
     if args.profile == 'local' and args.image:
         raise ValueError('--image é exclusivo do release')

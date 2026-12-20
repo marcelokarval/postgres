@@ -10,7 +10,7 @@ python3 scripts/swarm-profile.py --profile local > /tmp/pg18-local.yml
 python3 scripts/test-swarm-profile.py
 ```
 
-Para release, todos os valores são obrigatórios. O exemplo ilustra o formato: o digest deve ser substituído pelo digest efetivamente testado, disponível no registry e compatível com a arquitetura do nó. Guarde também o digest anterior e a evidência de compatibilidade para retorno.
+Para release, todos os valores são obrigatórios. O exemplo ilustra o formato: o digest deve ser substituído pelo digest efetivamente testado, disponível no registry e compatível com a arquitetura do nó. A referência exige registry explícito com hostname em minúsculas, porta numérica opcional de 1 a 65535 e caminho de repositório em minúsculas sem segmentos vazios; aceita tag opcional seguida do digest `sha256`. Literais IPv6 não são aceitos pelo gerador. Guarde também o digest anterior e a evidência de compatibilidade para retorno.
 
 ```sh
 python3 scripts/swarm-profile.py --profile release \

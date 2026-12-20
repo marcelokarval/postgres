@@ -34,6 +34,15 @@ def prepare(manifest, targets, schema, root=ROOT):
         if hashlib.sha256(data).hexdigest() != e['sha256']:
             raise ValueError('checksum divergente: ' + e['path'])
         content[e['path']] = data.decode('utf-8')
+    identities = {}
+    for _, entry in all_plan:
+        path = Path(entry['path'])
+        key = (path.parent.name, path.name)
+        identities.setdefault(key, []).append(entry['path'])
+    for _, entry in selected:
+        path = Path(entry['path'])
+        if len(identities[(path.parent.name, path.name)]) != 1:
+            raise ValueError('identidade legada ambígua: ' + entry['path'])
     if not selected or selected[0][1]['path'] != BOOT:
         raise ValueError('plano deve iniciar pelo bootstrap base')
     return all_plan, selected, content
@@ -77,6 +86,8 @@ def read_state(conn, manifest, all_plan, targets, schema):
             records[path] = pid
         # Read attempts too: broken/inaccessible tracking must fail closed.
         conn.execute('SELECT package_id, path, checksum, error FROM base.ddl_atomic_attempts LIMIT 1').fetchall()
+    if meta and any(path not in mapped for path in records):
+        raise ValueError('ledger atômico sem correspondência no legado')
     combined = dict(mapped)
     for path, pid in records.items():
         if path in combined and combined[path] != pid:
@@ -92,6 +103,20 @@ def read_state(conn, manifest, all_plan, targets, schema):
     if meta and BOOT not in combined:
         raise ValueError('ledger existente sem bootstrap aplicado')
     return legacy, meta, mapped, records, combined, old_attempts
+
+
+def record_legacy(conn, path, checksum):
+    file = Path(path)
+    # Existing failed/skipped rows have already been checked against the full
+    # manifest. The guard also prevents a concurrent drift from being overwritten.
+    result = conn.execute("""INSERT INTO base.ddl_migrations (package_name, filename, checksum, status)
+        VALUES (%s, %s, %s, 'applied')
+        ON CONFLICT (package_name, filename) DO UPDATE SET status = 'applied',
+        applied_at = now(), applied_by = current_user, error_message = NULL
+        WHERE base.ddl_migrations.checksum = EXCLUDED.checksum
+        RETURNING checksum""", (file.parent.name, file.name, checksum)).fetchone()
+    if result != (checksum,):
+        raise ValueError('conflito no ledger legado: ' + path)
 
 
 def install(conn, manifest, targets, schema, all_plan, selected, content, timeout=10):
@@ -118,6 +143,8 @@ def install(conn, manifest, targets, schema, all_plan, selected, content, timeou
                 adopted = dict(mapped)
                 if not legacy:
                     adopted[BOOT] = bypath[BOOT][0]
+                if not legacy:
+                    record_legacy(conn, BOOT, bypath[BOOT][1]['sha256'])
                 for path, pid in adopted.items():
                     conn.execute('INSERT INTO base.ddl_atomic_applied (package_id, path, checksum) VALUES (%s, %s, %s)', (pid, path, bypath[path][1]['sha256']))
             records.update(adopted)
@@ -135,6 +162,7 @@ def install(conn, manifest, targets, schema, all_plan, selected, content, timeou
             try:
                 with conn.transaction():
                     conn.execute(content[path], prepare=False)
+                    record_legacy(conn, path, entry['sha256'])
                     conn.execute('INSERT INTO base.ddl_atomic_applied (package_id, path, checksum) VALUES (%s, %s, %s)', (pid, path, entry['sha256']))
             except Exception:
                 # Do not persist exception text: server errors can contain secrets.

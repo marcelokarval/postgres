@@ -52,10 +52,22 @@ class ProfileTests(unittest.TestCase):
         self.assertIn('reserved_connections=7', service['command'])
         self.assertIn('max_parallel_workers_per_gather=2', service['command'])
 
+    def test_supported_references(self):
+        for ref in ('registry.example/db', 'localhost:5000/team/my_db',
+                    'registry.example:443/team/db:18-rc1', 'registry.example/a--b/c__d'):
+            with self.subTest(ref=ref):
+                result = run(*replace(RELEASE, '--image', ref + '@sha256:' + 'a' * 64))
+                self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_rejects_invalid_configuration_without_output(self):
         cases = [
             ['--profile', 'release'],
             replace(RELEASE, '--image', 'registry.example/db:latest'),
+            *[replace(RELEASE, '--image', ref + '@sha256:' + 'a' * 64) for ref in (
+                'registry.example//db', 'registry.example/DB', 'registry.example:port/db',
+                'registry.example:0/db', 'registry.example:65536/db', '-bad.example/db',
+                'registry..example/db', 'registry.example/db/', 'registry.example/db@sha256:bad',
+                'registry.example/db:bad:tag')],
             replace(RELEASE, '--image', 'registry.example/db@sha256:' + 'z' * 64),
             replace(RELEASE, '--shared-buffers-mib', '2048'),
             replace(RELEASE, '--shared-buffers-mib', '3072'),

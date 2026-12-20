@@ -36,6 +36,11 @@ class Double:
         self.log.append(sql)
         if 'pg_try_advisory_lock' in sql: return Result((self.lock,))
         if 'pg_advisory_unlock' in sql: return Result((True,))
+        if 'INSERT INTO base.ddl_migrations' in sql and self.fail_sql == 'legacy conflict':
+            return Result(None)
+        if 'INSERT INTO base.ddl_migrations' in sql:
+            if self.staged is not None: self.staged.append((sql, args))
+            return Result((args[2],))
         if self.fail_sql and self.fail_sql in sql:
             self.fail_sql = None
             raise RuntimeError('injected')
@@ -68,6 +73,7 @@ class AtomicTest(unittest.TestCase):
             a.install(db, self.manifest, ['base'], 'base', self.all, self.selected, self.content)
         self.assertEqual(sum('INSERT INTO base.ddl_atomic_applied' in sql for sql, _ in db.committed), 10)
         self.assertEqual(db.log.count('commit'), 10)
+        self.assertEqual(sum('INSERT INTO base.ddl_migrations' in sql for sql, _ in db.committed), 10)
         self.assertTrue(any(self.content[a.BOOT] == sql for sql, _ in db.committed))
     def test_ledger_failure_rolls_back_effect_and_records_attempt(self):
         first = self.selected[1][1]['path']
@@ -77,6 +83,14 @@ class AtomicTest(unittest.TestCase):
         self.assertNotIn(self.content[first], [s for s, _ in db.committed])
         self.assertTrue(any('INSERT INTO base.ddl_atomic_attempts' in s for s, _ in db.committed))
         self.assertIn('rollback', db.log)
+    def test_legacy_conflict_rolls_back_effect(self):
+        first = self.selected[1][1]['path']
+        db = Double(fail_sql='legacy conflict')
+        with patch.object(a, 'read_state', return_value=(True, True, {}, {a.BOOT: 'base'}, {a.BOOT: 'base'}, [])):
+            with self.assertRaises(ValueError): a.install(db, self.manifest, ['base'], 'base', self.all, self.selected, self.content)
+        self.assertNotIn(self.content[first], [s for s, _ in db.committed])
+        self.assertTrue(any('INSERT INTO base.ddl_atomic_attempts' in s for s, _ in db.committed))
+
     def test_reapply_skips_all(self):
         mapped = {e['path']: pid for pid, e in self.selected}
         db = Double()

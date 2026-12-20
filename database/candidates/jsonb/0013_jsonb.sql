@@ -1,5 +1,32 @@
 -- Experimental candidate: requires base/0006 and base/0007; not installed by base.
 -- v1 describes a deliberately small structural contract, not JSON Schema.
+-- Iterative depth-first traversal. Stop before visiting any child beyond the limit.
+-- Like jsonb_max_depth, scalars and empty containers have depth 1.
+create or replace function base.jsonb_depth_within_v1(value jsonb, max_depth integer)
+returns boolean language plpgsql immutable as $$
+declare
+  nodes jsonb[] := array[value]; levels integer[] := array[1];
+  n integer := 1; current_node jsonb; current_level integer; child jsonb;
+begin
+  if value is null or max_depth is null or max_depth < 1 then return false; end if;
+  while n > 0 loop
+    current_node := nodes[n]; current_level := levels[n];
+    nodes := nodes[1:n-1]; levels := levels[1:n-1]; n := n - 1;
+    if jsonb_typeof(current_node) = 'object' then
+      for child in select e.value from jsonb_each(current_node) e loop
+        if current_level >= max_depth then return false; end if;
+        nodes := array_append(nodes, child); levels := array_append(levels, current_level + 1); n := n + 1;
+      end loop;
+    elsif jsonb_typeof(current_node) = 'array' then
+      for child in select e.value from jsonb_array_elements(current_node) e loop
+        if current_level >= max_depth then return false; end if;
+        nodes := array_append(nodes, child); levels := array_append(levels, current_level + 1); n := n + 1;
+      end loop;
+    end if;
+  end loop;
+  return true;
+end $$;
+
 create or replace function base.jsonb_contract_v1(
   value jsonb, required_types jsonb, max_bytes integer default 65536,
   max_depth integer default 10
@@ -11,7 +38,7 @@ begin
      or max_bytes is null or max_bytes < 0 or max_depth is null or max_depth < 1 then
     return false;
   end if;
-  if not base.jsonb_size_ok(value, max_bytes) or base.jsonb_max_depth(value) > max_depth then
+  if not base.jsonb_size_ok(value, max_bytes) or not base.jsonb_depth_within_v1(value, max_depth) then
     return false;
   end if;
   for field in select e.key, e.value as expected from jsonb_each(required_types) as e loop
