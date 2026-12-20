@@ -31,9 +31,14 @@ def command(state, case):
         return "not_found"
     if case["expected_version"] != state["version"]:
         return "version_conflict"
+    if op == "restore" and case.get("activate", False):
+        return "invalid_transition"
     if op == "restore" and not case.get("key_available", True):
         return "restore_conflict"
     if op == "delete":
+        state['audit_before'] = copy.deepcopy(state)
+        if state['active']:
+            state['deactivated_at'] = 'transaction_time'
         state.update(deleted=True, active=False, deleted_at="transaction_time", deleted_by=case["actor"])
     elif op == "restore":
         state.update(deleted=False, active=False, deleted_at=None, deleted_by=None)
@@ -49,7 +54,9 @@ class ContractExamples(unittest.TestCase):
         for case in DATA['cases']:
             with self.subTest(case=case['id']):
                 state = dict(id="original", creator="A", last_actor="A", version=1,
-                             deleted=case.get('deleted', False), active=not case.get('deleted', False),
+                             deleted=case.get('deleted', False),
+                             active=case.get('active', not case.get('deleted', False)),
+                             deactivated_at=case.get('deactivated_at'),
                              deleted_at="old" if case.get('deleted') else None,
                              deleted_by="A" if case.get('deleted') else None)
                 before = copy.deepcopy(state)
@@ -65,9 +72,13 @@ class ContractExamples(unittest.TestCase):
                     if case['op'] == 'delete':
                         self.assertEqual((state['deleted'], state['active'], state['deleted_at'], state['deleted_by']),
                                          (True, False, 'transaction_time', 'B'))
+                        expected_end = 'transaction_time' if before['active'] else before['deactivated_at']
+                        self.assertEqual(state['deactivated_at'], expected_end)
+                        self.assertEqual(state['audit_before'], before)
                     if case['op'] == 'restore':
                         self.assertEqual((state['deleted'], state['active'], state['deleted_at'], state['deleted_by']),
                                          (False, False, None, None))
+                        self.assertEqual(state['deactivated_at'], before['deactivated_at'])
 
     def test_competing_writes(self):
         state = dict(creator='A', last_actor='A', version=1, deleted=False, active=True)

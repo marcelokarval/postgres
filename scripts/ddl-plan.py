@@ -19,7 +19,7 @@ def fail(message):
 def plan(manifest, root, targets):
     if manifest.get('manifest_version') != 1 or manifest.get('tracking_schema') != 'base':
         fail('versão de manifesto ou schema de tracking incompatível')
-    packages, files = {}, {}
+    packages, files, resolved_paths = {}, {}, set()
     for package in manifest.get('packages', []):
         pid = package.get('package_id')
         if not isinstance(pid, str) or not ID.fullmatch(pid) or pid in packages:
@@ -33,13 +33,16 @@ def plan(manifest, root, targets):
         packages[pid] = package
         for entry in package['files']:
             path = entry.get('path')
-            if not isinstance(path, str) or not path.startswith('database/ddl/') or PurePosixPath(path).is_absolute() or '..' in PurePosixPath(path).parts or path in files or not path.endswith('.sql'):
+            if not isinstance(path, str) or not path.startswith('database/ddl/') or PurePosixPath(path).is_absolute() or '..' in PurePosixPath(path).parts or str(PurePosixPath(path)) != path or path in files or not path.endswith('.sql'):
                 fail(f'caminho inválido ou duplicado: {path}')
             if not HASH.fullmatch(entry.get('sha256', '')) or entry.get('transaction') != 'transactional' or not isinstance(entry.get('depends_on'), list) or not isinstance(entry.get('capabilities'), list) or not entry['capabilities'] or not all(isinstance(x, str) and x for x in entry['capabilities']):
                 fail(f'metadados inválidos: {path}')
             full = (root / path).resolve()
             if not full.is_relative_to((root / 'database/ddl').resolve()) or not full.is_file():
                 fail(f'arquivo ausente ou fora da raiz: {path}')
+            if full in resolved_paths:
+                fail(f'destino de arquivo duplicado: {path}')
+            resolved_paths.add(full)
             if hashlib.sha256(full.read_bytes()).hexdigest() != entry['sha256']:
                 fail(f'checksum divergente: {path}')
             files[path] = (pid, entry)

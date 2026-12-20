@@ -34,6 +34,29 @@ class ImpactTests(unittest.TestCase):
         self.assertIn('pg18-validation.yml:pg18-docker-runtime', result['required'])
         self.assertIn('bridge PG18 integration (no CI job)', result['required'])
 
+    def test_existing_runtime_proofs_and_release_groups(self):
+        cases = {
+            'docker/pg18-postgrest-rls/compose.pg18-postgrest-rls.yml': {'bridge', 'integration'},
+            'docker/pg18-postgrest-rls/init/001-api-rls.sql': {'bridge', 'integration', 'ddl'},
+            'docker/pg18-postgrest-rls/realtime/server.js': {'bridge', 'integration'},
+            'scripts/smoke-pg18-full-parity.sh': {'image', 'integration'},
+            'scripts/proof-prop4you-lfg-jsonschema-registry.sh': {'ddl', 'integration'},
+            'scripts/proof-prop4you-lfg-projection-candidate-board.sh': {'ddl', 'integration'},
+            'scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh': {'ddl', 'integration'},
+            'scripts/promote-pg18-stack.sh': {'image'},
+            'scripts/run-pg18-persistent-nix-validate.sh': {'image'},
+            'docs/releases/18.0.0.001-karval-pure-rc1.md': {'docs'},
+            'tests/pg_upgrade/tests/01-schema.sql': {'integration'},
+            'scripts/extract-prop4you-reiq-path-candidates.py': {'ddl'},
+        }
+        for path, expected in cases.items():
+            with self.subTest(path=path):
+                self.assertEqual(impact.classify(path), expected)
+        for path in ['scripts/proof-prop4you-lfg-new.sh', 'scripts/pg18-unknown.sh',
+                     'docker/unclassified/service.yml']:
+            with self.subTest(path=path):
+                self.assertEqual(impact.classify(path), set())
+
     def test_unknown_does_not_become_success(self):
         result = impact.report(['new-unknown/path'], 'head', 'base')
         self.assertEqual(result['unclassified'], ['new-unknown/path'])

@@ -6,11 +6,11 @@ A CI calcula o diff com histórico completo e informa base, SHA do checkout, cam
 
 | Área | Caminhos | Verificações selecionadas |
 |---|---|---|
-| Imagem | Dockerfile-18, flake, nix, instalador Nix efêmero e scripts de validação indicados no mapa | `pg18-validation.yml`: `pg18-build-and-checks` e `pg18-docker-runtime` |
-| DDL | `database/ddl/` e scripts DDL indicados no mapa | `ci.yml:check-release-version` (T0); instalação DDL e regressão de domínio em PG18 ainda sem job CI próprio |
-| Integração | `examples/fastapi/`, `packages/karval-pglite/` | `openspec-coverage.yml:mock-and-lab` e integração PG18 ainda sem job CI próprio |
-| Bridge | scripts de smoke realtime e PostgREST indicados no mapa | integração bridge em PG18 ainda sem job CI próprio |
-| Documentação | `docs/`, `nix/docs/` e entradas de documentação raiz declaradas | `ci.yml:check-release-version` e `openspec-coverage.yml:traceability`; `docs/` não seleciona Nix |
+| Imagem | Dockerfile-18, flake, nix, instalador Nix efêmero e scripts de validação, paridade, promoção e infraestrutura indicados no mapa | `pg18-validation.yml`: `pg18-build-and-checks` e `pg18-docker-runtime` |
+| DDL | `database/ddl/` e scripts DDL, provas Prop4You e extração indicados no mapa; SQL de inicialização PostgREST | `ci.yml:check-release-version` (T0); instalação DDL e regressão de domínio em PG18 ainda sem job CI próprio |
+| Integração | `examples/fastapi/`, `packages/karval-pglite/`, `docker/pg18-postgrest-rls/`, `tests/pg_upgrade/` e scripts de provas e paridade indicados no mapa | `openspec-coverage.yml:mock-and-lab` e integração PG18 ainda sem job CI próprio |
+| Bridge | `docker/pg18-postgrest-rls/` e scripts de smoke realtime e PostgREST indicados no mapa | integração bridge em PG18 ainda sem job CI próprio |
+| Documentação | `docs/` (inclusive release), `nix/docs/` e entradas de documentação raiz declaradas | `ci.yml:check-release-version` e `openspec-coverage.yml:traceability`; `docs/` não seleciona Nix |
 | Controle | script e teste de impacto, `ci.yml`, arquivos de governança OpenSpec e arquivos CI declarados no mapa | `ci.yml:check-release-version` e `openspec-coverage.yml:traceability` |
 
 O filtro real `nix/**` também dispara o workflow de imagem para `nix/docs/`: essas mudanças selecionam imagem e documentação. Já `docker/pg18-self-hosted-runner/` seleciona imagem no relatório, mas não consta no filtro automático do workflow hospedado; a validação self-hosted é manual.

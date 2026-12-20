@@ -7,10 +7,19 @@ import sys
 
 IMAGE_FILES = {'Dockerfile-18', 'flake.nix', 'flake.lock', 'scripts/validate-pg18.sh',
                'scripts/check-pg18-sources.py', 'scripts/triage-pg18-failure.sh',
-               'scripts/promote-pg18-safe-outs.sh', '.github/workflows/pg18-validation.yml'}
+               'scripts/promote-pg18-safe-outs.sh', '.github/workflows/pg18-validation.yml',
+               'scripts/create-pg18-cloudimg-vm.sh', 'scripts/run-pg18-persistent-nix-validate.sh',
+               'scripts/pg18-runtime-status.sh', 'scripts/promote-pg18-stack.sh',
+               'scripts/smoke-pg18-full-parity.sh', 'ci/extensions-diff.sh',
+               'ci/postgresql-diff.sh'}
 DDL_SCRIPTS = {'scripts/apply-ddl-package.sh', 'scripts/proof-ddl-base-lab.sh',
                'scripts/proof-prop4you-ddl-lab.sh', 'scripts/ddl-plan.py',
-               'scripts/test-ddl-plan.py', 'scripts/test-domain-identity.py'}
+               'scripts/test-ddl-plan.py', 'scripts/test-domain-identity.py',
+               'scripts/proof-prop4you-lfg-jsonschema-registry.sh',
+               'scripts/proof-prop4you-lfg-projection-candidate-board.sh',
+               'scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh',
+               'scripts/extract-prop4you-reiq-path-candidates.py',
+               'scripts/ingest-prop4you-reiq-raws-lab.py'}
 BRIDGE_SCRIPTS = {'scripts/smoke-pg18-realtime-v2.sh', 'scripts/smoke-pg18-postgrest-rls-stack.sh',
                   'scripts/proof-pg18-postgrest-web.sh', 'scripts/serve-pg18-postgrest-web-proof.py'}
 CONTROL = {'scripts/pg18-ci-impact.py', 'scripts/test-pg18-ci-impact.py', '.github/workflows/ci.yml'}
@@ -83,11 +92,11 @@ def classify(path):
     areas = set()
     if path in IMAGE_FILES or path.startswith('nix/') or path.startswith(('.github/actions/nix-install-ephemeral/', 'docker/pg18-self-hosted-runner/')):
         areas.add('image')
-    if path.startswith('database/ddl/') or path in DDL_SCRIPTS:
+    if path.startswith(('database/ddl/', 'docker/pg18-postgrest-rls/init/')) or path in DDL_SCRIPTS:
         areas.add('ddl')
-    if path.startswith(('examples/fastapi/', 'packages/karval-pglite/')):
+    if path.startswith(('examples/fastapi/', 'packages/karval-pglite/', 'docker/pg18-postgrest-rls/', 'tests/pg_upgrade/')) or path in {'scripts/smoke-pg18-full-parity.sh', 'scripts/proof-prop4you-ddl-lab.sh', 'scripts/proof-ddl-base-lab.sh', 'scripts/proof-prop4you-lfg-jsonschema-registry.sh', 'scripts/proof-prop4you-lfg-projection-candidate-board.sh', 'scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh'}:
         areas.add('integration')
-    if path in BRIDGE_SCRIPTS:
+    if path in BRIDGE_SCRIPTS or path.startswith('docker/pg18-postgrest-rls/'):
         areas.add('bridge')
     if path.startswith(('docs/', 'nix/docs/')) or path in {'README.md', 'llms.txt', 'llms-full.txt', 'AGENTS.md', 'qemu_artifact.md'}:
         areas.add('docs')

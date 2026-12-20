@@ -7,7 +7,8 @@
       "version": "1.0.0",
       "depends_on": [],
       "capabilities": [
-        "postgresql-18"
+        "postgresql-18",
+        "pgcrypto"
       ],
       "files": [
         {
@@ -28,7 +29,8 @@
           ],
           "transaction": "transactional",
           "capabilities": [
-            "postgresql-18"
+            "postgresql-18",
+            "pgcrypto"
           ]
         },
         {
@@ -352,7 +354,8 @@
         "prop4you"
       ],
       "capabilities": [
-        "postgresql-18"
+        "postgresql-18",
+        "postgis"
       ],
       "files": [
         {

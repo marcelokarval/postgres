@@ -52,6 +52,35 @@ class PlannerTests(unittest.TestCase):
     def test_missing_file_dependency(self):
         self.manifest['packages'][2]['files'][0]['depends_on'] = ['database/ddl/absent.sql']
         with self.assertRaisesRegex(ValueError, 'dependência desconhecida'): self.run_plan()
+    def test_noncanonical_path_rejected(self):
+        entry = copy.deepcopy(self.manifest['packages'][1]['files'][0])
+        entry['path'] = entry['path'].replace('/shared/', '/shared/./')
+        self.manifest['packages'][1]['files'].append(entry)
+        with self.assertRaisesRegex(ValueError, 'caminho inválido'): self.run_plan()
+
+    def test_symlink_alias_rejected(self):
+        entry = copy.deepcopy(self.manifest['packages'][1]['files'][0])
+        original = self.root / entry['path']
+        alias = original.with_name('alias.sql')
+        alias.symlink_to(original.name)
+        entry['path'] = str(alias.relative_to(self.root))
+        self.manifest['packages'][1]['files'].append(entry)
+        with self.assertRaisesRegex(ValueError, 'destino de arquivo duplicado'): self.run_plan()
+
+    def test_required_extension_capabilities(self):
+        manifest = json.loads((ROOT / 'database/ddl/manifest.json').read_text())
+        packages = {p['package_id']: p for p in manifest['packages']}
+        base = packages['base']
+        extensions = next(f for f in base['files'] if f['path'].endswith('/0002_extensions.sql'))
+        self.assertIn('pgcrypto', base['capabilities'])
+        self.assertIn('pgcrypto', extensions['capabilities'])
+        self.assertIn("call base.try_create_extension('pgcrypto', 'extensions', true);", (ROOT / extensions['path']).read_text())
+        group = packages['prop4you/leadfinder_group']
+        geography = next(f for f in group['files'] if '0007_systemarea' in f['path'])
+        self.assertIn('postgis', group['capabilities'])
+        self.assertIn('postgis', geography['capabilities'])
+        self.assertIn("extname = 'postgis'", (ROOT / geography['path']).read_text())
+
     def test_real_cli_without_psql(self):
         env = dict(os.environ, PATH='/nonexistent', DATABASE_URL='postgresql://invalid')
         cmd = [sys.executable, str(ROOT / 'scripts/ddl-plan.py'), '--package', 'prop4you/leadfinder_group']
