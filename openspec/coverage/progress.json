@@ -3093,59 +3093,59 @@
   },
   "harden-pg18-distribution/3.1": {
     "state": "DONE",
-    "owner": "map10",
+    "owner": "map11",
     "executor": {
-      "name": "map10",
+      "name": "map11",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "ten"
+      "worktree": "eleven"
     },
     "reservation": {
-      "owner": "map10",
-      "worktree": "ten",
+      "owner": "map11",
+      "worktree": "eleven",
       "phase": "before-implementation",
       "paths": [
         ".github/workflows/ci.yml",
-        "docs/operations/README.md",
-        "docs/operations/pg18-impact.md",
         "scripts/pg18-ci-impact.py",
-        "scripts/test-pg18-ci-impact.py"
+        "scripts/test-pg18-ci-impact.py",
+        "docs/operations/README.md",
+        "docs/operations/pg18-impact.md"
       ]
     },
-    "commit": "d20ffc19dd494ed2764583c5f733e879dcb69027",
+    "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
     "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
     "results": [
       {
         "case": "harden-pg18-distribution/3.1",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
         "expected": "Mapear caminhos e jobs de imagem, DDL e integração na CI sem exigir Nix em todo PR de documentação.",
-        "observed": "PASS map10; PASS validate",
-        "artifact": "wave-1-validation/checks.txt",
-        "sha256": "084fc1210ddec426be73e57c9c8ecb9dc85aaff63c5f00a9c4c1f71c45f03241",
+        "observed": "PASS map11; PASS validate",
+        "artifact": "wave-1-parallel/checks.txt",
+        "sha256": "cd6a5109392b674b66c3318a70f22b1a8339c4b19b89711bb426b756b26759b6",
         "environment": "Linux; evidência completa em checks.txt"
       }
     ],
     "scope": {
-      ".github/workflows/ci.yml": "dffc03d76acb091b794cc6dcf9850b98475f41cdf7cab8c36a9fc853c289e03a",
-      "docs/operations/README.md": "e2625543095ffefee83fa16828c81b3c831702f4c752a4de3aa6e8836a62afc0",
-      "docs/operations/pg18-impact.md": "c749bb96cfa953c478aafe3c3655aa2eabb1b865c0d450dbde00c9e0ae609c51",
+      ".github/workflows/ci.yml": "e171dafca9fe7ce6d0103c2c6f470a8e688cb0629036e4cdd6438ac0dd178a40",
+      "docs/operations/README.md": "1d4921ce186b19037dcc7d95de61759e8f28dcc599b403d0667802c1d323a4a8",
+      "docs/operations/pg18-impact.md": "46b58285eb200f06e6be1f93987df31519a4630ffcf48cad7c2e4e03fd69c89c",
       "openspec/changes/harden-pg18-distribution/specs/pg18-distribution/spec.md": "bd49525fafe6cc2152c966262255cae37fe102d8d03dadc9d530253947fced8c",
-      "scripts/pg18-ci-impact.py": "9e850aea21bf61baec4ba25db9d013b9a5a0220eea0160f2ac8ec70a98dfba4a",
-      "scripts/test-pg18-ci-impact.py": "47c9c9e3f903e975c196b35766c97186c3164d605688991046bbc6ff8e6fe6ad"
+      "scripts/pg18-ci-impact.py": "a5e5398dd13c14dccb8a88efb023d00f356a0754dcddab1887989b9350f08d74",
+      "scripts/test-pg18-ci-impact.py": "294a46ed2700913e832fca8766a47e20a31442028d5a06163d6f30e53ead021a"
     },
     "reviews": [
       {
         "kind": "technical",
-        "reviewer": "tech10",
+        "reviewer": "tech11",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "d20ffc19dd494ed2764583c5f733e879dcb69027",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
         "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
-        "results_sha256": "b10be93e9c224949de6c495e10af470e33f4459b0fc7658b3fb88fdd19194b4a",
-        "scope_sha256": "a59d39b5d85b0805ad610ea504e32d966fcac45f0d041899d692b86e1316dfd2",
+        "results_sha256": "72ad9e86ae938d957d4b28b9b57f87015fbdb4e773ff8c71040c173acb59856d",
+        "scope_sha256": "6fc5ac4b4b77a7400488d868cf5d8ec0fadcb230606cb49af274027b01f2ccc5",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.1",
@@ -3156,14 +3156,14 @@
       },
       {
         "kind": "semantic",
-        "reviewer": "sem10",
+        "reviewer": "sem11",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "d20ffc19dd494ed2764583c5f733e879dcb69027",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
         "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
-        "results_sha256": "b10be93e9c224949de6c495e10af470e33f4459b0fc7658b3fb88fdd19194b4a",
-        "scope_sha256": "a59d39b5d85b0805ad610ea504e32d966fcac45f0d041899d692b86e1316dfd2",
+        "results_sha256": "72ad9e86ae938d957d4b28b9b57f87015fbdb4e773ff8c71040c173acb59856d",
+        "scope_sha256": "6fc5ac4b4b77a7400488d868cf5d8ec0fadcb230606cb49af274027b01f2ccc5",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.1",
@@ -3336,56 +3336,62 @@
   },
   "harden-pg18-distribution/3.2": {
     "state": "DONE",
-    "owner": "dist10",
+    "owner": "map11",
     "executor": {
-      "name": "dist10",
+      "name": "map11",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "ten"
+      "worktree": "eleven"
     },
     "reservation": {
-      "owner": "dist10",
-      "worktree": "ten",
+      "owner": "map11",
+      "worktree": "eleven",
       "phase": "before-implementation",
       "paths": [
-        "docs/operations/pg18-results.md",
-        "scripts/pg18-check-results.py",
-        "scripts/test-pg18-check-results.py"
+        ".github/workflows/ci.yml",
+        "scripts/pg18-ci-impact.py",
+        "scripts/test-pg18-ci-impact.py",
+        "docs/operations/README.md",
+        "docs/operations/pg18-impact.md"
       ]
     },
-    "commit": "d20ffc19dd494ed2764583c5f733e879dcb69027",
+    "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
     "fingerprint": "1622d1a9c55d606afe17480422583aac6f186b015e740a8136b175d1e1a42d38",
     "results": [
       {
         "case": "harden-pg18-distribution/3.2",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg18-check-results.py && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
         "expected": "Testar matriz de paths e resultado negativo de skip em runner compatível.",
-        "observed": "PASS dist10; PASS validate",
-        "artifact": "wave-1-validation/checks.txt",
-        "sha256": "084fc1210ddec426be73e57c9c8ecb9dc85aaff63c5f00a9c4c1f71c45f03241",
+        "observed": "PASS map11; PASS validate",
+        "artifact": "wave-1-parallel/checks.txt",
+        "sha256": "cd6a5109392b674b66c3318a70f22b1a8339c4b19b89711bb426b756b26759b6",
         "environment": "Linux; evidência completa em checks.txt"
       }
     ],
     "scope": {
+      ".github/workflows/ci.yml": "e171dafca9fe7ce6d0103c2c6f470a8e688cb0629036e4cdd6438ac0dd178a40",
+      "docs/operations/README.md": "1d4921ce186b19037dcc7d95de61759e8f28dcc599b403d0667802c1d323a4a8",
+      "docs/operations/pg18-impact.md": "46b58285eb200f06e6be1f93987df31519a4630ffcf48cad7c2e4e03fd69c89c",
       "docs/operations/pg18-results.md": "488b5775bcc34e8e724dafe68ebc09ddaf62b6ab9fdb31c7d461b4024646264a",
       "openspec/changes/harden-pg18-distribution/specs/pg18-distribution/spec.md": "bd49525fafe6cc2152c966262255cae37fe102d8d03dadc9d530253947fced8c",
       "scripts/pg18-check-results.py": "a53809a05b86a0da634f5f453b1234f8eba6038336a546222a13a03b353c5b09",
-      "scripts/pg18-ci-impact.py": "9e850aea21bf61baec4ba25db9d013b9a5a0220eea0160f2ac8ec70a98dfba4a",
-      "scripts/test-pg18-check-results.py": "9519c2d38932019d8db7df4af932cc583e417c81e8871deafcb45cb593f08cdd"
+      "scripts/pg18-ci-impact.py": "a5e5398dd13c14dccb8a88efb023d00f356a0754dcddab1887989b9350f08d74",
+      "scripts/test-pg18-check-results.py": "9519c2d38932019d8db7df4af932cc583e417c81e8871deafcb45cb593f08cdd",
+      "scripts/test-pg18-ci-impact.py": "294a46ed2700913e832fca8766a47e20a31442028d5a06163d6f30e53ead021a"
     },
     "reviews": [
       {
         "kind": "technical",
-        "reviewer": "tech10",
+        "reviewer": "tech11",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "d20ffc19dd494ed2764583c5f733e879dcb69027",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
         "fingerprint": "1622d1a9c55d606afe17480422583aac6f186b015e740a8136b175d1e1a42d38",
-        "results_sha256": "9c07fdc2535a2db150e0388dc4052a1aa5bd7e6a0e052618e785cab0b0105536",
-        "scope_sha256": "c85ee268212f04efad18514354422a3a6becca66a9389089ed7aa4ae54d61c1b",
+        "results_sha256": "2ecf1802ab21d3e3449a035302bf224083bbd3c0bd30da2cfc3f1254fb396725",
+        "scope_sha256": "61d2e401e65d33ada84a2f0d7f305797894ba56c67a028d4b0d9e554868501b8",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.2",
@@ -3396,14 +3402,14 @@
       },
       {
         "kind": "semantic",
-        "reviewer": "sem10",
+        "reviewer": "sem11",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "d20ffc19dd494ed2764583c5f733e879dcb69027",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
         "fingerprint": "1622d1a9c55d606afe17480422583aac6f186b015e740a8136b175d1e1a42d38",
-        "results_sha256": "9c07fdc2535a2db150e0388dc4052a1aa5bd7e6a0e052618e785cab0b0105536",
-        "scope_sha256": "c85ee268212f04efad18514354422a3a6becca66a9389089ed7aa4ae54d61c1b",
+        "results_sha256": "2ecf1802ab21d3e3449a035302bf224083bbd3c0bd30da2cfc3f1254fb396725",
+        "scope_sha256": "61d2e401e65d33ada84a2f0d7f305797894ba56c67a028d4b0d9e554868501b8",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.2",
@@ -3571,6 +3577,334 @@
         "cases": [
           {
             "case": "enforce-domain-invariants/1.2",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "harden-pg18-distribution/2.1": {
+    "state": "DONE",
+    "owner": "swarm11",
+    "executor": {
+      "name": "swarm11",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "eleven"
+    },
+    "reservation": {
+      "owner": "swarm11",
+      "worktree": "eleven",
+      "phase": "before-implementation",
+      "paths": [
+        "scripts/swarm-profile.py",
+        "scripts/test-swarm-profile.py",
+        "docs/operations/swarm-profile.md"
+      ]
+    },
+    "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+    "fingerprint": "85f7150910906eed255fdfc43bf9ca2f14d356668596eaadc5a73f3b300465b4",
+    "results": [
+      {
+        "case": "harden-pg18-distribution/2.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-swarm-profile.py && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "expected": "Separar perfil local de release por digest e dimensionar buffers, pool, conexões e logging.",
+        "observed": "PASS swarm11; PASS validate",
+        "artifact": "wave-1-parallel/checks.txt",
+        "sha256": "cd6a5109392b674b66c3318a70f22b1a8339c4b19b89711bb426b756b26759b6",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      "docker/postgres18.portainer.stack.yml": "b22e3265a63c13db34fb4cce90d70ec1e65ed8b080bee2681131d12d83582f5b",
+      "docs/operations/swarm-profile.md": "1a59d8ceabebaf59ab95a6d12dab9fbf3ab95869f0506dc4242b8bf0386f481b",
+      "openspec/changes/harden-pg18-distribution/specs/pg18-distribution/spec.md": "bd49525fafe6cc2152c966262255cae37fe102d8d03dadc9d530253947fced8c",
+      "scripts/swarm-profile.py": "2fef567e1072a896cd1123879f3fb5301c1760a72543632c222bf417a0c0a2ef",
+      "scripts/test-swarm-profile.py": "ce4b3f05b078f398ac1a85ff4642a36627de78be9f7d6dfe648c1a730bac09f2"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech11",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "fingerprint": "85f7150910906eed255fdfc43bf9ca2f14d356668596eaadc5a73f3b300465b4",
+        "results_sha256": "c1f83fdb247b33c64ccaca2782b305075fed6123baf06d1802e3fceed685150b",
+        "scope_sha256": "34a30b11e024004b06a5a42ad333a694ac2dc9319ac22ba77e0eaacc0fe231c5",
+        "cases": [
+          {
+            "case": "harden-pg18-distribution/2.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem11",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "fingerprint": "85f7150910906eed255fdfc43bf9ca2f14d356668596eaadc5a73f3b300465b4",
+        "results_sha256": "c1f83fdb247b33c64ccaca2782b305075fed6123baf06d1802e3fceed685150b",
+        "scope_sha256": "34a30b11e024004b06a5a42ad333a694ac2dc9319ac22ba77e0eaacc0fe231c5",
+        "cases": [
+          {
+            "case": "harden-pg18-distribution/2.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "make-ddl-installs-atomic/2.1": {
+    "state": "DONE",
+    "owner": "atomic11",
+    "executor": {
+      "name": "atomic11",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "eleven"
+    },
+    "reservation": {
+      "owner": "atomic11",
+      "worktree": "eleven",
+      "phase": "before-implementation",
+      "paths": [
+        "scripts/ddl-atomic.py",
+        "scripts/test-ddl-atomic.py",
+        "docs/operations/ddl-atomic.md"
+      ]
+    },
+    "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+    "fingerprint": "f56eb1d47b9a3a44b8bca7bbd07d31acc12facd68c1579b2c6e8ce07bc6f843f",
+    "results": [
+      {
+        "case": "make-ddl-installs-atomic/2.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-ddl-atomic.py && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "expected": "Implementar serialização, transação e ledger separado de tentativas, sem suprimir erro de leitura.",
+        "observed": "PASS atomic11; PASS validate",
+        "artifact": "wave-1-parallel/checks.txt",
+        "sha256": "cd6a5109392b674b66c3318a70f22b1a8339c4b19b89711bb426b756b26759b6",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      "database/ddl/manifest.json": "518ea4a8fea54007d64d5b70e347a43d13ec9b07c3877c6e6ea207789ff44c38",
+      "docs/operations/ddl-atomic.md": "d4d20b2c3b491eb2a02c3ec867d6ce29a0c982ebc93daa1d58ae1a096198579b",
+      "openspec/changes/make-ddl-installs-atomic/specs/ddl-installation/spec.md": "256b357ccec7c2f35a18ac9a9d345a1f6bd18061a8bb39c4f07529254fe140c9",
+      "scripts/ddl-atomic.py": "838071dfaa12a99659b33910fbc3e0fe877281576ff5b4834e7ab1f7e35ec46b",
+      "scripts/ddl-history.py": "02eecda5f33512be8de7388a030771b6ab2172a5e6ce8345bcbae01bef3a6f32",
+      "scripts/ddl-plan.py": "49b5c944b5e5ec1eb41eed77cb4ed7f4133daa82447daab98f830f3a1e89cc47",
+      "scripts/test-ddl-atomic.py": "b8904442ecf36b5fbb931458a260f4249f3c31c92f4de395460cf69539dd186d"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech11",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "fingerprint": "f56eb1d47b9a3a44b8bca7bbd07d31acc12facd68c1579b2c6e8ce07bc6f843f",
+        "results_sha256": "30986097a368886ddb8a24cc9c15f63c098df5e81878effb642efb1096094834",
+        "scope_sha256": "946ea7c58b2f1258722724dbb8a2f0579b16608190b3b349178e8a31258eff25",
+        "cases": [
+          {
+            "case": "make-ddl-installs-atomic/2.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem11",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "fingerprint": "f56eb1d47b9a3a44b8bca7bbd07d31acc12facd68c1579b2c6e8ce07bc6f843f",
+        "results_sha256": "30986097a368886ddb8a24cc9c15f63c098df5e81878effb642efb1096094834",
+        "scope_sha256": "946ea7c58b2f1258722724dbb8a2f0579b16608190b3b349178e8a31258eff25",
+        "cases": [
+          {
+            "case": "make-ddl-installs-atomic/2.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "enforce-domain-invariants/2.1": {
+    "state": "DONE",
+    "owner": "tenant11",
+    "executor": {
+      "name": "tenant11",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "eleven"
+    },
+    "reservation": {
+      "owner": "tenant11",
+      "worktree": "eleven",
+      "phase": "before-implementation",
+      "paths": [
+        "database/candidates/tenant/0012_tenant.sql",
+        "database/candidates/tenant/test.sql",
+        "packages/karval-pglite/tenant-candidate.mjs",
+        "docs/operations/tenant.md"
+      ]
+    },
+    "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+    "fingerprint": "87d53f1876d08cbaeeacc6c03dc334549730c546f0a1638ccbe70c82154b532e",
+    "results": [
+      {
+        "case": "enforce-domain-invariants/2.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "node packages/karval-pglite/tenant-candidate.mjs && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "expected": "Classificar tabelas globais e por tenant, definir papéis, grants, RLS e fachada com acesso mínimo.",
+        "observed": "PASS tenant11; PASS validate",
+        "artifact": "wave-1-parallel/checks.txt",
+        "sha256": "cd6a5109392b674b66c3318a70f22b1a8339c4b19b89711bb426b756b26759b6",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      "database/candidates/tenant/0012_tenant.sql": "a7f87044222af5973917d39829d818b6b20277efef7071df98504816afe631a5",
+      "database/candidates/tenant/test.sql": "514125579162b779e4cbdbc9e892decb0ca9bb4d52cc0819c4220c250dfc629c",
+      "docs/operations/tenant.md": "78141c18549c15864f31bc7436afb45b13c6913087354fed741db0f1630adff1",
+      "openspec/changes/enforce-domain-invariants/specs/domain-invariants/spec.md": "56bb6385f22e67f746a45e8a9829682e7b08f7c054181ff383610bdeb9498a10",
+      "packages/karval-pglite/package-lock.json": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64",
+      "packages/karval-pglite/tenant-candidate.mjs": "7e152b1b1c14f38924c3bda9eaf4bb8c0a30b57e02205c0d0f4fcf9cdfb86bb0"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech11",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "fingerprint": "87d53f1876d08cbaeeacc6c03dc334549730c546f0a1638ccbe70c82154b532e",
+        "results_sha256": "07434cc0f0be869bf1ad75c59c3eacba2a079de0eac55e1c4ae26bcfd8f462e0",
+        "scope_sha256": "e0848fe317e5cbcd09416cd383463a6742d79d9fa5f24be73d4dcb84c4b9b5bf",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/2.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem11",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "fingerprint": "87d53f1876d08cbaeeacc6c03dc334549730c546f0a1638ccbe70c82154b532e",
+        "results_sha256": "07434cc0f0be869bf1ad75c59c3eacba2a079de0eac55e1c4ae26bcfd8f462e0",
+        "scope_sha256": "e0848fe317e5cbcd09416cd383463a6742d79d9fa5f24be73d4dcb84c4b9b5bf",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/2.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "enforce-domain-invariants/3.1": {
+    "state": "DONE",
+    "owner": "json11",
+    "executor": {
+      "name": "json11",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "eleven"
+    },
+    "reservation": {
+      "owner": "json11",
+      "worktree": "eleven",
+      "phase": "before-implementation",
+      "paths": [
+        "database/candidates/jsonb/0013_jsonb.sql",
+        "database/candidates/jsonb/test.sql",
+        "packages/karval-pglite/jsonb-candidate.mjs",
+        "docs/operations/jsonb.md"
+      ]
+    },
+    "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+    "fingerprint": "0425b2cb14c7b0a0c3e965aa0714e3d1e4b41bcec6930e90a018f4703aae5be5",
+    "results": [
+      {
+        "case": "enforce-domain-invariants/3.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "node packages/karval-pglite/jsonb-candidate.mjs && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "expected": "Versionar validação estrutural e normalização com compatibilidade para callers atuais.",
+        "observed": "PASS json11; PASS validate",
+        "artifact": "wave-1-parallel/checks.txt",
+        "sha256": "cd6a5109392b674b66c3318a70f22b1a8339c4b19b89711bb426b756b26759b6",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      "database/candidates/jsonb/0013_jsonb.sql": "991e25a6ef32f4e9fc6b8b5693eebdf2f6768c28fc0d86e39b8a3f675fa7a4ce",
+      "database/candidates/jsonb/test.sql": "bcb6f7bd85279b83a3c2883f6505b5c842c42731724681d76470e4168a7d64f1",
+      "database/ddl/base/0006_jsonb_contract_helpers.sql": "30f6a89f26edc29494f70d4e8b28a7d656db160055386202b601fac702b4a5f0",
+      "database/ddl/base/0007_search_normalization.sql": "525bd3d6cb7fc5f5c8928830ccb577c80ad042d2643f23453414f47ce99920a3",
+      "docs/operations/jsonb.md": "2db0409185d9cccbab0be41e3c312df4d97345ddff471b570726a6536661c6fc",
+      "openspec/changes/enforce-domain-invariants/specs/domain-invariants/spec.md": "56bb6385f22e67f746a45e8a9829682e7b08f7c054181ff383610bdeb9498a10",
+      "packages/karval-pglite/jsonb-candidate.mjs": "108dab21c891a91bd087f5ab37545f4904a8667a5f0ce858cc50bdb151282125",
+      "packages/karval-pglite/package-lock.json": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech11",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "fingerprint": "0425b2cb14c7b0a0c3e965aa0714e3d1e4b41bcec6930e90a018f4703aae5be5",
+        "results_sha256": "41c3a860f7453e8c33f2af37c5cd0a985bc0fe0e82af14f43abd7536f53f54b2",
+        "scope_sha256": "f65f6f2bce587757aee01681c6be7d189721d0a8eae0282dc3c67c0f0804987b",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/3.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem11",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "fingerprint": "0425b2cb14c7b0a0c3e965aa0714e3d1e4b41bcec6930e90a018f4703aae5be5",
+        "results_sha256": "41c3a860f7453e8c33f2af37c5cd0a985bc0fe0e82af14f43abd7536f53f54b2",
+        "scope_sha256": "f65f6f2bce587757aee01681c6be7d189721d0a8eae0282dc3c67c0f0804987b",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/3.1",
             "level": "T0",
             "verdict": "APPROVED"
           }

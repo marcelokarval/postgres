@@ -10,13 +10,13 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 
 ## 2. DOM-B Contexto e isolamento
 
-- [ ] 2.1 Classificar tabelas globais e por tenant, definir papéis, grants, RLS e fachada com acesso mínimo.
+- [x] 2.1 Classificar tabelas globais e por tenant, definir papéis, grants, RLS e fachada com acesso mínimo.
 - [ ] 2.2 Testar leituras, comandos, views e status operacional com papéis reais e contextos alternados.
 - [ ] 2.3 Comprovar os dois cenários DOM-B e anexar evidência de que cada consulta e auditoria observa somente seu contexto.
 
 ## 3. DOM-C Qualidade de dados
 
-- [ ] 3.1 Versionar validação estrutural e normalização com compatibilidade para callers atuais.
+- [x] 3.1 Versionar validação estrutural e normalização com compatibilidade para callers atuais.
 - [ ] 3.2 Testar limites, hash e versão dos envelopes, gates e exemplos de país, preservando entradas brutas conforme retenção.
 - [ ] 3.3 Comprovar os dois cenários DOM-C e anexar evidência de que a versão e o resultado esperado para cada país são reproduzíveis.
 

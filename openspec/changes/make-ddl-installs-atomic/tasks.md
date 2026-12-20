@@ -10,7 +10,7 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 
 ## 2. DDL-B Commit consistente
 
-- [ ] 2.1 Implementar serialização, transação e ledger separado de tentativas, sem suprimir erro de leitura.
+- [x] 2.1 Implementar serialização, transação e ledger separado de tentativas, sem suprimir erro de leitura.
 - [ ] 2.2 Injetar falha de teste antes do commit, testar reapply e concorrência em PG18 descartável.
 - [ ] 2.3 Comprovar os dois cenários DDL-B e anexar evidência de que há um efeito e uma linha aplicada por arquivo.
 
