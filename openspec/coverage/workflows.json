@@ -67,35 +67,6 @@
     ],
     "legacy_checkout": 0
   },
-  "cli-smoke-test.yml": {
-    "category": "validation",
-    "events": [
-      "pull_request",
-      "push",
-      "workflow_dispatch"
-    ],
-    "runners": [
-      "blacksmith-2vcpu-ubuntu-2404",
-      "large-linux-arm",
-      "ubuntu-latest"
-    ],
-    "legacy_checkout": 0
-  },
-  "docker-image-test.yml": {
-    "category": "validation",
-    "events": [
-      "pull_request",
-      "push",
-      "workflow_call",
-      "workflow_dispatch"
-    ],
-    "runners": [
-      "blacksmith-2vcpu-ubuntu-2404",
-      "large-linux-arm",
-      "ubuntu-latest"
-    ],
-    "legacy_checkout": 0
-  },
   "dockerhub-release-matrix.yml": {
     "category": "legacy-auto-publication",
     "events": [
@@ -141,20 +112,6 @@
     ],
     "legacy_checkout": 0
   },
-  "nix-build.yml": {
-    "category": "validation",
-    "events": [
-      "merge_group",
-      "pull_request",
-      "push",
-      "workflow_dispatch"
-    ],
-    "runners": [
-      "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
-      "${{ matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}"
-    ],
-    "legacy_checkout": 0
-  },
   "nix-dependency-analysis.yml": {
     "category": "validation",
     "events": [
@@ -166,16 +123,6 @@
       "blacksmith-4vcpu-ubuntu-2404-arm"
     ],
     "legacy_checkout": 2
-  },
-  "nix-eval.yml": {
-    "category": "validation",
-    "events": [
-      "workflow_call"
-    ],
-    "runners": [
-      "blacksmith-32vcpu-ubuntu-2404"
-    ],
-    "legacy_checkout": 0
   },
   "openspec-coverage.yml": {
     "category": "validation",
