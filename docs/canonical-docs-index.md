@@ -28,9 +28,9 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Prontidão da plataforma](../openspec/changes/verify-platform-readiness/proposal.md) | Operações e QA | proposed | Pendente | `7379d6cc29ec` |
 | [Guias de agentes](platform/agents/README.md) | DevEx e QA | proposed | Pendente | `a1ab4bd049b0` |
 | [Inventário da plataforma](platform/inventory/README.md) | Infraestrutura | experimental | Pendente | `68b2c9277bca` |
-| [Guia PGlite Karval](testing/karval-pglite.md) | DevEx e QA | proposed | Pendente | `807cf951f931` |
+| [Guia PGlite Karval](testing/karval-pglite.md) | DevEx e QA | proposed | Pendente | `99958711e5a7` |
 | [Guia de mock FastAPI](contracts/fastapi-mock.md) | API | proposed | Pendente | `1b74af608b61` |
-| [Guia SDK 2A](contracts/sdk-2a.md) | API | proposed | Pendente | `d1c31fc12107` |
+| [Guia SDK 2A](contracts/sdk-2a.md) | API | proposed | Pendente | `208a2c09b833` |
 <!-- /pg18:authority -->
 
 Status: ACTIVE_INDEX

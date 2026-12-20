@@ -56,3 +56,14 @@ jobs:
         run: |
           python3 -m unittest discover -s examples/fastapi/tests -v
           python examples/fastapi/scripts/openapi.py
+      - name: Install verified Dart SDK
+        run: |
+          archive="$RUNNER_TEMP/dart-sdk.zip"
+          curl --fail --location --silent --show-error --retry 3 \
+            https://storage.googleapis.com/dart-archive/channels/stable/release/3.14.4/sdk/dartsdk-linux-x64-release.zip \
+            --output "$archive"
+          echo "182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070  $archive" | sha256sum --check --strict
+          unzip -q "$archive" -d "$RUNNER_TEMP/dart"
+          echo "$RUNNER_TEMP/dart/dart-sdk/bin" >> "$GITHUB_PATH"
+      - name: Test SDKs
+        run: bash examples/fastapi/scripts/test-sdks.sh

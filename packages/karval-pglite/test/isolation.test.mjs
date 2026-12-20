@@ -33,7 +33,11 @@ test('isolamento, cliente Psycopg, reinício e teardown', {timeout:120000}, asyn
   }
   assert.notEqual(run('teardown',ws,'a').status,0, 'deve recusar laboratório ativo');
   await stop(a); a=null;
-  a=await serve(ws,'a'); await stop(a); a=null;
+  a=await serve(ws,'a');
+  const [aHost,aPort]=a.endpoint.split(':');
+  const persisted=spawnSync('python3',['-c',"import psycopg,sys; c=psycopg.connect(host=sys.argv[1],port=sys.argv[2],dbname='postgres',user='postgres'); assert c.execute(\"select payload from lab.fixture where id='00000000-0000-4000-8000-000000000002'\").fetchone() == ({'test': 'sintético', 'n': 7},); c.close()",aHost,aPort],{encoding:'utf8',env:process.env});
+  assert.equal(persisted.status,0,persisted.stderr);
+  await stop(a); a=null;
   assert.equal(run('teardown',ws,'a').status,0);
   assert.ok(await fs.stat(path.join(ws,'.karval-pglite','b','owner.json')));
   const [host,port]=b.endpoint.split(':');

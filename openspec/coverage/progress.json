@@ -75,5 +75,225 @@
         "environment": "Linux x86_64, Python 3.12.16, Node 24.24.0, Mermaid 11.12.2"
       }
     ]
+  },
+  "add-platform-baseline/2.1": {
+    "state": "DONE",
+    "owner": "inventario (Terra 6.1 high)",
+    "commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewed_commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "43d697ef46201dd356d5f36892cb57d861c67f37051673f0586afaf14de18d46",
+    "results": [
+      {
+        "case": "add-platform-baseline/2.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-platform-inventory.py -v",
+        "expected": "Classificar DDL por pacote e gerar inventário sanitizado.",
+        "observed": "CLI listou 30 DDL: 10 accepted e 20 experimental; cinco testes passaram.",
+        "artifact": "wave-parallel/inv.log",
+        "sha256": "9569b4bb033d5640626db56697b2abe231657c415341433aeeef61d56be71a47",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
+  },
+  "add-platform-baseline/2.2": {
+    "state": "DONE",
+    "owner": "inventario (Terra 6.1 high)",
+    "commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewed_commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "982db9893a74d02635a3368ed71d51e0314012da1001d1d2f31626669ee12c1b",
+    "results": [
+      {
+        "case": "add-platform-baseline/2.2",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-platform-inventory.py -v",
+        "expected": "Repetir inventário e verificar com e sem runner.",
+        "observed": "Duas saídas CLI idênticas; testes de runner e ausência de runner passaram.",
+        "artifact": "wave-parallel/inv.log",
+        "sha256": "9569b4bb033d5640626db56697b2abe231657c415341433aeeef61d56be71a47",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
+  },
+  "add-platform-baseline/2.3": {
+    "state": "DONE",
+    "owner": "inventario (Terra 6.1 high)",
+    "commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewed_commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "d610de330531714854b2ed8fd71a0003bc845c1bcd33f83e966f79821f95b7a0",
+    "results": [
+      {
+        "case": "GOV-02-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-platform-inventory.py -v",
+        "expected": "Distinguir binários, extensões instaladas, preload e funções exercitadas.",
+        "observed": "Categorias distintas verificadas com runner sintético; sem runner permanecem vazias e BLOCKED.",
+        "artifact": "wave-parallel/inv.log",
+        "sha256": "9569b4bb033d5640626db56697b2abe231657c415341433aeeef61d56be71a47",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      },
+      {
+        "case": "GOV-02-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-platform-inventory.py -v",
+        "expected": "Sem runner, informar BLOCKED com motivo e manter a prova aberta.",
+        "observed": "Sem runner, inventário retornou BLOCKED com motivo e prova permanece aberta; categorias atuais vazias.",
+        "artifact": "wave-parallel/inv.log",
+        "sha256": "9569b4bb033d5640626db56697b2abe231657c415341433aeeef61d56be71a47",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
+  },
+  "add-platform-baseline/3.1": {
+    "state": "DONE",
+    "owner": "onboarding (Terra 6.1 high)",
+    "commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewed_commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "4ed1ea30aea1739629163b80f52485719094bfa9908f68e1c5fa52f86be181b7",
+    "results": [
+      {
+        "case": "add-platform-baseline/3.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-onboarding.py",
+        "expected": "Disponibilizar templates com exemplos sintéticos.",
+        "observed": "Onboarding em clone limpo passou com templates presentes; revisão dos exemplos integra a tarefa.",
+        "artifact": "wave-parallel/guide.log",
+        "sha256": "6844eb15e11df3a1502ee8dca6b48a38363675cf53840dc09c8d7fdc8e85ee90",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
+  },
+  "add-platform-baseline/3.2": {
+    "state": "DONE",
+    "owner": "onboarding (Terra 6.1 high)",
+    "commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewed_commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "49f002a60a259a05290fe9f860e57cbf99261eef60261f604421a3b4ded41b5c",
+    "results": [
+      {
+        "case": "add-platform-baseline/3.2",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-onboarding.py",
+        "expected": "Validar guias e links em clone limpo.",
+        "observed": "Onboarding em clone limpo passou e fixture negativa foi rejeitada.",
+        "artifact": "wave-parallel/guide.log",
+        "sha256": "6844eb15e11df3a1502ee8dca6b48a38363675cf53840dc09c8d7fdc8e85ee90",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
+  },
+  "add-platform-baseline/3.3": {
+    "state": "DONE",
+    "owner": "onboarding (Terra 6.1 high)",
+    "commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewed_commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "6de047690c416941b29c7f39b708a0036c8af9bca3f42028ade4a9a7250091f9",
+    "results": [
+      {
+        "case": "GOV-03-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-onboarding.py",
+        "expected": "Navegar de AGENTS ao exemplo de função, checklist e migration incremental.",
+        "observed": "Verificações de navegação e conteúdo passaram no clone limpo.",
+        "artifact": "wave-parallel/guide.log",
+        "sha256": "6844eb15e11df3a1502ee8dca6b48a38363675cf53840dc09c8d7fdc8e85ee90",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      },
+      {
+        "case": "GOV-03-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-onboarding.py",
+        "expected": "Rejeitar guia ausente e conflito de reserva.",
+        "observed": "Fixture negativa rejeitada; verificações de colisão e reservas passaram.",
+        "artifact": "wave-parallel/guide.log",
+        "sha256": "6844eb15e11df3a1502ee8dca6b48a38363675cf53840dc09c8d7fdc8e85ee90",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
+  },
+  "add-fastapi-contracts/1.1": {
+    "state": "DONE",
+    "owner": "api (Terra 6.1 high)",
+    "commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewed_commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "0725b33420d31d11070d146a2c13a226d0be401a4eb71368b0ffcbdcd19a4d37",
+    "results": [
+      {
+        "case": "add-fastapi-contracts/1.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Validar schemas, erros, idempotência e operação assíncrona.",
+        "observed": "Testes de autenticação, criação, repetição, conflito, validação e operação assíncrona passaram.",
+        "artifact": "wave-parallel/api.log",
+        "sha256": "21e5010177b6a44f0ad5ebf67121e363cad1cfb0e7ad27f245a137d58dafab56",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
+  },
+  "add-fastapi-contracts/1.2": {
+    "state": "DONE",
+    "owner": "api (Terra 6.1 high)",
+    "commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewed_commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "25cdc80bf2a0b4aa39395d709ec48e62a9579bf02426268de29c107b47f8f601",
+    "results": [
+      {
+        "case": "add-fastapi-contracts/1.2",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Verificar snapshot e repetição de POST.",
+        "observed": "test_pydantic_and_snapshot e test_create_replay_conflict_and_validation passaram.",
+        "artifact": "wave-parallel/api.log",
+        "sha256": "21e5010177b6a44f0ad5ebf67121e363cad1cfb0e7ad27f245a137d58dafab56",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
+  },
+  "add-fastapi-contracts/2.1": {
+    "state": "DONE",
+    "owner": "api (Terra 6.1 high)",
+    "commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewed_commit": "882d61db950f6ced679fddc1e26b794dcc39ef70",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "c0ad4770faae84f240ce471191c857a889a59eea24160fb9fc9de1ccf6a8af05",
+    "results": [
+      {
+        "case": "add-fastapi-contracts/2.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Exercitar fixtures, atraso, falha e reset isolados.",
+        "observed": "test_sessions_reset_delay_and_production e testes de fixtures passaram; 11 testes no total.",
+        "artifact": "wave-parallel/api.log",
+        "sha256": "21e5010177b6a44f0ad5ebf67121e363cad1cfb0e7ad27f245a137d58dafab56",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
   }
 }

@@ -30,7 +30,7 @@ async function owned() {
   const st = await fs.lstat(markerPath);
   if (!st.isFile() || st.isSymbolicLink()) throw Error('Marcador inválido');
   const m = JSON.parse(await fs.readFile(markerPath));
-  if (m.workspace !== workspace || m.task !== task || m.format !== 1 || !m.owner) throw Error('Marcador de posse inválido');
+  if (m.workspace !== workspace || m.task !== task || m.format !== 1 || !m.owner || !['initializing', 'ready'].includes(m.state)) throw Error('Marcador de posse inválido');
   return m;
 }
 async function locked(action) {
@@ -42,16 +42,25 @@ const identity = sha(JSON.stringify({ manifest, profile }));
 if (command === 'init') {
   await fs.mkdir(root, { mode: 0o700, recursive: true }); await checkDir(root);
   await fs.mkdir(dir, { mode: 0o700 });
-  await fs.writeFile(markerPath, JSON.stringify({format:1, workspace, task, owner: randomUUID(), profile, identity})+'\n', {flag:'wx', mode:0o600});
   try {
     await locked(async () => {
+      const owner = {format:1, workspace, task, owner: randomUUID(), profile, identity, state:'initializing'};
+      const initialPath = path.join(dir, 'owner.initializing.tmp');
+      await fs.writeFile(initialPath, JSON.stringify(owner)+'\n', {flag:'wx', mode:0o600});
+      await fs.rename(initialPath, markerPath);
+      let version;
       const db = await PGlite.create(path.join(dir, 'data'), {extensions: profile === 'vector' ? {pgcrypto, vector} : {pgcrypto}});
       try {
         await db.exec('CREATE EXTENSION IF NOT EXISTS pgcrypto;');
         if (profile === 'vector') await db.exec('CREATE EXTENSION IF NOT EXISTS vector;');
         await db.exec(seed.toString());
-        console.log(JSON.stringify({task, profile, identity, seed: manifest.seed.sha256, version: (await db.query('select version()')).rows[0].version}));
+        version = (await db.query('select version()')).rows[0].version;
       } finally { await db.close(); }
+      owner.state = 'ready';
+      const readyPath = path.join(dir, 'owner.ready.tmp');
+      await fs.writeFile(readyPath, JSON.stringify(owner)+'\n', {flag:'wx', mode:0o600});
+      await fs.rename(readyPath, markerPath);
+      console.log(JSON.stringify({task, profile, identity, seed: manifest.seed.sha256, version}));
     });
   } catch (err) { console.error('Inicialização incompleta: remova com teardown após verificar o marcador.'); throw err; }
 } else if (command === 'teardown') {
@@ -60,9 +69,10 @@ if (command === 'init') {
   await fs.mkdir(lock);
   try { await owned(); await fs.rm(dir, {recursive:true}); } catch (err) { await fs.rmdir(lock).catch(() => {}); throw err; }
 } else {
-  const owner = await owned();
-  if (owner.identity !== identity || owner.profile !== profile) throw Error('Manifesto ou perfil divergente: recrie a partir do seed');
   await locked(async () => {
+    const owner = await owned();
+    if (owner.state !== 'ready') throw Error('Inicialização incompleta');
+    if (owner.identity !== identity || owner.profile !== profile) throw Error('Manifesto ou perfil divergente: recrie a partir do seed');
     const db = await PGlite.create(path.join(dir, 'data'), {extensions: profile === 'vector' ? {pgcrypto, vector} : {pgcrypto}});
     const server = new PGLiteSocketServer({db, host: '127.0.0.1', port: 0, maxConnections: 1});
     try {

@@ -4,13 +4,13 @@ Wave 2A (contratos/mock/SDK) pode iniciar após governança. Wave 2B (aceite rea
 
 ## 1. API-A Contrato estável
 
-- [ ] 1.1 Wave 2A: Definir schemas de entrada, resposta, 401/403/404/409/422, Idempotency-Key e exemplo de operação 202 separado.
-- [ ] 1.2 Wave 2A: Exportar snapshot determinístico e testar diff incompatível e repetição do POST.
+- [x] 1.1 Wave 2A: Definir schemas de entrada, resposta, 401/403/404/409/422, Idempotency-Key e exemplo de operação 202 separado.
+- [x] 1.2 Wave 2A: Exportar snapshot determinístico e testar diff incompatível e repetição do POST.
 - [ ] 1.3 Wave 2B: Comprovar os dois cenários API-A e anexar evidência de que POST /v1/items retorna 201 com public_ref e a listagem permite continuar por cursor.
 
 ## 2. API-B Mock e runtime
 
-- [ ] 2.1 Wave 2A: Criar fixtures isoladas com atraso, falha e reset por teste e injeção de dependências.
+- [x] 2.1 Wave 2A: Criar fixtures isoladas com atraso, falha e reset por teste e injeção de dependências.
 - [ ] 2.2 Wave 2B: Implementar pool por lifespan, base.set_local_context, rollback, mapeamento de erros e testes comuns nos dois modos.
 - [ ] 2.3 Wave 2B: Comprovar os dois cenários API-B e anexar evidência de que sucesso, vazio, paginação e conflito obedecem aos mesmos schemas e códigos.
 

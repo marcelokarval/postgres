@@ -18,6 +18,12 @@ test('seed, perfis e posse sem socket', {timeout:120000}, async () => {
   const one=JSON.parse(a.stdout), two=JSON.parse(b.stdout);
   assert.equal(one.identity,two.identity); assert.equal(one.seed,two.seed); assert.match(one.version,/PostgreSQL 18/);
   assert.notEqual(run('init',ws,'a').status,0);
+  const partial = run('init',ws,'partial'); assert.equal(partial.status,0,partial.stderr);
+  const markerPath=path.join(ws,'.karval-pglite','partial','owner.json');
+  const marker=JSON.parse(await fs.readFile(markerPath)); assert.equal(marker.state,'ready');
+  marker.state='initializing'; await fs.writeFile(markerPath,JSON.stringify(marker));
+  const refused=run('serve',ws,'partial'); assert.notEqual(refused.status,0); assert.match(refused.stderr,/Inicialização incompleta/);
+  assert.equal(run('teardown',ws,'partial').status,0);
   for (const name of ['a','b']) {
    const db=await PGlite.create(path.join(ws,'.karval-pglite',name,'data'),{extensions:{pgcrypto}});
    try {
