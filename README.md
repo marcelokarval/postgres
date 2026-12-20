@@ -29,8 +29,8 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Guias de agentes](docs/platform/agents/README.md) | DevEx e QA | proposed | Pendente | `a1ab4bd049b0` |
 | [Inventário da plataforma](docs/platform/inventory/README.md) | Infraestrutura | experimental | Pendente | `68b2c9277bca` |
 | [Guia PGlite Karval](docs/testing/karval-pglite.md) | DevEx e QA | proposed | Pendente | `99958711e5a7` |
-| [Guia de mock FastAPI](docs/contracts/fastapi-mock.md) | API | proposed | Pendente | `1b74af608b61` |
-| [Guia SDK 2A](docs/contracts/sdk-2a.md) | API | proposed | Pendente | `208a2c09b833` |
+| [Guia de mock FastAPI](docs/contracts/fastapi-mock.md) | API | proposed | Pendente | `127e6c9e831a` |
+| [Guia SDK 2A](docs/contracts/sdk-2a.md) | API | proposed | Pendente | `0d62ca68210c` |
 <!-- /pg18:authority -->
 
 This repository is a fork of `supabase/postgres` focused on carrying the Supabase/Postgres image recipe forward to PostgreSQL 18 while preserving the curated extension surface used by the PostgreSQL 17 image, with newer compatible extension versions where available.

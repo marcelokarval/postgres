@@ -1,7 +1,7 @@
 <!-- impact: contracts -->
 # Exemplo de contrato FastAPI: mock Wave 2A
 
-Este exemplo sintético exercita a fachada HTTP e não acessa PostgreSQL. O snapshot `examples/fastapi/openapi.json` é uma proposta versionada para revisão, não comprovação de aprovação ou de paridade com PG18. O 202 é simulado em memória; não implica job, despacho ou persistência duráveis. SDKs, SSE, gateway real, transação, RLS, TTL e reconciliação de idempotência permanecem fora desta entrega.
+Este exemplo sintético exercita a fachada HTTP e não acessa PostgreSQL. O snapshot `examples/fastapi/openapi.json` é uma proposta versionada para revisão, não comprovação de aprovação ou de paridade com PG18. O 202 é simulado em memória; não implica job, despacho ou persistência duráveis. A [trilha de SDKs 2A](sdk-2a.md) tem geração e provas próprias contra este mock. SSE, gateway real, transação, RLS, TTL e reconciliação de idempotência permanecem pendentes.
 
 ## Executar e verificar
 

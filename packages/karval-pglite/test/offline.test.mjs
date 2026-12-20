@@ -34,6 +34,12 @@ test('seed, perfis e posse sem socket', {timeout:120000}, async () => {
   const reopened=await PGlite.create(path.join(ws,'.karval-pglite','a','data'),{extensions:{pgcrypto}});
   try { assert.equal((await reopened.query('select count(*)::int as n from lab.fixture')).rows[0].n,2); } finally { await reopened.close(); }
   const v=run('init',ws,'v','vector'); assert.equal(v.status,0,v.stderr);
+  const external=path.join(ws,'external'); await fs.mkdir(external);
+  await fs.symlink(external,path.join(ws,'.karval-pglite','link'));
+  assert.notEqual(run('serve',ws,'link').status,0);
+  assert.deepEqual(await fs.readdir(external),[]);
+  assert.notEqual(run('teardown',ws,'link').status,0);
+  assert.deepEqual(await fs.readdir(external),[]);
   await fs.mkdir(path.join(ws,'.karval-pglite','other'));
   assert.notEqual(run('teardown',ws,'other').status,0);
   assert.notEqual(run('teardown',ws,'../other').status,0);

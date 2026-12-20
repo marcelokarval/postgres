@@ -92,6 +92,17 @@
           "name": "Página 2"
         }
       ]
+    },
+    "deleted_linked": {
+      "items": [
+        {
+          "id": "deleted",
+          "workspace": "workspace-a",
+          "name": "Excluído",
+          "state": "deleted",
+          "relation": "visible"
+        }
+      ]
     }
   },
   "scenarios": [
@@ -331,13 +342,14 @@
       "contract": "v1",
       "operation": "restore",
       "profile": "minimal",
-      "volume": 1,
+      "volume": 2,
       "seed": 42,
       "clock": "2026-01-01T00:00:00Z",
       "principal": "mock-a",
       "scope": "workspace-a",
       "components": [
-        "deleted"
+        "deleted_linked",
+        "visible"
       ],
       "preconditions": [
         "synthetic"

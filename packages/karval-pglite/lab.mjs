@@ -69,6 +69,7 @@ if (command === 'init') {
   await fs.mkdir(lock);
   try { await owned(); await fs.rm(dir, {recursive:true}); } catch (err) { await fs.rmdir(lock).catch(() => {}); throw err; }
 } else {
+  await owned();
   await locked(async () => {
     const owner = await owned();
     if (owner.state !== 'ready') throw Error('Inicialização incompleta');

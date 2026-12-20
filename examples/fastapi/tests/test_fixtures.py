@@ -98,6 +98,10 @@ class FixtureTests(unittest.TestCase):
         store.restore(ids['deleted'])
         self.assertEqual(store.lifecycle[ids['deleted']], 'inactive')
         self.assertEqual(TestClient(create_app(store=store)).get('/v1/items/' + ids['deleted'], headers=A).status_code, 200)
+        related = asyncio.run(store.relation(TOKENS['mock-a'], ids['deleted']))
+        self.assertIsNotNone(related)
+        self.assertEqual(related.public_ref, ids['visible'])
+        self.assertEqual(store.lifecycle[ids['deleted']], 'inactive')
         with self.assertRaises(ValueError): store.restore(ids['deleted'])
 
     def test_relations_authorized_hidden_missing_unknown(self):
