@@ -295,5 +295,258 @@
         "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
       }
     ]
+  },
+  "add-pglite-agent-labs/1.1": {
+    "state": "DONE",
+    "owner": "lab (Terra 6.1 high)",
+    "commit": "bb23cedd7147f293ff0e4152d982ca971221817a",
+    "reviewed_commit": "bb23cedd7147f293ff0e4152d982ca971221817a",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "143fd1ecf5189f2c0d9f49825880eb81624334993dfbdab5fe696fc491f662c4",
+    "results": [
+      {
+        "case": "add-pglite-agent-labs/1.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci && npm test",
+        "expected": "Verificar seed, isolamento e cliente Psycopg.",
+        "observed": "Dois testes passaram; Psycopg conectou ao laboratório local via TCP.",
+        "artifact": "wave-parallel/lab.log",
+        "sha256": "f52bec75cbc55bb284ae2d4a46b508f786f4c6d240408990d0fd3d56c239f101",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
+  },
+  "add-pglite-agent-labs/1.2": {
+    "state": "DONE",
+    "owner": "lab (Terra 6.1 high)",
+    "commit": "bb23cedd7147f293ff0e4152d982ca971221817a",
+    "reviewed_commit": "bb23cedd7147f293ff0e4152d982ca971221817a",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "8fd25df626cb380bffb20afa4c4d2e06b67c2098adaca53ae09a5929d2e9d0ba",
+    "results": [
+      {
+        "case": "add-pglite-agent-labs/1.2",
+        "level": "T0",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci && npm test",
+        "expected": "Verificar tipos, transações, reinício e limpeza.",
+        "observed": "Psycopg relatou tipos, commit e rollback; teste de reinício e teardown passou.",
+        "artifact": "wave-parallel/lab.log",
+        "sha256": "f52bec75cbc55bb284ae2d4a46b508f786f4c6d240408990d0fd3d56c239f101",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
+  },
+  "add-pglite-agent-labs/1.3": {
+    "state": "DONE",
+    "owner": "lab (Terra 6.1 high)",
+    "commit": "bb23cedd7147f293ff0e4152d982ca971221817a",
+    "reviewed_commit": "bb23cedd7147f293ff0e4152d982ca971221817a",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "b2589457691752da7bafa1d4126b95769c1c56d8cb64fa153c625ce3072cf087",
+    "results": [
+      {
+        "case": "LAB-A-OK",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci && npm test",
+        "expected": "Criar identificador igual em duas bases isoladas e preservar persistência.",
+        "observed": "Teste de isolamento e cliente Psycopg passou, incluindo colisão e reinício.",
+        "artifact": "wave-parallel/lab.log",
+        "sha256": "f52bec75cbc55bb284ae2d4a46b508f786f4c6d240408990d0fd3d56c239f101",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      },
+      {
+        "case": "LAB-A-EX",
+        "level": "T1",
+        "status": "PASS",
+        "command": "cd packages/karval-pglite && npm ci && npm test",
+        "expected": "Restringir limpeza ao laboratório próprio e recusar operações inválidas.",
+        "observed": "Testes de isolamento, teardown e posse passaram.",
+        "artifact": "wave-parallel/lab.log",
+        "sha256": "f52bec75cbc55bb284ae2d4a46b508f786f4c6d240408990d0fd3d56c239f101",
+        "environment": "Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2."
+      }
+    ]
+  },
+  "add-fastapi-contracts/3.1": {
+    "state": "DONE",
+    "owner": "sdk (Terra 6.1 high)",
+    "commit": "bb23cedd7147f293ff0e4152d982ca971221817a",
+    "reviewed_commit": "bb23cedd7147f293ff0e4152d982ca971221817a",
+    "reviewer": "sol_tech + sol_sem (Sol 6.2 high)",
+    "verdict": "APPROVED",
+    "fingerprint": "78343b5e32b0f80458501b95f633f3ea1029923e09801d68bffbf504ae29ecf9",
+    "results": [
+      {
+        "case": "add-fastapi-contracts/3.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "bash examples/fastapi/scripts/test-sdks.sh",
+        "expected": "Gerar, compilar e testar três SDKs contra o mock.",
+        "observed": "Script de SDKs concluiu geração, compilação e testes contra o mock.",
+        "artifact": "wave-parallel/sdk-sdk.log",
+        "sha256": "0ad6d567d237a441c3e5f384f080bbe50b229cb9954c64c32496aa2c64e5854f",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-EXISTENCE-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Retornar recurso visível ou lista vazia com cursor nulo.",
+        "observed": "Teste de existência e paginação passou no mock.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-EXISTENCE-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Retornar 503 para consulta desconhecida, sem afirmar ausência.",
+        "observed": "Teste de consulta indisponível e resposta tipada passou no mock.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-EXISTLIFE-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Restauração retorna inativo e preserva política de relações.",
+        "observed": "Teste de ciclo e restauração passou no mock.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-EXISTLIFE-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Relação oculta ou desconhecida não revela recurso nem inventa ausência.",
+        "observed": "Teste de relações ocultas e desconhecidas passou no mock.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-EXISTSCOPE-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Mostrar somente recursos autorizados ou compartilhados.",
+        "observed": "Teste de recursos visíveis e compartilhados passou no mock.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-EXISTSCOPE-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Inexistente e oculto produzem 404 equivalentes.",
+        "observed": "Teste de não divulgação e comparação de respostas passou no mock.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-FIXTURECAT-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Reproduzir cenário e isolar mutações entre sessões.",
+        "observed": "Testes do catálogo e isolamento das sessões passaram.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-FIXTURECAT-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Rejeitar cenário ou relação inválidos com identificação.",
+        "observed": "Teste de referências inválidas do catálogo passou.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-MOCK-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Isolar alterações e reset entre sessões.",
+        "observed": "Teste de sessões e reset passou.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-MOCK-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Recusar configuração mock em produção.",
+        "observed": "Teste de recusa de mock em produção passou.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-PYDVALID-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Validar e serializar exemplos e refletir schemas no snapshot.",
+        "observed": "Testes Pydantic e snapshot passaram.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-PYDVALID-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s examples/fastapi/tests -v",
+        "expected": "Rejeitar ausência obrigatória ou null inválido antes da geração.",
+        "observed": "Teste de validação negativa passou.",
+        "artifact": "wave-parallel/sdk-mock13.log",
+        "sha256": "f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-SDKDRIFT-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "bash examples/fastapi/scripts/test-sdks.sh",
+        "expected": "Regenerar sem drift e testar estados nos três clientes.",
+        "observed": "Script de SDKs concluiu regeneração e testes contra o mock.",
+        "artifact": "wave-parallel/sdk-sdk.log",
+        "sha256": "0ad6d567d237a441c3e5f384f080bbe50b229cb9954c64c32496aa2c64e5854f",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      },
+      {
+        "case": "BR-SDKDRIFT-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 examples/fastapi/sdk/generate.py",
+        "expected": "Detectar divergência intencional em arquivo gerado e no snapshot.",
+        "observed": "Arquivo gerado alterado foi identificado como divergente; alteração do snapshot foi testada na suíte mock13. Snapshot: wave-parallel/sdk-mock13.log SHA-256 f9377f1bfb8e40592bfcad1afd16107e4c6d7f70e693045d97b6a1da08899c3a.",
+        "artifact": "wave-parallel/sdk-drift.log",
+        "sha256": "fabedb2712614852f580b50889430ef3d59c6a213e63e96bcf4e228dd93178f6",
+        "environment": "Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada."
+      }
+    ]
   }
 }

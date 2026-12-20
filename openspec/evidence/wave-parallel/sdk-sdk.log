@@ -1,0 +1,17 @@
+Extrato sanitizado da CI online: https://github.com/marcelokarval/postgres/actions/runs/50580541021/job/156072494870; SHA bb23cedd7147f293ff0e4152d982ca971221817a.
+T0 sem prova T2.
+Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada.
+
+https://github.com/marcelokarval/postgres/actions/runs/50580541021/job/156072494870
+SHA bb23cedd7147f293ff0e4152d982ca971221817a
+Ubuntu 24.04 GitHub Actions, Node 24.24.0, Dart 3.14.4, OpenAPI Generator 7.14.0
+2026-12-20T04:24:40.4598881Z /home/runner/work/_temp/dart-sdk.zip: OK
+2026-12-20T04:24:45.6577737Z ##[group]Run bash examples/fastapi/scripts/test-sdks.sh
+2026-12-20T04:24:53.2362138Z No SDK drift
+2026-12-20T04:25:03.9511406Z Got dependencies in `<tmp>/dart`!
+2026-12-20T04:25:05.0013197Z warning - <tmp>/dart/lib/api_client.dart:77:9 - Returning a 'Future' without 'await' inside a try block. Try adding an 'await'. - unawaited_return_in_try_block
+2026-12-20T04:25:05.0015204Z warning - <tmp>/dart/lib/api_client.dart:87:9 - Returning a 'Future' without 'await' inside a try block. Try adding an 'await'. - unawaited_return_in_try_block
+2026-12-20T04:25:05.0016336Z 2 issues found.
+2026-12-20T04:25:05.8238865Z Python SDK smoke passed
+2026-12-20T04:25:06.6441855Z TypeScript SDK smoke passed
+2026-12-20T04:25:08.9107638Z Dart SDK smoke passed

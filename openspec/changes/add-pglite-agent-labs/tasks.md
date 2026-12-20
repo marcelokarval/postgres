@@ -4,9 +4,9 @@ Laboratório rápido 1-lab após governança; paridade completa Wave 4 depende d
 
 ## 1. LAB-A Worktrees isolados
 
-- [ ] 1.1 Adicionar lockfile, fixtures sintéticas, diretório por tarefa e teste de conexão Psycopg via socket com um cliente.
-- [ ] 1.2 Validar round-trip de tipos, transação, rollback, reinicialização e limpeza isolada.
-- [ ] 1.3 Comprovar os dois cenários LAB-A e anexar evidência de que podem criar o mesmo identificador em bases distintas e limpar apenas a própria.
+- [x] 1.1 Adicionar lockfile, fixtures sintéticas, diretório por tarefa e teste de conexão Psycopg via socket com um cliente.
+- [x] 1.2 Validar round-trip de tipos, transação, rollback, reinicialização e limpeza isolada.
+- [x] 1.3 Comprovar os dois cenários LAB-A e anexar evidência de que podem criar o mesmo identificador em bases distintas e limpar apenas a própria.
 
 ## 2. LAB-B Matriz de paridade
 

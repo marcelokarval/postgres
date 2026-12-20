@@ -1,0 +1,23 @@
+Evidência local sanitizada. T0/T1; não demonstra T2.
+Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2.
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 9 packages in 761ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @karval/pglite-lab@0.1.0 test
+> node --test test/*.test.mjs
+
+psycopg: prepare/bind, UUID, JSONB, timestamptz, commit, rollback e colisão OK
+psycopg: prepare/bind, UUID, JSONB, timestamptz, commit, rollback e colisão OK
+✔ isolamento, cliente Psycopg, reinício e teardown (9848.197995ms)
+✔ seed, perfis e posse sem socket (13478.219215ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13634.245098

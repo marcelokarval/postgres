@@ -16,7 +16,7 @@ Wave 2A (contratos/mock/SDK) pode iniciar após governança. Wave 2B (aceite rea
 
 ## 3. API-C SDKs reproduzíveis
 
-- [ ] 3.1 Wave 2A: Fixar versões e comandos em examples/fastapi/scripts/, gerar/compilar os três SDKs, testar contra mock e registrar marco 2A com snapshot e provas T0 por cenário de existência, escopo, ciclo, catálogo de fixtures, validação Pydantic, regeneração sem divergências e demais casos do manifesto 3.1. Repetir a integração em 2B.
+- [x] 3.1 Wave 2A: Fixar versões e comandos em examples/fastapi/scripts/, gerar/compilar os três SDKs, testar contra mock e registrar marco 2A com snapshot e provas T0 por cenário de existência, escopo, ciclo, catálogo de fixtures, validação Pydantic, regeneração sem divergências e demais casos do manifesto 3.1. Repetir a integração em 2B.
 - [ ] 3.2 Wave 2B: Testar novamente os três clientes contra mock e PG18 via API com o mesmo conjunto de fixtures e provas 202/SSE.
 - [ ] 3.3 Wave 2B: Comprovar os dois cenários API-C e anexar evidência de que os SDKs compilam e fazem uma consulta com cursor sem alterações manuais.
 
