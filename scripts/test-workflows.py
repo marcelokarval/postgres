@@ -7,7 +7,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-check = runpy.run_path(str(ROOT / "scripts/check-workflows.py"))["check"]
+policy = runpy.run_path(str(ROOT / "scripts/check-workflows.py"))
+check = policy["check"]
+check_steps = policy["check_steps"]
 
 
 class WorkflowTests(unittest.TestCase):
@@ -35,6 +37,22 @@ class WorkflowTests(unittest.TestCase):
                 path.write_text(original.replace(old, new))
                 with self.assertRaisesRegex(ValueError, error):
                     check(self.root)
+
+    def test_nix_cache_subpaths_require_pinned_exact_actions(self):
+        sha = "a" * 40
+        for action in ("restore", "save"):
+            check_steps(self.root, [{"uses": f"nix-community/cache-nix-action/{action}@{sha}"}], "test")
+        for ref in (
+            "nix-community/cache-nix-action/restore@v6",
+            "nix-community/cache-nix-action/save@HEAD",
+            f"nix-community/cache-nix-action/delete@{sha}",
+            f"nix-community/cache-nix-action/restore/extra@{sha}",
+            f"other/cache-nix-action/restore@{sha}",
+            f"nix-community/other/restore@{sha}",
+            "nix-community/cache-nix-action/save@" + "A" * 40,
+        ):
+            with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "unpinned or unsupported"):
+                check_steps(self.root, [{"uses": ref}], "test")
 
     def test_manual_even_if_inventory_changes(self):
         for name in ["pg18-validation-self-hosted.yml", "update-flake-lock.yml"]:

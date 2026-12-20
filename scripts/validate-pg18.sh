@@ -9,6 +9,7 @@ IMAGE_TAG="pg-docker-test:18"
 RUN_NIX_BUILDS=true
 RUN_DOCKER_BUILD=true
 RUN_DOCKER_TEST=true
+PHASE=all
 
 usage() {
   cat <<'EOF'
@@ -17,6 +18,7 @@ Usage: scripts/validate-pg18.sh [options]
 Runs the first real PostgreSQL 18 validation pass for this fork.
 
 Options:
+  --phase PHASE          Run all, sources, full, slim, or checks (default: all)
   --log-dir PATH         Directory for logs and summary output
   --image-tag TAG        Docker image tag to use for Dockerfile-18 (default: pg-docker-test:18)
   --skip-nix-builds      Skip all nix build steps
@@ -33,6 +35,14 @@ EOF
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --phase)
+      if [[ $# -lt 2 || ! "$2" =~ ^(all|sources|full|slim|checks)$ ]]; then
+        echo "Invalid or missing --phase" >&2
+        exit 2
+      fi
+      PHASE="$2"
+      shift 2
+      ;;
     --log-dir)
       if [[ $# -lt 2 || -z "${2:-}" ]]; then
         echo "Missing value for --log-dir" >&2
@@ -77,7 +87,9 @@ done
 
 mkdir -p "$LOG_DIR"
 SUMMARY_FILE="$LOG_DIR/summary.txt"
-: > "$SUMMARY_FILE"
+if [[ "$PHASE" == all || "$PHASE" == sources ]]; then
+  : > "$SUMMARY_FILE"
+fi
 
 log() {
   printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" | tee -a "$SUMMARY_FILE"
@@ -90,18 +102,33 @@ require_cmd() {
   fi
 }
 
+metrics() {
+  {
+    printf "[%s] METRICS %s\n" "$(date -u +%FT%TZ)" "$*"
+    df -h "$ROOT_DIR" /nix 2>/dev/null || df -h "$ROOT_DIR"
+    free -h 2>/dev/null || true
+  } | tee -a "$SUMMARY_FILE"
+}
+
 run_step() {
   local name="$1"
   shift
   local logfile="$LOG_DIR/${name}.log"
+  local started=$SECONDS
   log "START $name"
+  metrics "$name start"
+  ( while sleep 60; do metrics "$name heartbeat"; done ) &
+  local heartbeat_pid=$!
   set +e
   (
     cd "$ROOT_DIR"
     "$@"
   ) > >(tee "$logfile") 2>&1
   local status=$?
+  kill "$heartbeat_pid" 2>/dev/null || true
+  wait "$heartbeat_pid" 2>/dev/null || true
   set -e
+  metrics "$name end elapsed_seconds=$((SECONDS - started))"
   if [[ $status -ne 0 ]]; then
     log "FAIL  $name exit_code=$status logfile=$logfile"
     exit "$status"
@@ -116,6 +143,11 @@ log "RUN_NIX_BUILDS=$RUN_NIX_BUILDS"
 log "RUN_DOCKER_BUILD=$RUN_DOCKER_BUILD"
 log "RUN_DOCKER_TEST=$RUN_DOCKER_TEST"
 
+if [[ "$PHASE" != all && ( "$RUN_NIX_BUILDS" != true || "$RUN_DOCKER_BUILD" != false || "$RUN_DOCKER_TEST" != false ) ]]; then
+  echo "--phase requires --skip-docker-build --skip-docker-test and Nix builds enabled" >&2
+  exit 2
+fi
+
 if [[ "$RUN_NIX_BUILDS" == true || "$RUN_DOCKER_TEST" == true ]]; then
   require_cmd nix
 fi
@@ -126,10 +158,17 @@ fi
 
 if [[ "$RUN_NIX_BUILDS" == true ]]; then
   require_cmd python3
-  run_step 00-sources python3 scripts/check-pg18-sources.py
-  run_step 01-psql_18_bin nix build .#psql_18/bin -L
-  run_step 02-psql_18_slim_bin nix build .#psql_18_slim/bin -L
+  if [[ "$PHASE" == all || "$PHASE" == sources ]]; then
+    run_step 00-sources python3 scripts/check-pg18-sources.py
+  fi
+  if [[ "$PHASE" == all || "$PHASE" == full ]]; then
+    run_step 01-psql_18_bin nix build .#psql_18/bin -L
+  fi
+  if [[ "$PHASE" == all || "$PHASE" == slim ]]; then
+    run_step 02-psql_18_slim_bin nix build .#psql_18_slim/bin -L
+  fi
 
+  if [[ "$PHASE" == all || "$PHASE" == checks ]]; then
   run_step 03-ext-pg_jsonschema nix build .#checks.x86_64-linux.ext-pg_jsonschema -L
   run_step 04-ext-pgaudit nix build .#checks.x86_64-linux.ext-pgaudit -L
   run_step 05-ext-pgmq nix build .#checks.x86_64-linux.ext-pgmq -L
@@ -142,6 +181,7 @@ if [[ "$RUN_NIX_BUILDS" == true ]]; then
   run_step 11-check-psql_18_slim nix build .#checks.x86_64-linux.psql_18_slim -L
   run_step 12-check-postgresql_18_debug nix build .#checks.x86_64-linux.postgresql_18_debug -L
   run_step 13-check-postgresql_18_src nix build .#checks.x86_64-linux.postgresql_18_src -L
+  fi
 fi
 
 if [[ "$RUN_DOCKER_BUILD" == true ]]; then
@@ -152,5 +192,5 @@ if [[ "$RUN_DOCKER_TEST" == true ]]; then
   run_step 15-docker-image-test nix run .#docker-image-test -- --no-build --image-tag "$IMAGE_TAG" Dockerfile-18
 fi
 
-log "PG18 validation sequence finished successfully"
+log "PG18 validation phase $PHASE finished successfully"
 log "Summary file: $SUMMARY_FILE"

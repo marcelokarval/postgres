@@ -47,7 +47,7 @@ jobs:
   pg18-build-and-checks:
     name: PG18 build + checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 360
     steps:
       - name: Checkout repo
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -55,17 +55,71 @@ jobs:
       - name: Install Nix
         uses: ./.github/actions/nix-install-ephemeral
 
-      - name: Run PG18 build/check validation
-        run: scripts/validate-pg18.sh --skip-docker-build --skip-docker-test
+      - name: Restore Nix store cache
+        uses: nix-community/cache-nix-action/restore@135667ec418502fa5a3598af6fb9eb733888ce6a # v6; upstream commit verified
+        with:
+          primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-final
+          restore-prefixes-first-match: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
 
-      - name: Upload PG18 build/check logs
-        if: always()
+      - name: Source audit
+        id: sources
+        run: scripts/validate-pg18.sh --phase sources --skip-docker-build --skip-docker-test
+
+      - name: Upload source audit logs
+        if: ${{ always() && steps.sources.outcome != 'skipped' }}
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
         with:
-          name: pg18-build-and-checks-logs
-          path: |
-            tmp/pg18-validation/
+          name: pg18-sources-logs
+          path: tmp/pg18-validation/
           if-no-files-found: warn
+
+      - name: Build full PG18
+        id: full
+        run: scripts/validate-pg18.sh --phase full --skip-docker-build --skip-docker-test
+
+      - name: Upload full build logs
+        if: ${{ always() && steps.full.outcome != 'skipped' }}
+        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
+        with:
+          name: pg18-full-logs
+          path: tmp/pg18-validation/
+          if-no-files-found: warn
+
+      - name: Save full build cache
+        if: ${{ success() && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/develop' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch'))) }}
+        uses: nix-community/cache-nix-action/save@135667ec418502fa5a3598af6fb9eb733888ce6a # v6
+        with:
+          primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-full
+
+      - name: Build slim PG18
+        id: slim
+        run: scripts/validate-pg18.sh --phase slim --skip-docker-build --skip-docker-test
+
+      - name: Upload slim build logs
+        if: ${{ always() && steps.slim.outcome != 'skipped' }}
+        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
+        with:
+          name: pg18-slim-logs
+          path: tmp/pg18-validation/
+          if-no-files-found: warn
+
+      - name: Run extension and package checks
+        id: checks
+        run: scripts/validate-pg18.sh --phase checks --skip-docker-build --skip-docker-test
+
+      - name: Upload check logs
+        if: ${{ always() && steps.checks.outcome != 'skipped' }}
+        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
+        with:
+          name: pg18-checks-logs
+          path: tmp/pg18-validation/
+          if-no-files-found: warn
+
+      - name: Save completed Nix store cache
+        if: ${{ success() && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/develop' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch'))) }}
+        uses: nix-community/cache-nix-action/save@135667ec418502fa5a3598af6fb9eb733888ce6a # v6
+        with:
+          primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-final
 
   pg18-docker-runtime:
     name: PG18 docker runtime
