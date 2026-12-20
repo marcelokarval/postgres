@@ -1,31 +1,29 @@
 -- Experimental candidate: requires base/0006 and base/0007; not installed by base.
 -- v1 describes a deliberately small structural contract, not JSON Schema.
--- Iterative depth-first traversal. Stop before visiting any child beyond the limit.
+-- Bounded traversal; only the first level beyond the limit needs inspection.
 -- Like jsonb_max_depth, scalars and empty containers have depth 1.
 create or replace function base.jsonb_depth_within_v1(value jsonb, max_depth integer)
-returns boolean language plpgsql immutable as $$
-declare
-  nodes jsonb[] := array[value]; levels integer[] := array[1];
-  n integer := 1; current_node jsonb; current_level integer; child jsonb;
-begin
-  if value is null or max_depth is null or max_depth < 1 then return false; end if;
-  while n > 0 loop
-    current_node := nodes[n]; current_level := levels[n];
-    nodes := nodes[1:n-1]; levels := levels[1:n-1]; n := n - 1;
-    if jsonb_typeof(current_node) = 'object' then
-      for child in select e.value from jsonb_each(current_node) e loop
-        if current_level >= max_depth then return false; end if;
-        nodes := array_append(nodes, child); levels := array_append(levels, current_level + 1); n := n + 1;
-      end loop;
-    elsif jsonb_typeof(current_node) = 'array' then
-      for child in select e.value from jsonb_array_elements(current_node) e loop
-        if current_level >= max_depth then return false; end if;
-        nodes := array_append(nodes, child); levels := array_append(levels, current_level + 1); n := n + 1;
-      end loop;
-    end if;
-  end loop;
-  return true;
-end $$;
+returns boolean language sql immutable as $$
+  with recursive nodes(node, depth) as (
+    select value, 1::bigint
+    where value is not null and max_depth >= 1
+    union all
+    select children.node, nodes.depth + 1
+    from nodes
+    cross join lateral (
+      select e.value as node from jsonb_each(
+        case when jsonb_typeof(nodes.node) = 'object' then nodes.node else '{}'::jsonb end
+      ) e
+      union all
+      select e.value from jsonb_array_elements(
+        case when jsonb_typeof(nodes.node) = 'array' then nodes.node else '[]'::jsonb end
+      ) e
+    ) children
+    where nodes.depth <= max_depth
+  )
+  select value is not null and max_depth is not null and max_depth >= 1
+    and not exists (select 1 from nodes where depth > max_depth)
+$$;
 
 create or replace function base.jsonb_contract_v1(
   value jsonb, required_types jsonb, max_bytes integer default 65536,

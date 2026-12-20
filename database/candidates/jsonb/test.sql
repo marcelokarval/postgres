@@ -1,6 +1,6 @@
 begin;
 do $$
-declare policy jsonb; depth10 jsonb := '0'; depth11 jsonb; deep jsonb := '0'; i integer; b jsonb;
+declare policy jsonb; depth10 jsonb := '0'; depth11 jsonb; deep jsonb := '0'; i integer; b jsonb; wide jsonb;
 begin
   if not base.jsonb_contract_v1('{"id":"x"}', '{"id":"string"}') then raise exception 'valid structure'; end if;
   if base.jsonb_contract_v1('{"id":1}', '{"id":"string"}') or base.jsonb_contract_v1('{}', '{"id":"string"}')
@@ -15,6 +15,10 @@ begin
   if base.jsonb_contract_v1(deep, '{}') then raise exception 'deep structure'; end if;
   if not base.jsonb_depth_within_v1('{}', 1) or base.jsonb_depth_within_v1('{"x":[]}', 1)
      or not base.jsonb_depth_within_v1('{"x":[]}', 2) then raise exception 'empty containers'; end if;
+  select jsonb_build_object('items', jsonb_agg(1)) into wide from generate_series(1, 10000) as g(n);
+  if not base.jsonb_contract_v1(wide, '{}') or base.jsonb_depth_within_v1(wide, 2) then
+    raise exception 'wide array';
+  end if;
   select jsonb_build_object('promotion_gates', jsonb_agg(jsonb_build_object('gate_key', k, 'required', true))) into policy
     from unnest(array['representative_corpus_observed','matrix_leadfinder_semantic_approval','stable_or_intentionally_provider_specific','query_join_filter_sort_unique_fk_rls_postgis_or_constraint_need','safe_cast_or_coercion_exists','durable_lineage_to_raw_json','privacy_pii_classified']) k;
   if not base.promotion_gates_v1(policy) or base.promotion_gates_v1(jsonb_set(policy, '{promotion_gates,0,gate_key}', '"unknown"'))
