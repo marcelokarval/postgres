@@ -551,63 +551,78 @@
   },
   "add-platform-baseline/4.1": {
     "state": "DONE",
-    "owner": "close8",
+    "owner": "map12",
     "executor": {
-      "name": "close8",
+      "name": "map12",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "closure"
+      "worktree": "twelve"
     },
     "reservation": {
-      "owner": "close8",
-      "worktree": "closure",
+      "owner": "map12",
+      "worktree": "twelve",
       "phase": "before-implementation",
       "paths": [
-        "docs/governance/authority.json",
-        "docs/governance/encerramento-wave-0.md",
-        "docs/governance/index.md",
-        "openspec/README.md"
+        ".github/workflows/ci.yml",
+        "scripts/pg18-ci-impact.py",
+        "scripts/test-pg18-ci-impact.py",
+        "docs/operations/README.md",
+        "docs/operations/pg18-impact.md",
+        "docs/operations/pg18-run-50615368170.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md"
       ]
     },
-    "commit": "a9efc9eb687b670a9dac021b2a90ffa89a267087",
+    "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
     "fingerprint": "d13c463dabd52f8de3b8de91cc8c7043607185992cb3ce40125e70582606c6c2",
     "results": [
       {
         "case": "BR-MAP-OK",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7 && python3 scripts/test-platform-docs.py -v && openspec validate add-platform-baseline --strict --no-interactive",
+        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && python3 examples/fastapi/tests/test_sdk_download.py && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/mer12 && python3 scripts/test-platform-docs.py -v && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
         "expected": "os cinco documentos de entrada apontam ao mesmo estado e SHA",
-        "observed": "BR-MAP-OK: PASS T0",
-        "artifact": "wave-0-close/checks.txt",
-        "sha256": "fcccfaf5c5d92eae12298ea8698f979c99ea1d97a44aa067ef553b6b6a06c400",
-        "environment": "Linux; Python 3.12.16; Node 24.24.0; Mermaid 11.12.2; jsdom 26.1.0; OpenSpec 2.4.1; evidência completa em checks.txt"
+        "observed": "PASS BR-MAP-OK",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
+        "environment": "Linux; evidência completa em checks.txt"
       },
       {
         "case": "BR-MAP-EX",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7 && python3 scripts/test-platform-docs.py -v && openspec validate add-platform-baseline --strict --no-interactive",
+        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && python3 examples/fastapi/tests/test_sdk_download.py && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/mer12 && python3 scripts/test-platform-docs.py -v && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
         "expected": "falhar com caminho e identificador",
-        "observed": "BR-MAP-EX: PASS T0",
-        "artifact": "wave-0-close/checks.txt",
-        "sha256": "fcccfaf5c5d92eae12298ea8698f979c99ea1d97a44aa067ef553b6b6a06c400",
-        "environment": "Linux; Python 3.12.16; Node 24.24.0; Mermaid 11.12.2; jsdom 26.1.0; OpenSpec 2.4.1; evidência completa em checks.txt"
+        "observed": "PASS BR-MAP-EX",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
+        "environment": "Linux; evidência completa em checks.txt"
       }
     ],
     "scope": {
+      ".github/workflows/ci.yml": "c56b0c8636f9ded911c3a65004415a5cebbda4cff33febc13150037d40407898",
       ".github/workflows/openspec-coverage.yml": "7d3b3f386ab510301e5aa7a3b125e30230998cf81807283c69aab8b44682e801",
-      "AGENTS.md": "0aa4cb41c4f011afd50f9d2e44a98f5f63404c4c3f992516af02796862856a2f",
-      "README.md": "d87e464d2eed57aa4d6590e8d8c9912cdf8085f2bd45b420b58f7fb4e69dd6cb",
-      "docs/canonical-docs-index.md": "028afb8518ed13c37898702789f3a8f78538f8eb190a8469380c64f83f948447",
+      "AGENTS.md": "d737c601d28d20593c591a7d5bfc5df4f314a10c66f303aa79f4bab571b8489d",
+      "README.md": "cfd997161e7d584723c06c2f95e295bb3165f562fa2661cf7777c47a6ad77b25",
+      "docs/canonical-docs-index.md": "b9ebb7983c0a198feb773b10aae8e8fc811469eef02e246608f5100b9ef8d06c",
       "docs/governance/authority.json": "fbc76ada60a1605d466d398d8da4ba7351c08f0fb66d6e90f57745c18de7bd49",
       "docs/governance/encerramento-wave-0.md": "4a953d0725208be7ef7adddb98e843cb96e32d9a2698ae4d891db812b1052be0",
       "docs/governance/index.md": "37bcca47db2b6b085830ca010972508317a8c8af47259b85c125d8127fb94099",
-      "docs/governance/pg18-actions.md": "9cf1b18e4f29bebaa500734e2864c7a9363176c8f3034959a1a92dc09baf7252",
+      "docs/governance/pg18-actions.md": "a4dedc986a991ff77a5e6fdf2d4dad1eb9cbfa67b118154540dcdd6eebc90182",
+      "docs/operations/README.md": "340c9d36dc94004256ba8d2a3be1f4ec834001df47f8f68be9fddbe7744ab64f",
+      "docs/operations/pg18-impact.md": "cc57a1472a356e6f7c53c978e417a660ade523260be757572f2bb8ff7dd4f7ba",
+      "docs/operations/pg18-run-50615368170.md": "4b0751e5c51c2129539a1a33df3ad950d52cd13fbe3778a1824454d006579e9a",
+      "docs/operations/sdk-download.md": "d713539daa0e52460f85569df46bc6e5893a9f17c275acefd59f9ba0fc20e1ef",
       "docs/platform/governance-docs.md": "6f27e67eac01675db9cfe79cb7e2b932c97a28b2518feabf778a89e981cbd0f3",
       "docs/platform/next-waves.md": "8c6e3c836abb58265399cae5f4c62122b6aff3be914777ca61e565e19903bf77",
-      "llms-full.txt": "db7547536915419a5b35d432e86a8fd4ac490551ddcffe69ec770d65e52b938b",
-      "llms.txt": "55f3779652309178bf39374396adea5b53a6ef8e215cb6e4ce0275f7550a5a71",
+      "examples/fastapi/sdk/generate.py": "3a3e7fd168ec5c8005046834e9d4ac3726b7b09e6a466ff1b5da31762e417b2e",
+      "examples/fastapi/tests/test_sdk_download.py": "9f1d881867d922f83e521dc2796e275bb40b36dcef8d892123fcf3b39bb5a149",
+      "llms-full.txt": "422841dc819a6c1c8439c10bdac08539dd4f8a3aca439707b71739d5a1617df1",
+      "llms.txt": "aa0c4b744982494986dfec517d86b87d2dc47f6e5b3f39d4250e41c91c31de7f",
       "openspec/README.md": "f5ea2461a8d9a42b15516f152be746343d4da0bd25b2de59cde918e061fa1330",
       "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
       "openspec/coverage/matrix.md": "cfe9ca44515e1afead30b9b33ce7a6df766d655f79223a6b9cb0c683bbba881b",
@@ -616,21 +631,23 @@
       "scripts/check-mermaid.mjs": "b93f4838c4727b83dbca686485f0e8d5edf40fb9a519eb1ceaf9bcc738333238",
       "scripts/check-platform-docs.py": "a1daa5d75fcb7e500f7a850284109ca3c110096dbced1b22529b8e3d20f892f2",
       "scripts/governance-docs.py": "48ea32c82332185aacd38c26f29d45533d1d714f8b7036058202edc5e43bd489",
+      "scripts/pg18-ci-impact.py": "1c795d9bb2b5d9d4c88582b1e90ea2128f0231daee7246ebc0fd297a3dfce58e",
       "scripts/test-governance-docs.py": "dda6496bdee38be4b8f9814e38dc533d735eb9dcce5260d3ba7fb6bef751ae91",
       "scripts/test-governance-mermaid.py": "57676d757b347735f63aa3d53aa3f31e7eae6186fadac0df605f7d9698373b9f",
+      "scripts/test-pg18-ci-impact.py": "8123880b5421e837281c44f05fa52ada18dd6b579245d641a4f1a8c03dd0ae5c",
       "scripts/test-platform-docs.py": "bd48882b07217f65d490e9f16184718704d261d663623a2e130edfbd2c758332"
     },
     "reviews": [
       {
         "kind": "technical",
-        "reviewer": "tech8",
+        "reviewer": "tech12",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "a9efc9eb687b670a9dac021b2a90ffa89a267087",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
         "fingerprint": "d13c463dabd52f8de3b8de91cc8c7043607185992cb3ce40125e70582606c6c2",
-        "results_sha256": "93e3fde4c488ac2b018cae699891b9c2b7c4f381b87875d5f995194e60964f86",
-        "scope_sha256": "0c05e9b82a58e2d42c810962a5a59c0b14923a56f64575e8703ca1219633e6c5",
+        "results_sha256": "0c21ecd832e4dea21e3635aa1bab8267f95f65fc3cfb84e0c5a7afa923668440",
+        "scope_sha256": "23a9433147ce29c93ae771d495d80fd4a8ff681d764018fd56961ac31c9d627f",
         "cases": [
           {
             "case": "BR-MAP-OK",
@@ -646,14 +663,14 @@
       },
       {
         "kind": "semantic",
-        "reviewer": "sem8",
+        "reviewer": "sem12",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "a9efc9eb687b670a9dac021b2a90ffa89a267087",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
         "fingerprint": "d13c463dabd52f8de3b8de91cc8c7043607185992cb3ce40125e70582606c6c2",
-        "results_sha256": "93e3fde4c488ac2b018cae699891b9c2b7c4f381b87875d5f995194e60964f86",
-        "scope_sha256": "0c05e9b82a58e2d42c810962a5a59c0b14923a56f64575e8703ca1219633e6c5",
+        "results_sha256": "0c21ecd832e4dea21e3635aa1bab8267f95f65fc3cfb84e0c5a7afa923668440",
+        "scope_sha256": "23a9433147ce29c93ae771d495d80fd4a8ff681d764018fd56961ac31c9d627f",
         "cases": [
           {
             "case": "BR-MAP-OK",
@@ -1861,63 +1878,78 @@
   },
   "add-platform-baseline/4.13": {
     "state": "DONE",
-    "owner": "close8",
+    "owner": "map12",
     "executor": {
-      "name": "close8",
+      "name": "map12",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "closure"
+      "worktree": "twelve"
     },
     "reservation": {
-      "owner": "close8",
-      "worktree": "closure",
+      "owner": "map12",
+      "worktree": "twelve",
       "phase": "before-implementation",
       "paths": [
-        "docs/governance/authority.json",
-        "docs/governance/encerramento-wave-0.md",
-        "docs/governance/index.md",
-        "openspec/README.md"
+        ".github/workflows/ci.yml",
+        "scripts/pg18-ci-impact.py",
+        "scripts/test-pg18-ci-impact.py",
+        "docs/operations/README.md",
+        "docs/operations/pg18-impact.md",
+        "docs/operations/pg18-run-50615368170.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md"
       ]
     },
-    "commit": "a9efc9eb687b670a9dac021b2a90ffa89a267087",
+    "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
     "fingerprint": "a944a056e1e96560efcce9ed744d27c9156bb3c3f53a3f947197884d25162914",
     "results": [
       {
         "case": "BR-DOCSYNC-OK",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7 && python3 scripts/test-platform-docs.py -v && openspec validate add-platform-baseline --strict --no-interactive",
+        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && python3 examples/fastapi/tests/test_sdk_download.py && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/mer12 && python3 scripts/test-platform-docs.py -v && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
         "expected": "os cinco pontos indicam a mesma revisão de conteúdo e o diagrama representa os caminhos normais e excepcionais",
-        "observed": "BR-DOCSYNC-OK: PASS T0; BR-DOCSYNC-OK: Mermaid syntax PASS T0",
-        "artifact": "wave-0-close/checks.txt",
-        "sha256": "fcccfaf5c5d92eae12298ea8698f979c99ea1d97a44aa067ef553b6b6a06c400",
-        "environment": "Linux; Python 3.12.16; Node 24.24.0; Mermaid 11.12.2; jsdom 26.1.0; OpenSpec 2.4.1; evidência completa em checks.txt"
+        "observed": "PASS BR-DOCSYNC-OK",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
+        "environment": "Linux; evidência completa em checks.txt"
       },
       {
         "case": "BR-DOCSYNC-EX",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7 && python3 scripts/test-platform-docs.py -v && openspec validate add-platform-baseline --strict --no-interactive",
+        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && python3 examples/fastapi/tests/test_sdk_download.py && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/mer12 && python3 scripts/test-platform-docs.py -v && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
         "expected": "falhar com documento ou verificação afetada antes da integração",
-        "observed": "BR-DOCSYNC-EX: PASS T0; BR-DOCSYNC-EX: invalid Mermaid rejected PASS T0",
-        "artifact": "wave-0-close/checks.txt",
-        "sha256": "fcccfaf5c5d92eae12298ea8698f979c99ea1d97a44aa067ef553b6b6a06c400",
-        "environment": "Linux; Python 3.12.16; Node 24.24.0; Mermaid 11.12.2; jsdom 26.1.0; OpenSpec 2.4.1; evidência completa em checks.txt"
+        "observed": "PASS BR-DOCSYNC-EX",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
+        "environment": "Linux; evidência completa em checks.txt"
       }
     ],
     "scope": {
+      ".github/workflows/ci.yml": "c56b0c8636f9ded911c3a65004415a5cebbda4cff33febc13150037d40407898",
       ".github/workflows/openspec-coverage.yml": "7d3b3f386ab510301e5aa7a3b125e30230998cf81807283c69aab8b44682e801",
-      "AGENTS.md": "0aa4cb41c4f011afd50f9d2e44a98f5f63404c4c3f992516af02796862856a2f",
-      "README.md": "d87e464d2eed57aa4d6590e8d8c9912cdf8085f2bd45b420b58f7fb4e69dd6cb",
-      "docs/canonical-docs-index.md": "028afb8518ed13c37898702789f3a8f78538f8eb190a8469380c64f83f948447",
+      "AGENTS.md": "d737c601d28d20593c591a7d5bfc5df4f314a10c66f303aa79f4bab571b8489d",
+      "README.md": "cfd997161e7d584723c06c2f95e295bb3165f562fa2661cf7777c47a6ad77b25",
+      "docs/canonical-docs-index.md": "b9ebb7983c0a198feb773b10aae8e8fc811469eef02e246608f5100b9ef8d06c",
       "docs/governance/authority.json": "fbc76ada60a1605d466d398d8da4ba7351c08f0fb66d6e90f57745c18de7bd49",
       "docs/governance/encerramento-wave-0.md": "4a953d0725208be7ef7adddb98e843cb96e32d9a2698ae4d891db812b1052be0",
       "docs/governance/index.md": "37bcca47db2b6b085830ca010972508317a8c8af47259b85c125d8127fb94099",
-      "docs/governance/pg18-actions.md": "9cf1b18e4f29bebaa500734e2864c7a9363176c8f3034959a1a92dc09baf7252",
+      "docs/governance/pg18-actions.md": "a4dedc986a991ff77a5e6fdf2d4dad1eb9cbfa67b118154540dcdd6eebc90182",
+      "docs/operations/README.md": "340c9d36dc94004256ba8d2a3be1f4ec834001df47f8f68be9fddbe7744ab64f",
+      "docs/operations/pg18-impact.md": "cc57a1472a356e6f7c53c978e417a660ade523260be757572f2bb8ff7dd4f7ba",
+      "docs/operations/pg18-run-50615368170.md": "4b0751e5c51c2129539a1a33df3ad950d52cd13fbe3778a1824454d006579e9a",
+      "docs/operations/sdk-download.md": "d713539daa0e52460f85569df46bc6e5893a9f17c275acefd59f9ba0fc20e1ef",
       "docs/platform/governance-docs.md": "6f27e67eac01675db9cfe79cb7e2b932c97a28b2518feabf778a89e981cbd0f3",
       "docs/platform/next-waves.md": "8c6e3c836abb58265399cae5f4c62122b6aff3be914777ca61e565e19903bf77",
-      "llms-full.txt": "db7547536915419a5b35d432e86a8fd4ac490551ddcffe69ec770d65e52b938b",
-      "llms.txt": "55f3779652309178bf39374396adea5b53a6ef8e215cb6e4ce0275f7550a5a71",
+      "examples/fastapi/sdk/generate.py": "3a3e7fd168ec5c8005046834e9d4ac3726b7b09e6a466ff1b5da31762e417b2e",
+      "examples/fastapi/tests/test_sdk_download.py": "9f1d881867d922f83e521dc2796e275bb40b36dcef8d892123fcf3b39bb5a149",
+      "llms-full.txt": "422841dc819a6c1c8439c10bdac08539dd4f8a3aca439707b71739d5a1617df1",
+      "llms.txt": "aa0c4b744982494986dfec517d86b87d2dc47f6e5b3f39d4250e41c91c31de7f",
       "openspec/README.md": "f5ea2461a8d9a42b15516f152be746343d4da0bd25b2de59cde918e061fa1330",
       "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
       "openspec/coverage/matrix.md": "cfe9ca44515e1afead30b9b33ce7a6df766d655f79223a6b9cb0c683bbba881b",
@@ -1926,21 +1958,23 @@
       "scripts/check-mermaid.mjs": "b93f4838c4727b83dbca686485f0e8d5edf40fb9a519eb1ceaf9bcc738333238",
       "scripts/check-platform-docs.py": "a1daa5d75fcb7e500f7a850284109ca3c110096dbced1b22529b8e3d20f892f2",
       "scripts/governance-docs.py": "48ea32c82332185aacd38c26f29d45533d1d714f8b7036058202edc5e43bd489",
+      "scripts/pg18-ci-impact.py": "1c795d9bb2b5d9d4c88582b1e90ea2128f0231daee7246ebc0fd297a3dfce58e",
       "scripts/test-governance-docs.py": "dda6496bdee38be4b8f9814e38dc533d735eb9dcce5260d3ba7fb6bef751ae91",
       "scripts/test-governance-mermaid.py": "57676d757b347735f63aa3d53aa3f31e7eae6186fadac0df605f7d9698373b9f",
+      "scripts/test-pg18-ci-impact.py": "8123880b5421e837281c44f05fa52ada18dd6b579245d641a4f1a8c03dd0ae5c",
       "scripts/test-platform-docs.py": "bd48882b07217f65d490e9f16184718704d261d663623a2e130edfbd2c758332"
     },
     "reviews": [
       {
         "kind": "technical",
-        "reviewer": "tech8",
+        "reviewer": "tech12",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "a9efc9eb687b670a9dac021b2a90ffa89a267087",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
         "fingerprint": "a944a056e1e96560efcce9ed744d27c9156bb3c3f53a3f947197884d25162914",
-        "results_sha256": "d6bcdb65f391140370139d8989f1b0b10fe693d785c614ef7add243b913dc3fe",
-        "scope_sha256": "0c05e9b82a58e2d42c810962a5a59c0b14923a56f64575e8703ca1219633e6c5",
+        "results_sha256": "2d4eda55de80c5914592cd853e2489d63a227fc2bf467b3767798505dbd98418",
+        "scope_sha256": "23a9433147ce29c93ae771d495d80fd4a8ff681d764018fd56961ac31c9d627f",
         "cases": [
           {
             "case": "BR-DOCSYNC-OK",
@@ -1956,14 +1990,14 @@
       },
       {
         "kind": "semantic",
-        "reviewer": "sem8",
+        "reviewer": "sem12",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "a9efc9eb687b670a9dac021b2a90ffa89a267087",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
         "fingerprint": "a944a056e1e96560efcce9ed744d27c9156bb3c3f53a3f947197884d25162914",
-        "results_sha256": "d6bcdb65f391140370139d8989f1b0b10fe693d785c614ef7add243b913dc3fe",
-        "scope_sha256": "0c05e9b82a58e2d42c810962a5a59c0b14923a56f64575e8703ca1219633e6c5",
+        "results_sha256": "2d4eda55de80c5914592cd853e2489d63a227fc2bf467b3767798505dbd98418",
+        "scope_sha256": "23a9433147ce29c93ae771d495d80fd4a8ff681d764018fd56961ac31c9d627f",
         "cases": [
           {
             "case": "BR-DOCSYNC-OK",
@@ -2994,52 +3028,67 @@
   },
   "add-platform-baseline/5.1": {
     "state": "DONE",
-    "owner": "close8",
+    "owner": "map12",
     "executor": {
-      "name": "close8",
+      "name": "map12",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "closure"
+      "worktree": "twelve"
     },
     "reservation": {
-      "owner": "close8",
-      "worktree": "closure",
+      "owner": "map12",
+      "worktree": "twelve",
       "phase": "before-implementation",
       "paths": [
-        "docs/governance/authority.json",
-        "docs/governance/encerramento-wave-0.md",
-        "docs/governance/index.md",
-        "openspec/README.md"
+        ".github/workflows/ci.yml",
+        "scripts/pg18-ci-impact.py",
+        "scripts/test-pg18-ci-impact.py",
+        "docs/operations/README.md",
+        "docs/operations/pg18-impact.md",
+        "docs/operations/pg18-run-50615368170.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md"
       ]
     },
-    "commit": "a9efc9eb687b670a9dac021b2a90ffa89a267087",
+    "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
     "fingerprint": "4a6b9ecbb31c38200b0dcb24403e5715834b2c0ec9d3b2d431520f220d4e915d",
     "results": [
       {
         "case": "add-platform-baseline/5.1",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/round7 && python3 scripts/test-platform-docs.py -v && openspec validate add-platform-baseline --strict --no-interactive",
+        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && python3 examples/fastapi/tests/test_sdk_download.py && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/mer12 && python3 scripts/test-platform-docs.py -v && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
         "expected": "Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate add-platform-baseline --strict --no-interactive`.",
-        "observed": "PASS test-governance-docs; PASS test-governance-mermaid; PASS test-platform-docs; PASS openspec validate add-platform-baseline --strict --no-interactive",
-        "artifact": "wave-0-close/checks.txt",
-        "sha256": "fcccfaf5c5d92eae12298ea8698f979c99ea1d97a44aa067ef553b6b6a06c400",
-        "environment": "Linux; Python 3.12.16; Node 24.24.0; Mermaid 11.12.2; jsdom 26.1.0; OpenSpec 2.4.1; evidência completa em checks.txt"
+        "observed": "PASS map12; PASS validate",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
+        "environment": "Linux; evidência completa em checks.txt"
       }
     ],
     "scope": {
+      ".github/workflows/ci.yml": "c56b0c8636f9ded911c3a65004415a5cebbda4cff33febc13150037d40407898",
       ".github/workflows/openspec-coverage.yml": "7d3b3f386ab510301e5aa7a3b125e30230998cf81807283c69aab8b44682e801",
-      "AGENTS.md": "0aa4cb41c4f011afd50f9d2e44a98f5f63404c4c3f992516af02796862856a2f",
-      "README.md": "d87e464d2eed57aa4d6590e8d8c9912cdf8085f2bd45b420b58f7fb4e69dd6cb",
-      "docs/canonical-docs-index.md": "028afb8518ed13c37898702789f3a8f78538f8eb190a8469380c64f83f948447",
+      "AGENTS.md": "d737c601d28d20593c591a7d5bfc5df4f314a10c66f303aa79f4bab571b8489d",
+      "README.md": "cfd997161e7d584723c06c2f95e295bb3165f562fa2661cf7777c47a6ad77b25",
+      "docs/canonical-docs-index.md": "b9ebb7983c0a198feb773b10aae8e8fc811469eef02e246608f5100b9ef8d06c",
       "docs/governance/authority.json": "fbc76ada60a1605d466d398d8da4ba7351c08f0fb66d6e90f57745c18de7bd49",
       "docs/governance/encerramento-wave-0.md": "4a953d0725208be7ef7adddb98e843cb96e32d9a2698ae4d891db812b1052be0",
       "docs/governance/index.md": "37bcca47db2b6b085830ca010972508317a8c8af47259b85c125d8127fb94099",
-      "docs/governance/pg18-actions.md": "9cf1b18e4f29bebaa500734e2864c7a9363176c8f3034959a1a92dc09baf7252",
+      "docs/governance/pg18-actions.md": "a4dedc986a991ff77a5e6fdf2d4dad1eb9cbfa67b118154540dcdd6eebc90182",
+      "docs/operations/README.md": "340c9d36dc94004256ba8d2a3be1f4ec834001df47f8f68be9fddbe7744ab64f",
+      "docs/operations/pg18-impact.md": "cc57a1472a356e6f7c53c978e417a660ade523260be757572f2bb8ff7dd4f7ba",
+      "docs/operations/pg18-run-50615368170.md": "4b0751e5c51c2129539a1a33df3ad950d52cd13fbe3778a1824454d006579e9a",
+      "docs/operations/sdk-download.md": "d713539daa0e52460f85569df46bc6e5893a9f17c275acefd59f9ba0fc20e1ef",
       "docs/platform/governance-docs.md": "6f27e67eac01675db9cfe79cb7e2b932c97a28b2518feabf778a89e981cbd0f3",
       "docs/platform/next-waves.md": "8c6e3c836abb58265399cae5f4c62122b6aff3be914777ca61e565e19903bf77",
-      "llms-full.txt": "db7547536915419a5b35d432e86a8fd4ac490551ddcffe69ec770d65e52b938b",
-      "llms.txt": "55f3779652309178bf39374396adea5b53a6ef8e215cb6e4ce0275f7550a5a71",
+      "examples/fastapi/sdk/generate.py": "3a3e7fd168ec5c8005046834e9d4ac3726b7b09e6a466ff1b5da31762e417b2e",
+      "examples/fastapi/tests/test_sdk_download.py": "9f1d881867d922f83e521dc2796e275bb40b36dcef8d892123fcf3b39bb5a149",
+      "llms-full.txt": "422841dc819a6c1c8439c10bdac08539dd4f8a3aca439707b71739d5a1617df1",
+      "llms.txt": "aa0c4b744982494986dfec517d86b87d2dc47f6e5b3f39d4250e41c91c31de7f",
       "openspec/README.md": "f5ea2461a8d9a42b15516f152be746343d4da0bd25b2de59cde918e061fa1330",
       "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
       "openspec/coverage/matrix.md": "cfe9ca44515e1afead30b9b33ce7a6df766d655f79223a6b9cb0c683bbba881b",
@@ -3048,21 +3097,23 @@
       "scripts/check-mermaid.mjs": "b93f4838c4727b83dbca686485f0e8d5edf40fb9a519eb1ceaf9bcc738333238",
       "scripts/check-platform-docs.py": "a1daa5d75fcb7e500f7a850284109ca3c110096dbced1b22529b8e3d20f892f2",
       "scripts/governance-docs.py": "48ea32c82332185aacd38c26f29d45533d1d714f8b7036058202edc5e43bd489",
+      "scripts/pg18-ci-impact.py": "1c795d9bb2b5d9d4c88582b1e90ea2128f0231daee7246ebc0fd297a3dfce58e",
       "scripts/test-governance-docs.py": "dda6496bdee38be4b8f9814e38dc533d735eb9dcce5260d3ba7fb6bef751ae91",
       "scripts/test-governance-mermaid.py": "57676d757b347735f63aa3d53aa3f31e7eae6186fadac0df605f7d9698373b9f",
+      "scripts/test-pg18-ci-impact.py": "8123880b5421e837281c44f05fa52ada18dd6b579245d641a4f1a8c03dd0ae5c",
       "scripts/test-platform-docs.py": "bd48882b07217f65d490e9f16184718704d261d663623a2e130edfbd2c758332"
     },
     "reviews": [
       {
         "kind": "technical",
-        "reviewer": "tech8",
+        "reviewer": "tech12",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "a9efc9eb687b670a9dac021b2a90ffa89a267087",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
         "fingerprint": "4a6b9ecbb31c38200b0dcb24403e5715834b2c0ec9d3b2d431520f220d4e915d",
-        "results_sha256": "33623d5953948fdd6050dd907994621f21adef2b18cf4f35491eab5a5f23639b",
-        "scope_sha256": "0c05e9b82a58e2d42c810962a5a59c0b14923a56f64575e8703ca1219633e6c5",
+        "results_sha256": "43b362ee0ae3a683e98e9021da1f377bd7ea2223d0e8f280f1c60b1273b3c96b",
+        "scope_sha256": "23a9433147ce29c93ae771d495d80fd4a8ff681d764018fd56961ac31c9d627f",
         "cases": [
           {
             "case": "add-platform-baseline/5.1",
@@ -3073,14 +3124,14 @@
       },
       {
         "kind": "semantic",
-        "reviewer": "sem8",
+        "reviewer": "sem12",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "a9efc9eb687b670a9dac021b2a90ffa89a267087",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
         "fingerprint": "4a6b9ecbb31c38200b0dcb24403e5715834b2c0ec9d3b2d431520f220d4e915d",
-        "results_sha256": "33623d5953948fdd6050dd907994621f21adef2b18cf4f35491eab5a5f23639b",
-        "scope_sha256": "0c05e9b82a58e2d42c810962a5a59c0b14923a56f64575e8703ca1219633e6c5",
+        "results_sha256": "43b362ee0ae3a683e98e9021da1f377bd7ea2223d0e8f280f1c60b1273b3c96b",
+        "scope_sha256": "23a9433147ce29c93ae771d495d80fd4a8ff681d764018fd56961ac31c9d627f",
         "cases": [
           {
             "case": "add-platform-baseline/5.1",
@@ -3093,59 +3144,76 @@
   },
   "harden-pg18-distribution/3.1": {
     "state": "DONE",
-    "owner": "map11",
+    "owner": "map12",
     "executor": {
-      "name": "map11",
+      "name": "map12",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "eleven"
+      "worktree": "twelve"
     },
     "reservation": {
-      "owner": "map11",
-      "worktree": "eleven",
+      "owner": "map12",
+      "worktree": "twelve",
       "phase": "before-implementation",
       "paths": [
         ".github/workflows/ci.yml",
         "scripts/pg18-ci-impact.py",
         "scripts/test-pg18-ci-impact.py",
         "docs/operations/README.md",
-        "docs/operations/pg18-impact.md"
+        "docs/operations/pg18-impact.md",
+        "docs/operations/pg18-run-50615368170.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md"
       ]
     },
-    "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+    "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
     "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
     "results": [
       {
         "case": "harden-pg18-distribution/3.1",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && python3 examples/fastapi/tests/test_sdk_download.py && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/mer12 && python3 scripts/test-platform-docs.py -v && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
         "expected": "Mapear caminhos e jobs de imagem, DDL e integração na CI sem exigir Nix em todo PR de documentação.",
-        "observed": "PASS map11; PASS validate",
-        "artifact": "wave-1-parallel/checks.txt",
-        "sha256": "cd6a5109392b674b66c3318a70f22b1a8339c4b19b89711bb426b756b26759b6",
+        "observed": "PASS map12; PASS validate",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
         "environment": "Linux; evidência completa em checks.txt"
       }
     ],
     "scope": {
-      ".github/workflows/ci.yml": "e171dafca9fe7ce6d0103c2c6f470a8e688cb0629036e4cdd6438ac0dd178a40",
-      "docs/operations/README.md": "1d4921ce186b19037dcc7d95de61759e8f28dcc599b403d0667802c1d323a4a8",
-      "docs/operations/pg18-impact.md": "46b58285eb200f06e6be1f93987df31519a4630ffcf48cad7c2e4e03fd69c89c",
+      ".github/workflows/ci.yml": "c56b0c8636f9ded911c3a65004415a5cebbda4cff33febc13150037d40407898",
+      "AGENTS.md": "d737c601d28d20593c591a7d5bfc5df4f314a10c66f303aa79f4bab571b8489d",
+      "README.md": "cfd997161e7d584723c06c2f95e295bb3165f562fa2661cf7777c47a6ad77b25",
+      "docs/canonical-docs-index.md": "b9ebb7983c0a198feb773b10aae8e8fc811469eef02e246608f5100b9ef8d06c",
+      "docs/governance/pg18-actions.md": "a4dedc986a991ff77a5e6fdf2d4dad1eb9cbfa67b118154540dcdd6eebc90182",
+      "docs/operations/README.md": "340c9d36dc94004256ba8d2a3be1f4ec834001df47f8f68be9fddbe7744ab64f",
+      "docs/operations/pg18-impact.md": "cc57a1472a356e6f7c53c978e417a660ade523260be757572f2bb8ff7dd4f7ba",
+      "docs/operations/pg18-run-50615368170.md": "4b0751e5c51c2129539a1a33df3ad950d52cd13fbe3778a1824454d006579e9a",
+      "docs/operations/sdk-download.md": "d713539daa0e52460f85569df46bc6e5893a9f17c275acefd59f9ba0fc20e1ef",
+      "examples/fastapi/sdk/generate.py": "3a3e7fd168ec5c8005046834e9d4ac3726b7b09e6a466ff1b5da31762e417b2e",
+      "examples/fastapi/tests/test_sdk_download.py": "9f1d881867d922f83e521dc2796e275bb40b36dcef8d892123fcf3b39bb5a149",
+      "llms-full.txt": "422841dc819a6c1c8439c10bdac08539dd4f8a3aca439707b71739d5a1617df1",
+      "llms.txt": "aa0c4b744982494986dfec517d86b87d2dc47f6e5b3f39d4250e41c91c31de7f",
       "openspec/changes/harden-pg18-distribution/specs/pg18-distribution/spec.md": "bd49525fafe6cc2152c966262255cae37fe102d8d03dadc9d530253947fced8c",
-      "scripts/pg18-ci-impact.py": "a5e5398dd13c14dccb8a88efb023d00f356a0754dcddab1887989b9350f08d74",
-      "scripts/test-pg18-ci-impact.py": "294a46ed2700913e832fca8766a47e20a31442028d5a06163d6f30e53ead021a"
+      "scripts/pg18-ci-impact.py": "1c795d9bb2b5d9d4c88582b1e90ea2128f0231daee7246ebc0fd297a3dfce58e",
+      "scripts/test-pg18-ci-impact.py": "8123880b5421e837281c44f05fa52ada18dd6b579245d641a4f1a8c03dd0ae5c"
     },
     "reviews": [
       {
         "kind": "technical",
-        "reviewer": "tech11",
+        "reviewer": "tech12",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
         "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
-        "results_sha256": "72ad9e86ae938d957d4b28b9b57f87015fbdb4e773ff8c71040c173acb59856d",
-        "scope_sha256": "6fc5ac4b4b77a7400488d868cf5d8ec0fadcb230606cb49af274027b01f2ccc5",
+        "results_sha256": "b861de57a3f018ca5aa06716371ba0fb2608ad31a816e804ba6c88061e81addb",
+        "scope_sha256": "269ed11de191862d2231e8bcc5fdff03b9286052b1bce05424fed66188395804",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.1",
@@ -3156,14 +3224,14 @@
       },
       {
         "kind": "semantic",
-        "reviewer": "sem11",
+        "reviewer": "sem12",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
         "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
-        "results_sha256": "72ad9e86ae938d957d4b28b9b57f87015fbdb4e773ff8c71040c173acb59856d",
-        "scope_sha256": "6fc5ac4b4b77a7400488d868cf5d8ec0fadcb230606cb49af274027b01f2ccc5",
+        "results_sha256": "b861de57a3f018ca5aa06716371ba0fb2608ad31a816e804ba6c88061e81addb",
+        "scope_sha256": "269ed11de191862d2231e8bcc5fdff03b9286052b1bce05424fed66188395804",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.1",
@@ -3336,62 +3404,79 @@
   },
   "harden-pg18-distribution/3.2": {
     "state": "DONE",
-    "owner": "map11",
+    "owner": "map12",
     "executor": {
-      "name": "map11",
+      "name": "map12",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "eleven"
+      "worktree": "twelve"
     },
     "reservation": {
-      "owner": "map11",
-      "worktree": "eleven",
+      "owner": "map12",
+      "worktree": "twelve",
       "phase": "before-implementation",
       "paths": [
         ".github/workflows/ci.yml",
         "scripts/pg18-ci-impact.py",
         "scripts/test-pg18-ci-impact.py",
         "docs/operations/README.md",
-        "docs/operations/pg18-impact.md"
+        "docs/operations/pg18-impact.md",
+        "docs/operations/pg18-run-50615368170.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md"
       ]
     },
-    "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+    "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
     "fingerprint": "1622d1a9c55d606afe17480422583aac6f186b015e740a8136b175d1e1a42d38",
     "results": [
       {
         "case": "harden-pg18-distribution/3.2",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "command": "python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && python3 examples/fastapi/tests/test_sdk_download.py && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/mer12 && python3 scripts/test-platform-docs.py -v && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
         "expected": "Testar matriz de paths e resultado negativo de skip em runner compatível.",
-        "observed": "PASS map11; PASS validate",
-        "artifact": "wave-1-parallel/checks.txt",
-        "sha256": "cd6a5109392b674b66c3318a70f22b1a8339c4b19b89711bb426b756b26759b6",
+        "observed": "PASS map12; PASS validate",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
         "environment": "Linux; evidência completa em checks.txt"
       }
     ],
     "scope": {
-      ".github/workflows/ci.yml": "e171dafca9fe7ce6d0103c2c6f470a8e688cb0629036e4cdd6438ac0dd178a40",
-      "docs/operations/README.md": "1d4921ce186b19037dcc7d95de61759e8f28dcc599b403d0667802c1d323a4a8",
-      "docs/operations/pg18-impact.md": "46b58285eb200f06e6be1f93987df31519a4630ffcf48cad7c2e4e03fd69c89c",
+      ".github/workflows/ci.yml": "c56b0c8636f9ded911c3a65004415a5cebbda4cff33febc13150037d40407898",
+      "AGENTS.md": "d737c601d28d20593c591a7d5bfc5df4f314a10c66f303aa79f4bab571b8489d",
+      "README.md": "cfd997161e7d584723c06c2f95e295bb3165f562fa2661cf7777c47a6ad77b25",
+      "docs/canonical-docs-index.md": "b9ebb7983c0a198feb773b10aae8e8fc811469eef02e246608f5100b9ef8d06c",
+      "docs/governance/pg18-actions.md": "a4dedc986a991ff77a5e6fdf2d4dad1eb9cbfa67b118154540dcdd6eebc90182",
+      "docs/operations/README.md": "340c9d36dc94004256ba8d2a3be1f4ec834001df47f8f68be9fddbe7744ab64f",
+      "docs/operations/pg18-impact.md": "cc57a1472a356e6f7c53c978e417a660ade523260be757572f2bb8ff7dd4f7ba",
       "docs/operations/pg18-results.md": "488b5775bcc34e8e724dafe68ebc09ddaf62b6ab9fdb31c7d461b4024646264a",
+      "docs/operations/pg18-run-50615368170.md": "4b0751e5c51c2129539a1a33df3ad950d52cd13fbe3778a1824454d006579e9a",
+      "docs/operations/sdk-download.md": "d713539daa0e52460f85569df46bc6e5893a9f17c275acefd59f9ba0fc20e1ef",
+      "examples/fastapi/sdk/generate.py": "3a3e7fd168ec5c8005046834e9d4ac3726b7b09e6a466ff1b5da31762e417b2e",
+      "examples/fastapi/tests/test_sdk_download.py": "9f1d881867d922f83e521dc2796e275bb40b36dcef8d892123fcf3b39bb5a149",
+      "llms-full.txt": "422841dc819a6c1c8439c10bdac08539dd4f8a3aca439707b71739d5a1617df1",
+      "llms.txt": "aa0c4b744982494986dfec517d86b87d2dc47f6e5b3f39d4250e41c91c31de7f",
       "openspec/changes/harden-pg18-distribution/specs/pg18-distribution/spec.md": "bd49525fafe6cc2152c966262255cae37fe102d8d03dadc9d530253947fced8c",
       "scripts/pg18-check-results.py": "a53809a05b86a0da634f5f453b1234f8eba6038336a546222a13a03b353c5b09",
-      "scripts/pg18-ci-impact.py": "a5e5398dd13c14dccb8a88efb023d00f356a0754dcddab1887989b9350f08d74",
+      "scripts/pg18-ci-impact.py": "1c795d9bb2b5d9d4c88582b1e90ea2128f0231daee7246ebc0fd297a3dfce58e",
       "scripts/test-pg18-check-results.py": "9519c2d38932019d8db7df4af932cc583e417c81e8871deafcb45cb593f08cdd",
-      "scripts/test-pg18-ci-impact.py": "294a46ed2700913e832fca8766a47e20a31442028d5a06163d6f30e53ead021a"
+      "scripts/test-pg18-ci-impact.py": "8123880b5421e837281c44f05fa52ada18dd6b579245d641a4f1a8c03dd0ae5c"
     },
     "reviews": [
       {
         "kind": "technical",
-        "reviewer": "tech11",
+        "reviewer": "tech12",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
         "fingerprint": "1622d1a9c55d606afe17480422583aac6f186b015e740a8136b175d1e1a42d38",
-        "results_sha256": "2ecf1802ab21d3e3449a035302bf224083bbd3c0bd30da2cfc3f1254fb396725",
-        "scope_sha256": "61d2e401e65d33ada84a2f0d7f305797894ba56c67a028d4b0d9e554868501b8",
+        "results_sha256": "db5e44a8ac1f9533b3224d0eec25b39952856d7b4773146a5a2c3e68397778c2",
+        "scope_sha256": "12c7233cb284bc1779ad685c3e66f5efa787f6708f173fcb5c2c0c8f062969dd",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.2",
@@ -3402,14 +3487,14 @@
       },
       {
         "kind": "semantic",
-        "reviewer": "sem11",
+        "reviewer": "sem12",
         "model": "Sol 6.2",
         "effort": "high",
         "verdict": "APPROVED",
-        "commit": "a2a61ca324cd3fc5968792f1b5e1b4680a456c4d",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
         "fingerprint": "1622d1a9c55d606afe17480422583aac6f186b015e740a8136b175d1e1a42d38",
-        "results_sha256": "2ecf1802ab21d3e3449a035302bf224083bbd3c0bd30da2cfc3f1254fb396725",
-        "scope_sha256": "61d2e401e65d33ada84a2f0d7f305797894ba56c67a028d4b0d9e554868501b8",
+        "results_sha256": "db5e44a8ac1f9533b3224d0eec25b39952856d7b4773146a5a2c3e68397778c2",
+        "scope_sha256": "12c7233cb284bc1779ad685c3e66f5efa787f6708f173fcb5c2c0c8f062969dd",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.2",
@@ -3905,6 +3990,458 @@
         "cases": [
           {
             "case": "enforce-domain-invariants/3.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "harden-pg18-distribution/2.2": {
+    "state": "DONE",
+    "owner": "swarm12",
+    "executor": {
+      "name": "swarm12",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "twelve"
+    },
+    "reservation": {
+      "owner": "swarm12",
+      "worktree": "twelve",
+      "phase": "before-implementation",
+      "paths": [
+        "scripts/test-swarm-load.py",
+        "docs/operations/swarm-load.md"
+      ]
+    },
+    "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+    "fingerprint": "27c51257dedae2e7319998946da973ab99dadcd9f7b9eb5193c81e90d69ed7c9",
+    "results": [
+      {
+        "case": "harden-pg18-distribution/2.2",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 scripts/test-swarm-load.py --offline && /tmp/py11/bin/python scripts/test-swarm-load.py && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "expected": "Medir RAM de pico, planos paralelos, erros e reinícios em carga fixa e testar configuração inválida.",
+        "observed": "PASS swarm12; PASS validate",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      "docker/postgres18.portainer.stack.yml": "b22e3265a63c13db34fb4cce90d70ec1e65ed8b080bee2681131d12d83582f5b",
+      "docs/operations/swarm-load.md": "cdf90f7db78e64ee9561ba463532f45175d781189f7a0319c36818c2543adf39",
+      "openspec/changes/harden-pg18-distribution/specs/pg18-distribution/spec.md": "bd49525fafe6cc2152c966262255cae37fe102d8d03dadc9d530253947fced8c",
+      "scripts/swarm-profile.py": "2fef567e1072a896cd1123879f3fb5301c1760a72543632c222bf417a0c0a2ef",
+      "scripts/test-swarm-load.py": "ab28e55f88958a3fc41550db336154491ec4655cc7abe9cda633def2e6dbb762"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech12",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+        "fingerprint": "27c51257dedae2e7319998946da973ab99dadcd9f7b9eb5193c81e90d69ed7c9",
+        "results_sha256": "edcc0ad22570bbf83ea61d26d5fda447ea1643350ee1a91ef794152a06b20ab9",
+        "scope_sha256": "7bfaef66458ca6942294d78732218264ad5199b32f93edad81f937420ada8a2f",
+        "cases": [
+          {
+            "case": "harden-pg18-distribution/2.2",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem12",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+        "fingerprint": "27c51257dedae2e7319998946da973ab99dadcd9f7b9eb5193c81e90d69ed7c9",
+        "results_sha256": "edcc0ad22570bbf83ea61d26d5fda447ea1643350ee1a91ef794152a06b20ab9",
+        "scope_sha256": "7bfaef66458ca6942294d78732218264ad5199b32f93edad81f937420ada8a2f",
+        "cases": [
+          {
+            "case": "harden-pg18-distribution/2.2",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "make-ddl-installs-atomic/2.2": {
+    "state": "DONE",
+    "owner": "atomic12",
+    "executor": {
+      "name": "atomic12",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "twelve"
+    },
+    "reservation": {
+      "owner": "atomic12",
+      "worktree": "twelve",
+      "phase": "before-implementation",
+      "paths": [
+        "scripts/test-atomic-pg18.py",
+        "docs/operations/atomic-pg18.md"
+      ]
+    },
+    "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+    "fingerprint": "eb2e3677d7bae742365637c9541147fefdf281733ae113d93878e83ee83c9db7",
+    "results": [
+      {
+        "case": "make-ddl-installs-atomic/2.2",
+        "level": "T0",
+        "status": "PASS",
+        "command": "/tmp/py11/bin/python scripts/test-atomic-pg18.py && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "expected": "Injetar falha de teste antes do commit, testar reapply e concorrência em PG18 descartável.",
+        "observed": "PASS atomic12; PASS validate",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      "database/ddl/base/0001_install_tracking.sql": "83f7ab11950d41c1506ec4133953c518417aa4247488e0fc6640d0a367b32207",
+      "database/ddl/manifest.json": "518ea4a8fea54007d64d5b70e347a43d13ec9b07c3877c6e6ea207789ff44c38",
+      "docs/operations/atomic-pg18.md": "31be3304a6de30e1075102de4be94f7cfe89068efe82c55a2ce5e9034059fbb5",
+      "openspec/changes/make-ddl-installs-atomic/specs/ddl-installation/spec.md": "256b357ccec7c2f35a18ac9a9d345a1f6bd18061a8bb39c4f07529254fe140c9",
+      "scripts/ddl-atomic.py": "838071dfaa12a99659b33910fbc3e0fe877281576ff5b4834e7ab1f7e35ec46b",
+      "scripts/ddl-history.py": "02eecda5f33512be8de7388a030771b6ab2172a5e6ce8345bcbae01bef3a6f32",
+      "scripts/ddl-plan.py": "49b5c944b5e5ec1eb41eed77cb4ed7f4133daa82447daab98f830f3a1e89cc47",
+      "scripts/test-atomic-pg18.py": "08c9bdb1bbb462960ca184589636583aaf6fdc47d8f81629faf86f682676ebdf"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech12",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+        "fingerprint": "eb2e3677d7bae742365637c9541147fefdf281733ae113d93878e83ee83c9db7",
+        "results_sha256": "eb2fa427b4d53d40aa1cef7b2e8c13a00575e13286bf50161b51a7b3bd29cada",
+        "scope_sha256": "2112701e8034a9e37d47e41a36f6a05f0f629bef955d5c2a5ba86b08d486561d",
+        "cases": [
+          {
+            "case": "make-ddl-installs-atomic/2.2",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem12",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+        "fingerprint": "eb2e3677d7bae742365637c9541147fefdf281733ae113d93878e83ee83c9db7",
+        "results_sha256": "eb2fa427b4d53d40aa1cef7b2e8c13a00575e13286bf50161b51a7b3bd29cada",
+        "scope_sha256": "2112701e8034a9e37d47e41a36f6a05f0f629bef955d5c2a5ba86b08d486561d",
+        "cases": [
+          {
+            "case": "make-ddl-installs-atomic/2.2",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "make-ddl-installs-atomic/3.1": {
+    "state": "DONE",
+    "owner": "lab12",
+    "executor": {
+      "name": "lab12",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "twelve"
+    },
+    "reservation": {
+      "owner": "lab12",
+      "worktree": "twelve",
+      "phase": "before-implementation",
+      "paths": [
+        "scripts/proof-ddl-base-lab.sh",
+        "scripts/proof-prop4you-ddl-lab.sh",
+        "scripts/ddl-lab-guard.py",
+        "scripts/test-ddl-lab-guard.py",
+        "docs/operations/ddl-lab-guard.md",
+        "scripts/proof-prop4you-lfg-jsonschema-registry.sh",
+        "scripts/proof-prop4you-lfg-projection-candidate-board.sh",
+        "scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh"
+      ]
+    },
+    "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+    "fingerprint": "b29d8b45bbd4bcf1fed3449ce13300ecdf4e873e48acb83ac9ccf7827bec2fec",
+    "results": [
+      {
+        "case": "make-ddl-installs-atomic/3.1",
+        "level": "T0",
+        "status": "PASS",
+        "command": "bash -n scripts/proof-ddl-base-lab.sh && bash -n scripts/proof-prop4you-lfg-jsonschema-registry.sh && bash -n scripts/proof-prop4you-lfg-projection-candidate-board.sh && bash -n scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh && bash -n scripts/proof-prop4you-ddl-lab.sh && python3 scripts/test-ddl-lab-guard.py && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "expected": "Trocar contagem fixa por manifesto e exigir identificação positiva do alvo e opção de reset.",
+        "observed": "PASS lab12; PASS validate",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      "database/ddl/base/0001_install_tracking.sql": "83f7ab11950d41c1506ec4133953c518417aa4247488e0fc6640d0a367b32207",
+      "database/ddl/base/0002_extensions.sql": "46e569501453884124a3e7d170f4900c4ce3fa0493250a4d989ea0b8bd507c10",
+      "database/ddl/base/0003_base_schemas_roles_context.sql": "c95d7768e1f3a5570e8142f2cc4edbf1d0d01ec689330717ab37f9ff6c255083",
+      "database/ddl/base/0004_public_id.sql": "57733096abf815ba365afc01c019120220a5d1adebe5d3f0e549783fcdee6d42",
+      "database/ddl/base/0005_lifecycle_columns_triggers.sql": "2145b302e85818423f48b3e46d1d411d1e343245d0e73100971a1751a17d0efd",
+      "database/ddl/base/0006_jsonb_contract_helpers.sql": "30f6a89f26edc29494f70d4e8b28a7d656db160055386202b601fac702b4a5f0",
+      "database/ddl/base/0007_search_normalization.sql": "525bd3d6cb7fc5f5c8928830ccb577c80ad042d2643f23453414f47ce99920a3",
+      "database/ddl/base/0008_audit_log.sql": "e8556a101b1971e39fe5fa448d9f4f8d2d2ef26a9a0a46cdad62de1b1d62203f",
+      "database/ddl/base/0009_realtime_base.sql": "18d97d5b4f70f8985f4024be65d33e4e957c2c051bcb0a08ffe27f897090720d",
+      "database/ddl/base/0010_api_base.sql": "69088b12f3f3f7e1bd68c6d45c29239af9fbb66be66982110e52e92a94a44264",
+      "database/ddl/manifest.json": "518ea4a8fea54007d64d5b70e347a43d13ec9b07c3877c6e6ea207789ff44c38",
+      "database/ddl/projects/prop4you/0001_schemas.sql": "f25981516ca5e28116d7283d476644db7e5691a31c9793a25d5109a40dc2d097",
+      "database/ddl/projects/prop4you/leadfinder/0001_canonical_dictionary.sql": "db16691e68daa0aa9c258fe247b810333469102b2234d742589aa428a6ad4b0e",
+      "database/ddl/projects/prop4you/leadfinder/0002_raw_evidence_gap_bridge.sql": "e90afae49961f4aa8c59b88be85f49c60e01477a11b09584e8edd178ef930449",
+      "database/ddl/projects/prop4you/leadfinder/0003_prepare_dictionary_promotions.sql": "5207d836065b517eda2d9890502f9323ab31ac5261f878b627c53e5613b8c3d3",
+      "database/ddl/projects/prop4you/leadfinder/0004_dictionary_promotion_review_apply.sql": "875ad9b114ec7dc904e8502e3113ed2f2a85a7a411cda06a3707f7cc54175240",
+      "database/ddl/projects/prop4you/leadfinder_group/0001_staging_candidates.sql": "4526f8e26769c21d88c636ed3c6edaad36c5b2de49f6aaab0af8a8a48fd68d08",
+      "database/ddl/projects/prop4you/leadfinder_group/0002_materialization_runs.sql": "f0ce499c5f68edba16cda11a3e647cfe2fb7c3aecfc74a3645be423b80564192",
+      "database/ddl/projects/prop4you/leadfinder_group/0003_operational_minimum.sql": "26b11ff57b6f7790f7ba03613cf68b49e1713c65c56694134c02b621be85ee9d",
+      "database/ddl/projects/prop4you/leadfinder_group/0004_user_feedback_markers.sql": "5c56e30529c89cefcecf536d9b8f38c99ab6bba05dc8f75e86860897e8e5ef19",
+      "database/ddl/projects/prop4you/leadfinder_group/0005_canonical_jsonschema_registry.sql": "7e5b5c81e18d45d0202d1ee6f5c6e18d820c518e23ff7a79a324763ea9124be4",
+      "database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql": "6613e736047cd9157ae4c7f06fc653e0fb223453cc3c9ed21d51ad9b91f5b6f1",
+      "database/ddl/projects/prop4you/leadfinder_group/0007_systemarea_autocomplete_geography_projection.sql": "63f3cef6de395d90eca29e6965465c6f1897be1d40b6f79c6f0e7339618a467e",
+      "database/ddl/projects/prop4you/matrix/0001_semantic_dictionary.sql": "0487766058c2c7fe02b829fec9dd7c00a24de308edd37b76fad12447a9001d25",
+      "database/ddl/projects/prop4you/matrix/0002_mapping_sessions.sql": "69cdbb4a6b3534dd13dba00973c044dcd3cd27dd91c9d85966d22b4f9b7430d0",
+      "database/ddl/projects/prop4you/matrix/0003_raw_path_extractors.sql": "452fc425462f5dab6dd921088d3aa8e042652520e4c4392614f66b2b94278256",
+      "database/ddl/projects/prop4you/matrix/0004_quality_report_artifacts.sql": "b2b16e28efe8a9c2ee166ec0620e17eaaf50389f66b3dab40b8b9bd1c73ea24f",
+      "database/ddl/projects/prop4you/matrix/0005_field_mapping_set_artifacts.sql": "0ff4d672c841e7b1b21f384b05f959e51c8ea3a15f6aa605f9fec607dfdb7e00",
+      "database/ddl/projects/prop4you/providers/0001_provider_registry.sql": "1f4eb17bd40b4f5b178b5b9648ae0c223ee526f8de8982e137e42d765054840a",
+      "database/ddl/projects/prop4you/sourcehub/0001_sourcehub_corpus.sql": "e8b523c48e804457b2a6879e69689dd8495f7bc8f5eb2c16ffa80c5d6918e6ce",
+      "database/ddl/projects/prop4you/sourcehub/0002_translated_dto_publications.sql": "ae96635e5a1cb8040aebbe4390a593c966a96f8bb0449cad84c08c44f2a725ba",
+      "docs/operations/ddl-lab-guard.md": "5d5a90365aa134eace95815be1558e6e1ebcc9bdfc70da9d4412d766e63004a0",
+      "openspec/changes/make-ddl-installs-atomic/specs/ddl-installation/spec.md": "256b357ccec7c2f35a18ac9a9d345a1f6bd18061a8bb39c4f07529254fe140c9",
+      "scripts/apply-ddl-package.sh": "31af82bcfa9621673fadd4d5537d14eb0c26fbfb947f16dc9a06922a77e485bc",
+      "scripts/ddl-lab-guard.py": "32ddbaf1ae29e9d43f47a5d4e41ce5bf6a9ed8b147bb00ddb1db02ee1772f7d7",
+      "scripts/ddl-plan.py": "49b5c944b5e5ec1eb41eed77cb4ed7f4133daa82447daab98f830f3a1e89cc47",
+      "scripts/proof-ddl-base-lab.sh": "fb9934f3d7a40a37555e873b4e2752d4e5af4a52e0007685191f9255fa93eb35",
+      "scripts/proof-prop4you-ddl-lab.sh": "d8732ae03223206c8cd5fd13919b75da271f16817bd5432322a43f20f5b32328",
+      "scripts/proof-prop4you-lfg-jsonschema-registry.sh": "c2e3bb821426def1fc0c3ea88c57c84df31540180a248c62d1788ae8326b66fd",
+      "scripts/proof-prop4you-lfg-projection-candidate-board.sh": "93a34554ad87dadd46bfdea29fcc90ea91d2de256a06254053cf2b3782e5330f",
+      "scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh": "0662a2f848156424b89b9ed2880ed13540e2c594b750b29bc39cb360ba6e0753",
+      "scripts/test-ddl-lab-guard.py": "751ded9d933f5a5e2165437f20fbd316fc42c492e85ba9b17281969b1654b9c5"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech12",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+        "fingerprint": "b29d8b45bbd4bcf1fed3449ce13300ecdf4e873e48acb83ac9ccf7827bec2fec",
+        "results_sha256": "ff1292b6f0f0745127af8cf2b0856ef9784615b18c06f344c008568a4a79feab",
+        "scope_sha256": "a43bd4bbb4a58e3e8c9e2421f133f756b40fe5793f07bc0701a939566899ef5f",
+        "cases": [
+          {
+            "case": "make-ddl-installs-atomic/3.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem12",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+        "fingerprint": "b29d8b45bbd4bcf1fed3449ce13300ecdf4e873e48acb83ac9ccf7827bec2fec",
+        "results_sha256": "ff1292b6f0f0745127af8cf2b0856ef9784615b18c06f344c008568a4a79feab",
+        "scope_sha256": "a43bd4bbb4a58e3e8c9e2421f133f756b40fe5793f07bc0701a939566899ef5f",
+        "cases": [
+          {
+            "case": "make-ddl-installs-atomic/3.1",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "enforce-domain-invariants/2.2": {
+    "state": "DONE",
+    "owner": "tenant12",
+    "executor": {
+      "name": "tenant12",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "twelve"
+    },
+    "reservation": {
+      "owner": "tenant12",
+      "worktree": "twelve",
+      "phase": "before-implementation",
+      "paths": [
+        "database/candidates/tenant/0014_pool.sql",
+        "database/candidates/tenant/test_pool.sql",
+        "packages/karval-pglite/pool-candidate.mjs",
+        "docs/operations/tenant-pool.md"
+      ]
+    },
+    "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+    "fingerprint": "16b4139213825aa9897562bfc60abdc99fedeef5d1b645afb24a9ae93e71a827",
+    "results": [
+      {
+        "case": "enforce-domain-invariants/2.2",
+        "level": "T0",
+        "status": "PASS",
+        "command": "node packages/karval-pglite/pool-candidate.mjs && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "expected": "Testar leituras, comandos, views e status operacional com papéis reais e contextos alternados.",
+        "observed": "PASS tenant12; PASS validate",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      "database/candidates/tenant/0014_pool.sql": "f6f1cfc05979a36b1b3ebd1b12c54acd44ac327ba13db96962154dfb87e00aa4",
+      "database/candidates/tenant/test_pool.sql": "e33e2372092b5ca996970f8323c814948f706fc3efcfb1f709e6f7ee02556bdd",
+      "docs/operations/tenant-pool.md": "3bde4c856c239ff7474b923e08e1950c3e7e27d54bca18f486b3506426662a89",
+      "openspec/changes/enforce-domain-invariants/specs/domain-invariants/spec.md": "56bb6385f22e67f746a45e8a9829682e7b08f7c054181ff383610bdeb9498a10",
+      "packages/karval-pglite/package-lock.json": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64",
+      "packages/karval-pglite/package.json": "14bde2aee7a782966a5f588d21a51eaa1733ff5a1151099591f0668a4d85902e",
+      "packages/karval-pglite/pool-candidate.mjs": "16ca021543de0e9b230c6502df0fa6beea718708c0c317c464264c251fe58842"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech12",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+        "fingerprint": "16b4139213825aa9897562bfc60abdc99fedeef5d1b645afb24a9ae93e71a827",
+        "results_sha256": "1154e1657b4c2d75381e14b1318aa1bfc22e8177e4dc0eb27f67213a1224628d",
+        "scope_sha256": "dc5b88486313a7fa59074ac91f194cc3ad69412d6b25306311a011a6611faa5e",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/2.2",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem12",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+        "fingerprint": "16b4139213825aa9897562bfc60abdc99fedeef5d1b645afb24a9ae93e71a827",
+        "results_sha256": "1154e1657b4c2d75381e14b1318aa1bfc22e8177e4dc0eb27f67213a1224628d",
+        "scope_sha256": "dc5b88486313a7fa59074ac91f194cc3ad69412d6b25306311a011a6611faa5e",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/2.2",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      }
+    ]
+  },
+  "enforce-domain-invariants/3.2": {
+    "state": "DONE",
+    "owner": "json12",
+    "executor": {
+      "name": "json12",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "twelve"
+    },
+    "reservation": {
+      "owner": "json12",
+      "worktree": "twelve",
+      "phase": "before-implementation",
+      "paths": [
+        "database/candidates/jsonb/0015_envelope.sql",
+        "database/candidates/jsonb/test_envelope.sql",
+        "packages/karval-pglite/envelope-candidate.mjs",
+        "docs/operations/jsonb-envelope.md"
+      ]
+    },
+    "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+    "fingerprint": "23769ae1361cce704c6d0c0d542859a0ec060f21bb75fac39c8196696759a806",
+    "results": [
+      {
+        "case": "enforce-domain-invariants/3.2",
+        "level": "T0",
+        "status": "PASS",
+        "command": "node packages/karval-pglite/envelope-candidate.mjs && openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py",
+        "expected": "Testar limites, hash e versão dos envelopes, gates e exemplos de país, preservando entradas brutas conforme retenção.",
+        "observed": "PASS json12; PASS validate",
+        "artifact": "wave-1-labs/checks.txt",
+        "sha256": "60261e6dcf329128b315ddfcff60aee4c9266700d611122d907e6b8dfe74cd01",
+        "environment": "Linux; evidência completa em checks.txt"
+      }
+    ],
+    "scope": {
+      "database/candidates/jsonb/0013_jsonb.sql": "991e25a6ef32f4e9fc6b8b5693eebdf2f6768c28fc0d86e39b8a3f675fa7a4ce",
+      "database/candidates/jsonb/0015_envelope.sql": "16cc35dc10efa8a86a13f3c5f87676ff37505a34528d60e8fea48fad1daf6cb9",
+      "database/candidates/jsonb/test_envelope.sql": "c2816c95ed27d10ee7dba470763c1e377152da467b4c65a5520d5e211bd2fd96",
+      "database/ddl/base/0006_jsonb_contract_helpers.sql": "30f6a89f26edc29494f70d4e8b28a7d656db160055386202b601fac702b4a5f0",
+      "database/ddl/base/0007_search_normalization.sql": "525bd3d6cb7fc5f5c8928830ccb577c80ad042d2643f23453414f47ce99920a3",
+      "docs/operations/jsonb-envelope.md": "8d3775cc472be63d8be288fc171d91392c3dc368877b66fde688d08f933a9a35",
+      "openspec/changes/enforce-domain-invariants/specs/domain-invariants/spec.md": "56bb6385f22e67f746a45e8a9829682e7b08f7c054181ff383610bdeb9498a10",
+      "packages/karval-pglite/envelope-candidate.mjs": "484d7facd1123c32533529fa24062fe1535cc37a5768dfdd6c2efd879d910ab9",
+      "packages/karval-pglite/package-lock.json": "0f9f525976fcd27d99b7ed40e9a249e05d7965c40353f9c0dc5391ad9a6e0e64",
+      "packages/karval-pglite/package.json": "14bde2aee7a782966a5f588d21a51eaa1733ff5a1151099591f0668a4d85902e"
+    },
+    "reviews": [
+      {
+        "kind": "technical",
+        "reviewer": "tech12",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+        "fingerprint": "23769ae1361cce704c6d0c0d542859a0ec060f21bb75fac39c8196696759a806",
+        "results_sha256": "75570d98c103aafc6f4305698d271361aff0ea46212aeccbc74ff922038dc0b3",
+        "scope_sha256": "87fc48738f89dacfd02cf0658af180c917bb08dd5da9680364c50c5d3b0eebcf",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/3.2",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ]
+      },
+      {
+        "kind": "semantic",
+        "reviewer": "sem12",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "verdict": "APPROVED",
+        "commit": "a4af472147b8557cc8a9dff08b62da82c8da0117",
+        "fingerprint": "23769ae1361cce704c6d0c0d542859a0ec060f21bb75fac39c8196696759a806",
+        "results_sha256": "75570d98c103aafc6f4305698d271361aff0ea46212aeccbc74ff922038dc0b3",
+        "scope_sha256": "87fc48738f89dacfd02cf0658af180c917bb08dd5da9680364c50c5d3b0eebcf",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/3.2",
             "level": "T0",
             "verdict": "APPROVED"
           }

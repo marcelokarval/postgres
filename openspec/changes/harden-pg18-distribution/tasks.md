@@ -11,7 +11,7 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 ## 2. DIST-B Perfil Swarm
 
 - [x] 2.1 Separar perfil local de release por digest e dimensionar buffers, pool, conexões e logging.
-- [ ] 2.2 Medir RAM de pico, planos paralelos, erros e reinícios em carga fixa e testar configuração inválida.
+- [x] 2.2 Medir RAM de pico, planos paralelos, erros e reinícios em carga fixa e testar configuração inválida.
 - [ ] 2.3 Comprovar os dois cenários DIST-B e anexar evidência de que healthcheck e carga representativa passam com margem de memória documentada, sem OOM.
 
 ## 3. DIST-C CI por impacto
