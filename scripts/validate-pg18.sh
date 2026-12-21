@@ -111,6 +111,23 @@ metrics() {
   } | tee -a "$SUMMARY_FILE"
 }
 
+nix_failure_diagnostics() {
+  local name="$1"
+  local diagnostics="$LOG_DIR/${name}-nix-diagnostics.txt"
+  # Best effort: journals can be absent or inaccessible on non-systemd hosts.
+  {
+    echo "Nix daemon journal (last 80 lines; may be unavailable):"
+    if command -v journalctl >/dev/null 2>&1; then
+      timeout 10 journalctl -b -u nix-daemon.service --no-pager -n 80 2>&1 || true
+      echo "Kernel memory/OOM events (last 2000 lines; may be unavailable):"
+      timeout 10 journalctl -b -k --no-pager -n 2000 2>&1 | grep -Ei 'out of memory|oom.kill|killed process|memory cgroup' | tail -80 || true
+    else
+      echo "journalctl unavailable"
+    fi
+  } > "$diagnostics" 2>&1 || true
+  log "Nix failure diagnostics: $diagnostics (best effort)"
+}
+
 run_step() {
   local name="$1"
   shift
@@ -142,6 +159,9 @@ run_step() {
   metrics "$name end elapsed_seconds=$((SECONDS - started))"
   if [[ $status -ne 0 ]]; then
     log "FAIL  $name exit_code=$status logfile=$logfile"
+    if [[ "$1" == nix ]]; then
+      nix_failure_diagnostics "$name"
+    fi
     exit "$status"
   fi
   log "DONE  $name"

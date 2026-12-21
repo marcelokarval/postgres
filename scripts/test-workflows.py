@@ -158,6 +158,19 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
         self.assertEqual(len(calls), 14)
         self.assertEqual(set(calls[3:]), expected)
 
+    def test_nix_failure_collects_diagnostics_without_masking_exit(self):
+        journal = self.bin / "journalctl"
+        journal.write_text("#!/usr/bin/env bash\necho 'Killed process test'\nexit 1\n")
+        journal.chmod(0o755)
+        result, calls, log_dir = self.run_phase("checks-pgmq", "ext-pgmq")
+        self.assertEqual(result.returncode, 42, result.stdout + result.stderr)
+        self.assertEqual(len(calls), 1)
+        diagnostics = (log_dir / "05-ext-pgmq-nix-diagnostics.txt").read_text()
+        self.assertIn("Killed process test", diagnostics)
+        summary = (log_dir / "summary.txt").read_text()
+        self.assertIn("exit_code=42", summary)
+        self.assertNotIn("finished successfully", summary)
+
     def test_failure_propagates_and_does_not_run_later_checks(self):
         result, calls, log_dir = self.run_phase("checks-extensions", "ext-pgaudit")
         self.assertEqual(result.returncode, 42, result.stdout + result.stderr)
