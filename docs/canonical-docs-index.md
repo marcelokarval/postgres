@@ -8,7 +8,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 
 | Capacidade | Responsável | Estado | Evidência | SHA-256 da fonte (12) |
 |---|---|---|---|---|
-| [Plano de implementação OpenSpec](../openspec/README.md) | Coordenação | proposed | Pendente | `f5ea2461a8d9` |
+| [Plano de implementação OpenSpec](../openspec/README.md) | Coordenação | proposed | Pendente | `c520082246f3` |
 | [Instância única e federação futura](governance/adrs/0001-instancia-federacao.md) | Coordenação | accepted | [Ver](../openspec/changes/add-platform-baseline/specs/platform-governance/spec.md) | `3be8d8453eb5` |
 | [Autoridade SQL e contrato HTTP](governance/adrs/0002-autoridade-sql-http.md) | Coordenação | accepted | [Ver](../openspec/coverage/decisions.md) | `e3ced77f9eb7` |
 | [Extensões e camadas DDL](governance/adrs/0003-extensoes-camadas.md) | Infraestrutura e Banco de dados | accepted | [Ver](../database/ddl/base/README.md) | `54f559e588a0` |
@@ -19,6 +19,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Prova local PostgREST JWT e RLS](pg18-rc-publish-postgrest-rls-final-report.md) | API | experimental | [Ver](pg18-rc-publish-postgrest-rls-final-report.md) | `235b86053fe9` |
 | [PGlite Karval](testing/capability-matrix.md) | DevEx e QA | proposed | Pendente | `246befa97549` |
 | [Existência de dados e SDKs](contracts/mock-existence.md) | API | proposed | Pendente | `113630977459` |
+| [Entrega coordenada por agentes](../openspec/changes/optimize-agent-delivery/proposal.md) | Coordenação | proposed | Pendente | `4e9d4d423459` |
 | [Governança da plataforma](../openspec/changes/add-platform-baseline/proposal.md) | Coordenação | proposed | Pendente | `d83f1ff13a49` |
 | [Laboratório T1 e paridade T2](../openspec/changes/add-pglite-agent-labs/proposal.md) | DevEx e QA | proposed | Pendente | `7ae39b6a9824` |
 | [Distribuição PG18](../openspec/changes/harden-pg18-distribution/proposal.md) | Infraestrutura | proposed | Pendente | `06a1e0295b3b` |
@@ -155,6 +156,8 @@ docs/releases/<version>.md
 ## 8. Current implementation plan
 
 Follow [OpenSpec](../openspec/README.md), the [Wave 0.3 addendum](wave-0-3.md) and the [execution manifest](../openspec/coverage/progress.md).
+
+See the [agent delivery guide](operations/agent-delivery.md) for queue and evidence operations.
 
 ## 9. Agent rule
 

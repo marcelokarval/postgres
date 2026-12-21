@@ -21,6 +21,27 @@ jobs:
       - run: npx --yes @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
       - run: python3 scripts/check-progress.py --json > "$RUNNER_TEMP/ready.json"
       - run: python3 scripts/test-progress.py
+      - name: Test agent delivery controls
+        run: |
+          python3 scripts/test-agent-queue.py
+          python3 scripts/test-agent-evidence.py
+      - name: Export agent queue and evidence reports
+        id: agent_queue
+        run: |
+          set -euo pipefail
+          python3 scripts/agent-queue.py list --json > "$RUNNER_TEMP/agent-queue.json"
+          python3 scripts/agent-evidence.py metrics > "$RUNNER_TEMP/agent-metrics.json"
+          python3 scripts/agent-evidence.py invalidate > "$RUNNER_TEMP/agent-invalidation.json"
+      - name: Upload agent queue
+        if: ${{ always() && steps.agent_queue.outcome == 'success' }}
+        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
+        with:
+          name: agent-queue
+          path: |
+            ${{ runner.temp }}/agent-queue.json
+            ${{ runner.temp }}/agent-metrics.json
+            ${{ runner.temp }}/agent-invalidation.json
+          if-no-files-found: error
       - name: Check authority catalog and entry points
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

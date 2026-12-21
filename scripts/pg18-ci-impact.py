@@ -33,7 +33,9 @@ DDL_SCRIPTS = {'scripts/apply-ddl-package.sh', 'scripts/proof-ddl-base-lab.sh',
                'scripts/ingest-prop4you-reiq-raws-lab.py'}
 BRIDGE_SCRIPTS = {'scripts/smoke-pg18-realtime-v2.sh', 'scripts/smoke-pg18-postgrest-rls-stack.sh',
                   'scripts/proof-pg18-postgrest-web.sh', 'scripts/serve-pg18-postgrest-web-proof.py'}
-CONTROL = {'scripts/pg18-ci-impact.py', 'scripts/test-pg18-ci-impact.py',
+CONTROL = {'scripts/agent-queue.py', 'scripts/agent-evidence.py',
+           'scripts/test-agent-queue.py', 'scripts/test-agent-evidence.py',
+           'scripts/pg18-ci-impact.py', 'scripts/test-pg18-ci-impact.py',
            'scripts/pg18-check-results.py', 'scripts/test-pg18-check-results.py',
            '.github/workflows/ci.yml'}
 KNOWN_CONTROL = {

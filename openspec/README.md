@@ -6,6 +6,8 @@
 
 Base da auditoria [5984926d](https://github.com/marcelokarval/postgres/tree/5984926d77cfc89e5e6648cbd2b48ff94969b056) no develop. As propostas abaixo representam trabalho pendente. A RC1 tem evidência local. Não há aceite de produção. O plano cobre as seis frentes do diagnóstico de 19/12/2026. Os IDs de auditoria permanecem nas propostas.
 
+A proposta [optimize-agent-delivery](changes/optimize-agent-delivery/proposal.md) acompanha os controles de coordenação e evidência para entrega por agentes; seu estado e dependências constam na própria proposta.
+
 ## Ordem de integração
 
 | Wave | Mudança e responsável | Depende do aceite de | Fonte |

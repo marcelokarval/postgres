@@ -10,6 +10,7 @@
   {"id":"postgrest-proof","title":"Prova local PostgREST JWT e RLS","owner":"API","status":"experimental","source":"docs/pg18-rc-publish-postgrest-rls-final-report.md","evidence":"docs/pg18-rc-publish-postgrest-rls-final-report.md"},
   {"id":"karval-pglite","title":"PGlite Karval","owner":"DevEx e QA","status":"proposed","source":"docs/testing/capability-matrix.md","evidence":null},
   {"id":"mock-existence","title":"Existência de dados e SDKs","owner":"API","status":"proposed","source":"docs/contracts/mock-existence.md","evidence":null},
+  {"id":"optimize-agent-delivery","title":"Entrega coordenada por agentes","owner":"Coordenação","status":"proposed","source":"openspec/changes/optimize-agent-delivery/proposal.md","evidence":null},
   {"id":"add-platform-baseline","title":"Governança da plataforma","owner":"Coordenação","status":"proposed","source":"openspec/changes/add-platform-baseline/proposal.md","evidence":null},
   {"id":"add-pglite-agent-labs","title":"Laboratório T1 e paridade T2","owner":"DevEx e QA","status":"proposed","source":"openspec/changes/add-pglite-agent-labs/proposal.md","evidence":null},
   {"id":"harden-pg18-distribution","title":"Distribuição PG18","owner":"Infraestrutura","status":"proposed","source":"openspec/changes/harden-pg18-distribution/proposal.md","evidence":null},

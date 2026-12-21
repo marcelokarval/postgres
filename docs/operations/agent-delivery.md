@@ -1,0 +1,83 @@
+# Wave 0.4: operação de entrega por agentes
+
+<!-- impact: governance infra -->
+
+Esta change é proposta adicional às 254 tarefas do [plano](../../openspec/README.md); não altera seus gates. Consulte [progresso](../../openspec/coverage/progress.md), [spec](../../openspec/changes/optimize-agent-delivery/specs/agent-delivery/spec.md) e [tarefas](../../openspec/changes/optimize-agent-delivery/tasks.md). As ferramentas abaixo só devem ser usadas depois de integradas e validadas. A fila coordena trabalho; o registro de progresso e as provas continuam sendo a autoridade para aceite.
+
+```mermaid
+flowchart TD
+    A[Consultar progresso e dependências] --> B[Reservar tarefa e caminhos]
+    B --> C[Implementar em worktree isolada]
+    C --> D[Preparar resultados e revisão]
+    D --> E{Runtime e revisores disponíveis?}
+    E -->|Não| F[Registrar bloqueio e manter pendência]
+    E -->|Sim| G[Revisar diff e provas]
+    G --> H{Mudança aceita?}
+    H -->|Não| C
+    H -->|Sim| I[Integrar e revalidar impactos]
+```
+
+## Operação
+
+1. Execute `python3 scripts/check-progress.py --json` com histórico Git completo; avalie dependências e selecione tarefa elegível. Erro de commit ausente é bloqueio, não autorização para ignorar o verificador. Leia proposal, design, spec e tasks. Considere o estado de cada tarefa, não apenas a quantidade de caixas.
+2. Coordene uma worktree e branch por pacote, por exemplo `git worktree add -b agent/<pacote> ../agent-<pacote> develop`. Registre base, dono, tarefa e caminhos exclusivos. Não use a mesma branch em worktrees simultâneas. Cada clone independente precisa de coordenação externa: arquivo local compartilhado não é lock distribuído.
+3. Consulte e reserve pela CLI de fila. Revise conflitos inclusive diretórios ancestrais, tarefas e arquivos comuns. Uma única pessoa integra catálogo, manifesto, `progress.json` e cada `tasks.md`; agentes entregam patches separados. Não sobrescreva alterações alheias. Se a reserva ficar órfã, confirme titular, estado e artefatos antes da liberação coordenada.
+4. Faça incrementos pequenos e teste cenário feliz e exceção, com dados sintéticos. Quando houver T2, use imagem por digest e laboratório isolado; ausência de runtime mantém a tarefa bloqueada. Prepare resultado com comando, ambiente, caso, nível, esperado, observado, status e artefato sanitizado, incluindo digest da imagem em T2. Hash não comprova que o comando foi executado.
+5. Encaminhe diff, spec e evidência a revisores técnico e semântico independentes do autor, na mesma revisão, sem raciocínio do autor. Registre modelos indisponíveis e parecer pendente. Mudança relevante após parecer requer reavaliar dependentes, testes e pareceres afetados. Integre sequencialmente e execute checks no resultado integrado antes de registrar aceite.
+
+## CLI de evidência
+
+Após a integração dos utilitários, execute consultas e preparação de evidências preferencialmente na worktree coordenadora sincronizada com o estado integrado e o histórico completo. Reservas de trabalho devem identificar a worktree do responsável. Exemplos a partir da raiz da worktree:
+
+```bash
+python3 scripts/agent-queue.py list --json
+python3 scripts/agent-queue.py reserve --task deliver-durable-events/1.1 --owner agente-a --worktree /caminho/worktree --path caminho/exclusivo
+python3 scripts/agent-queue.py prepare --task deliver-durable-events/1.1 --owner agente-a --worktree /caminho/worktree
+python3 scripts/agent-queue.py review --task deliver-durable-events/1.1 --owner agente-a --worktree /caminho/worktree --technical revisor-tecnico --semantic revisor-semantico
+python3 scripts/agent-queue.py wait-runtime --task deliver-durable-events/1.1 --owner agente-a --worktree /caminho/worktree --reason "runtime indisponível"
+python3 scripts/agent-queue.py release --task deliver-durable-events/1.1 --owner agente-a --worktree /caminho/worktree
+python3 scripts/agent-evidence.py candidate --task deliver-durable-events/1.1 --commit SHA_COMPLETO --scope caminho/exclusivo --result /caminho/resultado.json
+python3 scripts/agent-evidence.py invalidate
+python3 scripts/agent-evidence.py metrics
+```
+
+`--path`, `--scope` e `--result` podem ser repetidos; substitua todos os exemplos por valores reais. A fila usa por padrão estado no diretório Git comum às worktrees; `--state FILE`, antes do subcomando, permite selecionar outro arquivo. `release` recebe tarefa, dono e worktree; use-o somente após coordenar a entrega ou cancelamento. `review --task ID --owner N --worktree P --technical N --semantic N` associa revisores distintos entre si e do autor, mas não registra parecer ou aceite; `wait-runtime --task ID --owner N --worktree P --reason TEXTO` registra bloqueio. Os estados são `reserved`, `prepared`, `awaiting_review` e `awaiting_runtime`. A fila usa lock e escrita atômica; reservas stale bloqueiam transições de preparação, revisão e espera, mas podem ser liberadas pelo titular com a mesma worktree mesmo quando estão stale. A fila reavalia progresso, portanto falha se o histórico referenciado estiver ausente. A lista distingue dependências de implementação e aceite; elegibilidade de implementação não significa prontidão de aceite.
+
+Os exemplos de transição são sequenciais: `review` exige `prepared`; `wait-runtime` aceita `prepared` ou `awaiting_review`; `release` encerra a reserva e exige o mesmo dono e worktree. Para retomar trabalho em espera por runtime, use `prepare` após liberar a frente. Pareceres devem ser registrados separadamente. Uma reserva existente pode continuar válida em `IN_PROGRESS`, `IMPLEMENTED` ou `VERIFIED` com o mesmo dono, pré-requisitos e fingerprints atuais; esses estados não permitem novas reservas. `BLOCKED` ou `DONE`, mudança de dono ou fingerprint e reabertura de pré-requisito invalidam o avanço; apenas `release` pelo titular permanece disponível. A verificação compara os valores de dono e worktree informados, sem autenticar identidades. Inspecione a causa e coordene a liberação; a fila não altera o progresso.
+
+Execute `candidate` no checkout que contém o commit exato testado. O candidato exige commit ancestral desse checkout e escopo idêntico ao commit, calcula fingerprint, hashes de escopo e artefatos e vínculo de revisão. O arquivo de resultado JSON contém `case`, `level`, `status`, `command`, `expected`, `observed`, `environment`, `artifact` e `image` em T2. O comando não executa os testes, não cria parecer e não altera `progress.json`. `invalidate` relata deriva direta e dependentes transitivos; `metrics` apenas lê DONE declarado e timestamps disponíveis. Ambos são instrumentos de inspeção, não validação de aceite. Execute o verificador de progresso e confronte a evidência com o diff.
+
+No CI, o job de rastreabilidade gera os relatórios JSON da fila, métricas e invalidação e publica os três no artefato `agent-queue`. Se a geração de qualquer relatório falhar, o job falha; os relatórios não demonstram aceite nem execução de testes por si só. A fila no runner reflete o estado Git comum daquele checkout, que não é compartilhado automaticamente com outras máquinas.
+
+## Pacotes e previsão
+
+| Pacote | Condição e coordenação | Prova e limite |
+|---|---|---|
+| Governança | Coordenação serializa entradas e catálogo; GOV-01 1.1–1.3 abre 1-lab e 2A | Revisões e evidências por cenário; governança integral abre o aceite da Wave 1 |
+| Distribuição, instalador e domínio | Preparações 1.1 antecipadas abaixo; reservar manifests e migrations | T0 não substitui imagem e PG18 T2 |
+| 1-lab e 2A | Após GOV-01; coordenar contratos e fixtures | T1 e mock não provam paridade ou API real |
+| Eventos, 2B, Wave 4 e 5 | Seguir gates e marcos do plano | 2B e paridade exigem integração real; prontidão exige as dependências |
+
+A fila limita a quatro tarefas em execução (`reserved` ou `prepared`), uma por frente: `infra`, `ddl`, `api` e `events-lab`. A transição para `awaiting_review` ou `awaiting_runtime` libera a vaga da frente, mas preserva a reserva da tarefa e dos caminhos, inclusive colisões de diretórios ancestrais. Retomar de `awaiting_runtime` para `prepared` exige vaga livre na frente; coordenar antes de liberar ou retomar uma reserva.
+
+Antes do fechamento integral de GOV, após aprovação de GOV 1.3, 2.3 e 3.3, estas três preparações da Wave 1 podem começar:
+
+- `make-ddl-installs-atomic` 1.1: definir manifesto DDL, sem executar ou aceitar a instalação; a coordenação mantém o formato compartilhado.
+- `enforce-domain-invariants` 1.1: especificar compatibilidade de identidade e exclusão; comportamento de banco e homologação permanecem pendentes.
+- `harden-pg18-distribution` 1.1: preparar pins e mapa de build preservando variantes; smoke, runtime e aceite permanecem pendentes.
+
+Preparações isoladas adicionais, sujeitas à reserva e à confirmação dos pré-requisitos pela fila:
+
+- `deliver-durable-events`: 1.1 registro/envelope, 2.1 cursor/protocolo, 3.1 worker com doubles e 4.1 adaptadores com doubles.
+- `add-fastapi-contracts` 2.2: adaptador e pool com doubles.
+- `verify-platform-readiness` 2.1: dataset e carga sintéticos.
+
+Todas exigem GOV 5.1 e API 3.1 aprovados; API 2.2 exige também API 2.1 e domínio 2.2. A preparação não ativa serviços, PGMQ, worker ou cron e não inclui testes reais ou homologação T2. Integração e aceite mantêm os gates e evidências originais. Consulte a fila e o progresso antes de executar, pois o estado pode mudar.
+
+A métrica baseada em commits e DONE declarado é aproximação, não medição completa de esforço. A projeção separa tarefas T2 das demais: para cada classe que ainda tenha tarefas pendentes são necessários pelo menos três timestamps distintos nessa classe, produzindo dois intervalos observados. Sem amostra suficiente em qualquer classe pendente, a previsão fica indisponível. Informe amostra, intervalo, bloqueios e gargalo; não extrapole throughput paralelo como prazo garantido nem altere dependências para atingir uma data.
+
+## Consolidação histórica PRs #3–13
+
+A sequência é uma fotografia, não prova de merge ou de resultado atual. O [registro histórico da Wave 0](../governance/encerramento-wave-0.md), o [progresso](../../openspec/coverage/progress.json), os guias de [projeções de domínio](domain-projections.md) e [ciclo de vida do laboratório](lab-lifecycle.md) e o [guia de ações](../governance/pg18-actions.md) registram escopos e limites. Consulte cada PR e seu SHA antes de integrar ou repetir provas.
+
+No snapshot informado, PR #4 `ci/pg18-only` estava em `b805d41212c8dcef217883ff7396f2dea252945b` e PR #5 `spec/wave-0-3` em `d4f4a99e4b9d3796b4279076c8113d0533c7a741`, com `mergeable=false`. As branches #5–#13 não incorporaram as alterações recentes de #4 para separação de jobs e daemon; #13 adicionou compatibilidade, sem resolver automaticamente a integração. Antes de integrar, conferir bases e diffs reais, resolver divergências e repetir testes sobre o SHA integrado. Mudança em `.github/workflows/pg18-validation.yml` requer revalidar DIST 3.1 e 3.2; evidência anterior permanece histórica e não aprova a nova revisão. Confirme novamente o estado no GitHub, que pode mudar.

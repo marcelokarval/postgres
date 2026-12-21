@@ -8,7 +8,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 
 | Capacidade | Responsável | Estado | Evidência | SHA-256 da fonte (12) |
 |---|---|---|---|---|
-| [Plano de implementação OpenSpec](openspec/README.md) | Coordenação | proposed | Pendente | `f5ea2461a8d9` |
+| [Plano de implementação OpenSpec](openspec/README.md) | Coordenação | proposed | Pendente | `c520082246f3` |
 | [Instância única e federação futura](docs/governance/adrs/0001-instancia-federacao.md) | Coordenação | accepted | [Ver](openspec/changes/add-platform-baseline/specs/platform-governance/spec.md) | `3be8d8453eb5` |
 | [Autoridade SQL e contrato HTTP](docs/governance/adrs/0002-autoridade-sql-http.md) | Coordenação | accepted | [Ver](openspec/coverage/decisions.md) | `e3ced77f9eb7` |
 | [Extensões e camadas DDL](docs/governance/adrs/0003-extensoes-camadas.md) | Infraestrutura e Banco de dados | accepted | [Ver](database/ddl/base/README.md) | `54f559e588a0` |
@@ -19,6 +19,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Prova local PostgREST JWT e RLS](docs/pg18-rc-publish-postgrest-rls-final-report.md) | API | experimental | [Ver](docs/pg18-rc-publish-postgrest-rls-final-report.md) | `235b86053fe9` |
 | [PGlite Karval](docs/testing/capability-matrix.md) | DevEx e QA | proposed | Pendente | `246befa97549` |
 | [Existência de dados e SDKs](docs/contracts/mock-existence.md) | API | proposed | Pendente | `113630977459` |
+| [Entrega coordenada por agentes](openspec/changes/optimize-agent-delivery/proposal.md) | Coordenação | proposed | Pendente | `4e9d4d423459` |
 | [Governança da plataforma](openspec/changes/add-platform-baseline/proposal.md) | Coordenação | proposed | Pendente | `d83f1ff13a49` |
 | [Laboratório T1 e paridade T2](openspec/changes/add-pglite-agent-labs/proposal.md) | DevEx e QA | proposed | Pendente | `7ae39b6a9824` |
 | [Distribuição PG18](openspec/changes/harden-pg18-distribution/proposal.md) | Infraestrutura | proposed | Pendente | `06a1e0295b3b` |
@@ -71,6 +72,7 @@ Primary acceptance docs:
 
 - `AGENTS.md`
 - `docs/canonical-docs-index.md`
+- [Agent delivery operations](docs/operations/agent-delivery.md)
 - [PG18 Nix source audit](docs/pg18-nix-sources.md)
 - `docs/pg18-full-parity-final-report.md`
 - `docs/pg18-full-parity-acceptance.md`

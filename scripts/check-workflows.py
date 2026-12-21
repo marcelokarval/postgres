@@ -16,7 +16,10 @@ def check_steps(root, steps, name):
         if re.fullmatch(r"\./\.github/actions/[\w-]+", ref):
             if not (root / ref / "action.yml").is_file():
                 raise ValueError(f"{name}: missing action {ref}")
-        elif not re.fullmatch(r"[\w.-]+/[\w.-]+@[0-9a-f]{40}", ref):
+        elif not (
+            re.fullmatch(r"[\w.-]+/[\w.-]+@[0-9a-f]{40}", ref)
+            or re.fullmatch(r"nix-community/cache-nix-action/(?:restore|save)@[0-9a-f]{40}", ref)
+        ):
             raise ValueError(f"{name}: unpinned or unsupported action {ref}")
         if ref.startswith("actions/checkout@") and "repository" in step.get("with", {}):
             raise ValueError(f"{name}: checkout must use the current repository")
