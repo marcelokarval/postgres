@@ -18,7 +18,8 @@ Usage: scripts/validate-pg18.sh [options]
 Runs the first real PostgreSQL 18 validation pass for this fork.
 
 Options:
-  --phase PHASE          Run all, sources, full, slim, or checks (default: all)
+  --phase PHASE          Run all, sources, full, slim, checks, checks-extensions,
+                         checks-pgmq, checks-postgis, or checks-packages (default: all)
   --log-dir PATH         Directory for logs and summary output
   --image-tag TAG        Docker image tag to use for Dockerfile-18 (default: pg-docker-test:18)
   --skip-nix-builds      Skip all nix build steps
@@ -36,7 +37,7 @@ EOF
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --phase)
-      if [[ $# -lt 2 || ! "$2" =~ ^(all|sources|full|slim|checks)$ ]]; then
+      if [[ $# -lt 2 || ! "$2" =~ ^(all|sources|full|slim|checks|checks-extensions|checks-pgmq|checks-postgis|checks-packages)$ ]]; then
         echo "Invalid or missing --phase" >&2
         exit 2
       fi
@@ -178,19 +179,26 @@ if [[ "$RUN_NIX_BUILDS" == true ]]; then
     run_step 02-psql_18_slim_bin nix build .#psql_18_slim/bin -L
   fi
 
-  if [[ "$PHASE" == all || "$PHASE" == checks ]]; then
-  run_step 03-ext-pg_jsonschema nix build .#checks.x86_64-linux.ext-pg_jsonschema -L
-  run_step 04-ext-pgaudit nix build .#checks.x86_64-linux.ext-pgaudit -L
-  run_step 05-ext-pgmq nix build .#checks.x86_64-linux.ext-pgmq -L
-  run_step 06-ext-postgis nix build .#checks.x86_64-linux.ext-postgis -L
-  run_step 07-ext-vector nix build .#checks.x86_64-linux.ext-vector -L
-  run_step 08-ext-pg_cron nix build .#checks.x86_64-linux.ext-pg_cron -L
-  run_step 09-ext-pg_net nix build .#checks.x86_64-linux.ext-pg_net -L
-
-  run_step 10-check-psql_18 nix build .#checks.x86_64-linux.psql_18 -L
-  run_step 11-check-psql_18_slim nix build .#checks.x86_64-linux.psql_18_slim -L
-  run_step 12-check-postgresql_18_debug nix build .#checks.x86_64-linux.postgresql_18_debug -L
-  run_step 13-check-postgresql_18_src nix build .#checks.x86_64-linux.postgresql_18_src -L
+  if [[ "$PHASE" == all || "$PHASE" == checks || "$PHASE" == checks-extensions ]]; then
+    run_step 03-ext-pg_jsonschema nix build .#checks.x86_64-linux.ext-pg_jsonschema -L
+    run_step 04-ext-pgaudit nix build .#checks.x86_64-linux.ext-pgaudit -L
+  fi
+  if [[ "$PHASE" == all || "$PHASE" == checks || "$PHASE" == checks-pgmq ]]; then
+    run_step 05-ext-pgmq nix build .#checks.x86_64-linux.ext-pgmq -L
+  fi
+  if [[ "$PHASE" == all || "$PHASE" == checks || "$PHASE" == checks-postgis ]]; then
+    run_step 06-ext-postgis nix build .#checks.x86_64-linux.ext-postgis -L
+  fi
+  if [[ "$PHASE" == all || "$PHASE" == checks || "$PHASE" == checks-extensions ]]; then
+    run_step 07-ext-vector nix build .#checks.x86_64-linux.ext-vector -L
+    run_step 08-ext-pg_cron nix build .#checks.x86_64-linux.ext-pg_cron -L
+    run_step 09-ext-pg_net nix build .#checks.x86_64-linux.ext-pg_net -L
+  fi
+  if [[ "$PHASE" == all || "$PHASE" == checks || "$PHASE" == checks-packages ]]; then
+    run_step 10-check-psql_18 nix build .#checks.x86_64-linux.psql_18 -L
+    run_step 11-check-psql_18_slim nix build .#checks.x86_64-linux.psql_18_slim -L
+    run_step 12-check-postgresql_18_debug nix build .#checks.x86_64-linux.postgresql_18_debug -L
+    run_step 13-check-postgresql_18_src nix build .#checks.x86_64-linux.postgresql_18_src -L
   fi
 fi
 

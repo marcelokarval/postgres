@@ -1,10 +1,14 @@
 """Exercise workflow policy against disposable copies of the fork CI."""
 import json
+import os
+import subprocess
 import runpy
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 policy = runpy.run_path(str(ROOT / "scripts/check-workflows.py"))
@@ -70,6 +74,157 @@ class WorkflowTests(unittest.TestCase):
         (self.workflows / "extra.yaml").touch()
         with self.assertRaisesRegex(ValueError, "Unclassified"):
             check(self.root)
+
+
+class PG18PhaseTests(unittest.TestCase):
+    """Run the real dispatcher with command doubles; never invoke Nix or Docker."""
+
+    GROUPS = {
+        "checks-extensions": {"ext-pg_jsonschema", "ext-pgaudit", "ext-vector", "ext-pg_cron", "ext-pg_net"},
+        "checks-pgmq": {"ext-pgmq"},
+        "checks-postgis": {"ext-postgis"},
+        "checks-packages": {"psql_18", "psql_18_slim", "postgresql_18_debug", "postgresql_18_src"},
+    }
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+        self.bin = self.tmp / "bin"
+        self.bin.mkdir()
+        self.calls = self.tmp / "calls"
+        # Every external command invoked by the dispatcher is intercepted, including
+        # source auditing. Preserve ordinary core utilities through the normal PATH.
+        for command in ("nix", "docker", "python3"):
+            double = self.bin / command
+            double.write_text('''#!/usr/bin/env bash
+printf '%s\n' "${0##*/} $*" >> "$PG18_TEST_CALLS"
+printf 'double output: %s\n' "$*"
+if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; fi
+''')
+            double.chmod(0o755)
+
+    def run_phase(self, phase, fail=""):
+        self.calls.write_text("")
+        log_dir = self.tmp / phase
+        env = os.environ.copy()
+        env.update(PATH=f"{self.bin}:{env['PATH']}", PG18_TEST_CALLS=str(self.calls), PG18_TEST_FAIL=fail)
+        result = subprocess.run(
+            ["bash", str(ROOT / "scripts/validate-pg18.sh"), "--phase", phase,
+             "--skip-docker-build", "--skip-docker-test", "--log-dir", str(log_dir)],
+            cwd=ROOT, env=env, capture_output=True, text=True, timeout=30,
+        )
+        calls = self.calls.read_text().splitlines()
+        return result, calls, log_dir
+
+    def test_split_checks_are_disjoint_and_exact(self):
+        observed = []
+        for phase, expected in self.GROUPS.items():
+            with self.subTest(phase=phase):
+                result, calls, log_dir = self.run_phase(phase)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                prefix = "nix build .#checks.x86_64-linux."
+                self.assertTrue(all(call.startswith(prefix) and call.endswith(" -L") for call in calls), calls)
+                checks = [call[len(prefix):-3] for call in calls]
+                self.assertEqual(len(checks), len(expected), calls)
+                self.assertEqual(set(checks), expected)
+                observed.extend(checks)
+                logs = list(log_dir.glob("*.log"))
+                self.assertEqual(len(logs), len(expected))
+                self.assertTrue(all("double output:" in log.read_text() for log in logs))
+                summary = (log_dir / "summary.txt").read_text()
+                self.assertEqual(summary.count("START "), len(expected))
+                self.assertEqual(summary.count("DONE  "), len(expected))
+        self.assertEqual(len(observed), 11)
+        self.assertEqual(len(set(observed)), 11)
+
+    def test_checks_aggregate_matches_split(self):
+        result, calls, _ = self.run_phase("checks")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        prefix = "nix build .#checks.x86_64-linux."
+        self.assertTrue(all(call.startswith(prefix) and call.endswith(" -L") for call in calls), calls)
+        checks = [call[len(prefix):-3] for call in calls]
+        self.assertEqual(len(checks), 11)
+        self.assertEqual(set(checks), set().union(*self.GROUPS.values()))
+
+    def test_all_preserves_sources_builds_and_every_check(self):
+        result, calls, _ = self.run_phase("all")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(calls[:3], ["python3 scripts/check-pg18-sources.py",
+                                     "nix build .#psql_18/bin -L",
+                                     "nix build .#psql_18_slim/bin -L"])
+        expected = {f"nix build .#checks.x86_64-linux.{check} -L"
+                    for check in set().union(*self.GROUPS.values())}
+        self.assertEqual(len(calls), 14)
+        self.assertEqual(set(calls[3:]), expected)
+
+    def test_failure_propagates_and_does_not_run_later_checks(self):
+        result, calls, log_dir = self.run_phase("checks-extensions", "ext-pgaudit")
+        self.assertEqual(result.returncode, 42, result.stdout + result.stderr)
+        self.assertEqual(len(calls), 2, calls)
+        summary = (log_dir / "summary.txt").read_text()
+        self.assertIn("FAIL", summary)
+        self.assertIn("exit_code=42", summary)
+        self.assertNotIn("finished successfully", summary)
+        self.assertTrue(any("ext-pgaudit" in p.read_text() for p in log_dir.glob("*.log")))
+
+    def test_workflow_gates_matrices_logs_and_cache(self):
+        config = yaml.load((ROOT / ".github/workflows/pg18-validation.yml").read_text(),
+                           Loader=yaml.BaseLoader)
+        jobs = config["jobs"]
+        source, build, checks, docker = (jobs[name] for name in
+            ("pg18-sources", "pg18-build", "pg18-checks", "pg18-docker-runtime"))
+        self.assertEqual(set(docker["needs"]), {"pg18-sources", "pg18-build", "pg18-checks"})
+        self.assertEqual(docker["if"], "${{ github.event_name != 'workflow_dispatch' || inputs.docker_test }}")
+        self.assertNotIn("continue-on-error", docker)
+        self.assertEqual(build["needs"], "pg18-sources")
+        self.assertEqual(checks["needs"], "pg18-sources")
+        self.assertEqual(build["strategy"]["matrix"]["phase"], ["full", "slim"])
+        self.assertEqual(checks["strategy"]["matrix"]["phase"], list(self.GROUPS))
+        for job in (source, build, checks):
+            self.assertNotIn("continue-on-error", job)
+            steps = job["steps"]
+            validation = next(step for step in steps if step.get("id") == "validation")
+            self.assertNotIn("continue-on-error", validation)
+            self.assertNotIn("if", validation)
+            self.assertIn("--skip-docker-build --skip-docker-test", validation["run"])
+            upload = next(step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@"))
+            self.assertEqual(upload["if"], "${{ always() && steps.validation.outcome != 'skipped' }}")
+            self.assertEqual(upload["with"]["path"], "tmp/pg18-validation/")
+        self.assertIn("--phase sources", next(s for s in source["steps"] if s.get("id") == "validation")["run"])
+        keys = []
+        for job in (build, checks):
+            self.assertEqual(job["strategy"]["fail-fast"], "false")
+            steps = job["steps"]
+            self.assertIn("--phase ${{ matrix.phase }}", next(s for s in steps if s.get("id") == "validation")["run"])
+            upload = next(s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@"))
+            self.assertIn("${{ matrix.phase }}", upload["with"]["name"])
+            restore = next(s for s in steps if s.get("id") == "cache_restore")
+            save = next(s for s in steps if s.get("id") == "cache_save")
+            self.assertEqual(restore["continue-on-error"], "true")
+            self.assertEqual(save["continue-on-error"], "true")
+            self.assertIn("success()", save["if"])
+            self.assertEqual(restore["with"]["primary-key"], save["with"]["primary-key"])
+            key = save["with"]["primary-key"]
+            for token in ("${{ matrix.phase }}", "${{ github.run_id }}", "${{ github.run_attempt }}", "hashFiles('flake.lock')"):
+                self.assertIn(token, key)
+            self.assertIn("restore-prefixes-first-match", restore["with"])
+            keys.extend(key.replace("${{ matrix.phase }}", phase) for phase in job["strategy"]["matrix"]["phase"])
+        self.assertEqual(len(keys), len(set(keys)))
+        docker_steps = docker["steps"]
+        self.assertTrue(any("scripts/validate-pg18.sh --skip-nix-builds" in s.get("run", "") for s in docker_steps))
+        upload = next(s for s in docker_steps if s.get("uses", "").startswith("actions/upload-artifact@"))
+        self.assertEqual(upload["if"], "always()")
+        self.assertIn("tmp/pg18-validation/", upload["with"]["path"])
+
+    def test_full_slim_and_sources_stay_separate(self):
+        for phase, command in (("full", "nix build .#psql_18/bin -L"),
+                               ("slim", "nix build .#psql_18_slim/bin -L"),
+                               ("sources", "python3 scripts/check-pg18-sources.py")):
+            with self.subTest(phase=phase):
+                result, calls, _ = self.run_phase(phase)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(calls, [command])
 
 
 if __name__ == "__main__":
