@@ -17,7 +17,7 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 ## 3. DDL-C Laboratórios descartáveis
 
 - [x] 3.1 Trocar contagem fixa por manifesto e exigir identificação positiva do alvo e opção de reset.
-- [ ] 3.2 Cobrir recusa de alvo indevido com doubles e validar criação e limpeza somente no laboratório isolado.
+- [x] 3.2 Cobrir recusa de alvo indevido com doubles e validar criação e limpeza somente no laboratório isolado.
 - [ ] 3.3 Comprovar os dois cenários DDL-C e anexar evidência de que cada um usa base e diretório próprios e compara migrations ao manifesto.
 
 ## 4. Wave 0.1 • provas por regra

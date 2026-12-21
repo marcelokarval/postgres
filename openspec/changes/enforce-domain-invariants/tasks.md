@@ -22,7 +22,7 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 
 ## 4. DOM-D Projeções e trilha
 
-- [ ] 4.1 Revisar providers, SourceHub, Matrix, LeadFinder e LFG, manter módulos skeleton fora do aceite funcional.
+- [x] 4.1 Revisar providers, SourceHub, Matrix, LeadFinder e LFG, manter módulos skeleton fora do aceite funcional.
 - [ ] 4.2 Validar reprocessamento, gates, SystemArea, SRID e planos de leitura, retenção e minimização do audit.log.
 - [ ] 4.3 Comprovar os dois cenários DOM-D e anexar evidência de que o grupo operacional mantém identidade e origem sem duplicação.
 
