@@ -19,6 +19,8 @@ jobs:
         run: python3 -m pip install PyYAML==6.0.3
       - name: Report impact and run T0 checks
         run: |
+          python3 scripts/test-pg187.py
+          python3 -m unittest discover -s workers/events_lab -p 'test_*.py' -v
           python3 scripts/test-pg18-ci-impact.py
           python3 scripts/test-ddl-plan.py
           python3 scripts/test-domain-identity.py
@@ -45,6 +47,7 @@ jobs:
           node packages/karval-pglite/jsonb-candidate.mjs
           node packages/karval-pglite/pool-candidate.mjs
           node packages/karval-pglite/envelope-candidate.mjs
+          python3 scripts/test-projections-lab.py
       - name: Check PG18 build targets
         run: |
           grep -A1 '"18" = {' nix/config.nix | grep -F 'version = "18.'

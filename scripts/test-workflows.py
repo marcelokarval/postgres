@@ -70,6 +70,62 @@ class WorkflowTests(unittest.TestCase):
             shutil.copy(ROOT / ".github/workflows" / name, path)
             shutil.copy(ROOT / "openspec/coverage/workflows.json", self.inventory)
 
+    def test_hosted_nix_resource_policy(self):
+        action = yaml.safe_load((ROOT / ".github/actions/nix-install-ephemeral/action.yml").read_text())
+        steps = action["runs"]["steps"]
+        swap, install = steps[0]["run"], steps[1]["run"]
+        for guard in ("GITHUB_ACTIONS", "PG18_RUNNER_ENV", "github-hosted", "RUNNER_OS", "Linux",
+                      "swapon --show", "grep -Fxq", "test -e", "df -Pk", "2 * 1024 * 1024",
+                      "RUNNER_TEMP", "set -o noclobber", "umask 077", "dd if=/dev/zero", "mkswap", "swapon", "trap cleanup ERR"):
+            self.assertIn(guard, swap)
+        self.assertEqual(steps[0]["env"]["PG18_RUNNER_ENV"], "${{ runner.environment }}")
+        self.assertEqual(steps[0]["if"], "${{ github.job == 'pg18-build' || github.job == 'pg18-checks' || github.job == 'pg18-docker-runtime' }}")
+        self.assertIn("pg18-build|pg18-checks|pg18-docker-runtime", install)
+        self.assertNotIn("swapoff", swap)
+        self.assertIn("max-jobs = 1", install)
+        self.assertIn("cores = 1", install)
+        for step in (swap, install):
+            subprocess.run(["bash", "-n"], input=step, text=True, check=True)
+
+    def test_swap_fallback_space_and_runner_guard(self):
+        action = yaml.safe_load((ROOT / ".github/actions/nix-install-ephemeral/action.yml").read_text())
+        script = action["runs"]["steps"][0]["run"]
+        # Use a nonexistent mount in the fixture and intercept privileged operations.
+        script = script.replace("swap_dir=/mnt", f"swap_dir={self.root}/missing-mount")
+        fake = self.root / "bin"
+        fake.mkdir()
+        calls = self.root / "swap-calls"
+        commands = {
+            "sudo": 'exec "$@"',
+            "swapon": 'if [[ "$1" == --show=* ]]; then exit 0; fi; printf "swapon %s\\n" "$*" >> "$CALLS"',
+            "df": 'printf "Filesystem 1024-blocks Used Available Capacity Mounted\\nmock 50000000 0 %s 0%% /\\n" "$AVAILABLE"',
+            "dd": 'printf "dd %s\\n" "$*" >> "$CALLS"',
+            "mkswap": 'printf "mkswap %s\\n" "$*" >> "$CALLS"',
+        }
+        for name, body in commands.items():
+            path = fake / name
+            path.write_text("#!/usr/bin/env bash\n" + body + "\n")
+            path.chmod(0o755)
+        env = os.environ.copy()
+        env.update(PATH=f"{fake}:{env['PATH']}", GITHUB_ACTIONS="true", PG18_RUNNER_ENV="github-hosted",
+                   RUNNER_OS="Linux", RUNNER_TEMP=str(self.root), CALLS=str(calls), AVAILABLE="50000000")
+        result = subprocess.run(["bash", "-c", script], env=env, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        swap_file = self.root / "pg18-nix-swapfile"
+        self.assertTrue(swap_file.exists())
+        self.assertEqual(swap_file.stat().st_mode & 0o777, 0o600)
+        self.assertIn(f"of={swap_file}", calls.read_text())
+        swap_file.unlink()
+        env["AVAILABLE"] = "1"
+        result = subprocess.run(["bash", "-c", script], env=env, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Insufficient space", result.stderr)
+        self.assertFalse(swap_file.exists())
+        env["PG18_RUNNER_ENV"] = "self-hosted"
+        result = subprocess.run(["bash", "-c", script], env=env, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("restricted", result.stdout)
+
     def test_unclassified(self):
         (self.workflows / "extra.yaml").touch()
         with self.assertRaisesRegex(ValueError, "Unclassified"):

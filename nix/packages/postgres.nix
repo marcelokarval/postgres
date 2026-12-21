@@ -251,13 +251,38 @@
         psql_17_cli = makePostgres "17" { variant = "cli"; };
       };
 
+      # Select exact extension wrappers from the same slim graph used in Docker.
+      # Reject missing or duplicate names during evaluation.
+      pg18SlimExtensions = makeOurPostgresPkgs "18" { latestOnly = true; };
+      pg18Extension = name:
+        let matches = builtins.filter (drv: drv.name == name) pg18SlimExtensions;
+        in if builtins.length matches == 1 then builtins.head matches
+           else throw "PG18 Docker extension ${name}: expected exactly one derivation";
+      pg18DockerLibs = {
+        "pg_cron.so" = "pg_cron";
+        "pg_net.so" = "pg_net";
+        "pgaudit.so" = "pgaudit";
+        "vector.so" = "vector";
+        "pg_jsonschema.so" = "pg_jsonschema";
+        "postgis-3.so" = "postgis";
+        "postgis_raster-3.so" = "postgis";
+        "postgis_topology-3.so" = "postgis";
+        "postgis_sfcgal-3.so" = "postgis";
+        "address_standardizer-3.so" = "postgis";
+      };
+      pg18DockerLibraryMapText = lib.concatStringsSep "\n" (lib.mapAttrsToList
+        (library: extension: "${library} ${(pg18Extension extension)}/lib/${library}")
+        pg18DockerLibs) + "\n";
+      pg18DockerLibraryMap = (pkgs.writeText "pg18-docker-libraries" pg18DockerLibraryMapText).overrideAttrs
+        (old: { passthru = (old.passthru or { }) // { mapText = pg18DockerLibraryMapText; }; });
+
       binPackages = lib.mapAttrs' (name: value: {
         name = "${name}/bin";
         value = value.bin;
       }) (basePackages // slimPackages // cliPackages);
     in
     {
-      packages = binPackages;
+      packages = binPackages // { pg18-docker-library-map = pg18DockerLibraryMap; };
       legacyPackages = basePackages // slimPackages // cliPackages;
     };
 }

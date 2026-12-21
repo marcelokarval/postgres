@@ -20,7 +20,8 @@ class SourceTests(unittest.TestCase):
             }
             self.add(name, f"https://github.com/{repo}/archive/{rev}.tar.gz")
         for name, prefix in audit["EXTRA"].items():
-            self.add(name, prefix + "fixture")
+            self.add(name, prefix if name == "postgresql" else prefix + "fixture")
+        self.graph["postgresql.drv"]["outputs"]["out"]["hash"] = "sha256-RB365CgMrj4EJeX4dvgFWfsHMcFA8ariKz5aVNBBG/0="
         self.add("other", "https://example.org/legacy")
 
     def add(self, name, url):
@@ -47,6 +48,26 @@ class SourceTests(unittest.TestCase):
         self.catalog["pgmq"]["1"]["hash"] = "wrong"
         with self.assertRaisesRegex(ValueError, "pgmq"):
             self.select()
+
+    def test_rejects_wrong_postgresql_hash(self):
+        self.graph["postgresql.drv"]["outputs"]["out"]["hash"] = "wrong"
+        with self.assertRaisesRegex(ValueError, "PostgreSQL 18.7"):
+            self.select()
+
+    def test_rejects_other_postgresql_source(self):
+        self.graph["postgresql.drv"]["structuredAttrs"]["urls"] = [audit["EXTRA"]["postgresql"] + ".other"]
+        with self.assertRaisesRegex(ValueError, "postgresql"):
+            self.select()
+
+    def test_library_map_rejects_missing_duplicate_and_wrong_path(self):
+        validate = audit["validate_library_map"]
+        names = sorted(audit["LIBRARIES"])
+        lines = [f"{name} /nix/store/{'a' * 32}-extension/lib/{name}" for name in names]
+        validate("\n".join(lines))
+        for invalid in ("", "\n".join(lines[:-1]), "\n".join(lines + [lines[0]]),
+                        "\n".join([lines[0].replace("/lib/", "/other/")] + lines[1:])):
+            with self.subTest(value=invalid), self.assertRaises(ValueError):
+                validate(invalid)
 
     def test_requires_supporting_sources(self):
         del self.graph["pgtap-patch.drv"]

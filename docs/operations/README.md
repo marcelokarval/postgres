@@ -23,3 +23,8 @@
 - [Envelope JSONB](jsonb-envelope.md)
 - [Download do SDK](sdk-download.md)
 - [Diagnóstico do run PG18 50615368170](pg18-run-50615368170.md)
+
+- [PG18.7](pg187.md)
+- [Adaptador e pool FastAPI](adapter-pool.md)
+- [Laboratório de projeções](projections-lab.md)
+- [Laboratório de eventos](events-lab.md)

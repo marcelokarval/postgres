@@ -24,6 +24,8 @@ RUN addgroup -S postgres && \
 # Create nix config
 RUN cat <<EOF > /tmp/extra-nix.conf
 extra-experimental-features = nix-command flakes
+max-jobs = 1
+cores = 1
 EOF
 RUN curl -L https://releases.nixos.org/nix/nix-2.34.6/install | sh -s -- --daemon --no-channel-add --yes --nix-extra-conf-file /tmp/extra-nix.conf
 ENV PATH="${PATH}:/nix/var/nix/profiles/default/bin"
@@ -33,7 +35,9 @@ WORKDIR /nixpg
 COPY . .
 
 # Build PostgreSQL with extensions
-RUN nix profile add --show-trace path:.#psql_18_slim/bin
+RUN nix profile add --show-trace path:.#psql_18_slim/bin && \
+    nix build --out-link /tmp/pg18-library-map-link path:.#pg18-docker-library-map && \
+    cat /tmp/pg18-library-map-link > /tmp/pg18-library-map
 
 # Skip Nix GC in local PG18 validation builds; it can stall on heavy IO and is not required for functional smoke.
 RUN echo "Skipping nix store gc for local PG18 validation build"
@@ -92,6 +96,7 @@ RUN addgroup -S postgres && \
 
 # Copy Nix store and profiles from builder (profile already created by nix profile install)
 COPY --from=nix-builder /nix /nix
+COPY --from=nix-builder /tmp/pg18-library-map /tmp/pg18-library-map
 
 # Copy groonga plugins
 COPY --from=nix-builder /tmp/groonga-plugins/plugins /usr/lib/groonga/plugins
@@ -132,26 +137,13 @@ RUN set -eux; \
     if [ "$(readlink -f /nix/var/nix/profiles/default/share/postgresql/extension)" != "$(readlink -f "$pg_sharedir/extension")" ]; then \
       cp -a /nix/var/nix/profiles/default/share/postgresql/extension/. "$pg_sharedir/extension/"; \
     fi; \
-    for pair in \
-      pg_cron.so:pg_cron-1.6.7.so \
-      pg_net.so:pg_net-0.20.3.so \
-      pgaudit.so:pgaudit-18.0.so \
-      pgmq.so:pgmq-1.11.1.so \
-      vector.so:vector-0.8.2.so \
-      pg_jsonschema.so:pg_jsonschema-0.3.4.so \
-      postgis-3.so:postgis-3.so \
-      postgis_raster-3.so:postgis_raster-3.so \
-      postgis_topology-3.so:postgis_topology-3.so \
-      postgis_sfcgal-3.so:postgis_sfcgal-3.so \
-      address_standardizer-3.so:address_standardizer-3.so; do \
-      runtime="${pair%%:*}"; packaged="${pair#*:}"; \
-      src="$(find /nix/store -path "*/lib/$packaged" \( -type f -o -type l \) | head -n 1 || true)"; \
-      if [ -n "$src" ]; then \
-        src_real="$(readlink -f "$src")"; \
-        ln -sf "$src_real" "$pg_pkglibdir/$packaged"; \
-        ln -sf "$src_real" "$pg_pkglibdir/$runtime"; \
-      fi; \
-    done
+    while read -r runtime src; do \
+      if [ ! -f "$src" ]; then echo "Missing required library: $runtime ($src)" >&2; exit 1; fi; \
+      src_real="$(readlink -f "$src")"; \
+      packaged="$(basename "$src_real")"; \
+      ln -sf "$src_real" "$pg_pkglibdir/$packaged"; \
+      ln -sf "$src_real" "$pg_pkglibdir/$runtime"; \
+    done < /tmp/pg18-library-map
 
 # Set permissions
 RUN chown -R postgres:postgres /usr/lib/postgresql && \

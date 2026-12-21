@@ -3,6 +3,44 @@ description: Configure a disposable Linux runner for local builds
 runs:
   using: composite
   steps:
+    - name: Add supplemental swap on GitHub-hosted Linux
+      if: ${{ github.job == 'pg18-build' || github.job == 'pg18-checks' || github.job == 'pg18-docker-runtime' }}
+      shell: bash
+      env:
+        PG18_RUNNER_ENV: ${{ runner.environment }}
+      run: |
+        set -euo pipefail
+        if [[ "${GITHUB_ACTIONS:-}" != true || "${PG18_RUNNER_ENV:-}" != github-hosted || "${RUNNER_OS:-}" != Linux ]]; then
+          echo "Supplemental swap is restricted to GitHub-hosted Linux runners."
+          exit 1
+        fi
+        swap_dir=/mnt
+        if [[ ! -d "$swap_dir" ]]; then
+          swap_dir=${RUNNER_TEMP:?RUNNER_TEMP is required when /mnt is absent}
+        fi
+        swap_file="$swap_dir/pg18-nix-swapfile"
+        swap_kib=$((16 * 1024 * 1024))
+        if sudo swapon --show=NAME --noheadings --raw | grep -Fxq "$swap_file"; then
+          echo "Supplemental swap already active."
+        else
+          if sudo test -e "$swap_file"; then
+            echo "Refusing to overwrite existing swap file: $swap_file" >&2
+            exit 1
+          fi
+          available_kib=$(df -Pk "$swap_dir" | awk 'NR==2 {print $4}')
+          if (( available_kib < swap_kib + 2 * 1024 * 1024 )); then
+            echo "Insufficient space for supplemental swap and 2 GiB reserve." >&2
+            exit 1
+          fi
+          # Create privately and exclusively before writing allocated blocks.
+          sudo bash -c 'umask 077; set -o noclobber; : > "$1"' _ "$swap_file"
+          cleanup() { sudo rm -f "$swap_file"; }
+          trap cleanup ERR
+          sudo dd if=/dev/zero of="$swap_file" bs=1M count=16384 conv=notrunc status=none
+          sudo mkswap "$swap_file"
+          sudo swapon "$swap_file"
+          trap - ERR
+        fi
     - name: Install Nix
       shell: bash
       run: |
@@ -14,6 +52,9 @@ runs:
         # Bound simultaneous derivations on the 16 GiB hosted runner.
         max-jobs = 1
         NIXCONF
+        case "${GITHUB_JOB:-}" in
+          pg18-build|pg18-checks|pg18-docker-runtime) echo "cores = 1" | sudo tee -a /tmp/nix-extra.conf > /dev/null ;;
+        esac
 
         curl -fsSL https://releases.nixos.org/nix/nix-2.34.6/install | sh -s -- --daemon --yes --nix-extra-conf-file /tmp/nix-extra.conf
 

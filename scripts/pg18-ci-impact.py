@@ -22,7 +22,7 @@ DDL_SCRIPTS = {'scripts/apply-ddl-package.sh', 'scripts/proof-ddl-base-lab.sh',
                'scripts/ddl-history.py', 'scripts/test-ddl-history.py',
                'scripts/test-domain-migration.py', 'scripts/test-domain-projections.py',
                'scripts/test-lab-lifecycle.py', 'scripts/ddl-atomic.py',
-               'scripts/test-ddl-atomic.py', 'packages/karval-pglite/tenant-candidate.mjs',
+               'scripts/test-ddl-atomic.py', 'scripts/test-projections-lab.py', 'packages/karval-pglite/tenant-candidate.mjs',
                'packages/karval-pglite/jsonb-candidate.mjs',
                'packages/karval-pglite/pool-candidate.mjs', 'packages/karval-pglite/envelope-candidate.mjs',
                'scripts/ddl-lab-guard.py', 'scripts/test-ddl-lab-guard.py', 'scripts/test-atomic-pg18.py',
@@ -33,7 +33,7 @@ DDL_SCRIPTS = {'scripts/apply-ddl-package.sh', 'scripts/proof-ddl-base-lab.sh',
                'scripts/ingest-prop4you-reiq-raws-lab.py'}
 BRIDGE_SCRIPTS = {'scripts/smoke-pg18-realtime-v2.sh', 'scripts/smoke-pg18-postgrest-rls-stack.sh',
                   'scripts/proof-pg18-postgrest-web.sh', 'scripts/serve-pg18-postgrest-web-proof.py'}
-CONTROL = {'scripts/agent-queue.py', 'scripts/agent-evidence.py',
+CONTROL = {'scripts/test-pg187.py', 'scripts/agent-queue.py', 'scripts/agent-evidence.py',
            'scripts/test-agent-queue.py', 'scripts/test-agent-evidence.py',
            'scripts/pg18-ci-impact.py', 'scripts/test-pg18-ci-impact.py',
            'scripts/pg18-check-results.py', 'scripts/test-pg18-check-results.py',
@@ -153,9 +153,9 @@ def classify(path):
     areas = set()
     if path in IMAGE_FILES or path.startswith('nix/') or path.startswith(('.github/actions/nix-install-ephemeral/', 'docker/pg18-self-hosted-runner/')):
         areas.add('image')
-    if path.startswith(('database/ddl/', 'database/candidates/domain/', 'database/candidates/tenant/', 'database/candidates/jsonb/', 'docker/pg18-postgrest-rls/init/')) or path in DDL_SCRIPTS:
+    if path.startswith(('database/ddl/', 'database/candidates/domain/', 'database/candidates/tenant/', 'database/candidates/jsonb/', 'database/candidates/projections/', 'docker/pg18-postgrest-rls/init/')) or path in DDL_SCRIPTS:
         areas.add('ddl')
-    if path.startswith(('examples/fastapi/', 'packages/karval-pglite/', 'database/candidates/domain/', 'database/candidates/tenant/', 'database/candidates/jsonb/', 'docker/pg18-postgrest-rls/', 'tests/pg_upgrade/')) or path in {'docker/postgres18.portainer.stack.yml', 'scripts/smoke-pg18-full-parity.sh', 'scripts/proof-prop4you-ddl-lab.sh', 'scripts/proof-ddl-base-lab.sh', 'scripts/proof-prop4you-lfg-jsonschema-registry.sh', 'scripts/proof-prop4you-lfg-projection-candidate-board.sh', 'scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh'}:
+    if path.startswith(('examples/fastapi/', 'packages/karval-pglite/', 'database/candidates/domain/', 'database/candidates/tenant/', 'database/candidates/jsonb/', 'database/candidates/projections/', 'workers/', 'docker/pg18-postgrest-rls/', 'tests/pg_upgrade/')) or path in {'scripts/test-projections-lab.py', 'docker/postgres18.portainer.stack.yml', 'scripts/smoke-pg18-full-parity.sh', 'scripts/proof-prop4you-ddl-lab.sh', 'scripts/proof-ddl-base-lab.sh', 'scripts/proof-prop4you-lfg-jsonschema-registry.sh', 'scripts/proof-prop4you-lfg-projection-candidate-board.sh', 'scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh'}:
         areas.add('integration')
     if path in BRIDGE_SCRIPTS or path.startswith('docker/pg18-postgrest-rls/'):
         areas.add('bridge')

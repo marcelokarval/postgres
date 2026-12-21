@@ -48,3 +48,12 @@ Run 50806187079 ended three checks (pgmq, postgis and packages) with a Nix daemo
 The hosted installer now schedules one derivation at a time, and pgRouting compiles with one build core. Other derivations and all checks remain in the graph. This reduces peak concurrency but can lengthen cold builds and does not guarantee that a 360-minute job or available memory will suffice. Local and self-hosted Nix configurations retain their own job limits. Validate the change with a fresh hosted run; do not infer success from the mitigation.
 
 On a failed Nix command, validation writes a best-effort `NN-name-nix-diagnostics.txt` alongside the command log, containing recent Nix daemon journal lines and filtered kernel memory/OOM events. Missing permissions, unavailable journald, timeouts, or a killed runner may leave no useful evidence. The original failure exit code is retained. Compare timestamps and process names before attributing an OOM event to a build; no event does not rule out resource exhaustion. Logs may contain host details, so review them before sharing.
+
+
+## Confirmed hosted OOM and mitigation
+
+Two later hosted-job artifacts, `job17464821441` (pgmq) and `job17464735798` (postgis), contain kernel and systemd diagnostics confirming that the OOM killer killed `nix-daemon` while GDAL compilation was active, despite `max-jobs = 1`. These are failure observations, not successful builds.
+
+For the hosted PG18 build, check and Docker-runtime jobs, the installer restricts Nix build cores to one and adds a separate 16 GiB swapfile only on GitHub-hosted Linux. It chooses `/mnt` when present, otherwise `RUNNER_TEMP`, and checks free space on that filesystem with a 2 GiB reserve. It creates an exclusive private file using zero-filled allocated blocks, refuses to overwrite an existing file and leaves pre-existing swap active. An already active managed swapfile is reused. The Docker builder also restricts Nix jobs and cores; its process uses host swap. The maintenance job and self-hosted workflow do not receive this swap or the new core limit. This can extend builds; allocation failure, insufficient space or OOM still fails the job.
+
+Rerun the affected jobs and inspect diagnostics and elapsed time. Record cache hit/miss and whether GDAL actually compiled: a warm cache can bypass the failing work and cannot alone verify this mitigation. Cold and warm builds and required checks remain necessary for the relevant acceptance gates. No new successful runtime, KVM, or release proof is implied.

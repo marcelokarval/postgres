@@ -117,6 +117,19 @@ class ImpactTests(unittest.TestCase):
                 self.assertEqual(impact.classify(path), expected)
                 self.assertFalse(impact.report([path], 'head', 'base')['unclassified'])
 
+    def test_wave_04_paths_are_classified(self):
+        cases = {
+            'scripts/test-pg187.py': {'control'},
+            'scripts/test-projections-lab.py': {'ddl', 'integration'},
+            'database/candidates/projections/example.sql': {'ddl', 'integration'},
+            'workers/events_lab/test_example.py': {'integration'},
+            'examples/fastapi/adapter_pool.py': {'integration'},
+        }
+        for path, expected in cases.items():
+            with self.subTest(path=path):
+                self.assertEqual(impact.classify(path), expected)
+                self.assertFalse(impact.report([path], 'head', 'base')['unclassified'])
+
     def test_ddl_test_paths_are_classified(self):
         for path in ('scripts/test-domain-projections.py', 'scripts/test-lab-lifecycle.py'):
             with self.subTest(path=path):

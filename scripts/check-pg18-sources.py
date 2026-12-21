@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # These sources live outside the extension version catalog.
 EXTRA = {
     "supautils": "https://github.com/supabase/supautils/archive/",
-    "postgresql": "mirror://postgresql/source/v18.",
+    "postgresql": "mirror://postgresql/source/v18.7/postgresql-18.7.tar.bz2",
     "gdal": "https://github.com/OSGeo/gdal/archive/",
     "groonga": "https://packages.groonga.org/source/groonga/",
     "mecab": "https://raw.githubusercontent.com/supabase/mecab-naist-jdic/",
@@ -21,6 +21,29 @@ ORIGINS = {
     "pgmq": "pgmq/pgmq",
     "index_advisor": "supabase/index_advisor",
 }
+
+
+LIBRARIES = {
+    "pg_cron.so", "pg_net.so", "pgaudit.so", "vector.so", "pg_jsonschema.so",
+    "postgis-3.so", "postgis_raster-3.so", "postgis_topology-3.so",
+    "postgis_sfcgal-3.so", "address_standardizer-3.so",
+}
+
+
+def validate_library_map(value):
+    seen = set()
+    for line in value.splitlines():
+        fields = line.split()
+        if len(fields) != 2:
+            raise ValueError("Malformed PG18 library map")
+        name, source = fields
+        if name in seen or name not in LIBRARIES:
+            raise ValueError(f"Duplicate or unexpected PG18 library: {name}")
+        if not re.fullmatch(r"/nix/store/[a-z0-9]{32}-[^/]+/lib/" + re.escape(name), source):
+            raise ValueError(f"Unexpected PG18 library path: {name}")
+        seen.add(name)
+    if seen != LIBRARIES:
+        raise ValueError(f"Missing PG18 libraries: {sorted(LIBRARIES - seen)}")
 
 
 def select_sources(graph, catalog):
@@ -42,7 +65,10 @@ def select_sources(graph, catalog):
             continue
         if isinstance(urls, str):
             urls = urls.split()
-        labels = {key for key, prefix in EXTRA.items() if urls[0].startswith(prefix)}
+        labels = {key for key, prefix in EXTRA.items()
+                  if (urls[0] == prefix if key == "postgresql" else urls[0].startswith(prefix))}
+        if "postgresql" in labels and digest != "sha256-RB365CgMrj4EJeX4dvgFWfsHMcFA8ariKz5aVNBBG/0=":
+            raise ValueError("Unexpected PostgreSQL 18.7 source hash")
         for (name, version), spec in expected.items():
             if spec["hash"] != digest:
                 continue
@@ -63,6 +89,12 @@ def select_sources(graph, catalog):
 
 
 def main():
+    map_text = subprocess.check_output(
+        ["nix", "eval", "--raw", "--no-write-lock-file", ".#pg18-docker-library-map.mapText"],
+        cwd=ROOT, text=True,
+    )
+    validate_library_map(map_text)
+    print(f"Validated PG18 library map: {len(LIBRARIES)} entries", flush=True)
     catalog = json.loads((ROOT / "nix/ext/versions.json").read_text())
     data = subprocess.check_output(
         ["nix", "derivation", "show", "--recursive", "--no-write-lock-file",
