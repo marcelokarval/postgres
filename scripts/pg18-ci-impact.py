@@ -16,7 +16,8 @@ IMAGE_FILES = {'Dockerfile-18', 'flake.nix', 'flake.lock', 'scripts/validate-pg1
                'ci/postgresql-diff.sh', 'docker/postgres18.portainer.stack.yml',
                'scripts/enable-kvm-preflight.sh', 'cloud-init/pg18-runner-user-data.tpl.yaml',
                'scripts/swarm-profile.py', 'scripts/test-swarm-profile.py', 'scripts/test-swarm-load.py'}
-DDL_SCRIPTS = {'scripts/apply-ddl-package.sh', 'scripts/proof-ddl-base-lab.sh',
+DDL_SCRIPTS = {'scripts/test-ddl-dryrun-proof.py', 'scripts/run-ddl-pg18-proof.sh',
+               'scripts/apply-ddl-package.sh', 'scripts/proof-ddl-base-lab.sh',
                'scripts/proof-prop4you-ddl-lab.sh', 'scripts/ddl-plan.py',
                'scripts/test-ddl-plan.py', 'scripts/test-domain-identity.py',
                'scripts/ddl-history.py', 'scripts/test-ddl-history.py',
@@ -96,7 +97,7 @@ KNOWN_CONTROL = {
 }
 CHECKS = {
     'image': [],  # selected from the checked-out workflow below
-    'ddl': ['ci.yml:check-release-version', 'DDL installation (no CI job)', 'domain regression (no PG18 CI job)'],
+    'ddl': ['ci.yml:check-release-version', 'openspec-coverage.yml:ddl-pg18-proof', 'DDL installation (no CI job)', 'domain regression (no PG18 CI job)'],
     'integration': ['ci.yml:check-release-version', 'openspec-coverage.yml:mock-and-lab', 'PG18 integration (no CI job)'],
     'bridge': ['bridge PG18 integration (no CI job)'],
     'docs': ['ci.yml:check-release-version', 'openspec-coverage.yml:traceability'],
@@ -153,7 +154,7 @@ def classify(path):
     areas = set()
     if path in IMAGE_FILES or path.startswith('nix/') or path.startswith(('.github/actions/nix-install-ephemeral/', 'docker/pg18-self-hosted-runner/')):
         areas.add('image')
-    if path.startswith(('database/ddl/', 'database/candidates/domain/', 'database/candidates/tenant/', 'database/candidates/jsonb/', 'database/candidates/projections/', 'docker/pg18-postgrest-rls/init/')) or path in DDL_SCRIPTS:
+    if path.startswith(('database/ddl/', 'database/tests/domain17/', 'database/tests/atomic17/', 'database/candidates/domain/', 'database/candidates/tenant/', 'database/candidates/jsonb/', 'database/candidates/projections/', 'docker/pg18-postgrest-rls/init/')) or path in DDL_SCRIPTS:
         areas.add('ddl')
     if path.startswith(('examples/fastapi/', 'packages/karval-pglite/', 'database/candidates/domain/', 'database/candidates/tenant/', 'database/candidates/jsonb/', 'database/candidates/projections/', 'workers/', 'docker/pg18-postgrest-rls/', 'tests/pg_upgrade/')) or path in {'scripts/test-projections-lab.py', 'docker/postgres18.portainer.stack.yml', 'scripts/smoke-pg18-full-parity.sh', 'scripts/proof-prop4you-ddl-lab.sh', 'scripts/proof-ddl-base-lab.sh', 'scripts/proof-prop4you-lfg-jsonschema-registry.sh', 'scripts/proof-prop4you-lfg-projection-candidate-board.sh', 'scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh'}:
         areas.add('integration')

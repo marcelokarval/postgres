@@ -28,3 +28,7 @@
 - [Adaptador e pool FastAPI](adapter-pool.md)
 - [Laboratório de projeções](projections-lab.md)
 - [Laboratório de eventos](events-lab.md)
+- [Provas DDL no CI PG18](pg18-proof-ci.md)
+- [Prova DDL em PG18](ddl-pg18-proof.md)
+- [Prova de planejamento DDL sem execução](ddl-dryrun-proof.md)
+- [Prova de invariantes de domínio](domain17.md)

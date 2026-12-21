@@ -91,3 +91,28 @@ jobs:
           echo "$RUNNER_TEMP/dart/dart-sdk/bin" >> "$GITHUB_PATH"
       - name: Test SDKs
         run: bash examples/fastapi/scripts/test-sdks.sh
+  ddl-pg18-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Build disposable PostgreSQL 18 proof environment
+        run: |
+          docker build -t ddl-pg18-proof - <<'EOF'
+          FROM postgres:18.7-bookworm
+          RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv \
+              && python3 -m venv /opt/proof-venv \
+              && /opt/proof-venv/bin/pip install --no-cache-dir 'psycopg[binary]==3.2.13' \
+              && rm -rf /var/lib/apt/lists/*
+          ENV PATH="/opt/proof-venv/bin:${PATH}"
+          EOF
+      - name: Run DDL dry-run and PostgreSQL 18 proofs
+        run: |
+          docker run --rm --network none --user postgres --mount "type=bind,source=$GITHUB_WORKSPACE,target=/work,readonly" \
+            --workdir /tmp --entrypoint bash ddl-pg18-proof -euo pipefail -c '
+              mkdir /tmp/proof
+              cp -R /work/scripts /work/database /tmp/proof/
+              cd /tmp/proof
+              python3 scripts/test-ddl-dryrun-proof.py
+              bash scripts/run-ddl-pg18-proof.sh
+            '

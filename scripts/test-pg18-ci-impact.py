@@ -18,8 +18,18 @@ class ImpactTests(unittest.TestCase):
         result = impact.report(['database/ddl/base/0001.sql'], 'head', 'base')
         self.assertEqual(result['areas'], ['ddl'])
         self.assertIn('ci.yml:check-release-version', result['required'])
+        self.assertIn('openspec-coverage.yml:ddl-pg18-proof', result['required'])
         self.assertIn('DDL installation (no CI job)', result['required'])
         self.assertIn('domain regression (no PG18 CI job)', result['required'])
+
+    def test_pg18_ddl_proof_paths(self):
+        for path in ('scripts/test-ddl-dryrun-proof.py', 'scripts/run-ddl-pg18-proof.sh',
+                     'database/tests/domain17/example.sql', 'database/tests/atomic17/example.sql'):
+            with self.subTest(path=path):
+                result = impact.report([path], 'head', 'base')
+                self.assertEqual(result['areas'], ['ddl'])
+                self.assertFalse(result['unclassified'])
+                self.assertIn('openspec-coverage.yml:ddl-pg18-proof', result['required'])
 
     def test_docs_do_not_select_nix(self):
         result = impact.report(['docs/operations/pg18-impact.md'], 'head', 'base')
