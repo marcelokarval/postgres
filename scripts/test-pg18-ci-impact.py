@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location('impact', Path(__file__).with_name('pg18-ci-impact.py'))
@@ -115,6 +116,66 @@ class ImpactTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(impact.classify(path), expected)
                 self.assertFalse(impact.report([path], 'head', 'base')['unclassified'])
+
+    def test_ddl_test_paths_are_classified(self):
+        for path in ('scripts/test-domain-projections.py', 'scripts/test-lab-lifecycle.py'):
+            with self.subTest(path=path):
+                selection = impact.report([path], 'head', 'base')
+                self.assertEqual(selection['areas'], ['ddl'])
+                self.assertFalse(selection['unclassified'])
+                self.assertIn('DDL installation (no CI job)', selection['required'])
+                self.assertIn('domain regression (no PG18 CI job)', selection['required'])
+
+    def test_old_and_split_workflows_and_partial_matrices(self):
+        old = "jobs:\n  pg18-build-and-checks:\n    steps: []\n  pg18-docker-runtime:\n    steps: []\n"
+        split = ("jobs:\n  pg18-sources:\n    steps: []\n"
+                 "  pg18-build:\n    strategy:\n      matrix:\n        phase: [full, slim]\n"
+                 "    steps: []\n  pg18-checks:\n    strategy:\n      matrix:\n"
+                 "        phase: [checks-extensions, checks-pgmq, checks-postgis, checks-packages]\n"
+                 "    steps: []\n  pg18-docker-runtime:\n    steps: []\n")
+        with tempfile.TemporaryDirectory() as directory:
+            workflow = Path(directory, 'workflow.yml')
+            workflow.write_text(old)
+            self.assertEqual(set(impact.image_checks(workflow)), {
+                'pg18-validation.yml:pg18-build-and-checks', 'pg18-validation.yml:pg18-docker-runtime'})
+            workflow.write_text(split)
+            with mock.patch.object(impact, 'WORKFLOW', workflow):
+                selected = set(impact.report(['Dockerfile-18'], 'head', 'base')['required'])
+            expected = {'pg18-validation.yml:pg18-sources', 'pg18-validation.yml:pg18-docker-runtime',
+                        'pg18-validation.yml:pg18-build[full]', 'pg18-validation.yml:pg18-build[slim]',
+                        *(f'pg18-validation.yml:pg18-checks[{phase}]' for phase in (
+                            'checks-extensions', 'checks-pgmq', 'checks-postgis', 'checks-packages'))}
+            self.assertEqual(selected, expected)
+            for invalid in (split.replace(', slim', ''),
+                            split.replace(', checks-pgmq', ''),
+                            split.replace('        phase: [full, slim]\n',
+                                          '        phase: [full, slim]\n        exclude: []\n'),
+                            split.replace('        phase: [full, slim]\n',
+                                          '        phase: [full, slim]\n        include: []\n'),
+                            split.replace('pg18-sources:', 'pg18-missing:')):
+                workflow.write_text(invalid)
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    impact.image_checks(workflow)
+
+    def test_partial_split_results_are_blocked(self):
+        results_spec = importlib.util.spec_from_file_location(
+            'results', Path(__file__).with_name('pg18-check-results.py'))
+        results = importlib.util.module_from_spec(results_spec)
+        results_spec.loader.exec_module(results)
+        checks = ['pg18-validation.yml:pg18-sources', 'pg18-validation.yml:pg18-docker-runtime',
+                  'pg18-validation.yml:pg18-build[full]', 'pg18-validation.yml:pg18-build[slim]',
+                  *(f'pg18-validation.yml:pg18-checks[{phase}]' for phase in (
+                      'checks-extensions', 'checks-pgmq', 'checks-postgis', 'checks-packages'))]
+        sha, base, profile = 'a' * 40, 'b' * 40, 'hosted'
+        records = [{'check': check, 'sha': sha, 'profile': profile, 'status': 'PASS'}
+                   for check in checks]
+        with mock.patch.object(results.impact, 'image_checks', return_value=checks):
+            self.assertEqual(results.evaluate(['Dockerfile-18'], sha, base, profile, records)['status'], 'PASS')
+            for missing in checks:
+                partial = [record for record in records if record['check'] != missing]
+                outcome = results.evaluate(['Dockerfile-18'], sha, base, profile, partial)
+                self.assertEqual(outcome['status'], 'BLOCKED')
+                self.assertIn({'check': missing, 'profile': profile, 'status': 'MISSING'}, outcome['stages'])
 
     def test_unknown_does_not_become_success(self):
         result = impact.report(['new-unknown/path'], 'head', 'base')

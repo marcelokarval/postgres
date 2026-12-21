@@ -2,6 +2,8 @@
 """Report required checks for changed paths; selection is not execution evidence."""
 import json
 import os
+from pathlib import Path
+import yaml
 import subprocess
 import sys
 
@@ -18,7 +20,8 @@ DDL_SCRIPTS = {'scripts/apply-ddl-package.sh', 'scripts/proof-ddl-base-lab.sh',
                'scripts/proof-prop4you-ddl-lab.sh', 'scripts/ddl-plan.py',
                'scripts/test-ddl-plan.py', 'scripts/test-domain-identity.py',
                'scripts/ddl-history.py', 'scripts/test-ddl-history.py',
-               'scripts/test-domain-migration.py', 'scripts/ddl-atomic.py',
+               'scripts/test-domain-migration.py', 'scripts/test-domain-projections.py',
+               'scripts/test-lab-lifecycle.py', 'scripts/ddl-atomic.py',
                'scripts/test-ddl-atomic.py', 'packages/karval-pglite/tenant-candidate.mjs',
                'packages/karval-pglite/jsonb-candidate.mjs',
                'packages/karval-pglite/pool-candidate.mjs', 'packages/karval-pglite/envelope-candidate.mjs',
@@ -90,13 +93,59 @@ KNOWN_CONTROL = {
     'scripts/test-workflows.py',
 }
 CHECKS = {
-    'image': ['pg18-validation.yml:pg18-build-and-checks', 'pg18-validation.yml:pg18-docker-runtime'],
+    'image': [],  # selected from the checked-out workflow below
     'ddl': ['ci.yml:check-release-version', 'DDL installation (no CI job)', 'domain regression (no PG18 CI job)'],
     'integration': ['ci.yml:check-release-version', 'openspec-coverage.yml:mock-and-lab', 'PG18 integration (no CI job)'],
     'bridge': ['bridge PG18 integration (no CI job)'],
     'docs': ['ci.yml:check-release-version', 'openspec-coverage.yml:traceability'],
     'control': ['ci.yml:check-release-version', 'openspec-coverage.yml:traceability'],
 }
+
+WORKFLOW = Path(__file__).resolve().parent.parent / '.github/workflows/pg18-validation.yml'
+SPLIT_PHASES = {
+    'pg18-build': {'full', 'slim'},
+    'pg18-checks': {'checks-extensions', 'checks-pgmq', 'checks-postgis', 'checks-packages'},
+}
+
+
+def image_checks(workflow=None):
+    """Select only known job layouts; reject unknown or incomplete matrices."""
+    text = (WORKFLOW if workflow is None else Path(workflow)).read_text(encoding='utf-8')
+    try:
+        document = yaml.load(text, Loader=yaml.BaseLoader)
+    except yaml.YAMLError as exc:
+        raise ValueError('invalid PG18 workflow YAML') from exc
+    if not isinstance(document, dict) or not isinstance(document.get('jobs'), dict):
+        raise ValueError('PG18 workflow has no jobs mapping')
+    jobs = document['jobs']
+    if not all(isinstance(job, dict) for job in jobs.values()):
+        raise ValueError('invalid PG18 workflow job')
+
+    old = {'pg18-build-and-checks', 'pg18-docker-runtime'}
+    split = {'pg18-sources', 'pg18-build', 'pg18-checks', 'pg18-docker-runtime'}
+    if set(jobs) == old:
+        if any(not isinstance(job.get('strategy', {}), dict) or 'matrix' in job.get('strategy', {})
+               for job in jobs.values()):
+            raise ValueError('unexpected matrix in combined workflow')
+        return [f'pg18-validation.yml:{job}' for job in sorted(old)]
+    if set(jobs) != split:
+        raise ValueError('unknown PG18 workflow jobs; review impact mapping')
+    for job in ('pg18-sources', 'pg18-docker-runtime'):
+        strategy = jobs[job].get('strategy', {})
+        if not isinstance(strategy, dict) or 'matrix' in strategy:
+            raise ValueError(f'unexpected strategy for {job}')
+    required = ['pg18-validation.yml:pg18-sources', 'pg18-validation.yml:pg18-docker-runtime']
+    for job, expected in SPLIT_PHASES.items():
+        strategy = jobs[job].get('strategy')
+        matrix = strategy.get('matrix') if isinstance(strategy, dict) else None
+        if not isinstance(matrix, dict) or set(matrix) != {'phase'}:
+            raise ValueError(f'missing or unsupported matrix for {job}')
+        values = matrix['phase']
+        if (not isinstance(values, list) or any(not isinstance(v, str) for v in values)
+                or len(values) != len(expected) or set(values) != expected):
+            raise ValueError(f'unknown or incomplete matrix for {job}')
+        required.extend(f'pg18-validation.yml:{job}[{value}]' for value in sorted(values))
+    return required
 
 def classify(path):
     areas = set()
@@ -117,8 +166,11 @@ def classify(path):
 def report(paths, sha, base):
     mapping = {p: sorted(classify(p)) for p in sorted(set(paths))}
     areas = sorted({area for values in mapping.values() for area in values})
+    required = {check for area in areas for check in CHECKS[area]}
+    if 'image' in areas:
+        required.update(image_checks())
     return {'sha': sha, 'base': base, 'paths': mapping, 'areas': areas,
-            'required': sorted({check for area in areas for check in CHECKS[area]}),
+            'required': sorted(required),
             'unclassified': [p for p, values in mapping.items() if not values],
             'status': 'selection only; execution and omissions require independent evidence'}
 
@@ -140,7 +192,7 @@ def main():
         elif event_name == 'workflow_dispatch':
             # A manual run has no change set; explicitly request all categories.
             result = report([], sha, None)
-            result.update(areas=sorted(CHECKS), required=sorted({v for checks in CHECKS.values() for v in checks}),
+            result.update(areas=sorted(CHECKS), required=sorted({v for checks in CHECKS.values() for v in checks} | set(image_checks())),
                           status='manual run: all categories selected; execution not verified')
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
