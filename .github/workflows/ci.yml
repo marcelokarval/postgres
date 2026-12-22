@@ -25,6 +25,7 @@ jobs:
           python3 scripts/test-ddl-plan.py
           python3 scripts/test-domain-identity.py
           python3 scripts/test-pg18-check-results.py
+          python3 scripts/test-pg18-runtime-proof.py
           python3 scripts/test-ddl-history.py
           python3 scripts/test-domain-migration.py
           python3 scripts/test-swarm-profile.py

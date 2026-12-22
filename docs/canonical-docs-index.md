@@ -261,3 +261,7 @@ Then read the domain-specific doc for the task.
 
 - [Decodificação lógica wal2json em PG18](operations/wal2json.md)
 - [Candidato de minimização de auditoria](operations/audit19.md)
+
+- [Preparação de evidência runtime PG18](operations/runtime20.md)
+- [Elegibilidade de retenção da auditoria](operations/domain20.md)
+- [Falha intermediária e retomada DDL](operations/atomic20.md)

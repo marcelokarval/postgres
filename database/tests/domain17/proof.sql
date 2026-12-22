@@ -33,3 +33,5 @@ END $$;
 \ir audit_isolation.sql
 \echo 'PASS DOM-B candidate context, RLS and audit assertions'
 \ir domain18.sql
+
+\ir retention20.sql

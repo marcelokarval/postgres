@@ -90,6 +90,8 @@ class ImpactTests(unittest.TestCase):
     def test_wave_one_paths(self):
         cases = {
             'scripts/pg18-check-results.py': {'control'},
+            'scripts/pg18-runtime-proof.py': {'control'},
+            'scripts/test-pg18-runtime-proof.py': {'control'},
             'scripts/test-pg18-check-results.py': {'control'},
             'scripts/ddl-history.py': {'ddl'},
             'scripts/test-ddl-history.py': {'ddl'},

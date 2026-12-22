@@ -38,6 +38,7 @@ CONTROL = {'scripts/test-pg187.py', 'scripts/agent-queue.py', 'scripts/agent-evi
            'scripts/test-agent-queue.py', 'scripts/test-agent-evidence.py',
            'scripts/pg18-ci-impact.py', 'scripts/test-pg18-ci-impact.py',
            'scripts/pg18-check-results.py', 'scripts/test-pg18-check-results.py',
+           'scripts/pg18-runtime-proof.py', 'scripts/test-pg18-runtime-proof.py',
            '.github/workflows/ci.yml'}
 KNOWN_CONTROL = {
     '.github/actionlint.yaml',
