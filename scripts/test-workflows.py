@@ -1,11 +1,14 @@
 """Exercise workflow policy against disposable copies of the fork CI."""
+import ast
 import json
 import os
 import subprocess
 import runpy
 import shutil
 import tempfile
+import textwrap
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import yaml
@@ -126,6 +129,65 @@ class WorkflowTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("restricted", result.stdout)
 
+    def test_ddl_proof_runs_vanilla_and_requires_geo_pass(self):
+        workflow = yaml.load((ROOT / ".github/workflows/openspec-coverage.yml").read_text(), Loader=yaml.BaseLoader)
+        job = workflow["jobs"]["ddl-pg18-proof"]
+        self.assertEqual(job["strategy"]["matrix"]["variant"], ["vanilla", "geo"])
+        build, run = job["steps"][1:3]
+        for text in ("FROM postgres:18.7-bookworm", "ARG WITH_POSTGIS=0", "postgresql-18-postgis-3",
+                     "matrix.variant == 'geo'"):
+            self.assertIn(text, build["run"])
+        for text in ("set -o pipefail", "bash scripts/run-ddl-pg18-proof.sh", "| tee /tmp/ddl-pg18-proof.log",
+                     '"${{ matrix.variant }}" == geo',
+                     "grep -Fx 'PASS PostGIS SystemArea replay, SRID, rejection and spatial index eligibility'"):
+            self.assertIn(text, run["run"])
+        marker = "PASS PostGIS SystemArea replay, SRID, rejection and spatial index eligibility"
+        for output, expected in ((marker + "\n", 0), ("UNVERIFIED PostGIS\n", 1),
+                                 (marker + " extra\n", 1)):
+            result = subprocess.run(["grep", "-Fx", marker], input=output, text=True, capture_output=True)
+            self.assertEqual(result.returncode, expected)
+        result = subprocess.run(["bash", "-o", "pipefail", "-c", "exit 42 | tee /dev/null"], capture_output=True)
+        self.assertEqual(result.returncode, 42)
+
+    def test_self_hosted_manual_legacy_and_fail_closed_preflight(self):
+        workflow = yaml.load((ROOT / ".github/workflows/pg18-validation-self-hosted.yml").read_text(), Loader=yaml.BaseLoader)
+        self.assertEqual(set(workflow["on"]), {"workflow_dispatch"})
+        inputs = workflow["on"]["workflow_dispatch"]["inputs"]
+        self.assertEqual(inputs["legacy_regression"]["default"], "false")
+        job = workflow["jobs"]["pg18-validation"]
+        self.assertEqual(job["env"]["PG18_LOG_DIR"], "tmp/pg18-validation/${{ github.run_id }}-${{ github.run_attempt }}")
+        nix_step = next(step for step in job["steps"] if step.get("name") == "Run PG18 build/check validation")
+        docker_step = next(step for step in job["steps"] if step.get("name") == "Run PG18 Dockerfile-18 validation")
+        self.assertIn('--log-dir "$PG18_LOG_DIR/nix"', nix_step["run"])
+        self.assertIn('--log-dir "$PG18_LOG_DIR/docker"', docker_step["run"])
+        upload = next(step for step in job["steps"] if step.get("name") == "Upload validation logs")
+        self.assertIn('!tmp/pg18-validation/${{ github.run_id }}-${{ github.run_attempt }}/**/*-nix-diagnostics.txt', upload["with"]["path"])
+        legacy = next(step for step in job["steps"] if step.get("name") == "Run opt-in legacy extension checks")
+        self.assertEqual(legacy["if"], "${{ inputs.legacy_regression }}")
+        self.assertIn("set -euo pipefail", legacy["run"])
+        for check_name in ("ext-pgmq", "ext-postgis"):
+            self.assertIn(".#checks.x86_64-linux." + check_name, legacy["run"])
+        self.assertLess(next(i for i, step in enumerate(job["steps"]) if step.get("name") == "Preflight dedicated host"),
+                        next(i for i, step in enumerate(job["steps"]) if step.get("name") == "Run PG18 build/check validation"))
+        action = yaml.safe_load((ROOT / ".github/actions/nix-install-self-hosted/action.yml").read_text())
+        script = action["runs"]["steps"][0]["run"]
+        for guard in ("nix (Nix) 2.34.6", "system-features", "'kvm'", "nix', 'store', 'ping",
+                      "nix', 'eval', '--offline'", "fcntl.ioctl", "disk_free < min_disk",
+                      "memory < min_memory", "cpus < min_cpus", "Docker daemon unavailable"):
+            self.assertIn(guard, script)
+        code = script.split("python3 - <<'PYTHON'\n", 1)[1].rsplit("\nPYTHON", 1)[0]
+        tree = ast.parse(code)
+        funcs = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in {"fail", "number"}]
+        import sys
+        scope = {"sys": sys, "os": os}
+        exec(compile(ast.Module(body=funcs, type_ignores=[]), "preflight", "exec"), scope)
+        for value, expected in (("4", 4), ("1", 1), ("1048576", 1048576)):
+            with unittest.mock.patch.dict(os.environ, {"VALUE": value}):
+                self.assertEqual(scope["number"]("VALUE"), expected)
+        for value in ("", "0", "-1", "1.5", "1048577", "１２"):
+            with self.subTest(value=value), unittest.mock.patch.dict(os.environ, {"VALUE": value}), self.assertRaises(SystemExit):
+                scope["number"]("VALUE")
+
     def test_unclassified(self):
         (self.workflows / "extra.yaml").touch()
         with self.assertRaisesRegex(ValueError, "Unclassified"):
@@ -137,8 +199,8 @@ class PG18PhaseTests(unittest.TestCase):
 
     GROUPS = {
         "checks-extensions": {"ext-pg_jsonschema", "ext-pgaudit", "ext-vector", "ext-pg_cron", "ext-pg_net"},
-        "checks-pgmq": {"ext-pgmq"},
-        "checks-postgis": {"ext-postgis"},
+        "checks-pgmq": {"ext-pg18-pgmq"},
+        "checks-postgis": {"ext-pg18-postgis"},
         "checks-packages": {"psql_18", "psql_18_slim", "postgresql_18_debug", "postgresql_18_src"},
     }
 
@@ -218,10 +280,10 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
         journal = self.bin / "journalctl"
         journal.write_text("#!/usr/bin/env bash\necho 'Killed process test'\nexit 1\n")
         journal.chmod(0o755)
-        result, calls, log_dir = self.run_phase("checks-pgmq", "ext-pgmq")
+        result, calls, log_dir = self.run_phase("checks-pgmq", "ext-pg18-pgmq")
         self.assertEqual(result.returncode, 42, result.stdout + result.stderr)
         self.assertEqual(len(calls), 1)
-        diagnostics = (log_dir / "05-ext-pgmq-nix-diagnostics.txt").read_text()
+        diagnostics = (log_dir / "05-ext-pg18-pgmq-nix-diagnostics.txt").read_text()
         self.assertIn("Killed process test", diagnostics)
         summary = (log_dir / "summary.txt").read_text()
         self.assertIn("exit_code=42", summary)
@@ -247,7 +309,8 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
         self.assertEqual(docker["if"], "${{ github.event_name != 'workflow_dispatch' || inputs.docker_test }}")
         self.assertNotIn("continue-on-error", docker)
         self.assertEqual(build["needs"], "pg18-sources")
-        self.assertEqual(checks["needs"], "pg18-sources")
+        self.assertEqual(set(checks["needs"]), {"pg18-sources", "pg18-build"})
+        self.assertEqual(checks["if"], "${{ always() && !cancelled() && needs.pg18-sources.result == 'success' }}")
         self.assertEqual(build["strategy"]["matrix"]["phase"], ["full", "slim"])
         self.assertEqual(checks["strategy"]["matrix"]["phase"], list(self.GROUPS))
         for job in (source, build, checks):
@@ -273,11 +336,16 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
             self.assertEqual(restore["continue-on-error"], "true")
             self.assertEqual(save["continue-on-error"], "true")
             self.assertIn("success()", save["if"])
-            self.assertEqual(restore["with"]["primary-key"], save["with"]["primary-key"])
+            if job is build:
+                self.assertEqual(restore["with"]["primary-key"], save["with"]["primary-key"])
+                self.assertIn("restore-prefixes-first-match", restore["with"])
+            else:
+                expected_full = save["with"]["primary-key"].replace("${{ matrix.phase }}", "full")
+                self.assertEqual(restore["with"]["primary-key"], expected_full)
+                self.assertNotIn("restore-prefixes-first-match", restore["with"])
             key = save["with"]["primary-key"]
             for token in ("${{ matrix.phase }}", "${{ github.run_id }}", "${{ github.run_attempt }}", "hashFiles('flake.lock')"):
                 self.assertIn(token, key)
-            self.assertIn("restore-prefixes-first-match", restore["with"])
             keys.extend(key.replace("${{ matrix.phase }}", phase) for phase in job["strategy"]["matrix"]["phase"])
         self.assertEqual(len(keys), len(set(keys)))
         docker_steps = docker["steps"]
@@ -285,6 +353,57 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
         upload = next(s for s in docker_steps if s.get("uses", "").startswith("actions/upload-artifact@"))
         self.assertEqual(upload["if"], "always()")
         self.assertIn("tmp/pg18-validation/", upload["with"]["path"])
+
+    def test_legacy_upgrades_are_explicit_and_failure_is_fatal(self):
+        result, calls, _ = self.run_phase("checks-legacy-upgrades")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(calls, ["nix build .#checks.x86_64-linux.ext-pgmq -L",
+                                 "nix build .#checks.x86_64-linux.ext-postgis -L"])
+        result, calls, _ = self.run_phase("checks-legacy-upgrades", "ext-pgmq")
+        self.assertEqual(result.returncode, 42)
+        self.assertEqual(len(calls), 1)
+
+    def test_smoke_cluster_cleanup_on_success_and_failures(self):
+        nix = (ROOT / "nix/checks.nix").read_text()
+        body = nix.split('pg18ExtensionSmoke = name: sql:', 1)[1].split("''", 2)[1]
+        body = textwrap.dedent(body).replace('${self\'.packages."psql_18/bin"}', str(self.tmp))
+        body = body.replace('${sql}', "SELECT 1;")
+        calls_file = self.tmp / "smoke-calls"
+        for name, script in {
+            "initdb": 'printf "initdb %s\\n" "$*" >> "$SMOKE_CALLS"',
+            "pg_ctl": 'printf "pg_ctl %s\\n" "$*" >> "$SMOKE_CALLS"',
+            "psql": 'if [[ "$*" == *server_version_num* ]]; then echo "$SMOKE_VERSION"; else cat >/dev/null; exit "$SMOKE_SQL_STATUS"; fi',
+        }.items():
+            path = self.bin / name
+            path.write_text("#!/usr/bin/env bash\n" + script + "\n")
+            path.chmod(0o755)
+        env = os.environ.copy()
+        env.update(SMOKE_CALLS=str(calls_file), out=str(self.tmp / "output"))
+        for version, sql_status, expected in (("180001", "0", 0), ("170001", "0", 1),
+                                               ("190000", "0", 1), ("180001", "7", 7)):
+            with self.subTest(version=version, sql_status=sql_status):
+                calls_file.write_text("")
+                Path(env["out"]).unlink(missing_ok=True)
+                env.update(SMOKE_VERSION=version, SMOKE_SQL_STATUS=sql_status)
+                result = subprocess.run(["bash", "-c", body], env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, expected, result.stderr)
+                calls = calls_file.read_text().splitlines()
+                self.assertTrue(any(" -m immediate -w stop" in call for call in calls), calls)
+                data_dir = next(call.split(" -D ", 1)[1].split()[0] for call in calls if call.startswith("initdb "))
+                self.assertFalse(Path(data_dir).parent.exists())
+                self.assertEqual(Path(env["out"]).exists(), expected == 0)
+
+    def test_pg18_smoke_and_harness_target_selected_package(self):
+        nix = (ROOT / "nix/checks.nix").read_text()
+        self.assertIn('lib.optionalAttrs (majorVersion == "18")', nix)
+        for key in ("PSQL15_BINDIR", "PSQL17_BINDIR", "PSQL18_BINDIR", "PSQLORIOLEDB17_BINDIR"):
+            self.assertIn(key + ' = "${pgpkg}";', nix)
+        self.assertEqual(nix.count("postgresql = self'.packages.postgresql_18;"), 2)
+        for required in ("ext-pg18-pgmq =", "ext-pg18-postgis =", "--auth=trust -U postgres",
+                         "listen_addresses=", "trap cleanup EXIT", "server_version_num",
+                         "CREATE EXTENSION pgmq", "pgmq.send(", "pgmq.read(", "pgmq.archive(",
+                         "pgmq.a_ci_smoke", "CREATE EXTENSION postgis", "ST_SRID(geom)", "ST_AsText(geom)"):
+            self.assertIn(required, nix)
 
     def test_full_slim_and_sources_stay_separate(self):
         for phase, command in (("full", "nix build .#psql_18/bin -L"),

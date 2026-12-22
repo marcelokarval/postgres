@@ -92,15 +92,23 @@ jobs:
       - name: Test SDKs
         run: bash examples/fastapi/scripts/test-sdks.sh
   ddl-pg18-proof:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [vanilla, geo]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
       - name: Build disposable PostgreSQL 18 proof environment
         run: |
-          docker build -t ddl-pg18-proof - <<'EOF'
+          docker build --build-arg WITH_POSTGIS=${{ matrix.variant == 'geo' && '1' || '0' }} -t ddl-pg18-proof - <<'EOF'
           FROM postgres:18.7-bookworm
+          SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+          ARG WITH_POSTGIS=0
           RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv \
+              && if [ "$WITH_POSTGIS" = 1 ]; then apt-get install -y --no-install-recommends postgresql-18-postgis-3; fi \
+              && postgres --version | grep -E 'PostgreSQL\) 18\.7( |$)' \
               && python3 -m venv /opt/proof-venv \
               && /opt/proof-venv/bin/pip install --no-cache-dir 'psycopg[binary]==3.2.13' \
               && rm -rf /var/lib/apt/lists/*
@@ -108,6 +116,7 @@ jobs:
           EOF
       - name: Run DDL dry-run and PostgreSQL 18 proofs
         run: |
+          set -o pipefail
           docker run --rm --network none --user postgres --mount "type=bind,source=$GITHUB_WORKSPACE,target=/work,readonly" \
             --workdir /tmp --entrypoint bash ddl-pg18-proof -euo pipefail -c '
               mkdir /tmp/proof
@@ -115,4 +124,7 @@ jobs:
               cd /tmp/proof
               python3 scripts/test-ddl-dryrun-proof.py
               bash scripts/run-ddl-pg18-proof.sh
-            '
+            ' | tee /tmp/ddl-pg18-proof.log
+          if [[ "${{ matrix.variant }}" == geo ]]; then
+            grep -Fx 'PASS PostGIS SystemArea replay, SRID, rejection and spatial index eligibility' /tmp/ddl-pg18-proof.log
+          fi

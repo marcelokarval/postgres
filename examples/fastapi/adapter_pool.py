@@ -28,21 +28,46 @@ def map_error(exc: Exception) -> APIError:
     return APIError(500, "internal_error", "Erro interno.")
 
 
+class PoolState:
+    """Shared fail-closed state for all requests during one lifespan."""
+    def __init__(self, pool: Any):
+        self.pool = pool
+        self.usable = True
+
+    async def poison(self):
+        # Set before awaiting: no subsequent request may check out this pool.
+        self.usable = False
+        try:
+            await self.pool.close()
+        except BaseException:
+            pass
+
+
 class TransactionGateway:
     """Facade operations receive the checked-out connection; commit precedes return.
 
     pool.connection(), conn.execute/commit/rollback/close and facade.invoke are
     async interfaces. The caller supplies the pool and a facade implementation.
     """
-    def __init__(self, pool: Any, facade: Any, request_id: str):
+    def __init__(self, pool: Any, facade: Any, request_id: str, state: PoolState | None = None):
         self.pool, self.facade, self.request_id = pool, facade, request_id
+        self.state = state or PoolState(pool)
 
     async def _call(self, operation: str, user: Any, *args: Any):
         context = RequestContext(user.name, user.workspace, self.request_id, "authenticated")
+        if not self.state.usable:
+            raise APIError(503, "unavailable", "Consulta indisponível.")
+        entered = False
+        committed = False
+        original = None
         try:
             async with self.pool.connection() as conn:
+                entered = True
                 committing = False
                 try:
+                    # The pool may have been poisoned while checkout waited.
+                    if not self.state.usable:
+                        raise APIError(503, "unavailable", "Consulta indisponível.")
                     await conn.execute("BEGIN")
                     await conn.execute(
                         "SELECT base.set_local_context(%s, %s, %s, %s)",
@@ -53,30 +78,49 @@ class TransactionGateway:
                     try:
                         await conn.commit()
                     except Exception as exc:
-                        # Any failure here may hide a committed transaction.
                         raise APIError(503, "unavailable", "Consulta indisponível.") from exc
+                    committed = True
                     return result
-                except BaseException:
+                except BaseException as exc:
+                    original = exc
                     if not committing:
                         try:
                             await conn.rollback()
                         except BaseException:
-                            # Preserve the original error even if cleanup also fails.
-                            try:
-                                await conn.close()
-                            except BaseException:
-                                pass
+                            await self._discard(conn)
                     else:
-                        # Outcome may be unknown; discard without claiming rollback.
-                        try:
-                            await conn.close()
-                        except BaseException:
-                            pass
+                        # Commit outcome is unknown; rollback cannot establish it.
+                        await self._discard(conn)
                     raise
-        except APIError:
-            raise
-        except Exception as exc:
+            if original is not None:
+                # A pool must not turn an operation failure into success.
+                await self.state.poison()
+                raise original
+        except BaseException as exc:
+            # A release failure can replace the original exception. Never continue
+            # using a pool whose checkout/return guarantees have failed.
+            if entered and exc is not original and not committed:
+                await self.state.poison()
+            if original is not None and exc is not original:
+                exc = original
+            if committed:
+                # Commit succeeded, but a response cannot be delivered safely.
+                await self.state.poison()
+                if not isinstance(exc, Exception):
+                    raise exc
+                raise APIError(503, "unavailable", "Consulta indisponível.") from exc
+            if isinstance(exc, APIError):
+                raise exc
+            if not isinstance(exc, Exception):
+                raise exc
             raise map_error(exc) from exc
+
+    async def _discard(self, conn: Any):
+        try:
+            await conn.close()
+        except BaseException:
+            # A failed discard must not allow a later request to reuse the pool.
+            await self.state.poison()
 
     async def create(self, user, key, body):
         return await self._call("create", user, key, body)
@@ -111,6 +155,7 @@ def create_adapter_app(*, pool_factory: Callable[[], Any], facade: Any):
                 pass  # Preserve the startup failure.
             raise
         app.state.adapter_pool = pool
+        app.state.adapter_pool_state = PoolState(pool)
         try:
             yield
         finally:
@@ -119,7 +164,8 @@ def create_adapter_app(*, pool_factory: Callable[[], Any], facade: Any):
     application.router.lifespan_context = lifespan
 
     def request_gateway(request: Request):
-        return TransactionGateway(request.app.state.adapter_pool, facade, request.state.request_id)
+        return TransactionGateway(request.app.state.adapter_pool, facade, request.state.request_id,
+                                  request.app.state.adapter_pool_state)
 
     application.dependency_overrides[gateway] = request_gateway
     return application

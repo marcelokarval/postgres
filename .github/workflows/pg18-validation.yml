@@ -121,7 +121,8 @@ jobs:
 
   pg18-checks:
     name: PG18 checks (${{ matrix.phase }})
-    needs: pg18-sources
+    needs: [pg18-sources, pg18-build]
+    if: ${{ always() && !cancelled() && needs.pg18-sources.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
@@ -140,8 +141,7 @@ jobs:
         continue-on-error: true
         uses: nix-community/cache-nix-action/restore@7df957e333c1e5da7721f60227dbba6d06080569 # v7; upstream commit verified
         with:
-          primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.phase }}
-          restore-prefixes-first-match: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+          primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-full
 
       - name: Report cache restore failure
         if: ${{ steps.cache_restore.outcome == 'failure' }}

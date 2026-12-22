@@ -23,6 +23,31 @@
     {
       checks =
         let
+          # Native PG18 smoke checks use the actual full package, independently of
+          # the extension upgrade VMs (which exercise older PostgreSQL majors).
+          pg18ExtensionSmoke = name: sql: pkgs.runCommand "pg18-${name}-smoke" { } ''
+            set -euo pipefail
+            work=$(mktemp -d /tmp/pg18.XXXXXX)
+            started=0
+            cleanup() {
+              if [ "$started" = 1 ]; then
+                "${self'.packages."psql_18/bin"}/bin/pg_ctl" -D "$work/data" -m immediate -w stop || true
+              fi
+              rm -rf "$work"
+            }
+            trap cleanup EXIT
+            export PGHOST="$work" PGPORT=55432 PGDATABASE=postgres PGUSER=postgres
+            "${self'.packages."psql_18/bin"}/bin/initdb" -D "$work/data" --no-locale --auth=trust -U postgres
+            started=1
+            "${self'.packages."psql_18/bin"}/bin/pg_ctl" -D "$work/data" -o "-k $work -c listen_addresses= -p $PGPORT" -w start
+            version=$("${self'.packages."psql_18/bin"}/bin/psql" -X -Atqc 'SHOW server_version_num')
+            test "$version" -ge 180000
+            test "$version" -lt 190000
+            "${self'.packages."psql_18/bin"}/bin/psql" -X -v ON_ERROR_STOP=1 <<'SQL'
+            ${sql}
+            SQL
+            touch "$out"
+          '';
           # Create a testing harness for a PostgreSQL package. This is used for
           # 'nix flake check', and works with any PostgreSQL package you hand it.
           # deadnix: skip
@@ -35,7 +60,14 @@
             }:
             let
               pg_prove = pkgs.perlPackages.TAPParserSourceHandlerpgTAP;
-              inherit (self'.packages) pg_regress pg_isolation_regress;
+              # The shared tools default to PG15. PG18 harnesses must use the
+              # corresponding PG18 pgxs binaries, including isolationtester.
+              pg_regress = if majorVersion == "18" then
+                pkgs.callPackage ./ext/pg_regress.nix { postgresql = self'.packages.postgresql_18; }
+                else self'.packages.pg_regress;
+              pg_isolation_regress = if majorVersion == "18" then
+                pkgs.callPackage ./ext/pg_isolation_regress.nix { postgresql = self'.packages.postgresql_18; }
+                else self'.packages.pg_isolation_regress;
               getkey-script = pkgs.stdenv.mkDerivation {
                 name = "pgsodium-getkey";
                 buildCommand = ''
@@ -167,7 +199,12 @@
               start-postgres-server-bin = pkgs-lib.makePostgresDevSetup {
                 inherit pkgs pgroonga;
                 name = "start-postgres-server-test";
-                extraSubstitutions = {
+                extraSubstitutions = (lib.optionalAttrs (majorVersion == "18") {
+                  PSQL15_BINDIR = "${pgpkg}";
+                  PSQL17_BINDIR = "${pgpkg}";
+                  PSQL18_BINDIR = "${pgpkg}";
+                  PSQLORIOLEDB17_BINDIR = "${pgpkg}";
+                }) // {
                   PGSODIUM_GETKEY = "${getkey-script}/bin/pgsodium-getkey";
                   PGSQL_DEFAULT_PORT = pgPort;
                 };
@@ -640,6 +677,35 @@
             };
         in
         {
+          ext-pg18-pgmq = pg18ExtensionSmoke "pgmq" ''
+            CREATE EXTENSION pgmq;
+            SELECT pgmq.create('ci_smoke');
+            DO $test$
+            DECLARE sent bigint; received record;
+            BEGIN
+              SELECT pgmq.send('ci_smoke', '{"ok":true}'::jsonb) INTO sent;
+              SELECT * INTO received FROM pgmq.read('ci_smoke', 30, 1);
+              IF received.msg_id IS DISTINCT FROM sent OR received.message IS DISTINCT FROM '{"ok":true}'::jsonb THEN
+                RAISE EXCEPTION 'PGMQ send/read mismatch';
+              END IF;
+              IF pgmq.archive('ci_smoke', sent) IS DISTINCT FROM true THEN
+                RAISE EXCEPTION 'PGMQ archive failed';
+              END IF;
+              IF NOT EXISTS (SELECT 1 FROM pgmq.a_ci_smoke WHERE msg_id = sent) THEN
+                RAISE EXCEPTION 'PGMQ archived message missing';
+              END IF;
+            END $test$;
+          '';
+          ext-pg18-postgis = pg18ExtensionSmoke "postgis" ''
+            CREATE EXTENSION postgis;
+            DO $test$
+            DECLARE geom geometry := ST_GeomFromText('POINT(1 2)', 4326);
+            BEGIN
+              IF ST_SRID(geom) IS DISTINCT FROM 4326 OR ST_AsText(geom) IS DISTINCT FROM 'POINT(1 2)' THEN
+                RAISE EXCEPTION 'PostGIS geometry/SRID mismatch';
+              END IF;
+            END $test$;
+          '';
           psql_15 = pkgs.runCommand "run-check-harness-psql-15" { } (
             lib.getExe (makeCheckHarness self'.packages."psql_15/bin" { legacyPkgName = "psql_15"; })
           );

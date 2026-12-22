@@ -37,7 +37,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Governança de documentação](platform/governance-docs.md) | Coordenação | proposed | Pendente | `6f27e67eac01` |
 | [Evidências de governança](platform/governance-proof.md) | Coordenação | proposed | Pendente | `ab6516799c53` |
 | [Resultados da Wave 0](governance/encerramento-wave-0.md) | Coordenação | proposed | Pendente | `4a953d072520` |
-| [Guia de ações PG18](governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `a4dedc986a99` |
+| [Guia de ações PG18](governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `e2ab505ab234` |
 <!-- /pg18:authority -->
 
 Status: ACTIVE_INDEX
@@ -252,3 +252,9 @@ Then read the domain-specific doc for the task.
 
 - `database/ddl/projects/prop4you/leadfinder_group/0007_systemarea_autocomplete_geography_projection.sql` — real SystemArea/autocomplete geography projection for LFG location filtering.
 - `docs/reports/prop4you-lfg-systemarea-autocomplete-geography-proof.md` — PG18 proof for SystemArea autocomplete geography projection.
+
+- [Reuso Nix no CI PG18](operations/nix-reuse.md)
+- [Runner PG18](operations/runner18.md)
+- [Domínio PG18](operations/domain18.md)
+- [Adaptador PG18](operations/adapter18.md)
+- [Eventos PG18](operations/events18.md)

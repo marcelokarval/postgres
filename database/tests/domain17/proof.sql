@@ -32,3 +32,4 @@ END $$;
 \ir ../../candidates/tenant/test_pool.sql
 \ir audit_isolation.sql
 \echo 'PASS DOM-B candidate context, RLS and audit assertions'
+\ir domain18.sql

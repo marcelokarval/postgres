@@ -9,7 +9,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app import MockGateway, create_app
+from app import APIError, MockGateway, create_app
 from adapter_pool import TransactionGateway, create_adapter_app, map_error
 
 
@@ -51,7 +51,13 @@ class Pool:
 
     @asynccontextmanager
     async def connection(self):
-        yield self.conn
+        conn = self.conn
+        try:
+            yield conn
+        finally:
+            # A real pool must discard a closed checkout rather than reuse it.
+            if conn.closed:
+                self.conn = Connection(self)
 
 
 class Facade:
@@ -120,9 +126,11 @@ class AdapterTests(unittest.TestCase):
 
     def test_commit_uncertain_discards(self):
         self.pool.fail_commit = True
+        old_conn = self.pool.conn
         result = self.client.get('/v1/items', headers=self.headers)
         self.assertEqual(result.status_code, 503)
-        self.assertTrue(self.pool.conn.closed)
+        self.assertTrue(old_conn.closed)
+        self.assertIsNot(old_conn, self.pool.conn)
         self.assertEqual(self.pool.events[-1][0], 'discard')
         self.assertNotIn('rollback', [event[0] for event in self.pool.events])
 
@@ -140,6 +148,95 @@ class AdapterTests(unittest.TestCase):
             with TestClient(app):
                 pass
         self.assertEqual([event[0] for event in pool.events], ['partial_open', 'close_attempt'])
+
+    def test_failed_rollback_discards_then_new_request_uses_fresh_connection(self):
+        first = self.pool.conn
+        async def failed_rollback():
+            raise RuntimeError('rollback failed')
+        first.rollback = failed_rollback
+        self.facade.failure = RuntimeError('private details')
+        self.assertEqual(self.client.get('/v1/items', headers=self.headers).status_code, 500)
+        self.assertTrue(first.closed)
+        self.assertIsNot(first, self.pool.conn)
+        self.facade.failure = None
+        response = self.client.get('/v1/items', headers={'Authorization': 'Bearer mock-b'})
+        self.assertEqual(response.status_code, 200)
+        self.assertIsNone(self.pool.conn.context)
+
+    def test_failed_discard_blocks_further_checkouts(self):
+        async def failed_cleanup():
+            raise RuntimeError('cleanup failed')
+        self.pool.conn.rollback = failed_cleanup
+        self.pool.conn.close = failed_cleanup
+        self.facade.failure = RuntimeError('private details')
+        response = self.client.get('/v1/items', headers=self.headers)
+        self.assertEqual(response.status_code, 500)
+        count = len(self.pool.events)
+        self.facade.failure = None
+        response = self.client.get('/v1/items', headers=self.headers)
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(len(self.pool.events), count)
+
+    def test_release_failure_after_commit_blocks_pool_and_returns_503(self):
+        @asynccontextmanager
+        async def failed_release():
+            yield self.pool.conn
+            raise RuntimeError('release failure')
+        self.pool.connection = failed_release
+        response = self.client.get('/v1/items', headers=self.headers)
+        self.assertEqual((response.status_code, response.json()['code']), (503, 'unavailable'))
+        self.assertNotIn('release failure', response.text)
+        self.assertIn('commit', [event[0] for event in self.pool.events])
+        self.assertEqual(self.client.get('/v1/items', headers=self.headers).status_code, 503)
+
+    def test_api_error_on_release_after_commit_blocks_pool_and_returns_503(self):
+        @asynccontextmanager
+        async def failed_release():
+            yield self.pool.conn
+            raise APIError(409, 'conflict', 'release failed')
+        self.pool.connection = failed_release
+        response = self.client.get('/v1/items', headers=self.headers)
+        self.assertEqual((response.status_code, response.json()['code']), (503, 'unavailable'))
+        self.assertNotIn('release failed', response.text)
+        self.assertIn('commit', [event[0] for event in self.pool.events])
+        self.assertFalse(self.client.app.state.adapter_pool_state.usable)
+        count = len(self.pool.events)
+        self.assertEqual(self.client.get('/v1/items', headers=self.headers).status_code, 503)
+        self.assertEqual(len(self.pool.events), count)
+
+    def test_release_failure_preserves_cancellation_and_blocks_pool(self):
+        from app import Principal
+        @asynccontextmanager
+        async def failed_release():
+            try:
+                yield self.pool.conn
+            finally:
+                raise RuntimeError('release failure')
+        self.pool.connection = failed_release
+        self.facade.failure = asyncio.CancelledError()
+        async def run():
+            from adapter_pool import PoolState
+            state = PoolState(self.pool)
+            gateway = TransactionGateway(self.pool, self.facade, 'request', state)
+            user = Principal('alice', 'workspace-a', frozenset({'read'}))
+            with self.assertRaises(asyncio.CancelledError):
+                await gateway.get_item(user, 'x')
+            self.assertFalse(state.usable)
+            self.assertIn(('close', None), self.pool.events)
+        asyncio.run(run())
+
+    def test_pool_suppression_cannot_turn_failure_into_success(self):
+        @asynccontextmanager
+        async def suppress_error():
+            try:
+                yield self.pool.conn
+            except RuntimeError:
+                pass
+        self.pool.connection = suppress_error
+        self.facade.failure = RuntimeError('secret')
+        self.assertEqual(self.client.get('/v1/items', headers=self.headers).status_code, 500)
+        self.facade.failure = None
+        self.assertEqual(self.client.get('/v1/items', headers=self.headers).status_code, 503)
 
     def test_production_refused(self):
         with patch.dict('os.environ', {'APP_ENV': 'production'}):
@@ -165,6 +262,7 @@ class AdapterTests(unittest.TestCase):
         from app import Principal
         async def cancelled_commit():
             raise asyncio.CancelledError()
+        old_conn = self.pool.conn
         self.pool.conn.commit = cancelled_commit
         async def run():
             with self.assertRaises(asyncio.CancelledError):
@@ -175,7 +273,8 @@ class AdapterTests(unittest.TestCase):
             return None
         self.facade.invoke = success
         asyncio.run(run())
-        self.assertTrue(self.pool.conn.closed)
+        self.assertTrue(old_conn.closed)
+        self.assertIsNot(old_conn, self.pool.conn)
         self.assertNotIn('rollback', [event[0] for event in self.pool.events])
 
     def test_allowlisted_constraint_only(self):

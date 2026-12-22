@@ -97,7 +97,7 @@ KNOWN_CONTROL = {
 }
 CHECKS = {
     'image': [],  # selected from the checked-out workflow below
-    'ddl': ['ci.yml:check-release-version', 'openspec-coverage.yml:ddl-pg18-proof', 'DDL installation (no CI job)', 'domain regression (no PG18 CI job)'],
+    'ddl': ['ci.yml:check-release-version', 'DDL installation (no CI job)', 'domain regression (no PG18 CI job)'],
     'integration': ['ci.yml:check-release-version', 'openspec-coverage.yml:mock-and-lab', 'PG18 integration (no CI job)'],
     'bridge': ['bridge PG18 integration (no CI job)'],
     'docs': ['ci.yml:check-release-version', 'openspec-coverage.yml:traceability'],
@@ -150,6 +150,22 @@ def image_checks(workflow=None):
         required.extend(f'pg18-validation.yml:{job}[{value}]' for value in sorted(values))
     return required
 
+def ddl_checks(workflow=None):
+    """Require both known DDL proof variants; unknown matrix shapes block selection."""
+    path = (Path(__file__).resolve().parent.parent / '.github/workflows/openspec-coverage.yml'
+            if workflow is None else Path(workflow))
+    try:
+        document = yaml.load(path.read_text(encoding='utf-8'), Loader=yaml.BaseLoader)
+        matrix = document['jobs']['ddl-pg18-proof']['strategy']['matrix']
+        if not isinstance(matrix, dict) or set(matrix) != {'variant'}:
+            raise ValueError('unsupported DDL proof matrix')
+        variants = matrix['variant']
+        if not isinstance(variants, list) or len(variants) != 2 or set(variants) != {'vanilla', 'geo'}:
+            raise ValueError('unknown or incomplete DDL proof matrix')
+    except (yaml.YAMLError, KeyError, TypeError) as exc:
+        raise ValueError('invalid DDL proof workflow') from exc
+    return [f'openspec-coverage.yml:ddl-pg18-proof[{variant}]' for variant in sorted(variants)]
+
 def classify(path):
     areas = set()
     if path in IMAGE_FILES or path.startswith('nix/') or path.startswith(('.github/actions/nix-install-ephemeral/', 'docker/pg18-self-hosted-runner/')):
@@ -170,6 +186,8 @@ def report(paths, sha, base):
     mapping = {p: sorted(classify(p)) for p in sorted(set(paths))}
     areas = sorted({area for values in mapping.values() for area in values})
     required = {check for area in areas for check in CHECKS[area]}
+    if 'ddl' in areas:
+        required.update(ddl_checks())
     if 'image' in areas:
         required.update(image_checks())
     return {'sha': sha, 'base': base, 'paths': mapping, 'areas': areas,
@@ -195,7 +213,7 @@ def main():
         elif event_name == 'workflow_dispatch':
             # A manual run has no change set; explicitly request all categories.
             result = report([], sha, None)
-            result.update(areas=sorted(CHECKS), required=sorted({v for checks in CHECKS.values() for v in checks} | set(image_checks())),
+            result.update(areas=sorted(CHECKS), required=sorted({v for checks in CHECKS.values() for v in checks} | set(image_checks()) | set(ddl_checks())),
                           status='manual run: all categories selected; execution not verified')
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0

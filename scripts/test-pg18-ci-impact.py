@@ -18,7 +18,7 @@ class ImpactTests(unittest.TestCase):
         result = impact.report(['database/ddl/base/0001.sql'], 'head', 'base')
         self.assertEqual(result['areas'], ['ddl'])
         self.assertIn('ci.yml:check-release-version', result['required'])
-        self.assertIn('openspec-coverage.yml:ddl-pg18-proof', result['required'])
+        self.assertTrue(set(impact.ddl_checks()).issubset(result['required']))
         self.assertIn('DDL installation (no CI job)', result['required'])
         self.assertIn('domain regression (no PG18 CI job)', result['required'])
 
@@ -29,7 +29,22 @@ class ImpactTests(unittest.TestCase):
                 result = impact.report([path], 'head', 'base')
                 self.assertEqual(result['areas'], ['ddl'])
                 self.assertFalse(result['unclassified'])
-                self.assertIn('openspec-coverage.yml:ddl-pg18-proof', result['required'])
+                self.assertTrue(set(impact.ddl_checks()).issubset(result['required']))
+
+    def test_ddl_matrix_rejects_missing_or_unknown_variant(self):
+        workflow = Path(impact.__file__).resolve().parent.parent / '.github/workflows/openspec-coverage.yml'
+        original = workflow.read_text()
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / 'workflow.yml'
+            for matrix in ('[vanilla]', '[vanilla, other]', '[vanilla, geo, geo]'):
+                target.write_text(original.replace('[vanilla, geo]', matrix))
+                with self.subTest(matrix=matrix), self.assertRaises(ValueError):
+                    impact.ddl_checks(target)
+            target.write_text(original)
+            self.assertEqual(set(impact.ddl_checks(target)), {
+                'openspec-coverage.yml:ddl-pg18-proof[vanilla]',
+                'openspec-coverage.yml:ddl-pg18-proof[geo]',
+            })
 
     def test_docs_do_not_select_nix(self):
         result = impact.report(['docs/operations/pg18-impact.md'], 'head', 'base')

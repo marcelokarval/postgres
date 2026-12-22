@@ -32,3 +32,9 @@
 - [Prova DDL em PG18](ddl-pg18-proof.md)
 - [Prova de planejamento DDL sem execução](ddl-dryrun-proof.md)
 - [Prova de invariantes de domínio](domain17.md)
+
+- [Reuso Nix no CI PG18](nix-reuse.md)
+- [Runner PG18](runner18.md)
+- [Domínio PG18](domain18.md)
+- [Adaptador PG18](adapter18.md)
+- [Eventos PG18](events18.md)
