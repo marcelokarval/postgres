@@ -38,3 +38,6 @@
 - [Domínio PG18](domain18.md)
 - [Adaptador PG18](adapter18.md)
 - [Eventos PG18](events18.md)
+
+- [Decodificação lógica wal2json em PG18](wal2json.md)
+- [Candidato de minimização de auditoria](audit19.md)

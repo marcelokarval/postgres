@@ -24,6 +24,12 @@ flowchart TD
     H --> J[Corrigir e executar novamente]
 ```
 
+## Incidente de decodificação lógica no PR #18
+
+No [run 50983548337](https://github.com/marcelokarval/postgres/actions/runs/50983548337), no SHA `e9e42bb717a1982df6f33c656558201bf46646ea`, pg_regress passou 49 de 50 testes: `wal2json library may not be used as an output plugin` impediu a criação do slot lógico; o erro posterior de slot ausente é consequência. No pgTAP, o erro ficou no `debug.log` e a fase continuou porque o `psql` rodava sem `ON_ERROR_STOP`. Docker ficou skipped, portanto essa execução não comprova o runtime da imagem. Identifique sempre o primeiro erro e o resultado de cada fase, sem transformar mensagens consequentes, saída vazia ou etapas omitidas em aprovação.
+
+PG18.6 e posteriores exigem autorização do plugin em `output_plugin_libraries`. A correção proposta inclui `wal2json` junto aos padrões `pgoutput` e `test_decoding`, restrita aos caminhos PG18. Para PG18/`wal2json`, o loop pgTAP agora usa `psql -X -v ON_ERROR_STOP=1` e falha explicitamente em erro SQL. O mapa Docker contém 11 bibliotecas, incluindo `wal2json.so`; o smoke emite e lê uma mensagem transacional. A confirmação exige novo run no SHA corrigido e prova de que os pacotes full/slim e a imagem carregam e executam o plugin. Consulte [wal2json](../operations/wal2json.md) para diagnóstico e prova do slot. A correção estática não altera o resultado histórico nem constitui aprovação T2.
+
 ## Inventário e execução
 
 | Workflow | Função e condições |

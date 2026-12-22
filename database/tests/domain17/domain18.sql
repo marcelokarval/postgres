@@ -51,6 +51,68 @@ select audit.record_log('update',p_object_id=>'synthetic-ref',p_changes=>'{"fiel
 do $$ begin if not exists (select 1 from audit.log where object_id='synthetic-ref' and actor_id='actor-lab' and tenant_id='tenant-lab' and request_id='request-lab' and changes->>'field'='synthetic-private-value') then raise exception 'audit context'; end if; end $$;
 rollback;
 do $$ begin if exists(select 1 from audit.log where object_id='synthetic-ref') then raise exception 'audit rollback'; end if; end $$;
+-- The candidate does not rewrite historical rows.
+insert into audit.log(action,object_id,changes) values ('update','historical-private','{"private":"synthetic-private"}');
+-- Keep the historical observation above before installing the candidate.
+\ir ../../candidates/projections/0010_audit_minimization.sql
+\ir ../../candidates/projections/0010_audit_minimization.sql
+do $$ begin
+ if not exists (select 1 from audit.log where object_id='historical-private' and changes->>'private'='synthetic-private') then raise exception 'historical row changed'; end if;
+ begin
+   update audit.log set severity='warning' where object_id='historical-private';
+   raise exception 'invalid historical row update accepted';
+ exception when check_violation then null; end;
+end $$;
+begin;
+select base.set_local_context('actor-min','tenant-min','request-min','service');
+select audit.record_log('update',p_object_id=>'minimal-ref',p_changes=>'{"kind":"state_transition"}',p_metadata=>'{"origin":"service"}');
+insert into audit.log(action,object_id,changes,metadata) values ('create','direct-minimal','{}','{"origin":"api"}');
+update audit.log set changes='{"kind":"state_transition"}' where object_id='direct-minimal';
+do $$ begin
+ if not exists (select 1 from audit.log where object_id='direct-minimal' and metadata='{"origin":"api"}'::jsonb and changes='{"kind":"state_transition"}'::jsonb) then raise exception 'minimal direct write'; end if;
+ if not exists (select 1 from audit.log where object_id='minimal-ref' and actor_id='actor-min' and tenant_id='tenant-min' and request_id='request-min' and changes='{"kind":"state_transition"}'::jsonb and metadata='{"origin":"service"}'::jsonb) then raise exception 'minimal audit context'; end if;
+end $$;
+rollback;
+do $$ begin
+ if exists (select 1 from audit.log where object_id='minimal-ref') then raise exception 'minimal audit rollback'; end if;
+end $$;
+-- Each failed write must be rejected, not merely projected or silently dropped.
+do $$ declare payload jsonb; n bigint; begin
+ select count(*) into n from audit.log;
+ foreach payload in array array['{"private":"synthetic-private"}'::jsonb, '{"kind":{"private":"synthetic-private"}}'::jsonb, '{"kind":["state_transition"]}'::jsonb, '{"kind":null}'::jsonb, '{"kind":"synthetic-private"}'::jsonb, '[]'::jsonb] loop
+   begin
+     perform audit.record_log('update',p_changes=>payload);
+     raise exception 'invalid changes accepted';
+   exception when check_violation then null; end;
+   begin
+     insert into audit.log(action,metadata) values ('update',payload);
+     raise exception 'invalid direct metadata accepted';
+   exception when check_violation then null; end;
+ end loop;
+ begin
+   insert into audit.log(action,changes) values ('update','{"kind":"synthetic-private"}');
+   raise exception 'invalid direct changes accepted';
+ exception when check_violation then null; end;
+ begin
+   insert into audit.log(action,metadata) values ('update','{"origin":"synthetic-private"}');
+   raise exception 'arbitrary origin accepted';
+ exception when check_violation then null; end;
+ begin
+   perform audit.record_log('update',p_metadata=>'{"origin":{"private":"synthetic-private"}}');
+   raise exception 'nested metadata accepted';
+ exception when check_violation then null; end;
+ if (select count(*) from audit.log) <> n then raise exception 'rejected audit write persisted'; end if;
+end $$;
+-- Audit failure aborts its surrounding business subtransaction too.
+create temporary table audit_business_proof (id integer);
+do $$ begin
+ begin
+   insert into audit_business_proof values (1);
+   perform audit.record_log('update',p_changes=>'{"secret":"synthetic-private"}');
+   raise exception 'invalid audit accepted';
+ exception when check_violation then null; end;
+ if exists (select 1 from audit_business_proof) then raise exception 'business write survived audit failure'; end if;
+end $$;
 set enable_seqscan=off;
 explain (costs off) select * from prop4you_leadfinder_group.projection_candidate_gate_evaluations where candidate_id=(select id from prop4you_leadfinder_group.projection_candidates order by candidate_key limit 1) order by gate_number;
 do $$ declare plan json; begin
@@ -59,7 +121,7 @@ do $$ declare plan json; begin
 end $$;
 reset enable_seqscan;
 \echo 'PASS DOM-D seed replay, seven-gate investigation and audit rollback'
-\echo 'OBSERVED audit accepts synthetic private value; minimization and retention are not enforced by this proof'
+\echo 'OBSERVED historical audit accepted synthetic private value; candidate limits JSON payloads only; retention remains unverified'
 -- Run the real spatial suite only when the server supplies PostGIS. CI can require it.
 select exists(select 1 from pg_available_extensions where name='postgis') as domain18_has_postgis \gset
 \if :domain18_has_postgis

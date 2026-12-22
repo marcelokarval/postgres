@@ -2,6 +2,7 @@
 import ast
 import json
 import os
+import re
 import subprocess
 import runpy
 import shutil
@@ -404,6 +405,63 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
                          "CREATE EXTENSION pgmq", "pgmq.send(", "pgmq.read(", "pgmq.archive(",
                          "pgmq.a_ci_smoke", "CREATE EXTENSION postgis", "ST_SRID(geom)", "ST_AsText(geom)"):
             self.assertIn(required, nix)
+
+    def test_output_plugin_allowlist_is_pg18_scoped(self):
+        expected = "output_plugin_libraries = 'pgoutput, test_decoding, wal2json'"
+        server = (ROOT / "nix/tools/run-server.sh.in").read_text()
+        match = re.search(r'(?ms)^if \[\[ "\$VERSION" == "18" \]\]; then\n(.*?)^fi$', server)
+        self.assertIsNotNone(match)
+        self.assertEqual(server.count("output_plugin_libraries"), 1)
+        for version in ("18", "17", "15", "orioledb-17"):
+            with self.subTest(version=version):
+                config = self.tmp / ("server-" + version) / "postgresql.conf"
+                config.parent.mkdir()
+                config.write_text("")
+                result = subprocess.run(["bash", "-c", match.group(0)],
+                                        env={**os.environ, "VERSION": version,
+                                             "DATDIR": str(config.parent)},
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(config.read_text(), expected + "\n" if version == "18" else "")
+        nix = (ROOT / "nix/checks.nix").read_text()
+        pg18 = re.search(r"(?s)\$\{lib\.optionalString \(majorVersion == \"18\"\) ''(.*?)''\}", nix[nix.index('substitute ${./tests/postgresql.conf.in}'):])
+        self.assertIsNotNone(pg18)
+        self.assertIn('echo "' + expected + '"', pg18.group(1))
+        self.assertEqual(nix.count("output_plugin_libraries"), 1)
+        dockerfile = (ROOT / "Dockerfile-18").read_text()
+        self.assertIn('echo "' + expected + '"', dockerfile)
+        self.assertEqual(dockerfile.count("output_plugin_libraries"), 1)
+
+    def test_pg18_wal2json_pgtap_failure_is_fatal_and_scoped(self):
+        nix = (ROOT / "nix/checks.nix").read_text()
+        loop = nix.split('for t in $(printf "%s\\n"', 1)[1].split('\n                done', 1)[0]
+        body = loop[loop.index('if [[ "${majorVersion}"'):]
+        for version, test, status, expected, route in (
+            ("18", "wal2json", "0", 0, "direct"),
+            ("18", "wal2json", "3", 1, "direct"),
+            ("17", "wal2json", "3", 0, "legacy"),
+            ("18", "other", "3", 0, "legacy"),
+        ):
+            with self.subTest(version=version, test=test, status=status):
+                script = body.replace('${majorVersion}', version).replace('${pgPort}', '5432').replace('${./tests/sql}', '/tests/sql')
+                script = ('psql() { echo direct; return "$STATUS"; }\n'
+                          'log_cmd() { echo legacy; return 0; }\n'
+                          'log() { :; }\n' + script)
+                result = subprocess.run(["bash", "-c", script], capture_output=True, text=True,
+                                        env={**os.environ, "t": test, "STATUS": status})
+                self.assertEqual(result.returncode, expected, result.stderr)
+                self.assertEqual(result.stdout.strip(), route)
+
+    def test_wal2json_smoke_uses_committed_message_and_stdin(self):
+        smoke = (ROOT / "scripts/smoke-pg18-full-parity.sh").read_text()
+        probe = smoke.split('echo "-- logical decoding with wal2json --"', 1)[1].split(
+            'echo "-- create extension smoke --"', 1)[0]
+        self.assertIn("SET synchronous_commit = on;", probe)
+        self.assertIn("pg_logical_emit_message(true, 'qa_wal2json', 'decoding_probe')", probe)
+        self.assertEqual(probe.count('docker exec -i "$NAME" psql'), 2)
+        self.assertIn("pg_create_logical_replication_slot(:'slot', 'wal2json', true)", probe)
+        self.assertIn("pg_drop_replication_slot(:'slot')", probe)
+        self.assertIn("WHERE slot_name = :'slot'", probe)
 
     def test_full_slim_and_sources_stay_separate(self):
         for phase, command in (("full", "nix build .#psql_18/bin -L"),

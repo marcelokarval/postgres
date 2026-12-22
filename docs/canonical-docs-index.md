@@ -37,7 +37,7 @@ Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
 | [Governança de documentação](platform/governance-docs.md) | Coordenação | proposed | Pendente | `6f27e67eac01` |
 | [Evidências de governança](platform/governance-proof.md) | Coordenação | proposed | Pendente | `ab6516799c53` |
 | [Resultados da Wave 0](governance/encerramento-wave-0.md) | Coordenação | proposed | Pendente | `4a953d072520` |
-| [Guia de ações PG18](governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `e2ab505ab234` |
+| [Guia de ações PG18](governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `e05da70f4b91` |
 <!-- /pg18:authority -->
 
 Status: ACTIVE_INDEX
@@ -258,3 +258,6 @@ Then read the domain-specific doc for the task.
 - [Domínio PG18](operations/domain18.md)
 - [Adaptador PG18](operations/adapter18.md)
 - [Eventos PG18](operations/events18.md)
+
+- [Decodificação lógica wal2json em PG18](operations/wal2json.md)
+- [Candidato de minimização de auditoria](operations/audit19.md)
