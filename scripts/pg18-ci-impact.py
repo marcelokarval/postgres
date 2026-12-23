@@ -7,7 +7,8 @@ import yaml
 import subprocess
 import sys
 
-IMAGE_FILES = {'Dockerfile-18', 'flake.nix', 'flake.lock', 'scripts/validate-pg18.sh',
+IMAGE_FILES = {'scripts/check-pg18-harness.py', 'scripts/test-pg18-harness.py',
+               'Dockerfile-18', 'flake.nix', 'flake.lock', 'scripts/validate-pg18.sh',
                'scripts/check-pg18-sources.py', 'scripts/triage-pg18-failure.sh',
                'scripts/promote-pg18-safe-outs.sh', '.github/workflows/pg18-validation.yml',
                'scripts/create-pg18-cloudimg-vm.sh', 'scripts/run-pg18-persistent-nix-validate.sh',
@@ -34,7 +35,9 @@ DDL_SCRIPTS = {'scripts/test-ddl-dryrun-proof.py', 'scripts/run-ddl-pg18-proof.s
                'scripts/ingest-prop4you-reiq-raws-lab.py'}
 BRIDGE_SCRIPTS = {'scripts/smoke-pg18-realtime-v2.sh', 'scripts/smoke-pg18-postgrest-rls-stack.sh',
                   'scripts/proof-pg18-postgrest-web.sh', 'scripts/serve-pg18-postgrest-web-proof.py'}
-CONTROL = {'scripts/test-pg187.py', 'scripts/agent-queue.py', 'scripts/agent-evidence.py',
+CONTROL = {'scripts/check-pg18-harness.py', 'scripts/test-pg18-harness.py',
+           'scripts/run-pg18-t2.py', 'scripts/test-pg18-t2.py',
+           'scripts/test-pg187.py', 'scripts/agent-queue.py', 'scripts/agent-evidence.py',
            'scripts/test-agent-queue.py', 'scripts/test-agent-evidence.py',
            'scripts/pg18-ci-impact.py', 'scripts/test-pg18-ci-impact.py',
            'scripts/pg18-check-results.py', 'scripts/test-pg18-check-results.py',

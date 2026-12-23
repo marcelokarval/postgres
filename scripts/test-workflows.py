@@ -427,28 +427,54 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
         pg18 = re.search(r"(?s)\$\{lib\.optionalString \(majorVersion == \"18\"\) ''(.*?)''\}", nix[nix.index('substitute ${./tests/postgresql.conf.in}'):])
         self.assertIsNotNone(pg18)
         self.assertIn('echo "' + expected + '"', pg18.group(1))
+        config_script = nix.split('                {\n', 1)[1].split('                } >> "$PGTAP_CLUSTER"/postgresql.conf', 1)[0]
+        config_script = '{\n' + config_script + '\n} >> "$PGTAP_CLUSTER"/postgresql.conf'
+        for version in ("18", "17", "15", "orioledb-17"):
+            with self.subTest(harness_version=version):
+                rendered = config_script.replace(pg18.group(0), pg18.group(1) if version == "18" else "")
+                rendered = rendered.replace('${pgPort}', '5432')
+                cluster = self.tmp / ("harness-" + version)
+                cluster.mkdir()
+                result = subprocess.run(["bash", "-c", rendered], capture_output=True, text=True,
+                                        env={**os.environ, "PGTAP_CLUSTER": str(cluster)})
+                self.assertEqual(result.returncode, 0, result.stderr)
+                lines = ([expected] if version == "18" else []) + ["listen_addresses = '127.0.0.1'", "port = 5432"]
+                self.assertEqual((cluster / "postgresql.conf").read_text().splitlines(), lines)
+                self.assert_shellcheck(rendered)
         self.assertEqual(nix.count("output_plugin_libraries"), 1)
         dockerfile = (ROOT / "Dockerfile-18").read_text()
         self.assertIn('echo "' + expected + '"', dockerfile)
         self.assertEqual(dockerfile.count("output_plugin_libraries"), 1)
 
+    def assert_shellcheck(self, script):
+        shellcheck = shutil.which("shellcheck")
+        if shellcheck:
+            result = subprocess.run([shellcheck, "-s", "bash", "-"], input=script,
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_pg18_wal2json_pgtap_failure_is_fatal_and_scoped(self):
         nix = (ROOT / "nix/checks.nix").read_text()
         loop = nix.split('for t in $(printf "%s\\n"', 1)[1].split('\n                done', 1)[0]
-        body = loop[loop.index('if [[ "${majorVersion}"'):]
+        body = loop[loop.index('if ${lib.boolToString'):]
         for version, test, status, expected, route in (
             ("18", "wal2json", "0", 0, "direct"),
             ("18", "wal2json", "3", 1, "direct"),
             ("17", "wal2json", "3", 0, "legacy"),
+            ("15", "wal2json", "3", 0, "legacy"),
+            ("orioledb-17", "wal2json", "3", 0, "legacy"),
             ("18", "other", "3", 0, "legacy"),
         ):
             with self.subTest(version=version, test=test, status=status):
-                script = body.replace('${majorVersion}', version).replace('${pgPort}', '5432').replace('${./tests/sql}', '/tests/sql')
-                script = ('psql() { echo direct; return "$STATUS"; }\n'
+                script = body.replace('${lib.boolToString (majorVersion == "18")}',
+                                      'true' if version == "18" else 'false')
+                script = script.replace('${pgPort}', '5432').replace('${./tests/sql}', '/tests/sql')
+                script = ('t=$TEST_NAME\npsql() { echo direct; return "$STATUS"; }\n'
                           'log_cmd() { echo legacy; return 0; }\n'
                           'log() { :; }\n' + script)
+                self.assert_shellcheck(script)
                 result = subprocess.run(["bash", "-c", script], capture_output=True, text=True,
-                                        env={**os.environ, "t": test, "STATUS": status})
+                                        env={**os.environ, "TEST_NAME": test, "STATUS": status})
                 self.assertEqual(result.returncode, expected, result.stderr)
                 self.assertEqual(result.stdout.strip(), route)
 

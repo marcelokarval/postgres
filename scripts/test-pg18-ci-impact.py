@@ -87,6 +87,35 @@ class ImpactTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(impact.classify(path), set())
 
+    def test_harness_and_t2_tools_are_control_paths(self):
+        for path in ('scripts/run-pg18-t2.py', 'scripts/test-pg18-t2.py'):
+            with self.subTest(path=path):
+                result = impact.report([path], 'head', 'base')
+                self.assertEqual(result['areas'], ['control'])
+                self.assertFalse(result['unclassified'])
+                self.assertIn('ci.yml:check-release-version', result['required'])
+
+    def test_harness_paths_require_image_matrix_and_control(self):
+        expected_image = set(impact.image_checks())
+        for path in ('scripts/check-pg18-harness.py', 'scripts/test-pg18-harness.py'):
+            with self.subTest(path=path):
+                result = impact.report([path], 'head', 'base')
+                self.assertEqual(result['areas'], ['control', 'image'])
+                self.assertFalse(result['unclassified'])
+                self.assertTrue(expected_image.issubset(result['required']))
+                self.assertIn('ci.yml:check-release-version', result['required'])
+                results_spec = importlib.util.spec_from_file_location(
+                    'results', Path(__file__).with_name('pg18-check-results.py'))
+                results = importlib.util.module_from_spec(results_spec)
+                results_spec.loader.exec_module(results)
+                sha, base, profile = 'a' * 40, 'b' * 40, 'hosted'
+                records = [{'check': check, 'sha': sha, 'profile': profile, 'status': 'PASS'}
+                           for check in result['required'] if check != 'pg18-validation.yml:pg18-sources']
+                outcome = results.evaluate([path], sha, base, profile, records)
+                self.assertEqual(outcome['status'], 'BLOCKED')
+                self.assertIn({'check': 'pg18-validation.yml:pg18-sources',
+                               'profile': profile, 'status': 'MISSING'}, outcome['stages'])
+
     def test_wave_one_paths(self):
         cases = {
             'scripts/pg18-check-results.py': {'control'},

@@ -45,3 +45,6 @@
 - [Preparação de evidência runtime PG18](runtime20.md)
 - [Elegibilidade de retenção da auditoria](domain20.md)
 - [Falha intermediária e retomada DDL](atomic20.md)
+
+- [Preflight do harness PG18](pg18-harness.md)
+- [Executor T2 PG18](t2-executor.md)

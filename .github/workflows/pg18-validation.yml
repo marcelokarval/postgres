@@ -17,6 +17,8 @@ on:
       - '.github/actions/nix-install-ephemeral/**'
       - 'scripts/validate-pg18.sh'
       - 'scripts/check-pg18-sources.py'
+      - 'scripts/check-pg18-harness.py'
+      - 'scripts/test-pg18-harness.py'
       - 'scripts/triage-pg18-failure.sh'
       - 'scripts/promote-pg18-safe-outs.sh'
       - '.github/workflows/pg18-validation.yml'
@@ -32,6 +34,8 @@ on:
       - '.github/actions/nix-install-ephemeral/**'
       - 'scripts/validate-pg18.sh'
       - 'scripts/check-pg18-sources.py'
+      - 'scripts/check-pg18-harness.py'
+      - 'scripts/test-pg18-harness.py'
       - 'scripts/triage-pg18-failure.sh'
       - 'scripts/promote-pg18-safe-outs.sh'
       - '.github/workflows/pg18-validation.yml'
@@ -54,6 +58,11 @@ jobs:
 
       - name: Install Nix
         uses: ./.github/actions/nix-install-ephemeral
+
+      - name: Check generated PG18 harnesses
+        run: |
+          python3 scripts/test-pg18-harness.py
+          python3 scripts/check-pg18-harness.py
 
       - name: Source audit
         id: validation

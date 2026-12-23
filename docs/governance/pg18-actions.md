@@ -15,7 +15,11 @@ flowchart TD
     A[Identificar PR, SHA e tentativa] --> B[Consultar jobs e logs]
     B --> C{Qual validação?}
     C -->|Governança, mock ou PGlite| D[Verificar T0 e T1]
-    C -->|Imagem PG18| E[Sources, full, slim e checks]
+    C -->|Imagem PG18| K[ShellCheck dos harnesses full e slim]
+    K --> L{Preflight passou?}
+    L -->|Não| M[Bloquear jobs dependentes]
+    L -->|Sim| E[Sources, full, slim e checks]
+    M --> J[Corrigir e executar novamente]
     E --> F{Fases concluídas?}
     F -->|Sim| G[Validar runtime Docker T2]
     F -->|Não| H[Diagnosticar falha ou timeout]
@@ -43,20 +47,24 @@ PG18.6 e posteriores exigem autorização do plugin em `output_plugin_libraries`
 
 O inventário é versionado em `openspec/coverage/workflows.json`. `scripts/check-workflows.py` compara arquivos, eventos e runners, valida permissões `contents: read`, dependências entre jobs e referências fixadas; `scripts/test-workflows.py` testa essa política. Actions externas usam SHA completo; actions compostas locais também são inspecionadas. A exceção explícita de subactions permite `nix-community/cache-nix-action/restore` e `/save` fixadas em SHA: não aceite referências arbitrárias ou tags mutáveis. O instalador composto efêmero instala Nix 2.34.6 em modo daemon; o composto self-hosted verifica toolchain local. No PR #3, jobs ficaram em fila porque os runners Blacksmith estavam indisponíveis. Foram removidos quatro workflows herdados: `cli-smoke-test`, `docker-image-test`, `nix-build` e `nix-eval`. A remoção inicialmente deixou `openspec/coverage/workflows.json` desatualizado e fez o OpenSpec falhar; o commit `3b2a496` corrigiu o inventário. Para evitar repetição, atualize inventário e workflows juntos e execute os verificadores acima. O workflow hospedado do #4 usa `ubuntu-24.04`; não presuma Blacksmith, e confirme runners e inventário no SHA executado.
 
-Historicamente, o #4 previa um job combinado de até 360 minutos e Docker separado de 120 minutos. No fluxo atual, a auditoria precede a matriz full/slim; os quatro grupos de checks aguardam a matriz e ainda são tentados se um build falhar, desde que a auditoria passe e a execução não seja cancelada. Docker exige sucesso de sources, builds e checks e dispõe de 120 minutos. Cada job Nix hospedado tem limite de 360 minutos. O workflow self-hosted manual tem um único job dedicado de até 720 minutos; veja [runner](../operations/runner18.md) e [reuso Nix](../operations/nix-reuse.md). Esses limites não provam conclusão nem homologação. Em `workflow_dispatch`, `docker_test=false` pula Docker: isso não é T2 completo. Em PR, uma nova execução do mesmo grupo pode cancelar a anterior; push/manual segue as regras de concorrência do workflow. Filtros de paths podem fazer uma alteração não disparar o workflow: ausência de execução não significa sucesso.
+Historicamente, o #4 previa um job combinado de até 360 minutos e Docker separado de 120 minutos. No fluxo atual, o preflight executa ShellCheck nos harnesses reais full e slim antes da auditoria; uma falha bloqueia os jobs dependentes. A auditoria precede a matriz full/slim; os quatro grupos de checks aguardam a matriz e ainda são tentados se um build falhar, desde que a auditoria passe e a execução não seja cancelada. Docker exige sucesso de sources, builds e checks e dispõe de 120 minutos. Cada job Nix hospedado tem limite de 360 minutos. O workflow self-hosted manual tem um único job dedicado de até 720 minutos; veja [runner](../operations/runner18.md) e [reuso Nix](../operations/nix-reuse.md). Esses limites não provam conclusão nem homologação. Em `workflow_dispatch`, `docker_test=false` pula Docker: isso não é T2 completo. Em PR, uma nova execução do mesmo grupo pode cancelar a anterior; push/manual segue as regras de concorrência do workflow. Filtros de paths podem fazer uma alteração não disparar o workflow: ausência de execução não significa sucesso.
 
-Com Nix, Python e dependências instalados, na raiz e no SHA correto:
+Com Nix 2.34.6, flakes, Python, ShellCheck e demais dependências instalados em Linux x86_64, na raiz e no SHA correto:
 
 ```bash
 python3 scripts/check-workflows.py
 python3 scripts/test-workflows.py
 python3 scripts/test-pg18-sources.py
+python3 scripts/test-pg18-harness.py
+python3 scripts/check-pg18-harness.py
 scripts/validate-pg18.sh --phase sources --skip-docker-build --skip-docker-test
 scripts/validate-pg18.sh --phase full --skip-docker-build --skip-docker-test
 scripts/validate-pg18.sh --phase slim --skip-docker-build --skip-docker-test
 scripts/validate-pg18.sh --phase checks --skip-docker-build --skip-docker-test
 scripts/validate-pg18.sh --skip-nix-builds
 ```
+
+O [guia do preflight](../operations/pg18-harness.md) descreve a avaliação dos scripts reais e seus limites; consulte também o [executor T2](../operations/t2-executor.md). O preflight não substitui builds ou prova de runtime, nem altera resultados de execuções históricas.
 
 Execute em ordem; uma fase isolada não comprova as anteriores. O último comando exige Docker funcional, constrói `Dockerfile-18` e executa o harness `docker-image-test` com Nix; envolve rede, recursos e um daemon Docker autorizado. Não instale, reinicie ou altere um daemon compartilhado sem escopo explícito. Sem Docker, KVM, rede ou recursos suficientes, registre o bloqueio e não substitua a prova por simulação. O fluxo self-hosted é manual e seu ambiente persistente exige cuidado adicional.
 
