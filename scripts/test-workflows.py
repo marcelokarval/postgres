@@ -325,35 +325,133 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
             self.assertEqual(upload["if"], "${{ always() && steps.validation.outcome != 'skipped' }}")
             self.assertEqual(upload["with"]["path"], "tmp/pg18-validation/")
         self.assertIn("--phase sources", next(s for s in source["steps"] if s.get("id") == "validation")["run"])
-        keys = []
         for job in (build, checks):
             self.assertEqual(job["strategy"]["fail-fast"], "false")
             steps = job["steps"]
             self.assertIn("--phase ${{ matrix.phase }}", next(s for s in steps if s.get("id") == "validation")["run"])
             upload = next(s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@"))
             self.assertIn("${{ matrix.phase }}", upload["with"]["name"])
+
+        restore = next(s for s in build["steps"] if s.get("id") == "cache_restore")
+        save = next(s for s in build["steps"] if s.get("id") == "cache_save")
+        self.assertEqual(restore["continue-on-error"], "true")
+        self.assertEqual(save["continue-on-error"], "true")
+        key = save["with"]["primary-key"]
+        self.assertEqual(restore["with"]["primary-key"], key)
+        prefix = restore["with"]["restore-prefixes-first-match"]
+        for token in ("v2", "${{ matrix.phase }}", "${{ runner.os }}", "hashFiles('flake.lock')"):
+            self.assertIn(token, prefix)
+        self.assertTrue(key.startswith(prefix), (key, prefix))
+        self.assertNotIn("${{ github.run_id }}", prefix)
+        self.assertNotIn("${{ github.run_attempt }}", prefix)
+        self.assertIn("${{ github.run_id }}", key)
+        self.assertIn("${{ github.run_attempt }}", key)
+        self.assertIn("success()", save["if"])
+        self.assertIn("github.event_name == 'pull_request'", save["if"])
+        self.assertIn("github.ref == 'refs/heads/develop'", save["if"])
+        self.assertIn("github.event_name == 'push'", save["if"])
+        self.assertIn("github.event_name == 'workflow_dispatch'", save["if"])
+        self.assertEqual(save["if"], "${{ success() && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/develop' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch'))) }}")
+        self.assertIn("develop", config["on"]["push"]["branches"])
+        self.assertIn("pull_request", config["on"])
+        self.assertNotIn("pull_request_target", config["on"])
+
+        for job, phase in ((checks, "full"), (docker, "slim")):
+            steps = job["steps"]
             restore = next(s for s in steps if s.get("id") == "cache_restore")
-            save = next(s for s in steps if s.get("id") == "cache_save")
             self.assertEqual(restore["continue-on-error"], "true")
-            self.assertEqual(save["continue-on-error"], "true")
-            self.assertIn("success()", save["if"])
-            if job is build:
-                self.assertEqual(restore["with"]["primary-key"], save["with"]["primary-key"])
-                self.assertIn("restore-prefixes-first-match", restore["with"])
-            else:
-                expected_full = save["with"]["primary-key"].replace("${{ matrix.phase }}", "full")
-                self.assertEqual(restore["with"]["primary-key"], expected_full)
-                self.assertNotIn("restore-prefixes-first-match", restore["with"])
-            key = save["with"]["primary-key"]
-            for token in ("${{ matrix.phase }}", "${{ github.run_id }}", "${{ github.run_attempt }}", "hashFiles('flake.lock')"):
-                self.assertIn(token, key)
-            keys.extend(key.replace("${{ matrix.phase }}", phase) for phase in job["strategy"]["matrix"]["phase"])
-        self.assertEqual(len(keys), len(set(keys)))
+            self.assertEqual(restore["with"]["primary-key"], key.replace("${{ matrix.phase }}", phase))
+            self.assertNotIn("restore-prefixes-first-match", restore["with"])
+            self.assertFalse(any("cache-nix-action/save@" in s.get("uses", "") for s in steps))
+        self.assertEqual(docker["timeout-minutes"], "360")
         docker_steps = docker["steps"]
-        self.assertTrue(any("scripts/validate-pg18.sh --skip-nix-builds" in s.get("run", "") for s in docker_steps))
+        validation = next(s for s in docker_steps if "scripts/validate-pg18.sh --skip-nix-builds" in s.get("run", ""))
+        self.assertEqual(validation.get("env", {}).get("PG18_DOCKER_NIX_SEED"), "1")
         upload = next(s for s in docker_steps if s.get("uses", "").startswith("actions/upload-artifact@"))
         self.assertEqual(upload["if"], "always()")
         self.assertIn("tmp/pg18-validation/", upload["with"]["path"])
+
+    def test_docker_seed_exports_only_slim_closure_and_cleans_up(self):
+        # Exercise the dispatcher with a local store double and capture the named
+        # BuildKit context while it exists. No real Nix or Docker is invoked.
+        scripts = {
+            "nix": r'''printf 'nix %s\n' "$*" >> "$PG18_TEST_CALLS"
+if [[ "$*" == "eval --raw .#psql_18_slim/bin.outPath" ]]; then
+  [[ "$SEED_STATE" != eval_fail ]] || exit 44
+  printf '/nix/store/slim-output\n'
+else
+  exit 90
+fi''',
+            "nix-store": r'''printf 'nix-store %s\n' "$*" >> "$PG18_TEST_CALLS"
+case "$1" in
+  --check-validity) [[ "$SEED_STATE" != missing ]] ;;
+  --query) printf '/nix/store/dependency\n/nix/store/slim-output\n' ;;
+  --export) [[ "$SEED_STATE" != export_fail ]] || exit 42; printf 'closure-data' ;;
+  *) exit 91 ;;
+esac''',
+            "docker": r'''printf 'docker %s\n' "$*" >> "$PG18_TEST_CALLS"
+for arg in "$@"; do
+  if [[ "$arg" == pg18seed=* ]]; then
+    dir=${arg#pg18seed=}
+    printf '%s\n' "$dir" > "$SEED_CONTEXT"
+    gzip -dc "$dir/seed.nix.gz" > "$SEED_CAPTURE"
+    [[ ! -e "$dir/requisites" ]] || exit 92
+  fi
+done
+[[ "$SEED_STATE" != docker_fail ]] || exit 43''',
+            "df": r'''available=90000000
+[[ "$SEED_STATE" != low_space ]] || available=1
+printf 'Filesystem 1024-blocks Used Available Capacity Mounted\nmock 99999999 0 %s 0%% /\n' "$available"
+''',
+        }
+        for name, script in scripts.items():
+            path = self.bin / name
+            path.write_text("#!/usr/bin/env bash\n" + script + "\n")
+            path.chmod(0o755)
+        context, capture = self.tmp / "context", self.tmp / "capture"
+        env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}",
+               "PG18_TEST_CALLS": str(self.calls), "PG18_DOCKER_NIX_SEED": "1",
+               "SEED_CONTEXT": str(context), "SEED_CAPTURE": str(capture)}
+        for state, expected in (("present", 0), ("missing", 0), ("low_space", 0),
+                                ("export_fail", 42), ("docker_fail", 43), ("eval_fail", 44)):
+            with self.subTest(state=state):
+                self.calls.write_text("")
+                context.unlink(missing_ok=True)
+                capture.unlink(missing_ok=True)
+                log_dir = self.tmp / ("docker-" + state)
+                existing_seeds = set(Path("/tmp").glob("pg18-seed.*"))
+                result = subprocess.run(
+                    ["bash", str(ROOT / "scripts/validate-pg18.sh"), "--skip-nix-builds",
+                     "--skip-docker-test", "--log-dir", str(log_dir)],
+                    cwd=ROOT, env={**env, "SEED_STATE": state}, capture_output=True,
+                    text=True, timeout=30)
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                self.assertEqual(set(Path("/tmp").glob("pg18-seed.*")) - existing_seeds, set())
+                calls = self.calls.read_text().splitlines()
+                self.assertEqual(calls[0], "nix eval --raw .#psql_18_slim/bin.outPath")
+                if state != "eval_fail":
+                    self.assertIn("nix-store --check-validity /nix/store/slim-output", calls)
+                if state in ("missing", "low_space"):
+                    self.assertFalse(any("--export" in call or "--build-context" in call for call in calls))
+                    self.assertIn("using cold build", result.stdout)
+                elif state != "eval_fail":
+                    self.assertIn("nix-store --query --requisites /nix/store/slim-output", calls)
+                    self.assertIn("nix-store --export /nix/store/dependency /nix/store/slim-output", calls)
+                if state in ("present", "docker_fail"):
+                    self.assertEqual(capture.read_text(), "closure-data")
+                    self.assertFalse(Path(context.read_text().strip()).exists())
+                    self.assertTrue(any("--build-context pg18seed=" in call for call in calls))
+                    self.assertTrue((log_dir / "14-docker-build.log").exists())
+                if state in ("export_fail", "eval_fail"):
+                    self.assertFalse(any(call.startswith("docker ") for call in calls))
+                if expected:
+                    self.assertNotIn("finished successfully", (log_dir / "summary.txt").read_text())
+
+        dockerfile = (ROOT / "Dockerfile-18").read_text()
+        self.assertIn("FROM scratch AS pg18seed", dockerfile)
+        self.assertIn("--mount=type=bind,from=pg18seed,target=/pg18seed,ro", dockerfile)
+        self.assertIn("gzip -dc /pg18seed/seed.nix.gz | nix-store --import", dockerfile)
+        self.assertIn("set -o pipefail", dockerfile)
 
     def test_legacy_upgrades_are_explicit_and_failure_is_fatal(self):
         result, calls, _ = self.run_phase("checks-legacy-upgrades")

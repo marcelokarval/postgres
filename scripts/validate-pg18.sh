@@ -10,6 +10,7 @@ RUN_NIX_BUILDS=true
 RUN_DOCKER_BUILD=true
 RUN_DOCKER_TEST=true
 PHASE=all
+SEED_DIR=
 
 usage() {
   cat <<'EOF'
@@ -25,6 +26,9 @@ Options:
   --skip-nix-builds      Skip all nix build steps
   --skip-docker-build    Skip docker build for Dockerfile-18
   --skip-docker-test     Skip nix docker-image-test harness
+
+Environment:
+  PG18_DOCKER_NIX_SEED=1  Reuse an existing local slim closure in the Docker build
   -h, --help             Show this help
 
 Examples:
@@ -227,7 +231,56 @@ if [[ "$RUN_NIX_BUILDS" == true ]]; then
 fi
 
 if [[ "$RUN_DOCKER_BUILD" == true ]]; then
-  run_step 14-docker-build docker build -f Dockerfile-18 -t "$IMAGE_TAG" .
+  docker_args=(build -f Dockerfile-18 -t "$IMAGE_TAG")
+  if [[ "${PG18_DOCKER_NIX_SEED:-0}" == 1 ]]; then
+    require_cmd nix
+    require_cmd nix-store
+    require_cmd gzip
+    # Evaluate only; never realise or build anything on the host here.
+    seed_out="$(cd "$ROOT_DIR" && nix eval --raw .#psql_18_slim/bin.outPath)"
+    log "PG18 Docker seed output: $seed_out"
+    if nix-store --check-validity "$seed_out" >/dev/null 2>&1; then
+      # Cap the temporary archive at 4 GiB and reserve the same free space before
+      # exporting. The directory is private, outside the build context, and
+      # removed on normal exit, failures, and catchable termination signals.
+      seed_limit_kib=4194304
+      seed_free_kib="$(df -Pk /tmp | awk 'NR == 2 {print $4}')"
+      if [[ ! "$seed_free_kib" =~ ^[0-9]+$ ]] || (( seed_free_kib < seed_limit_kib )); then
+        log "PG18 Docker seed unavailable: less than 4 GiB free in /tmp; using cold build"
+      else
+        SEED_DIR="$(mktemp -d /tmp/pg18-seed.XXXXXXXX)"
+        trap '[[ -z "$SEED_DIR" ]] || rm -rf -- "$SEED_DIR"' EXIT
+        trap 'exit 130' INT
+        trap 'exit 143' TERM
+        if nix-store --query --requisites "$seed_out" > "$SEED_DIR/requisites"; then
+          :
+        else
+          status=$?
+          log "ERROR PG18 Docker seed closure query failed: exit_code=$status"
+          exit "$status"
+        fi
+        mapfile -t seed_paths < "$SEED_DIR/requisites"
+        if (( ${#seed_paths[@]} == 0 )); then
+          log "ERROR PG18 Docker seed has an empty closure"
+          exit 1
+        fi
+        log "Exporting PG18 Docker seed closure (${#seed_paths[@]} paths; maximum 4 GiB compressed)"
+        if (ulimit -f "$seed_limit_kib"; nix-store --export "${seed_paths[@]}" | gzip -1 > "$SEED_DIR/seed.nix.gz"); then
+          :
+        else
+          status=$?
+          log "ERROR PG18 Docker seed export failed: exit_code=$status"
+          exit "$status"
+        fi
+        rm -f "$SEED_DIR/requisites"
+        log "PG18 Docker seed exported: $seed_out ($(wc -c < "$SEED_DIR/seed.nix.gz") bytes)"
+        docker_args+=(--build-context "pg18seed=$SEED_DIR")
+      fi
+    else
+      log "PG18 Docker seed output is not in the local store; using cold build"
+    fi
+  fi
+  run_step 14-docker-build docker "${docker_args[@]}" .
 fi
 
 if [[ "$RUN_DOCKER_TEST" == true ]]; then

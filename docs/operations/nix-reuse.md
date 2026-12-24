@@ -2,11 +2,27 @@
 
 <!-- impact: infra governance -->
 
-O build `full` inclui PostgreSQL e as extensões usadas pelos harnesses em `nix/checks.nix`. Os quatro jobs de checks aguardam o término da matriz de builds e restauram especificamente o snapshot `full` da mesma execução e tentativa, com Nix 2.34.6, sistema operacional e hash de `flake.lock` na chave. Isso evita a seleção arbitrária de outro snapshot pelo prefixo genérico enquanto os jobs ainda estão compilando. Nix continua avaliando e executando cada check solicitado; a presença do cache não é um resultado de teste.
+O namespace `pg18-nix-v2` separa Nix 2.34.6, SO, hash de `flake.lock` e variante (`full` ou `slim`) antes do ID e tentativa da execução. Cada build tenta primeiro sua chave exata e depois um prefixo restrito à mesma variante e ao mesmo lock; o Nix determina os caminhos válidos para as entradas atuais. Após um build bem-sucedido, cada variante salva um snapshot. Os quatro checks aguardam a matriz e restauram somente a chave `full` exata da mesma execução e tentativa, sem salvamentos redundantes; o Docker restaura somente a chave `slim` exata. Uma nova tentativa pode não encontrar o snapshot anterior. Se um build falhar, os checks ainda são tentados quando a auditoria de fontes passou e a execução não foi cancelada; Docker exige sucesso das dependências.
 
-O salvamento ocorre somente depois de um build bem-sucedido, com chaves distintas por fase. Em PR o cache fica limitado às regras de escopo de cache do GitHub, sem `pull_request_target`, segredos ou permissões extras; pushes e execuções manuais em `develop` também podem salvá-lo. Em outras refs, ou se o cache não existir, for removido, exceder a quota ou falhar ao salvar/restaurar, o check continua frio. Se um build falhar, os checks ainda são tentados após a matriz terminar, desde que a auditoria de fontes tenha passado e a execução não tenha sido cancelada. O runtime Docker ainda exige sucesso de todas as dependências. Uma reexecução de jobs falhos pode usar outra tentativa e, portanto, não encontrar o snapshot anterior.
+Em PR, o cache salvo pertence a `refs/pull/N/merge` e não pode alimentar `develop` ou outros PRs. Após integrar esta alteração em `develop`, execute um push que corresponda aos filtros de paths ou `workflow_dispatch` em `develop`, para alimentar snapshots compartilháveis de ambas variantes. Não promova caches de refs de PR. As [regras de escopo do GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching) determinam quais caches cada execução pode ler. O workflow mantém `contents: read`, sem segredos ou permissões extras.
 
-Confira nos logs a chave e o resultado do restore/save, tempos, espaço em disco e se os pacotes caros foram compilados novamente. A chave exata evita aceitar um snapshot parcial de outra fase; a resolução por derivação do Nix continua determinando quais caminhos servem às entradas atuais. O cache contém inputs do store e nunca deve receber segredos. Quota, custo de transferência, escopo de PR e sucesso real do restore ainda precisam ser medidos no Actions para o SHA efetivo. A otimização não garante conclusão dentro de 360 minutos: misses podem recompilar e expirar. Não aumenta concorrência de compilação nem altera swap ou limites de memória.
+No job Docker, `PG18_DOCKER_NIX_SEED=1` consulta o outPath slim no store restaurado. Se estiver presente e houver espaço suficiente, a closure é exportada para um diretório temporário privado e fornecida como contexto BuildKit; o builder importa a closure e ainda executa o build da imagem e o harness Docker. Se o output estiver ausente ou faltar espaço, segue um build frio. Falhas na avaliação do outPath, na consulta, na exportação ou na importação da closure encerram a validação; exceder o limite do arquivo também causa falha na exportação. O arquivo comprimido tem limite de 4 GiB, e o diretório é removido na saída normal, falha ou sinais capturáveis. O build local sem seed continua disponível.
+
+```mermaid
+flowchart TD
+    A[Avaliar outPath slim] --> B{Avaliação passou?}
+    B -->|Não| X[Encerrar validação com erro]
+    B -->|Sim| C{Output local válido?}
+    C -->|Não| F[Build Docker frio]
+    C -->|Sim| G{Espaço suficiente?}
+    G -->|Não| F
+    G -->|Sim| D[Consultar, exportar e importar closure]
+    D -->|Erro ou limite excedido| X
+    D -->|Sucesso| E[Build Docker e harness]
+    F --> E
+```
+
+Confira nos logs chave, restore/save, disponibilidade do outPath antes do build, exportação e importação do seed, tempos, espaço e recompilações. A presença do output local não garante que tenha vindo do cache nem comprova testes. Restore/save são best effort; miss, eviction, quota ou falha podem deixar o build frio. O cache contém inputs do store e nunca deve receber segredos. O comportamento e a economia precisam ser medidos no Actions para o SHA efetivo. O limite de 360 minutos por job não garante conclusão; misses podem recompilar e expirar. A otimização não aumenta concorrência de compilação nem altera swap ou limites de memória.
 
 Os testes locais de política e dispatcher são `python3 scripts/test-workflows.py` e `python3 scripts/test-pg18-ci-impact.py`; não provam hit real ou paridade dos artefatos. Para BR-CICACHE e BR-CIKVM ainda são necessárias execuções cold e warm em ambiente compatível, com chave, proveniência, tempos, manifestos e equivalência dos artefatos; falhas, cancelamentos e ausência de evidência não são PASS. Consulte [auditoria de fontes e cache](../pg18-nix-sources.md) e [impacto na CI](pg18-impact.md).
 
