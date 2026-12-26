@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1.6
 # Alpine-based slim PostgreSQL 18 image with Nix extensions
 
+FROM scratch AS pg18seed
+
 ####################
 # Stage 1: Nix builder
 ####################
@@ -33,6 +35,18 @@ RUN nix --version
 
 WORKDIR /nixpg
 COPY . .
+
+# A named BuildKit context may supply a closure exported from the same validation run.
+# The scratch stage makes ordinary local builds work without a named context.
+RUN --mount=type=bind,from=pg18seed,target=/pg18seed,ro \
+    set -eu; set -o pipefail; \
+    if [ -f /pg18seed/seed.nix.gz ]; then \
+      echo "Importing PG18 Nix closure"; \
+      gzip -dc /pg18seed/seed.nix.gz | nix-store --import; \
+      echo "PG18 Nix closure imported"; \
+    else \
+      echo "No PG18 Nix closure supplied; using cold build"; \
+    fi
 
 # Build PostgreSQL with extensions
 RUN nix profile add --show-trace path:.#psql_18_slim/bin && \
