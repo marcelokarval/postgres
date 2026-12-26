@@ -69,6 +69,13 @@ class SourceTests(unittest.TestCase):
             with self.subTest(value=invalid), self.assertRaises(ValueError):
                 validate(invalid)
 
+    def test_library_map_requires_wal2json(self):
+        self.assertIn("wal2json.so", audit["LIBRARIES"])
+        lines = [f"{name} /nix/store/{'a' * 32}-extension/lib/{name}"
+                 for name in sorted(audit["LIBRARIES"]) if name != "wal2json.so"]
+        with self.assertRaisesRegex(ValueError, "wal2json.so"):
+            audit["validate_library_map"]("\n".join(lines))
+
     def test_requires_supporting_sources(self):
         del self.graph["pgtap-patch.drv"]
         with self.assertRaisesRegex(ValueError, "pgtap-patch"):

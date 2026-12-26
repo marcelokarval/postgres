@@ -26,6 +26,7 @@ spec = importlib.util.spec_from_file_location('atomic', ROOT / 'scripts/ddl-atom
 a = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a)
 SQL = 'CREATE TABLE public.atomic_effect (id integer PRIMARY KEY); INSERT INTO public.atomic_effect VALUES (1);'
+SECOND_SQL = 'INSERT INTO public.atomic_effect VALUES (2); CREATE TABLE public.atomic_second_effect (id integer PRIMARY KEY); INSERT INTO public.atomic_second_effect VALUES (2);'
 
 
 def connect(port, password, database='postgres', name='atomic-test'):
@@ -82,12 +83,17 @@ class AtomicPG18(unittest.TestCase):
             file = Path(cls.fixture.name) / 'effect.sql'
             file.write_text(SQL)
             path = file.relative_to(ROOT).as_posix()
+            second_file = Path(cls.fixture.name) / 'second.sql'
+            second_file.write_text(SECOND_SQL)
+            second_path = second_file.relative_to(ROOT).as_posix()
             original = json.loads((ROOT / 'database/ddl/manifest.json').read_text())
             package = copy.deepcopy(original['packages'][0])
-            package['files'] = [package['files'][0], {'path': path, 'sha256': hashlib.sha256(SQL.encode()).hexdigest(), 'depends_on': [a.BOOT], 'transaction': 'transactional', 'capabilities': ['postgresql-18']}]
+            package['files'] = [package['files'][0], {'path': path, 'sha256': hashlib.sha256(SQL.encode()).hexdigest(), 'depends_on': [a.BOOT], 'transaction': 'transactional', 'capabilities': ['postgresql-18']}, {'path': second_path, 'sha256': hashlib.sha256(SECOND_SQL.encode()).hexdigest(), 'depends_on': [path], 'transaction': 'transactional', 'capabilities': ['postgresql-18']}]
             cls.manifest = {'manifest_version': 1, 'tracking_schema': 'base', 'packages': [package]}
             cls.path = path
             cls.checksum = package['files'][1]['sha256']
+            cls.second_path = second_path
+            cls.second_checksum = package['files'][2]['sha256']
         except BaseException:
             cls.cleanup()
             raise
@@ -110,7 +116,8 @@ class AtomicPG18(unittest.TestCase):
         return a.install(conn, self.manifest, ['base'], 'base', plan, selected, content)
 
     def check_success(self, conn, attempts):
-        self.assertEqual(conn.execute('SELECT * FROM public.atomic_effect').fetchall(), [(1,)])
+        self.assertEqual(conn.execute('SELECT * FROM public.atomic_effect ORDER BY id').fetchall(), [(1,), (2,)])
+        self.assertEqual(conn.execute('SELECT * FROM public.atomic_second_effect').fetchall(), [(2,)])
         atomic = conn.execute('SELECT package_id, path, checksum FROM base.ddl_atomic_applied ORDER BY path').fetchall()
         legacy = conn.execute("SELECT package_name, filename, checksum, status FROM base.ddl_migrations ORDER BY filename").fetchall()
         expected = [(pid, entry['path'], entry['sha256']) for pid, entry in a.prepare(self.manifest, ['base'], 'base')[1]]
@@ -120,17 +127,20 @@ class AtomicPG18(unittest.TestCase):
 
     def test_rollback_and_reapply(self):
         with connect(self.port, self.password, 'rollback_lab') as conn:
-            # Bootstrap alone, then fail the applied-ledger insert after the DDL and legacy insert.
+            # Bootstrap alone, then fail the second file's ledger insert after its DDL.
             plan, selected, content = a.prepare(self.manifest, ['base'], 'base')
             a.install(conn, self.manifest, ['base'], 'base', plan, selected[:1], content)
-            conn.execute("CREATE FUNCTION base.reject_atomic() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'injected before commit'; END $$")
+            conn.execute("CREATE FUNCTION base.reject_atomic() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.path LIKE '%/second.sql' THEN RAISE EXCEPTION 'injected before commit'; END IF; RETURN NEW; END $$")
             conn.execute('CREATE TRIGGER reject_atomic BEFORE INSERT ON base.ddl_atomic_applied FOR EACH ROW EXECUTE FUNCTION base.reject_atomic()')
             with self.assertRaises(psycopg.Error):
                 self.install(conn)
-            self.assertIsNone(conn.execute("SELECT to_regclass('public.atomic_effect')").fetchone()[0])
-            self.assertEqual(conn.execute('SELECT count(*) FROM base.ddl_atomic_applied WHERE path = %s', (self.path,)).fetchone()[0], 0)
-            self.assertEqual(conn.execute('SELECT count(*) FROM base.ddl_migrations WHERE filename = %s', (Path(self.path).name,)).fetchone()[0], 0)
-            attempt = [('base', self.path, self.checksum, 'apply failed')]
+            self.assertEqual(conn.execute('SELECT * FROM public.atomic_effect').fetchall(), [(1,)])
+            self.assertIsNone(conn.execute("SELECT to_regclass('public.atomic_second_effect')").fetchone()[0])
+            self.assertEqual(conn.execute('SELECT package_id, path, checksum FROM base.ddl_atomic_applied WHERE path = %s', (self.path,)).fetchall(), [('base', self.path, self.checksum)])
+            self.assertEqual(conn.execute('SELECT count(*) FROM base.ddl_migrations WHERE filename = %s AND checksum = %s AND status = %s', (Path(self.path).name, self.checksum, 'applied')).fetchone()[0], 1)
+            self.assertEqual(conn.execute('SELECT count(*) FROM base.ddl_atomic_applied WHERE path = %s', (self.second_path,)).fetchone()[0], 0)
+            self.assertEqual(conn.execute('SELECT count(*) FROM base.ddl_migrations WHERE filename = %s', (Path(self.second_path).name,)).fetchone()[0], 0)
+            attempt = [('base', self.second_path, self.second_checksum, 'apply failed')]
             self.assertEqual(conn.execute('SELECT package_id, path, checksum, error FROM base.ddl_atomic_attempts').fetchall(), attempt)
             conn.execute('DROP TRIGGER reject_atomic ON base.ddl_atomic_applied')
             self.install(conn)

@@ -264,6 +264,7 @@
         "pgaudit.so" = "pgaudit";
         "vector.so" = "vector";
         "pg_jsonschema.so" = "pg_jsonschema";
+        "wal2json.so" = "wal2json";
         "postgis-3.so" = "postgis";
         "postgis_raster-3.so" = "postgis";
         "postgis_topology-3.so" = "postgis";

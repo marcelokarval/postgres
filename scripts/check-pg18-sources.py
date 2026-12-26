@@ -26,7 +26,7 @@ ORIGINS = {
 LIBRARIES = {
     "pg_cron.so", "pg_net.so", "pgaudit.so", "vector.so", "pg_jsonschema.so",
     "postgis-3.so", "postgis_raster-3.so", "postgis_topology-3.so",
-    "postgis_sfcgal-3.so", "address_standardizer-3.so",
+    "postgis_sfcgal-3.so", "address_standardizer-3.so", "wal2json.so",
 }
 
 
