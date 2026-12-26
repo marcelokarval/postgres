@@ -325,35 +325,222 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
             self.assertEqual(upload["if"], "${{ always() && steps.validation.outcome != 'skipped' }}")
             self.assertEqual(upload["with"]["path"], "tmp/pg18-validation/")
         self.assertIn("--phase sources", next(s for s in source["steps"] if s.get("id") == "validation")["run"])
-        keys = []
         for job in (build, checks):
             self.assertEqual(job["strategy"]["fail-fast"], "false")
             steps = job["steps"]
             self.assertIn("--phase ${{ matrix.phase }}", next(s for s in steps if s.get("id") == "validation")["run"])
             upload = next(s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@"))
             self.assertIn("${{ matrix.phase }}", upload["with"]["name"])
+
+        restore = next(s for s in build["steps"] if s.get("id") == "cache_restore")
+        save = next(s for s in build["steps"] if s.get("id") == "cache_save")
+        self.assertEqual(restore["continue-on-error"], "true")
+        self.assertEqual(save["continue-on-error"], "true")
+        key = save["with"]["primary-key"]
+        self.assertEqual(restore["with"]["primary-key"], key)
+        prefix = restore["with"]["restore-prefixes-first-match"]
+        for token in ("v2", "${{ matrix.phase }}", "${{ runner.os }}", "hashFiles('flake.lock')"):
+            self.assertIn(token, prefix)
+        self.assertTrue(key.startswith(prefix), (key, prefix))
+        self.assertNotIn("${{ github.run_id }}", prefix)
+        self.assertNotIn("${{ github.run_attempt }}", prefix)
+        self.assertIn("${{ github.run_id }}", key)
+        self.assertIn("${{ github.run_attempt }}", key)
+        self.assertIn("success()", save["if"])
+        self.assertIn("github.event_name == 'pull_request'", save["if"])
+        self.assertIn("github.ref == 'refs/heads/develop'", save["if"])
+        self.assertIn("github.event_name == 'push'", save["if"])
+        self.assertIn("github.event_name == 'workflow_dispatch'", save["if"])
+        self.assertEqual(save["if"], "${{ success() && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/develop' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch'))) }}")
+        self.assertIn("develop", config["on"]["push"]["branches"])
+        self.assertIn("pull_request", config["on"])
+        self.assertNotIn("pull_request_target", config["on"])
+
+        for job, phase in ((checks, "full"), (docker, "slim")):
+            steps = job["steps"]
             restore = next(s for s in steps if s.get("id") == "cache_restore")
-            save = next(s for s in steps if s.get("id") == "cache_save")
             self.assertEqual(restore["continue-on-error"], "true")
-            self.assertEqual(save["continue-on-error"], "true")
-            self.assertIn("success()", save["if"])
-            if job is build:
-                self.assertEqual(restore["with"]["primary-key"], save["with"]["primary-key"])
-                self.assertIn("restore-prefixes-first-match", restore["with"])
-            else:
-                expected_full = save["with"]["primary-key"].replace("${{ matrix.phase }}", "full")
-                self.assertEqual(restore["with"]["primary-key"], expected_full)
-                self.assertNotIn("restore-prefixes-first-match", restore["with"])
-            key = save["with"]["primary-key"]
-            for token in ("${{ matrix.phase }}", "${{ github.run_id }}", "${{ github.run_attempt }}", "hashFiles('flake.lock')"):
-                self.assertIn(token, key)
-            keys.extend(key.replace("${{ matrix.phase }}", phase) for phase in job["strategy"]["matrix"]["phase"])
-        self.assertEqual(len(keys), len(set(keys)))
+            self.assertEqual(restore["with"]["primary-key"], key.replace("${{ matrix.phase }}", phase))
+            self.assertNotIn("restore-prefixes-first-match", restore["with"])
+            self.assertFalse(any("cache-nix-action/save@" in s.get("uses", "") for s in steps))
+        self.assertEqual(docker["timeout-minutes"], "360")
         docker_steps = docker["steps"]
-        self.assertTrue(any("scripts/validate-pg18.sh --skip-nix-builds" in s.get("run", "") for s in docker_steps))
+        validation = next(s for s in docker_steps if "scripts/validate-pg18.sh --skip-nix-builds" in s.get("run", ""))
+        self.assertEqual(validation.get("env", {}).get("PG18_DOCKER_NIX_SEED"), "1")
         upload = next(s for s in docker_steps if s.get("uses", "").startswith("actions/upload-artifact@"))
         self.assertEqual(upload["if"], "always()")
         self.assertIn("tmp/pg18-validation/", upload["with"]["path"])
+
+    def test_docker_seed_exports_only_slim_closure_and_cleans_up(self):
+        # Exercise the dispatcher with a local store double and capture the named
+        # BuildKit context while it exists. No real Nix or Docker is invoked.
+        scripts = {
+            "nix": r'''printf 'nix %s\n' "$*" >> "$PG18_TEST_CALLS"
+if [[ "$*" == "eval --raw .#psql_18_slim/bin.outPath" ]]; then
+  [[ "$SEED_STATE" != eval_fail ]] || exit 44
+  printf '/nix/store/slim-output\n'
+else
+  exit 90
+fi''',
+            "nix-store": r'''printf 'nix-store %s\n' "$*" >> "$PG18_TEST_CALLS"
+case "$1" in
+  --check-validity) [[ "$SEED_STATE" != missing ]] ;;
+  --query) printf '/nix/store/dependency\n/nix/store/slim-output\n' ;;
+  --export) [[ "$SEED_STATE" != export_fail ]] || exit 42; printf 'closure-data' ;;
+  *) exit 91 ;;
+esac''',
+            "docker": r'''printf 'docker %s\n' "$*" >> "$PG18_TEST_CALLS"
+for arg in "$@"; do
+  if [[ "$arg" == pg18seed=* ]]; then
+    dir=${arg#pg18seed=}
+    printf '%s\n' "$dir" > "$SEED_CONTEXT"
+    gzip -dc "$dir/seed.nix.gz" > "$SEED_CAPTURE"
+    [[ ! -e "$dir/requisites" ]] || exit 92
+  fi
+done
+[[ "$SEED_STATE" != docker_fail ]] || exit 43''',
+            "df": r'''available=90000000
+[[ "$SEED_STATE" != low_space ]] || available=1
+printf 'Filesystem 1024-blocks Used Available Capacity Mounted\nmock 99999999 0 %s 0%% /\n' "$available"
+''',
+        }
+        for name, script in scripts.items():
+            path = self.bin / name
+            path.write_text("#!/usr/bin/env bash\n" + script + "\n")
+            path.chmod(0o755)
+        context, capture = self.tmp / "context", self.tmp / "capture"
+        env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}",
+               "PG18_TEST_CALLS": str(self.calls), "PG18_DOCKER_NIX_SEED": "1",
+               "SEED_CONTEXT": str(context), "SEED_CAPTURE": str(capture)}
+        for state, expected in (("present", 0), ("missing", 0), ("low_space", 0),
+                                ("export_fail", 42), ("docker_fail", 43), ("eval_fail", 44)):
+            with self.subTest(state=state):
+                self.calls.write_text("")
+                context.unlink(missing_ok=True)
+                capture.unlink(missing_ok=True)
+                log_dir = self.tmp / ("docker-" + state)
+                existing_seeds = set(Path("/tmp").glob("pg18-seed.*"))
+                result = subprocess.run(
+                    ["bash", str(ROOT / "scripts/validate-pg18.sh"), "--skip-nix-builds",
+                     "--skip-docker-test", "--log-dir", str(log_dir)],
+                    cwd=ROOT, env={**env, "SEED_STATE": state}, capture_output=True,
+                    text=True, timeout=30)
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                self.assertEqual(set(Path("/tmp").glob("pg18-seed.*")) - existing_seeds, set())
+                calls = self.calls.read_text().splitlines()
+                self.assertEqual(calls[0], "nix eval --raw .#psql_18_slim/bin.outPath")
+                if state != "eval_fail":
+                    self.assertIn("nix-store --check-validity /nix/store/slim-output", calls)
+                if state in ("missing", "low_space"):
+                    self.assertFalse(any("--export" in call or "--build-context" in call for call in calls))
+                    self.assertIn("using cold build", result.stdout)
+                elif state != "eval_fail":
+                    self.assertIn("nix-store --query --requisites /nix/store/slim-output", calls)
+                    self.assertIn("nix-store --export /nix/store/dependency /nix/store/slim-output", calls)
+                if state in ("present", "docker_fail"):
+                    self.assertEqual(capture.read_text(), "closure-data")
+                    self.assertFalse(Path(context.read_text().strip()).exists())
+                    self.assertTrue(any("--build-context pg18seed=" in call for call in calls))
+                    self.assertTrue((log_dir / "14-docker-build.log").exists())
+                if state in ("export_fail", "eval_fail"):
+                    self.assertFalse(any(call.startswith("docker ") for call in calls))
+                if expected:
+                    self.assertNotIn("finished successfully", (log_dir / "summary.txt").read_text())
+
+        dockerfile = (ROOT / "Dockerfile-18").read_text()
+        self.assertIn("FROM scratch AS pg18seed", dockerfile)
+        self.assertIn("--mount=type=bind,from=pg18seed,target=/pg18seed,ro", dockerfile)
+        self.assertIn("gzip -dc /pg18seed/seed.nix.gz | nix-store --import", dockerfile)
+        self.assertIn("set -o pipefail", dockerfile)
+
+    def test_docker_test_dispatches_pg18_app_and_propagates_failure(self):
+        for fail, expected in (("", 0), ("docker-image-test-pg18", 42)):
+            with self.subTest(fail=fail):
+                self.calls.write_text("")
+                log_dir = self.tmp / ("harness-fail" if fail else "harness-success")
+                env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}",
+                       "PG18_TEST_CALLS": str(self.calls), "PG18_TEST_FAIL": fail}
+                result = subprocess.run(
+                    ["bash", str(ROOT / "scripts/validate-pg18.sh"), "--skip-nix-builds",
+                     "--skip-docker-build", "--log-dir", str(log_dir)],
+                    cwd=ROOT, env=env, capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                self.assertEqual(self.calls.read_text().splitlines(), [
+                    "nix run .#docker-image-test-pg18 -- --no-build --image-tag "
+                    "pg-docker-test:18 Dockerfile-18"])
+                self.assertTrue((log_dir / "15-docker-image-test.log").exists())
+                summary = (log_dir / "summary.txt").read_text()
+                if fail:
+                    self.assertIn("exit_code=42", summary)
+                    self.assertNotIn("finished successfully", summary)
+                else:
+                    self.assertIn("finished successfully", summary)
+
+    def test_docker_test_packages_keep_pg18_isolated_and_legacy_compatible(self):
+        apps = (ROOT / "nix/apps.nix").read_text()
+        packages = (ROOT / "nix/packages/default.nix").read_text()
+        self.assertIn('docker-image-test = mkApp "docker-image-test";', apps)
+        self.assertIn('docker-image-test-pg18 = mkApp "docker-image-test-pg18";', apps)
+        def package_block(name):
+            return packages.split(f"{name} = pkgs.callPackage ./docker-image-test.nix {{", 1)[1].split("};", 1)[0]
+        dedicated = package_block("docker-image-test-pg18")
+        self.assertIn('dedicatedPg18 = true;', dedicated)
+        self.assertIn('psql_18 = self\'.packages."psql_18_slim/bin";', dedicated)
+        self.assertIn('pg_regress = pkgs.callPackage ../ext/pg_regress.nix {', dedicated)
+        self.assertIn('postgresql = pkgs.postgresql_18.override { systemdSupport = false;', dedicated)
+        for legacy in ("psql_15", "psql_17", "psql_orioledb-17"):
+            self.assertNotIn(legacy, dedicated)
+            self.assertIn(legacy, package_block("docker-image-test"))
+        self.assertIn("inherit (self'.packages) pg_regress;", package_block("docker-image-test"))
+        self.assertIn('postgresqlPackage = self\'.packages."postgresql_${version}";', packages)
+
+    def test_dedicated_harness_rejects_other_versions_before_effects(self):
+        # Render the small set of Nix conditional fragments directly, so this
+        # behavioral guard runs even on machines without Nix installed.
+        source = (ROOT / "nix/packages/docker-image-test.nix").read_text()
+        body = textwrap.dedent(source.split("  text = ''\n", 1)[1].rsplit("\n  '';", 1)[0])
+        body = re.sub(r"\$\{if dedicatedPg18 then ''(.*?)'' else ''(.*?)''\}",
+                      lambda m: m.group(1), body, flags=re.S)
+        pattern = r"\$\{lib\.optionalString (\(!dedicatedPg18\)|dedicatedPg18) ''(.*?)''\}"
+        body = re.sub(pattern, lambda m: m.group(2) if m.group(1) == "dedicatedPg18" else "", body, flags=re.S)
+        self.assertNotIn("${lib.optionalString", body)
+        body = body.replace("''${", "${")
+        body = body.replace("${psql_18}", "/pg18").replace("${pg_regress}", "/regress18")
+        self.assertNotIn("${psql_15}", body)
+        self.assertNotIn("${psql_17}", body)
+        self.assertNotIn("${psql_orioledb-17}", body)
+        self.assertIn('regress_bindir+=(--bindir="/pg18/bin")', body)
+        self.assertIn('"${regress_bindir[@]}"', body)
+        docker = self.bin / "docker"
+        docker.write_text("#!/usr/bin/env bash\nprintf '%s\\n' \"$*\" >> \"$PG18_TEST_CALLS\"\n[[ $1 != run ]] || exit 42\n")
+        docker.chmod(0o755)
+        env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "PG18_TEST_CALLS": str(self.calls), "TMPDIR": str(self.tmp)}
+        for args in (["Dockerfile-15"], ["Dockerfile-17"], ["Dockerfile-orioledb-17"],
+                     ["--target", "variant-17", "Dockerfile-18"],
+                     ["--target", "", "Dockerfile-18"],
+                     ["--target", "variant-17", "--target", "", "Dockerfile-18"],
+                     ["Dockerfile-18", "Dockerfile-17"]):
+            with self.subTest(args=args):
+                self.calls.write_text("")
+                result = subprocess.run(["bash", "-c", body, "harness", *args], cwd=ROOT,
+                                        env=env, capture_output=True, text=True, timeout=30)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(self.calls.read_text(), "")
+        result = subprocess.run(["bash", "-c", body, "harness", "--help"],
+                                cwd=ROOT, env=env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("docker-image-test-pg18", result.stdout)
+        self.assertIn("Dockerfile-18", result.stdout)
+        self.assertNotIn("--target", result.stdout)
+        self.assertNotIn("Dockerfile-17", result.stdout)
+        self.calls.write_text("")
+        result = subprocess.run(["bash", "-c", body, "harness", "--no-build", "Dockerfile-18"],
+                                cwd=ROOT, env=env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 42, result.stdout + result.stderr)
+        self.assertIn("/pg18/bin/psql", result.stdout)
+        self.assertIn("/pg18/bin/pg_isready", result.stdout)
+        self.assertIn("/regress18/bin/pg_regress", result.stdout)
+        self.assertIn("image inspect", self.calls.read_text())
 
     def test_legacy_upgrades_are_explicit_and_failure_is_fatal(self):
         result, calls, _ = self.run_phase("checks-legacy-upgrades")

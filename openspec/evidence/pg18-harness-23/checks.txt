@@ -1,0 +1,265 @@
+T0 Linux. Isolated Git snapshot, Nix 2.34.6 evaluation, ShellCheck. Docker tests use doubles. No runtime or T2 acceptance.
+nix (Nix) 2.34.6
+ShellCheck - shell script analysis tool
+version: 0.10.0
+license: GNU General Public License, version 3
+website: https://www.shellcheck.net
+ShellCheck: psql_18
+ShellCheck: psql_18_slim
+test_bad_schema_and_missing_text_fail (__main__.HarnessTests.test_bad_schema_and_missing_text_fail) ... ok
+test_full_and_slim_are_checked (__main__.HarnessTests.test_full_and_slim_are_checked) ... ok
+test_missing_or_ambiguous_harness_fails (__main__.HarnessTests.test_missing_or_ambiguous_harness_fails) ... ok
+test_nix_failure_is_not_ignored (__main__.HarnessTests.test_nix_failure_is_not_ignored) ... ok
+test_shellcheck_rejects_generated_warning (__main__.HarnessTests.test_shellcheck_rejects_generated_warning) ... ShellCheck: psql_18
+ShellCheck: psql_18_slim
+
+In /tmp/pg18-harness-i0lkgzld/psql_18_slim.sh line 1:
+echo $unquoted
+     ^-------^ SC2154 (warning): unquoted is referenced but not assigned.
+     ^-------^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+echo "$unquoted"
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2154 -- unquoted is referenced but not as...
+  https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+OK
+test_dirty_checkout_blocks (__main__.ExecutorTest.test_dirty_checkout_blocks) ... ok
+test_fail_closed (__main__.ExecutorTest.test_fail_closed) ... ok
+test_harness_failure_cleans_private_tmpdir (__main__.ExecutorTest.test_harness_failure_cleans_private_tmpdir) ... ok
+test_success_and_verifier_cli (__main__.ExecutorTest.test_success_and_verifier_cli) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.583s
+
+OK
+test_libraries_are_selected_from_slim_derivations (__main__.DistributionTests.test_libraries_are_selected_from_slim_derivations) ... ok
+test_postgres_pin_and_legacy_expectations (__main__.DistributionTests.test_postgres_pin_and_legacy_expectations) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+test_library_map_rejects_missing_duplicate_and_wrong_path (__main__.SourceTests.test_library_map_rejects_missing_duplicate_and_wrong_path) ... ok
+test_library_map_requires_wal2json (__main__.SourceTests.test_library_map_requires_wal2json) ... ok
+test_rejects_legacy_library_name_even_with_matching_hash (__main__.SourceTests.test_rejects_legacy_library_name_even_with_matching_hash) ... ok
+test_rejects_other_postgresql_source (__main__.SourceTests.test_rejects_other_postgresql_source) ... ok
+test_rejects_wrong_postgresql_hash (__main__.SourceTests.test_rejects_wrong_postgresql_hash) ... ok
+test_requires_matching_catalog_hash (__main__.SourceTests.test_requires_matching_catalog_hash) ... ok
+test_requires_supporting_sources (__main__.SourceTests.test_requires_supporting_sources) ... ok
+test_selects_only_pg18_and_auxiliary_fetchers (__main__.SourceTests.test_selects_only_pg18_and_auxiliary_fetchers) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+test_ddl_matrix_rejects_missing_or_unknown_variant (__main__.ImpactTests.test_ddl_matrix_rejects_missing_or_unknown_variant) ... ok
+test_ddl_requires_install_and_domain (__main__.ImpactTests.test_ddl_requires_install_and_domain) ... ok
+test_ddl_test_paths_are_classified (__main__.ImpactTests.test_ddl_test_paths_are_classified) ... ok
+test_docs_do_not_select_nix (__main__.ImpactTests.test_docs_do_not_select_nix) ... ok
+test_existing_runtime_proofs_and_release_groups (__main__.ImpactTests.test_existing_runtime_proofs_and_release_groups) ... ok
+test_harness_and_t2_tools_are_control_paths (__main__.ImpactTests.test_harness_and_t2_tools_are_control_paths) ... ok
+test_harness_paths_require_image_matrix_and_control (__main__.ImpactTests.test_harness_paths_require_image_matrix_and_control) ... ok
+test_image_bridge_and_integration (__main__.ImpactTests.test_image_bridge_and_integration) ... ok
+test_mixed_and_duplicate_are_deterministic (__main__.ImpactTests.test_mixed_and_duplicate_are_deterministic) ... ok
+test_new_candidate_and_control_paths (__main__.ImpactTests.test_new_candidate_and_control_paths) ... ok
+test_new_work_paths (__main__.ImpactTests.test_new_work_paths) ... ok
+test_old_and_split_workflows_and_partial_matrices (__main__.ImpactTests.test_old_and_split_workflows_and_partial_matrices) ... ok
+test_partial_split_results_are_blocked (__main__.ImpactTests.test_partial_split_results_are_blocked) ... ok
+test_pg18_ddl_proof_paths (__main__.ImpactTests.test_pg18_ddl_proof_paths) ... ok
+test_real_diff_blocks_unknown_and_reports_sha (__main__.ImpactTests.test_real_diff_blocks_unknown_and_reports_sha) ... ok
+test_unknown_does_not_become_success (__main__.ImpactTests.test_unknown_does_not_become_success) ... ok
+test_wave_04_paths_are_classified (__main__.ImpactTests.test_wave_04_paths_are_classified) ... ok
+test_wave_one_paths (__main__.ImpactTests.test_wave_one_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.376s
+
+OK
+test_cli_real_git_diff (__main__.ResultsTests.test_cli_real_git_diff) ... ok
+test_missing_skip_block_and_other_failures (__main__.ResultsTests.test_missing_skip_block_and_other_failures) ... ok
+test_real_map_matrix (__main__.ResultsTests.test_real_map_matrix) ... ok
+test_sha_profile_unknown_and_duplicates (__main__.ResultsTests.test_sha_profile_unknown_and_duplicates) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.799s
+
+OK
+test_cli_complete_at_head_and_current_pin (__main__.RuntimeTests.test_cli_complete_at_head_and_current_pin) ... ok
+test_cli_rejects_duplicate_json_keys (__main__.RuntimeTests.test_cli_rejects_duplicate_json_keys) ... ok
+test_complete_declaration (__main__.RuntimeTests.test_complete_declaration) ... ok
+test_docker_steps_and_logs_fail_closed (__main__.RuntimeTests.test_docker_steps_and_logs_fail_closed) ... ok
+test_logs_must_have_distinct_paths_and_content (__main__.RuntimeTests.test_logs_must_have_distinct_paths_and_content) ... ok
+test_missing_failure_skipped_and_mixed_revisions (__main__.RuntimeTests.test_missing_failure_skipped_and_mixed_revisions) ... ok
+test_wrong_pin_and_smoke_marker_rules (__main__.RuntimeTests.test_wrong_pin_and_smoke_marker_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.274s
+
+OK
+6 workflows classified
+test_all_preserves_sources_builds_and_every_check (__main__.PG18PhaseTests.test_all_preserves_sources_builds_and_every_check) ... ok
+test_checks_aggregate_matches_split (__main__.PG18PhaseTests.test_checks_aggregate_matches_split) ... ok
+test_dedicated_harness_rejects_other_versions_before_effects (__main__.PG18PhaseTests.test_dedicated_harness_rejects_other_versions_before_effects) ... ok
+test_docker_seed_exports_only_slim_closure_and_cleans_up (__main__.PG18PhaseTests.test_docker_seed_exports_only_slim_closure_and_cleans_up) ... ok
+test_docker_test_dispatches_pg18_app_and_propagates_failure (__main__.PG18PhaseTests.test_docker_test_dispatches_pg18_app_and_propagates_failure) ... ok
+test_docker_test_packages_keep_pg18_isolated_and_legacy_compatible (__main__.PG18PhaseTests.test_docker_test_packages_keep_pg18_isolated_and_legacy_compatible) ... ok
+test_failure_propagates_and_does_not_run_later_checks (__main__.PG18PhaseTests.test_failure_propagates_and_does_not_run_later_checks) ... ok
+test_full_slim_and_sources_stay_separate (__main__.PG18PhaseTests.test_full_slim_and_sources_stay_separate) ... ok
+test_legacy_upgrades_are_explicit_and_failure_is_fatal (__main__.PG18PhaseTests.test_legacy_upgrades_are_explicit_and_failure_is_fatal) ... ok
+test_nix_failure_collects_diagnostics_without_masking_exit (__main__.PG18PhaseTests.test_nix_failure_collects_diagnostics_without_masking_exit) ... ok
+test_output_plugin_allowlist_is_pg18_scoped (__main__.PG18PhaseTests.test_output_plugin_allowlist_is_pg18_scoped) ... ok
+test_pg18_smoke_and_harness_target_selected_package (__main__.PG18PhaseTests.test_pg18_smoke_and_harness_target_selected_package) ... ok
+test_pg18_wal2json_pgtap_failure_is_fatal_and_scoped (__main__.PG18PhaseTests.test_pg18_wal2json_pgtap_failure_is_fatal_and_scoped) ... ok
+test_smoke_cluster_cleanup_on_success_and_failures (__main__.PG18PhaseTests.test_smoke_cluster_cleanup_on_success_and_failures) ... ok
+test_split_checks_are_disjoint_and_exact (__main__.PG18PhaseTests.test_split_checks_are_disjoint_and_exact) ... ok
+test_wal2json_smoke_uses_committed_message_and_stdin (__main__.PG18PhaseTests.test_wal2json_smoke_uses_committed_message_and_stdin) ... ok
+test_workflow_gates_matrices_logs_and_cache (__main__.PG18PhaseTests.test_workflow_gates_matrices_logs_and_cache) ... ok
+test_ddl_proof_runs_vanilla_and_requires_geo_pass (__main__.WorkflowTests.test_ddl_proof_runs_vanilla_and_requires_geo_pass) ... ok
+test_hosted_nix_resource_policy (__main__.WorkflowTests.test_hosted_nix_resource_policy) ... ok
+test_manual_even_if_inventory_changes (__main__.WorkflowTests.test_manual_even_if_inventory_changes) ... ok
+test_nix_cache_subpaths_require_pinned_exact_actions (__main__.WorkflowTests.test_nix_cache_subpaths_require_pinned_exact_actions) ... ok
+test_regressions (__main__.WorkflowTests.test_regressions) ... ok
+test_self_hosted_manual_legacy_and_fail_closed_preflight (__main__.WorkflowTests.test_self_hosted_manual_legacy_and_fail_closed_preflight) ... ok
+test_swap_fallback_space_and_runner_guard (__main__.WorkflowTests.test_swap_fallback_space_and_runner_guard) ... ok
+test_unclassified (__main__.WorkflowTests.test_unclassified) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.230s
+
+OK
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+test_all_entries_and_links (__main__.DocumentTests.test_all_entries_and_links) ... ok
+test_break_link (__main__.DocumentTests.test_break_link) ... ok
+test_documentation_impact (__main__.DocumentTests.test_documentation_impact) ... ok
+test_missing_evidence (__main__.DocumentTests.test_missing_evidence) ... ok
+test_missing_source (__main__.DocumentTests.test_missing_source) ... ok
+test_reference_and_anchor (__main__.DocumentTests.test_reference_and_anchor) ... ok
+test_removed_capability (__main__.DocumentTests.test_removed_capability) ... ok
+test_stale_entry (__main__.DocumentTests.test_stale_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.472s
+
+OK
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+test_BR_ADR_EX (__main__.Scenarios.test_BR_ADR_EX) ... ok
+BR-ADR-EX: PASS T0
+test_BR_ADR_OK (__main__.Scenarios.test_BR_ADR_OK) ... ok
+BR-ADR-OK: PASS T0
+test_BR_BASELINE_EX (__main__.Scenarios.test_BR_BASELINE_EX) ... ok
+BR-BASELINE-EX: PASS T0
+test_BR_BASELINE_OK (__main__.Scenarios.test_BR_BASELINE_OK) ... ok
+BR-BASELINE-OK: PASS T0
+test_BR_DOCSYNC_EX (__main__.Scenarios.test_BR_DOCSYNC_EX) ... ok
+BR-DOCSYNC-EX: PASS T0
+test_BR_DOCSYNC_OK (__main__.Scenarios.test_BR_DOCSYNC_OK) ... ok
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+BR-DOCSYNC-OK: PASS T0
+test_BR_GUIDE_EX (__main__.Scenarios.test_BR_GUIDE_EX) ... ok
+BR-GUIDE-EX: PASS T0
+test_BR_GUIDE_OK (__main__.Scenarios.test_BR_GUIDE_OK) ... ok
+BR-GUIDE-OK: PASS T0
+test_BR_MAP_EX (__main__.Scenarios.test_BR_MAP_EX) ... ok
+BR-MAP-EX: PASS T0
+test_BR_MAP_OK (__main__.Scenarios.test_BR_MAP_OK) ... ok
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+BR-MAP-OK: PASS T0
+test_BR_NAMING_EX (__main__.Scenarios.test_BR_NAMING_EX) ... ok
+BR-NAMING-EX: PASS T0
+test_BR_NAMING_OK (__main__.Scenarios.test_BR_NAMING_OK) ... ok
+BR-NAMING-OK: PASS T0
+test_BR_READY_EX (__main__.Scenarios.test_BR_READY_EX) ... ok
+BR-READY-EX: PASS T0
+test_BR_READY_OK (__main__.Scenarios.test_BR_READY_OK) ... ok
+BR-READY-OK: PASS T0
+test_BR_TRACE_EX (__main__.Scenarios.test_BR_TRACE_EX) ... ok
+BR-TRACE-EX: PASS T0
+test_BR_TRACE_OK (__main__.Scenarios.test_BR_TRACE_OK) ... ok
+BR-TRACE-OK: PASS T0
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.033s
+
+OK
+test_all_checked (<run_path>.ProgressTests.test_all_checked) ... ok
+test_initial (<run_path>.ProgressTests.test_initial) ... ok
+test_invalid_completion (<run_path>.ProgressTests.test_invalid_completion) ... ok
+test_late_start (<run_path>.ProgressTests.test_late_start) ... ok
+test_milestones (<run_path>.ProgressTests.test_milestones) ... ok
+test_note_conflict (<run_path>.ProgressTests.test_note_conflict) ... ok
+test_pre_transport_contract_evidence (<run_path>.ProgressTests.test_pre_transport_contract_evidence) ... ok
+test_valid_completion (<run_path>.ProgressTests.test_valid_completion) ... ok
+test_BR_AGENTPROOF_OK_EX (__main__.GovernanceProof.test_BR_AGENTPROOF_OK_EX) ... ok
+test_BR_AGENTROLE_OK_EX (__main__.GovernanceProof.test_BR_AGENTROLE_OK_EX) ... ok
+test_BR_DONE_OK_EX (__main__.GovernanceProof.test_BR_DONE_OK_EX) ... ok
+test_BR_EVIDENCE_OK_EX (__main__.GovernanceProof.test_BR_EVIDENCE_OK_EX) ... ok
+test_BR_REVIEW_OK_EX (__main__.GovernanceProof.test_BR_REVIEW_OK_EX) ... ok
+test_BR_SCOPECHANGE_OK_EX (__main__.GovernanceProof.test_BR_SCOPECHANGE_OK_EX) ... ok
+test_BR_SEMANTIC_OK_EX (__main__.GovernanceProof.test_BR_SEMANTIC_OK_EX) ... ok
+test_all_checked (__main__.GovernanceProof.test_all_checked) ... ok
+test_initial (__main__.GovernanceProof.test_initial) ... ok
+test_invalid_completion (__main__.GovernanceProof.test_invalid_completion) ... ok
+test_late_start (__main__.GovernanceProof.test_late_start) ... ok
+test_legacy_snapshots_cannot_be_forged (__main__.GovernanceProof.test_legacy_snapshots_cannot_be_forged) ... ok
+test_milestones (__main__.GovernanceProof.test_milestones) ... ok
+test_note_conflict (__main__.GovernanceProof.test_note_conflict) ... ok
+test_pre_transport_contract_evidence (__main__.GovernanceProof.test_pre_transport_contract_evidence) ... ok
+test_valid_completion (__main__.GovernanceProof.test_valid_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.881s
+
+OK
+test_mismatch_and_bad_data_do_not_promote_or_leak (__main__.InventoryTest.test_mismatch_and_bad_data_do_not_promote_or_leak) ... ok
+test_missing_and_failing_runner_blocked (__main__.InventoryTest.test_missing_and_failing_runner_blocked) ... ok
+test_runner_categories_are_distinct_and_deterministic (__main__.InventoryTest.test_runner_categories_are_distinct_and_deterministic) ... ok
+test_runner_rejects_urls_paths_and_credentials (__main__.InventoryTest.test_runner_rejects_urls_paths_and_credentials) ... ok
+test_without_runner_is_deterministic_and_blocked (__main__.InventoryTest.test_without_runner_is_deterministic_and_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.457s
+
+OK
+BR-DOCSYNC-OK: Mermaid syntax PASS T0
+BR-DOCSYNC-EX: invalid Mermaid rejected PASS T0
+Change 'add-platform-baseline' is valid
+✓ change/add-fastapi-contracts
+✓ change/add-pglite-agent-labs
+✓ change/add-platform-baseline
+✓ change/deliver-durable-events
+✓ change/enforce-domain-invariants
+✓ change/harden-pg18-distribution
+✓ change/make-ddl-installs-atomic
+✓ change/optimize-agent-delivery
+✓ change/verify-platform-readiness
+Totals: 9 passed, 0 failed (9 items)
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.074s
+
+OK
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.299s
+
+OK
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.242s
+
+OK
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.353s
+
+OK
+PASS T0: clone limpo (HEAD + staged); fixture negativa rejeitada
+BLOCKED: execução SQL/PGlite/PG18 e revisão independente não cobertas por T0
+PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.
