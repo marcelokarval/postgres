@@ -8,62 +8,72 @@ on:
         required: false
         default: true
         type: boolean
+      legacy_regression:
+        description: Run legacy pgmq and PostGIS flake checks (PG15, PG17 and OrioleDB)
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
+# One runner with this label must be dedicated to this lane; see runner18.md.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: pg18-self-hosted-dedicated
   cancel-in-progress: false
 
 jobs:
-  pg18-build-and-checks:
-    name: PG18 build + checks (self-hosted)
+  pg18-validation:
+    name: PG18 validation on dedicated host
     runs-on: [self-hosted, karval-pg18-x64]
-    timeout-minutes: 180
+    timeout-minutes: 720
+    env:
+      PG18_LOG_DIR: tmp/pg18-validation/${{ github.run_id }}-${{ github.run_attempt }}
+      # Keep resource use bounded even on a large machine. Daemon policy still applies.
+      NIX_CONFIG: |
+        experimental-features = nix-command flakes
+        max-jobs = 1
+        cores = 2
     steps:
       - name: Checkout repo
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
 
-      - name: Configure Nix on self-hosted runner
+      - name: Preflight dedicated host
         uses: ./.github/actions/nix-install-self-hosted
+        with:
+          docker-test: ${{ inputs.docker_test }}
+          min-disk-gib: ${{ vars.PG18_MIN_DISK_GIB || '100' }}
+          min-memory-gib: ${{ vars.PG18_MIN_MEMORY_GIB || '16' }}
+          min-cpus: ${{ vars.PG18_MIN_CPUS || '4' }}
 
       - name: Run PG18 build/check validation
-        run: scripts/validate-pg18.sh --skip-docker-build --skip-docker-test
-
-      - name: Upload PG18 build/check logs
-        if: always()
-        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
-        with:
-          name: pg18-build-and-checks-self-hosted-logs
-          path: |
-            tmp/pg18-validation/
-          if-no-files-found: warn
-
-  pg18-docker-runtime:
-    name: PG18 docker runtime (self-hosted)
-    needs: pg18-build-and-checks
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.docker_test }}
-    runs-on: [self-hosted, karval-pg18-x64]
-    timeout-minutes: 180
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-
-      - name: Configure Nix on self-hosted runner
-        uses: ./.github/actions/nix-install-self-hosted
+        run: scripts/validate-pg18.sh --log-dir "$PG18_LOG_DIR/nix" --skip-docker-build --skip-docker-test
 
       - name: Set up Docker Buildx
+        if: ${{ inputs.docker_test }}
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
 
       - name: Run PG18 Dockerfile-18 validation
-        run: scripts/validate-pg18.sh --skip-nix-builds
+        if: ${{ inputs.docker_test }}
+        run: scripts/validate-pg18.sh --log-dir "$PG18_LOG_DIR/docker" --skip-nix-builds
 
-      - name: Upload PG18 docker runtime logs
+      - name: Run opt-in legacy extension checks
+        if: ${{ inputs.legacy_regression }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$PG18_LOG_DIR/legacy"
+          nix build --no-link -L .#checks.x86_64-linux.ext-pgmq 2>&1 | tee "$PG18_LOG_DIR/legacy/ext-pgmq.log"
+          nix build --no-link -L .#checks.x86_64-linux.ext-postgis 2>&1 | tee "$PG18_LOG_DIR/legacy/ext-postgis.log"
+
+      - name: Upload validation logs
         if: always()
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
         with:
-          name: pg18-docker-runtime-self-hosted-logs
+          name: pg18-self-hosted-validation-logs
           path: |
-            tmp/pg18-validation/
+            tmp/pg18-validation/${{ github.run_id }}-${{ github.run_attempt }}/
+            !tmp/pg18-validation/${{ github.run_id }}-${{ github.run_attempt }}/**/*-nix-diagnostics.txt
           if-no-files-found: warn

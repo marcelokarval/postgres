@@ -1,0 +1,809 @@
+Local T0 suite + supplemental isolated PGDG 18.7 (not the Nix/Docker image). Expected negative control before wal2json allowlist. Smoke SQL only, substituted local psql for docker exec.
+test_libraries_are_selected_from_slim_derivations (__main__.DistributionTests.test_libraries_are_selected_from_slim_derivations) ... ok
+test_postgres_pin_and_legacy_expectations (__main__.DistributionTests.test_postgres_pin_and_legacy_expectations) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+test_library_map_rejects_missing_duplicate_and_wrong_path (__main__.SourceTests.test_library_map_rejects_missing_duplicate_and_wrong_path) ... ok
+test_library_map_requires_wal2json (__main__.SourceTests.test_library_map_requires_wal2json) ... ok
+test_rejects_legacy_library_name_even_with_matching_hash (__main__.SourceTests.test_rejects_legacy_library_name_even_with_matching_hash) ... ok
+test_rejects_other_postgresql_source (__main__.SourceTests.test_rejects_other_postgresql_source) ... ok
+test_rejects_wrong_postgresql_hash (__main__.SourceTests.test_rejects_wrong_postgresql_hash) ... ok
+test_requires_matching_catalog_hash (__main__.SourceTests.test_requires_matching_catalog_hash) ... ok
+test_requires_supporting_sources (__main__.SourceTests.test_requires_supporting_sources) ... ok
+test_selects_only_pg18_and_auxiliary_fetchers (__main__.SourceTests.test_selects_only_pg18_and_auxiliary_fetchers) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+test_ddl_matrix_rejects_missing_or_unknown_variant (__main__.ImpactTests.test_ddl_matrix_rejects_missing_or_unknown_variant) ... ok
+test_ddl_requires_install_and_domain (__main__.ImpactTests.test_ddl_requires_install_and_domain) ... ok
+test_ddl_test_paths_are_classified (__main__.ImpactTests.test_ddl_test_paths_are_classified) ... ok
+test_docs_do_not_select_nix (__main__.ImpactTests.test_docs_do_not_select_nix) ... ok
+test_existing_runtime_proofs_and_release_groups (__main__.ImpactTests.test_existing_runtime_proofs_and_release_groups) ... ok
+test_image_bridge_and_integration (__main__.ImpactTests.test_image_bridge_and_integration) ... ok
+test_mixed_and_duplicate_are_deterministic (__main__.ImpactTests.test_mixed_and_duplicate_are_deterministic) ... ok
+test_new_candidate_and_control_paths (__main__.ImpactTests.test_new_candidate_and_control_paths) ... ok
+test_new_work_paths (__main__.ImpactTests.test_new_work_paths) ... ok
+test_old_and_split_workflows_and_partial_matrices (__main__.ImpactTests.test_old_and_split_workflows_and_partial_matrices) ... ok
+test_partial_split_results_are_blocked (__main__.ImpactTests.test_partial_split_results_are_blocked) ... ok
+test_pg18_ddl_proof_paths (__main__.ImpactTests.test_pg18_ddl_proof_paths) ... ok
+test_real_diff_blocks_unknown_and_reports_sha (__main__.ImpactTests.test_real_diff_blocks_unknown_and_reports_sha) ... ok
+test_unknown_does_not_become_success (__main__.ImpactTests.test_unknown_does_not_become_success) ... ok
+test_wave_04_paths_are_classified (__main__.ImpactTests.test_wave_04_paths_are_classified) ... ok
+test_wave_one_paths (__main__.ImpactTests.test_wave_one_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.240s
+
+OK
+test_cli_real_git_diff (__main__.ResultsTests.test_cli_real_git_diff) ... ok
+test_missing_skip_block_and_other_failures (__main__.ResultsTests.test_missing_skip_block_and_other_failures) ... ok
+test_real_map_matrix (__main__.ResultsTests.test_real_map_matrix) ... ok
+test_sha_profile_unknown_and_duplicates (__main__.ResultsTests.test_sha_profile_unknown_and_duplicates) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.319s
+
+OK
+6 workflows classified
+test_all_preserves_sources_builds_and_every_check (__main__.PG18PhaseTests.test_all_preserves_sources_builds_and_every_check) ... ok
+test_checks_aggregate_matches_split (__main__.PG18PhaseTests.test_checks_aggregate_matches_split) ... ok
+test_failure_propagates_and_does_not_run_later_checks (__main__.PG18PhaseTests.test_failure_propagates_and_does_not_run_later_checks) ... ok
+test_full_slim_and_sources_stay_separate (__main__.PG18PhaseTests.test_full_slim_and_sources_stay_separate) ... ok
+test_legacy_upgrades_are_explicit_and_failure_is_fatal (__main__.PG18PhaseTests.test_legacy_upgrades_are_explicit_and_failure_is_fatal) ... ok
+test_nix_failure_collects_diagnostics_without_masking_exit (__main__.PG18PhaseTests.test_nix_failure_collects_diagnostics_without_masking_exit) ... ok
+test_output_plugin_allowlist_is_pg18_scoped (__main__.PG18PhaseTests.test_output_plugin_allowlist_is_pg18_scoped) ... ok
+test_pg18_smoke_and_harness_target_selected_package (__main__.PG18PhaseTests.test_pg18_smoke_and_harness_target_selected_package) ... ok
+test_pg18_wal2json_pgtap_failure_is_fatal_and_scoped (__main__.PG18PhaseTests.test_pg18_wal2json_pgtap_failure_is_fatal_and_scoped) ... ok
+test_smoke_cluster_cleanup_on_success_and_failures (__main__.PG18PhaseTests.test_smoke_cluster_cleanup_on_success_and_failures) ... ok
+test_split_checks_are_disjoint_and_exact (__main__.PG18PhaseTests.test_split_checks_are_disjoint_and_exact) ... ok
+test_wal2json_smoke_uses_committed_message_and_stdin (__main__.PG18PhaseTests.test_wal2json_smoke_uses_committed_message_and_stdin) ... ok
+test_workflow_gates_matrices_logs_and_cache (__main__.PG18PhaseTests.test_workflow_gates_matrices_logs_and_cache) ... ok
+test_ddl_proof_runs_vanilla_and_requires_geo_pass (__main__.WorkflowTests.test_ddl_proof_runs_vanilla_and_requires_geo_pass) ... ok
+test_hosted_nix_resource_policy (__main__.WorkflowTests.test_hosted_nix_resource_policy) ... ok
+test_manual_even_if_inventory_changes (__main__.WorkflowTests.test_manual_even_if_inventory_changes) ... ok
+test_nix_cache_subpaths_require_pinned_exact_actions (__main__.WorkflowTests.test_nix_cache_subpaths_require_pinned_exact_actions) ... ok
+test_regressions (__main__.WorkflowTests.test_regressions) ... ok
+test_self_hosted_manual_legacy_and_fail_closed_preflight (__main__.WorkflowTests.test_self_hosted_manual_legacy_and_fail_closed_preflight) ... ok
+test_swap_fallback_space_and_runner_guard (__main__.WorkflowTests.test_swap_fallback_space_and_runner_guard) ... ok
+test_unclassified (__main__.WorkflowTests.test_unclassified) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.162s
+
+OK
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+test_all_entries_and_links (__main__.DocumentTests.test_all_entries_and_links) ... ok
+test_break_link (__main__.DocumentTests.test_break_link) ... ok
+test_documentation_impact (__main__.DocumentTests.test_documentation_impact) ... ok
+test_missing_evidence (__main__.DocumentTests.test_missing_evidence) ... ok
+test_missing_source (__main__.DocumentTests.test_missing_source) ... ok
+test_reference_and_anchor (__main__.DocumentTests.test_reference_and_anchor) ... ok
+test_removed_capability (__main__.DocumentTests.test_removed_capability) ... ok
+test_stale_entry (__main__.DocumentTests.test_stale_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.172s
+
+OK
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+test_BR_ADR_EX (__main__.Scenarios.test_BR_ADR_EX) ... ok
+BR-ADR-EX: PASS T0
+test_BR_ADR_OK (__main__.Scenarios.test_BR_ADR_OK) ... ok
+BR-ADR-OK: PASS T0
+test_BR_BASELINE_EX (__main__.Scenarios.test_BR_BASELINE_EX) ... ok
+BR-BASELINE-EX: PASS T0
+test_BR_BASELINE_OK (__main__.Scenarios.test_BR_BASELINE_OK) ... ok
+BR-BASELINE-OK: PASS T0
+test_BR_DOCSYNC_EX (__main__.Scenarios.test_BR_DOCSYNC_EX) ... ok
+BR-DOCSYNC-EX: PASS T0
+test_BR_DOCSYNC_OK (__main__.Scenarios.test_BR_DOCSYNC_OK) ... ok
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+BR-DOCSYNC-OK: PASS T0
+test_BR_GUIDE_EX (__main__.Scenarios.test_BR_GUIDE_EX) ... ok
+BR-GUIDE-EX: PASS T0
+test_BR_GUIDE_OK (__main__.Scenarios.test_BR_GUIDE_OK) ... ok
+BR-GUIDE-OK: PASS T0
+test_BR_MAP_EX (__main__.Scenarios.test_BR_MAP_EX) ... ok
+BR-MAP-EX: PASS T0
+test_BR_MAP_OK (__main__.Scenarios.test_BR_MAP_OK) ... ok
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+BR-MAP-OK: PASS T0
+test_BR_NAMING_EX (__main__.Scenarios.test_BR_NAMING_EX) ... ok
+BR-NAMING-EX: PASS T0
+test_BR_NAMING_OK (__main__.Scenarios.test_BR_NAMING_OK) ... ok
+BR-NAMING-OK: PASS T0
+test_BR_READY_EX (__main__.Scenarios.test_BR_READY_EX) ... ok
+BR-READY-EX: PASS T0
+test_BR_READY_OK (__main__.Scenarios.test_BR_READY_OK) ... ok
+BR-READY-OK: PASS T0
+test_BR_TRACE_EX (__main__.Scenarios.test_BR_TRACE_EX) ... ok
+BR-TRACE-EX: PASS T0
+test_BR_TRACE_OK (__main__.Scenarios.test_BR_TRACE_OK) ... ok
+BR-TRACE-OK: PASS T0
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.648s
+
+OK
+test_all_checked (<run_path>.ProgressTests.test_all_checked) ... ok
+test_initial (<run_path>.ProgressTests.test_initial) ... ok
+test_invalid_completion (<run_path>.ProgressTests.test_invalid_completion) ... ok
+test_late_start (<run_path>.ProgressTests.test_late_start) ... ok
+test_milestones (<run_path>.ProgressTests.test_milestones) ... ok
+test_note_conflict (<run_path>.ProgressTests.test_note_conflict) ... ok
+test_pre_transport_contract_evidence (<run_path>.ProgressTests.test_pre_transport_contract_evidence) ... ok
+test_valid_completion (<run_path>.ProgressTests.test_valid_completion) ... ok
+test_BR_AGENTPROOF_OK_EX (__main__.GovernanceProof.test_BR_AGENTPROOF_OK_EX) ... ok
+test_BR_AGENTROLE_OK_EX (__main__.GovernanceProof.test_BR_AGENTROLE_OK_EX) ... ok
+test_BR_DONE_OK_EX (__main__.GovernanceProof.test_BR_DONE_OK_EX) ... ok
+test_BR_EVIDENCE_OK_EX (__main__.GovernanceProof.test_BR_EVIDENCE_OK_EX) ... ok
+test_BR_REVIEW_OK_EX (__main__.GovernanceProof.test_BR_REVIEW_OK_EX) ... ok
+test_BR_SCOPECHANGE_OK_EX (__main__.GovernanceProof.test_BR_SCOPECHANGE_OK_EX) ... ok
+test_BR_SEMANTIC_OK_EX (__main__.GovernanceProof.test_BR_SEMANTIC_OK_EX) ... ok
+test_all_checked (__main__.GovernanceProof.test_all_checked) ... ok
+test_initial (__main__.GovernanceProof.test_initial) ... ok
+test_invalid_completion (__main__.GovernanceProof.test_invalid_completion) ... ok
+test_late_start (__main__.GovernanceProof.test_late_start) ... ok
+test_legacy_snapshots_cannot_be_forged (__main__.GovernanceProof.test_legacy_snapshots_cannot_be_forged) ... ok
+test_milestones (__main__.GovernanceProof.test_milestones) ... ok
+test_note_conflict (__main__.GovernanceProof.test_note_conflict) ... ok
+test_pre_transport_contract_evidence (__main__.GovernanceProof.test_pre_transport_contract_evidence) ... ok
+test_valid_completion (__main__.GovernanceProof.test_valid_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.653s
+
+OK
+test_mismatch_and_bad_data_do_not_promote_or_leak (__main__.InventoryTest.test_mismatch_and_bad_data_do_not_promote_or_leak) ... ok
+test_missing_and_failing_runner_blocked (__main__.InventoryTest.test_missing_and_failing_runner_blocked) ... ok
+test_runner_categories_are_distinct_and_deterministic (__main__.InventoryTest.test_runner_categories_are_distinct_and_deterministic) ... ok
+test_runner_rejects_urls_paths_and_credentials (__main__.InventoryTest.test_runner_rejects_urls_paths_and_credentials) ... ok
+test_without_runner_is_deterministic_and_blocked (__main__.InventoryTest.test_without_runner_is_deterministic_and_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.271s
+
+OK
+BR-DOCSYNC-OK: Mermaid syntax PASS T0
+BR-DOCSYNC-EX: invalid Mermaid rejected PASS T0
+Change 'add-platform-baseline' is valid
+✓ change/add-fastapi-contracts
+✓ change/add-pglite-agent-labs
+✓ change/add-platform-baseline
+✓ change/deliver-durable-events
+✓ change/enforce-domain-invariants
+✓ change/harden-pg18-distribution
+✓ change/make-ddl-installs-atomic
+✓ change/optimize-agent-delivery
+✓ change/verify-platform-readiness
+Totals: 9 passed, 0 failed (9 items)
+test_ddl_a_acceptance (__main__.DryRunProof.test_ddl_a_acceptance) ... ok
+test_ddl_a_exceptions (__main__.DryRunProof.test_ddl_a_exceptions) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.203s
+
+OK
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.051s
+
+OK
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.200s
+
+OK
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.142s
+
+OK
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.209s
+
+OK
+test_dlq_write_failure_and_archive_retry (test_contracts.ContractsTest.test_dlq_write_failure_and_archive_retry) ... ok
+test_expiry_requires_reconciliation_before_retry (test_contracts.ContractsTest.test_expiry_requires_reconciliation_before_retry) ... ok
+test_invalid_input_jitter_and_uncertain_effect (test_contracts.ContractsTest.test_invalid_input_jitter_and_uncertain_effect) ... ok
+test_lease_dlq_and_reconciliation (test_contracts.ContractsTest.test_lease_dlq_and_reconciliation) ... ok
+test_offline_worker_retry_redrive_and_fencing (test_contracts.ContractsTest.test_offline_worker_retry_redrive_and_fencing) ... ok
+test_out_of_order_ack_scope_and_expiry (test_contracts.ContractsTest.test_out_of_order_ack_scope_and_expiry) ... ok
+test_redrive_request_replay_is_idempotent_and_authorized (test_contracts.ContractsTest.test_redrive_request_replay_is_idempotent_and_authorized) ... ok
+test_registry_known_unknown_and_invalid (test_contracts.ContractsTest.test_registry_known_unknown_and_invalid) ... ok
+test_retry_does_not_repeat_unconfirmed_effect (test_contracts.ContractsTest.test_retry_does_not_repeat_unconfirmed_effect) ... ok
+test_same_owner_reacquisition_fences_old_attempt_and_redrive (test_contracts.ContractsTest.test_same_owner_reacquisition_fences_old_attempt_and_redrive) ... ok
+test_workflow_acceptance_and_duplicate_callback (test_contracts.ContractsTest.test_workflow_acceptance_and_duplicate_callback) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK
+<venv>/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_allowlisted_constraint_only (test_adapter_pool.AdapterTests.test_allowlisted_constraint_only) ... ok
+test_api_error_on_release_after_commit_blocks_pool_and_returns_503 (test_adapter_pool.AdapterTests.test_api_error_on_release_after_commit_blocks_pool_and_returns_503) ... ok
+test_auth_precedes_sql_and_errors_rollback (test_adapter_pool.AdapterTests.test_auth_precedes_sql_and_errors_rollback) ... ok
+test_cancellation_during_commit_discards (test_adapter_pool.AdapterTests.test_cancellation_during_commit_discards) ... ok
+test_cancellation_rolls_back (test_adapter_pool.AdapterTests.test_cancellation_rolls_back) ... ok
+test_cleanup_failure_preserves_original_error (test_adapter_pool.AdapterTests.test_cleanup_failure_preserves_original_error) ... ok
+test_commit_uncertain_discards (test_adapter_pool.AdapterTests.test_commit_uncertain_discards) ... ok
+test_failed_discard_blocks_further_checkouts (test_adapter_pool.AdapterTests.test_failed_discard_blocks_further_checkouts) ... ok
+test_failed_rollback_discards_then_new_request_uses_fresh_connection (test_adapter_pool.AdapterTests.test_failed_rollback_discards_then_new_request_uses_fresh_connection) ... ok
+test_http_parity_sequences (test_adapter_pool.AdapterTests.test_http_parity_sequences) ... ok
+test_lifespan_and_context_reuse (test_adapter_pool.AdapterTests.test_lifespan_and_context_reuse) ... ok
+test_partial_open_failure_attempts_close_and_preserves_error (test_adapter_pool.AdapterTests.test_partial_open_failure_attempts_close_and_preserves_error) ... ok
+test_pool_suppression_cannot_turn_failure_into_success (test_adapter_pool.AdapterTests.test_pool_suppression_cannot_turn_failure_into_success) ... ok
+test_production_refused (test_adapter_pool.AdapterTests.test_production_refused) ... ok
+test_release_failure_after_commit_blocks_pool_and_returns_503 (test_adapter_pool.AdapterTests.test_release_failure_after_commit_blocks_pool_and_returns_503) ... ok
+test_release_failure_preserves_cancellation_and_blocks_pool (test_adapter_pool.AdapterTests.test_release_failure_preserves_cancellation_and_blocks_pool) ... ok
+test_async_operation_and_isolation (test_contract.ContractTests.test_async_operation_and_isolation) ... ok
+test_auth_and_scope_non_disclosure (test_contract.ContractTests.test_auth_and_scope_non_disclosure) ... ok
+test_create_replay_conflict_and_validation (test_contract.ContractTests.test_create_replay_conflict_and_validation) ... ok
+test_mock_app_instances_and_reset_are_independent (test_contract.ContractTests.test_mock_app_instances_and_reset_are_independent) ... ok
+test_pagination_filters_and_unknown (test_contract.ContractTests.test_pagination_filters_and_unknown) ... ok
+test_pydantic_and_snapshot (test_contract.ContractTests.test_pydantic_and_snapshot) ... ok
+test_pydantic_presence_null_serialization_and_error_paths (test_contract.ContractTests.test_pydantic_presence_null_serialization_and_error_paths) ... ok
+test_sessions_reset_delay_and_production (test_contract.ContractTests.test_sessions_reset_delay_and_production) ... ok
+test_catalogue_positive_and_invalid_references (test_fixtures.FixtureTests.test_catalogue_positive_and_invalid_references) ... ok
+test_each_manifest_expectation (test_fixtures.FixtureTests.test_each_manifest_expectation) ... ok
+test_fixture_pagination_and_unknown_http (test_fixtures.FixtureTests.test_fixture_pagination_and_unknown_http) ... ok
+test_relations_authorized_hidden_missing_unknown (test_fixtures.FixtureTests.test_relations_authorized_hidden_missing_unknown) ... ok
+test_visible_shared_hidden_deleted_and_restore (test_fixtures.FixtureTests.test_visible_shared_hidden_deleted_and_restore) ... ok
+test_each_agent_records_time_from_one_start (test_readiness.ObservationTests.test_each_agent_records_time_from_one_start) ... ok
+test_invalid_observations_are_rejected (test_readiness.ObservationTests.test_invalid_observations_are_rejected) ... ok
+test_missing_excess_and_bad_values_block_with_owner (test_readiness.ObservationTests.test_missing_excess_and_bad_values_block_with_owner) ... ok
+test_profiles_have_valid_relationships_and_schedule (test_readiness.PlanTests.test_profiles_have_valid_relationships_and_schedule) ... ok
+test_rejects_invalid_inputs (test_readiness.PlanTests.test_rejects_invalid_inputs) ... ok
+test_repeatable_across_processes_and_changes_with_seed (test_readiness.PlanTests.test_repeatable_across_processes_and_changes_with_seed) ... ok
+test_atomic_replace_failure_cleans_temporary_file (test_sdk_download.DownloadTests.test_atomic_replace_failure_cleans_temporary_file) ... ok
+test_exhaustion_does_not_create_jar (test_sdk_download.DownloadTests.test_exhaustion_does_not_create_jar) ... ok
+test_fallback_after_exhausted_transient_errors (test_sdk_download.DownloadTests.test_fallback_after_exhausted_transient_errors) ... ok
+test_permanent_http_error_is_not_retried (test_sdk_download.DownloadTests.test_permanent_http_error_is_not_retried) ... ok
+test_retry_after_date_invalid_and_negative (test_sdk_download.DownloadTests.test_retry_after_date_invalid_and_negative) ... ok
+test_retry_then_success_with_bounded_retry_after (test_sdk_download.DownloadTests.test_retry_then_success_with_bounded_retry_after) ... ok
+test_timeout_is_transient_but_other_url_errors_are_not (test_sdk_download.DownloadTests.test_timeout_is_transient_but_other_url_errors_are_not) ... ok
+test_valid_cache_is_used_and_invalid_cache_fails (test_sdk_download.DownloadTests.test_valid_cache_is_used_and_invalid_cache_fails) ... ok
+test_wrong_content_is_never_written_or_retried (test_sdk_download.DownloadTests.test_wrong_content_is_never_written_or_retried) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 1.514s
+
+OK
+test_concurrent_installers (__main__.AtomicPG18.test_concurrent_installers) ... ok
+test_rollback_and_reapply (__main__.AtomicPG18.test_rollback_and_reapply) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.077s
+
+OK
+DO
+DOM-A: installing actual base and identity candidate
+CREATE SCHEMA
+CREATE TABLE
+COMMENT
+COMMENT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+COMMENT
+COMMENT
+CREATE SCHEMA
+CREATE FUNCTION
+psql:database/candidates/domain/0011_identity.sql:19: NOTICE:  trigger "domain_candidate_prefix_guard" for relation "base.public_id_prefix_registry" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+BEGIN
+                         register_public_id_prefix
+---------------------------------------------------------------------------
+ (tc,domain_candidate,entity,test,id,t,"2026-12-22 09:30:13.065582-03",{})
+(1 row)
+
+                        register_public_id_prefix
+--------------------------------------------------------------------------
+ (td,domain_candidate,other,test,id,t,"2026-12-22 09:30:13.065582-03",{})
+(1 row)
+
+                            register_public_id_prefix
+---------------------------------------------------------------------------------
+ (te,domain_candidate,entity,test,other_id,t,"2026-12-22 09:30:13.065582-03",{})
+(1 row)
+
+DO
+ROLLBACK
+BEGIN
+                           register_public_id_prefix
+-------------------------------------------------------------------------------
+ (da,domain_candidate,entity,domain17,id,t,"2026-12-22 09:30:13.070529-03",{})
+(1 row)
+
+DO
+ROLLBACK
+PASS DOM-A candidate acceptance and exceptions
+DOM-B: installing actual transactional pool candidate
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE SCHEMA
+CREATE SCHEMA
+REVOKE
+GRANT
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE TRIGGER
+CREATE FUNCTION
+ALTER FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+CREATE POLICY
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+ALTER FUNCTION
+ALTER FUNCTION
+ALTER FUNCTION
+CREATE VIEW
+ALTER VIEW
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+INSERT 0 2
+INSERT 0 3
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+BEGIN
+SET
+ initialize
+------------
+
+(1 row)
+
+SET
+DO
+SET
+DO
+COMMIT
+BEGIN
+SET
+DO
+SET
+DO
+ initialize
+------------
+
+(1 row)
+
+SET
+DO
+ROLLBACK
+BEGIN
+SET
+DO
+SET
+ initialize
+------------
+
+(1 row)
+
+SET
+DO
+COMMIT
+BEGIN
+SET
+ initialize
+------------
+
+(1 row)
+
+SET
+DO
+COMMIT
+DO
+BEGIN
+SET
+ initialize
+------------
+
+(1 row)
+
+SET CONSTRAINTS
+DO
+ROLLBACK
+CREATE FUNCTION
+ALTER FUNCTION
+REVOKE
+GRANT
+BEGIN
+SET
+ initialize
+------------
+
+(1 row)
+
+SET
+DO
+COMMIT
+BEGIN
+SET
+ initialize
+------------
+
+(1 row)
+
+SET
+DO
+COMMIT
+PASS DOM-B candidate context, RLS and audit assertions
+DOM-C: actual JSONB and envelope candidates
+psql:database/ddl/base/0006_jsonb_contract_helpers.sql:5: NOTICE:  schema "base" already exists, skipping
+CREATE SCHEMA
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+COMMENT
+psql:database/ddl/base/0007_search_normalization.sql:5: NOTICE:  schema "base" already exists, skipping
+CREATE SCHEMA
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+COMMENT
+COMMENT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+BEGIN
+DO
+ROLLBACK
+BEGIN
+CREATE TABLE
+DO
+ROLLBACK
+PASS DOM-C JSONB envelope, gate decisions and BR/US/ES samples
+DOM-D: actual projection seeds and audit
+psql:database/ddl/base/0003_base_schemas_roles_context.sql:5: NOTICE:  schema "base" already exists, skipping
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE SCHEMA
+COMMENT
+COMMENT
+COMMENT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+COMMENT
+psql:database/ddl/base/0008_audit_log.sql:5: NOTICE:  schema "audit" already exists, skipping
+CREATE SCHEMA
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+COMMENT
+CREATE SCHEMA
+SET
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+INSERT 0 1
+INSERT 0 6
+CREATE VIEW
+COMMENT
+CREATE VIEW
+COMMENT
+SET
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+INSERT 0 9
+INSERT 0 53
+INSERT 0 371
+INSERT 0 53
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+SELECT 1
+SET
+psql:database/ddl/projects/prop4you/leadfinder_group/0005_canonical_jsonschema_registry.sql:44: NOTICE:  relation "projection_policies" already exists, skipping
+CREATE TABLE
+COMMENT
+psql:database/ddl/projects/prop4you/leadfinder_group/0005_canonical_jsonschema_registry.sql:89: NOTICE:  relation "canonical_jsonschema_envelopes" already exists, skipping
+CREATE TABLE
+COMMENT
+psql:database/ddl/projects/prop4you/leadfinder_group/0005_canonical_jsonschema_registry.sql:94: NOTICE:  relation "projection_policies_status_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0005_canonical_jsonschema_registry.sql:95: NOTICE:  relation "projection_policies_doc_gin_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0005_canonical_jsonschema_registry.sql:96: NOTICE:  relation "canonical_jsonschema_envelopes_status_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0005_canonical_jsonschema_registry.sql:97: NOTICE:  relation "canonical_jsonschema_envelopes_schema_gin_idx" already exists, skipping
+CREATE INDEX
+INSERT 0 1
+INSERT 0 6
+CREATE VIEW
+COMMENT
+CREATE VIEW
+COMMENT
+SET
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:64: NOTICE:  relation "projection_candidate_groups" already exists, skipping
+CREATE TABLE
+COMMENT
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:117: NOTICE:  relation "projection_candidates" already exists, skipping
+CREATE TABLE
+COMMENT
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:153: NOTICE:  relation "projection_candidate_gate_evaluations" already exists, skipping
+CREATE TABLE
+COMMENT
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:180: NOTICE:  relation "projection_candidate_reviews" already exists, skipping
+CREATE TABLE
+COMMENT
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:185: NOTICE:  relation "projection_candidate_groups_lane_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:186: NOTICE:  relation "projection_candidate_groups_decision_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:187: NOTICE:  relation "projection_candidate_groups_lineage_gin_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:188: NOTICE:  relation "projection_candidates_group_status_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:189: NOTICE:  relation "projection_candidates_envelope_path_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:190: NOTICE:  relation "projection_candidates_review_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:191: NOTICE:  relation "projection_candidates_evidence_gin_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:192: NOTICE:  relation "projection_candidate_gate_evaluations_candidate_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:193: NOTICE:  relation "projection_candidate_gate_evaluations_gate_status_idx" already exists, skipping
+CREATE INDEX
+psql:database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql:194: NOTICE:  relation "projection_candidate_reviews_candidate_idx" already exists, skipping
+CREATE INDEX
+INSERT 0 9
+INSERT 0 53
+INSERT 0 371
+INSERT 0 53
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+DO
+CREATE VIEW
+CREATE VIEW
+DO
+BEGIN
+                                             set_local_context
+------------------------------------------------------------------------------------------------------------
+ {"actor_id": "actor-lab", "tenant_id": "tenant-lab", "actor_role": "service", "request_id": "request-lab"}
+(1 row)
+
+              record_log
+--------------------------------------
+ 01a29dbb-14d1-7255-9487-d27c3e54edee
+(1 row)
+
+DO
+ROLLBACK
+DO
+INSERT 0 1
+CREATE FUNCTION
+psql:database/candidates/projections/0010_audit_minimization.sql:22: NOTICE:  trigger "audit_minimal_payload_candidate" for relation "audit.log" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+DO
+BEGIN
+                                             set_local_context
+------------------------------------------------------------------------------------------------------------
+ {"actor_id": "actor-min", "tenant_id": "tenant-min", "actor_role": "service", "request_id": "request-min"}
+(1 row)
+
+              record_log
+--------------------------------------
+ 01a29dbb-14d3-7f47-8432-e726b37cc786
+(1 row)
+
+INSERT 0 1
+UPDATE 1
+DO
+ROLLBACK
+DO
+DO
+CREATE TABLE
+DO
+SET
+                                      QUERY PLAN
+---------------------------------------------------------------------------------------
+ Sort
+   Sort Key: projection_candidate_gate_evaluations.gate_number
+   InitPlan 1
+     ->  Limit
+           ->  Index Scan using projection_candidates_key_key on projection_candidates
+   ->  Bitmap Heap Scan on projection_candidate_gate_evaluations
+         Recheck Cond: (candidate_id = (InitPlan 1).col1)
+         ->  Bitmap Index Scan on projection_candidate_gate_evaluations_candidate_idx
+               Index Cond: (candidate_id = (InitPlan 1).col1)
+(9 rows)
+
+DO
+RESET
+PASS DOM-D seed replay, seven-gate investigation and audit rollback
+OBSERVED historical audit accepted synthetic private value; candidate limits JSON payloads only; retention remains unverified
+CREATE EXTENSION
+DOM-D: real PostGIS SystemArea projection
+SET
+DO
+CREATE TABLE
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE TABLE
+COMMENT
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+psql:database/ddl/projects/prop4you/leadfinder_group/0007_systemarea_autocomplete_geography_projection.sql:329: NOTICE:  trigger "system_areas_refresh_search_terms" for relation "prop4you_leadfinder_group.system_areas" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+COMMENT
+CREATE VIEW
+CREATE FUNCTION
+COMMENT
+CREATE VIEW
+CREATE VIEW
+COMMENT
+DO
+OBSERVED SystemArea accepts bbox longitude outside [-180,180]
+SELECT 2
+SELECT 2
+SELECT 2
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+PASS candidate bbox bounds, replay and failed-update preservation
+SET
+                                                                                                                 QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using system_areas_centroid_gist_idx on system_areas
+   Index Cond: (centroid && '0103000020E610000001000000050000000000000000C05EC000000000000042400000000000C05EC000000000000043400000000000405EC000000000000043400000000000405EC000000000000042400000000000C05EC00000000000004240'::geometry)
+(2 rows)
+
+DO
+RESET
+PASS PostGIS SystemArea replay, SRID, rejection and spatial index eligibility
+PASS domain17 in a separate disposable database
+PASS isolated lab e5e0593032674858: guard refusal/reset, 10 manifest entries, reapply
+PASS isolated lab b13950b977a5bda6: guard refusal/reset, 10 manifest entries, reapply
+PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+pgoutput, test_decoding
+psql:nix/tests/sql/wal2json.sql:10: ERROR:  library "wal2json" may not be used as an output plugin
+pgoutput, test_decoding, wal2json
+wal2json 2.6 fixture and cleanup PASS
+qa_wal2json_13a402713a054a4da40681f2ab4cfafd
+0/1C52978
+1
+
+1
+Smoke SQL PASS
+PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+pgoutput, test_decoding
+psql:nix/tests/sql/wal2json.sql:10: ERROR:  library "wal2json" may not be used as an output plugin
+pgoutput, test_decoding, wal2json
+wal2json 2.6 fixture and cleanup PASS
+qa_wal2json_c3330de57918463db87bda051efba944
+0/1C52978
+1
+
+1
+Smoke SQL PASS
+# using postmaster on 127.0.0.1, port 35509
+ok 1         - wal2json                                   12 ms
+1..1
+# All 1 tests passed.
+nix/checks.nix nix-instantiate 2.34.6 --parse PASS
+nix/packages/postgres.nix nix-instantiate 2.34.6 --parse PASS

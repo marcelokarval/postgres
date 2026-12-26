@@ -4,7 +4,7 @@ Pré-requisitos de integração — add-platform-baseline. Ver [protocolo de exe
 
 ## 1. DIST-A Release verificável
 
-- [ ] 1.1 Atualizar pin, hashes, entradas Docker e mapa derivado do Nix, mantendo variantes antigas.
+- [x] 1.1 Atualizar pin, hashes, entradas Docker e mapa derivado do Nix, mantendo variantes antigas.
 - [ ] 1.2 Executar scripts/validate-pg18.sh completo e smoke-pg18-full-parity.sh em runner isolado, comparar com RC1.
 - [ ] 1.3 Comprovar os dois cenários DIST-A e anexar evidência de que slim e full informam versão, hashes, SBOM e resultado da matriz de paridade incluindo UUIDv7 e PGMQ.
 

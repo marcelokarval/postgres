@@ -2,7 +2,7 @@
 
 <!-- impact: governance infra -->
 
-Este guia serve a pessoas e agentes. Consulte também [fontes Nix](../pg18-nix-sources.md), [governança](index.md), [laboratório PGlite](../testing/karval-pglite.md) e [SDKs](../contracts/sdk-2a.md). A referência da validação de infraestrutura aqui é a revisão do PR #4, commit `74abba3d31dbb3f30436345414350774c9ef34ac`; confirme o arquivo efetivamente presente no SHA executado, pois uma branch dependente pode ainda não conter o #4. `develop` é a branch principal deste fork.
+Este guia serve a pessoas e agentes. Consulte também [fontes Nix](../pg18-nix-sources.md), [governança](index.md), [laboratório PGlite](../testing/karval-pglite.md) e [SDKs](../contracts/sdk-2a.md). Como referência histórica, a revisão do PR #4 usou o commit `74abba3d31dbb3f30436345414350774c9ef34ac`; confirme o arquivo efetivamente presente no SHA executado. `develop` é a branch principal deste fork.
 
 ## Decisão e limites de evidência
 
@@ -15,14 +15,39 @@ flowchart TD
     A[Identificar PR, SHA e tentativa] --> B[Consultar jobs e logs]
     B --> C{Qual validação?}
     C -->|Governança, mock ou PGlite| D[Verificar T0 e T1]
-    C -->|Imagem PG18| E[Sources, full, slim e checks]
+    C -->|Imagem PG18| K[ShellCheck dos harnesses full e slim]
+    K --> L{Preflight passou?}
+    L -->|Não| M[Bloquear jobs dependentes]
+    L -->|Sim| E[Sources, full, slim e checks]
+    M --> J[Corrigir e executar novamente]
     E --> F{Fases concluídas?}
-    F -->|Sim| G[Validar runtime Docker T2]
+    F -->|Sim| N[Restaurar e importar seed quando disponível]
     F -->|Não| H[Diagnosticar falha ou timeout]
-    G --> I[Registrar evidências por SHA]
+    N -->|Erro de seed| H
+    N -->|Seed ou build frio| O[Build da imagem Docker]
+    O -->|Falha| H
+    O -->|Sucesso| G[Executar harness PG18 dedicado]
+    G -->|Falha ou cancelamento| H
+    G -->|Sucesso| I[Registrar evidências por SHA]
     D --> I
     H --> J[Corrigir e executar novamente]
 ```
+
+## Cancelamento Docker no PR #21
+
+No [run 51463217619](https://github.com/marcelokarval/postgres/actions/runs/51463217619), os demais jobs passaram; o job Docker iniciou às 04:40:47Z e foi cancelado às 06:40:59Z enquanto compilava wrappers, sob o limite então vigente de 120 minutos. O cancelamento não demonstra falha funcional nem conclusão do runtime. O limite atual é 360 minutos, e a tentativa de seed slim não substitui o build da imagem nem o harness. É necessária nova execução no SHA integrado para comprovar o comportamento.
+
+## Cancelamento Docker no PR #22
+
+No [run 51689624473, job 159901687433](https://github.com/marcelokarval/postgres/actions/runs/51689624473/job/159901687433), em 25/12/2026 UTC, após o restore do snapshot slim, a closure exportada como seed continha 180 paths e 303.472.277 bytes, e a importação do seed passou. `14-docker-build` executou de 04:38:01 a 04:39:33 UTC (92 segundos); `15-docker-image-test` começou às 04:39:33 e foi cancelada às 10:35:04, ainda compilando `wrappers-0.6.0`. O app multi inclui dependências legadas; o build da imagem concluído e a importação do seed não comprovam conclusão do harness nem T2.
+
+O fluxo proposto usa `docker-image-test-pg18`, com o mesmo harness e seleção de testes PG18, cliente slim e `pg_regress` específicos de PG18. O app aceita somente `Dockerfile-18`, sem `--target`. Confirme em nova execução no SHA integrado o alvo e suas dependências, os resultados de restore/importação, o build da imagem e a conclusão de cada teste do harness. Investigue a primeira derivation e o tempo de cada etapa; não converta cancelamento em aprovação. Veja [reuso Nix](../operations/nix-reuse.md).
+
+## Incidente de decodificação lógica no PR #18
+
+No [run 50983548337](https://github.com/marcelokarval/postgres/actions/runs/50983548337), no SHA `e9e42bb717a1982df6f33c656558201bf46646ea`, pg_regress passou 49 de 50 testes: `wal2json library may not be used as an output plugin` impediu a criação do slot lógico; o erro posterior de slot ausente é consequência. No pgTAP, o erro ficou no `debug.log` e a fase continuou porque o `psql` rodava sem `ON_ERROR_STOP`. Docker ficou skipped, portanto essa execução não comprova o runtime da imagem. Identifique sempre o primeiro erro e o resultado de cada fase, sem transformar mensagens consequentes, saída vazia ou etapas omitidas em aprovação.
+
+PG18.6 e posteriores exigem autorização do plugin em `output_plugin_libraries`. A correção proposta inclui `wal2json` junto aos padrões `pgoutput` e `test_decoding`, restrita aos caminhos PG18. Para PG18/`wal2json`, o loop pgTAP agora usa `psql -X -v ON_ERROR_STOP=1` e falha explicitamente em erro SQL. O mapa Docker contém 11 bibliotecas, incluindo `wal2json.so`; o smoke emite e lê uma mensagem transacional. A confirmação exige novo run no SHA corrigido e prova de que os pacotes full/slim e a imagem carregam e executam o plugin. Consulte [wal2json](../operations/wal2json.md) para diagnóstico e prova do slot. A correção estática não altera o resultado histórico nem constitui aprovação T2.
 
 ## Inventário e execução
 
@@ -37,14 +62,16 @@ flowchart TD
 
 O inventário é versionado em `openspec/coverage/workflows.json`. `scripts/check-workflows.py` compara arquivos, eventos e runners, valida permissões `contents: read`, dependências entre jobs e referências fixadas; `scripts/test-workflows.py` testa essa política. Actions externas usam SHA completo; actions compostas locais também são inspecionadas. A exceção explícita de subactions permite `nix-community/cache-nix-action/restore` e `/save` fixadas em SHA: não aceite referências arbitrárias ou tags mutáveis. O instalador composto efêmero instala Nix 2.34.6 em modo daemon; o composto self-hosted verifica toolchain local. No PR #3, jobs ficaram em fila porque os runners Blacksmith estavam indisponíveis. Foram removidos quatro workflows herdados: `cli-smoke-test`, `docker-image-test`, `nix-build` e `nix-eval`. A remoção inicialmente deixou `openspec/coverage/workflows.json` desatualizado e fez o OpenSpec falhar; o commit `3b2a496` corrigiu o inventário. Para evitar repetição, atualize inventário e workflows juntos e execute os verificadores acima. O workflow hospedado do #4 usa `ubuntu-24.04`; não presuma Blacksmith, e confirme runners e inventário no SHA executado.
 
-No #4, `pg18-build-and-checks` tem **360 minutos** para audit, build full, build slim e checks sequenciais; `pg18-docker-runtime` depende dele e tem **120 minutos próprios**. A mudança de 120 para 360 minutos no build/check responde ao cancelamento observado em build frio; ela não aumenta o limite do job Docker nem prova que 360 minutos sejam suficientes. As fases separadas e uploads imediatos preservam evidências de trabalho concluído quando uma etapa posterior falha. O workflow self-hosted especifica 180 minutos por job. Em `workflow_dispatch`, `docker_test=false` pula Docker: isso não é T2 completo. Em PR, uma nova execução do mesmo grupo pode cancelar a anterior; push/manual segue as regras de concorrência do workflow. Filtros de paths podem fazer uma alteração não disparar o workflow: ausência de execução não significa sucesso.
+Historicamente, o #4 previa um job combinado de até 360 minutos e Docker separado de 120 minutos. No fluxo atual, o preflight executa ShellCheck nos harnesses reais full e slim antes da auditoria; uma falha bloqueia os jobs dependentes. A auditoria precede a matriz full/slim; os quatro grupos de checks aguardam a matriz e ainda são tentados se um build falhar, desde que a auditoria passe e a execução não seja cancelada. Docker exige sucesso de sources, builds e checks e dispõe de 360 minutos. Cada job Nix hospedado tem limite de 360 minutos. O workflow self-hosted manual tem um único job dedicado de até 720 minutos; veja [runner](../operations/runner18.md) e [reuso Nix](../operations/nix-reuse.md). Esses limites não provam conclusão nem homologação. Em `workflow_dispatch`, `docker_test=false` pula Docker: isso não é T2 completo. Em PR, uma nova execução do mesmo grupo pode cancelar a anterior; push/manual segue as regras de concorrência do workflow. Filtros de paths podem fazer uma alteração não disparar o workflow: ausência de execução não significa sucesso.
 
-Com Nix, Python e dependências instalados, na raiz e no SHA correto:
+Com Nix 2.34.6, flakes, Python, ShellCheck e demais dependências instalados em Linux x86_64, na raiz e no SHA correto:
 
 ```bash
 python3 scripts/check-workflows.py
 python3 scripts/test-workflows.py
 python3 scripts/test-pg18-sources.py
+python3 scripts/test-pg18-harness.py
+python3 scripts/check-pg18-harness.py
 scripts/validate-pg18.sh --phase sources --skip-docker-build --skip-docker-test
 scripts/validate-pg18.sh --phase full --skip-docker-build --skip-docker-test
 scripts/validate-pg18.sh --phase slim --skip-docker-build --skip-docker-test
@@ -52,7 +79,9 @@ scripts/validate-pg18.sh --phase checks --skip-docker-build --skip-docker-test
 scripts/validate-pg18.sh --skip-nix-builds
 ```
 
-Execute em ordem; uma fase isolada não comprova as anteriores. O último comando exige Docker funcional, constrói `Dockerfile-18` e executa o harness `docker-image-test` com Nix; envolve rede, recursos e um daemon Docker autorizado. Não instale, reinicie ou altere um daemon compartilhado sem escopo explícito. Sem Docker, KVM, rede ou recursos suficientes, registre o bloqueio e não substitua a prova por simulação. O fluxo self-hosted é manual e seu ambiente persistente exige cuidado adicional.
+O [guia do preflight](../operations/pg18-harness.md) descreve a avaliação dos scripts reais e seus limites; consulte também o [executor T2](../operations/t2-executor.md). O preflight não substitui builds ou prova de runtime, nem altera resultados de execuções históricas.
+
+Execute em ordem; uma fase isolada não comprova as anteriores. O último comando exige Docker funcional, constrói `Dockerfile-18` e executa o harness `docker-image-test-pg18` com Nix; envolve rede, recursos e um daemon Docker autorizado. Não instale, reinicie ou altere um daemon compartilhado sem escopo explícito. Sem Docker, KVM, rede ou recursos suficientes, registre o bloqueio e não substitua a prova por simulação. O fluxo self-hosted é manual e seu ambiente persistente exige cuidado adicional.
 
 ## Diagnóstico, cache e artifacts
 
@@ -65,7 +94,7 @@ gh run download 50615368170 --repo marcelokarval/postgres --dir /tmp/pg18-artifa
 
 Confirme PR, head SHA, evento, tentativa, runner, job, passo, resultado e horário antes de comparar runs. Para uma execução ainda ativa, examine os passos visíveis e espere a conclusão para declarar resultado. Logs de `tmp/pg18-validation/` são enviados nos artifacts `pg18-sources-logs`, `pg18-full-logs`, `pg18-slim-logs`, `pg18-checks-logs` e `pg18-docker-runtime-logs`; fases não iniciadas não geram seus artifacts, e cancelamento forçado pode impedir o upload da fase ativa. `summary.txt` e logs nomeados mostram START/DONE/FAIL, código de saída e métricas de disco e memória no início, fim e heartbeat a cada 60 segundos. Heartbeat demonstra atividade do monitor, não progresso nem sucesso do build. O monitor guarda o PID do `sleep 60`, trata TERM/INT, encerra esse filho e aguarda o processo do heartbeat quando o comando termina; isso evita deixar `sleep` órfão e atrasar o fim do passo. Para verificar regressão, execute uma fase curta e outra que falhe em ambiente descartável, confira que o status original é preservado, que há `DONE` ou `FAIL` conforme o caso e que nenhum `sleep` do monitor permaneceu. O marcador de sucesso do script é `DONE`, não `OK`.
 
-O cache v7 usa `restore`/`save` no commit `7df957e333c1e5da7721f60227dbba6d06080569`; a chave inclui Nix, SO, hash do lock, run e tentativa, com prefixo para restauração compatível. A versão v6 apresentava incompatibilidade com a instalação Nix em modo daemon, pois sua abordagem pressupunha instalação single-user; a migração para v7 visa suportar daemon. Verifique a versão no YAML do SHA executado e os logs de restore e save, sem inferir hit ou funcionamento a partir da versão. A compatibilidade do v7 com daemon do instalador oficial ainda precisa de prova na execução real. Restore/save são best effort: falha gera aviso, miss resulta em build frio; quota, escopo de branch, eviction e tempo de transferência podem impedir reuso. Cache de PR fica no escopo do merge ref, não alimenta develop ou outros PRs; develop salva após sucesso em push ou dispatch. Um hit não comprova origem disponível nem dispensa checks; não coloque segredos no store.
+O cache v7 usa `restore`/`save` no commit `7df957e333c1e5da7721f60227dbba6d06080569`; o namespace v2 inclui Nix, SO, hash do lock e variante antes de run e tentativa. Os builds podem restaurar pelo prefixo da mesma variante e lock; checks e Docker pedem, respectivamente, `full` e `slim` exatos da mesma execução e tentativa. Somente os builds salvam. Em PR, o cache fica no escopo `refs/pull/N/merge`, sem alimentar develop ou outros PRs. Após integrar em develop, um push elegível ou `workflow_dispatch` em develop alimenta ambas variantes para reuso; veja as [regras de escopo do GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching). A versão v6 pressupunha instalação single-user; v7 visa suportar daemon, mas sua compatibilidade e o reuso efetivo precisam de prova no Actions. Verifique logs, chave e disponibilidade efetiva do outPath antes do build: presença local não comprova a origem. Restore/save são best effort; miss ou falha deixa o build frio. O seed Docker segue com build frio quando o output slim está ausente ou o espaço é insuficiente. Erros na avaliação, consulta, exportação ou importação encerram a validação; exceder o limite do arquivo causa falha de exportação. Não dispensa build ou checks nem recebe segredos. Consulte [reuso Nix](../operations/nix-reuse.md) para detalhes e limites.
 
 Se falhar `00-sources`, examine URL e receita, confira upstream, commit e digest independentemente; não troque hash apenas para silenciar erro. Para build/check, identifique a primeira derivação e erro real, recursos e tempo restante. Para Docker, inspecione build e harness separadamente. Timeout, cancelamento, falta de runner, rede, disco e memória têm causas e ações distintas: registre evidência, corrija a causa e repita o trecho e a execução completa aplicável.
 
