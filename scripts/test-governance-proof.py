@@ -41,9 +41,17 @@ class GovernanceProof(Base):
     def test_BR_SEMANTIC_OK_EX(self):
         check = progress["coverage"]["check"]
         check(self.root)  # BR-SEMANTIC-OK
-        path = next(self.root.glob("changes/*/specs/*/spec.md"))
-        path.write_text(path.read_text().replace("**WHEN**", "**WHEN** altered", 1))
-        with self.assertRaises(ValueError):  # BR-SEMANTIC-EX
+        scope = json.loads((self.root / "coverage/scope.json").read_text())
+        entry = scope["BR-MAP"]
+        path = self.root / "changes" / entry[3] / "specs" / entry[4] / "spec.md"
+        body = path.read_text()
+        match = re.search(r"^### Requirement: BR-MAP\b.*?(?=^### Requirement: |\Z)", body, re.M | re.S)
+        self.assertIsNotNone(match)
+        block = match.group()
+        altered = block.replace("**WHEN**", "**WHEN** altered", 1)
+        self.assertNotEqual(block, altered)
+        path.write_text(body[:match.start()] + altered + body[match.end():])
+        with self.assertRaisesRegex(ValueError, "BR-MAP stale semantic review"):  # BR-SEMANTIC-EX
             check(self.root)
 
     def test_BR_SCOPECHANGE_OK_EX(self):

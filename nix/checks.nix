@@ -467,12 +467,14 @@
                 substitute ${./tests/postgresql.conf.in} "$PGTAP_CLUSTER"/postgresql.conf \
                   --subst-var-by PGSODIUM_GETKEY_SCRIPT "${getkey-script}/bin/pgsodium-getkey" \
                   --subst-var-by PRELOAD_LIBRARIES "$PRELOAD_LIBRARIES"
-                ${lib.optionalString (majorVersion == "18") ''
-                  # PG18.6+ restricts logical decoding output plugins by default.
-                  echo "output_plugin_libraries = 'pgoutput, test_decoding, wal2json'" >> "$PGTAP_CLUSTER"/postgresql.conf
-                ''}
-                echo "listen_addresses = '127.0.0.1'" >> "$PGTAP_CLUSTER"/postgresql.conf
-                echo "port = ${pgPort}" >> "$PGTAP_CLUSTER"/postgresql.conf
+                {
+                  ${lib.optionalString (majorVersion == "18") ''
+                    # PG18.6+ restricts logical decoding output plugins by default.
+                    echo "output_plugin_libraries = 'pgoutput, test_decoding, wal2json'"
+                  ''}
+                  echo "listen_addresses = '127.0.0.1'"
+                  echo "port = ${pgPort}"
+                } >> "$PGTAP_CLUSTER"/postgresql.conf
                 echo "host all all 127.0.0.1/32 trust" >> "$PGTAP_CLUSTER/pg_hba.conf"
                 log info "Checking shared_preload_libraries setting:"
                 log info "$(grep -rn "shared_preload_libraries" "$PGTAP_CLUSTER"/postgresql.conf)"
@@ -555,7 +557,7 @@
                 SORTED_DIR=$(mktemp -d)
                 for t in $(printf "%s\n" ${builtins.concatStringsSep " " sortedTestList}); do
                   log info "Running pgtap test: $t.sql"
-                  if [[ "${majorVersion}" == "18" && "$t" == "wal2json" ]]; then
+                  if ${lib.boolToString (majorVersion == "18")} && [[ "$t" == "wal2json" ]]; then
                     # Preserve psql's exit status independently of log_cmd.
                     if ! psql -X -v ON_ERROR_STOP=1 -p ${pgPort} -h localhost --username=supabase_admin -d testing -f "${./tests/sql}/$t.sql"; then
                       log error "Error executing PG18 wal2json SQL test"
