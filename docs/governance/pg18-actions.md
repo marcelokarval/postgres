@@ -21,9 +21,14 @@ flowchart TD
     L -->|Sim| E[Sources, full, slim e checks]
     M --> J[Corrigir e executar novamente]
     E --> F{Fases concluídas?}
-    F -->|Sim| G[Validar runtime Docker T2]
+    F -->|Sim| N[Restaurar e importar seed quando disponível]
     F -->|Não| H[Diagnosticar falha ou timeout]
-    G --> I[Registrar evidências por SHA]
+    N -->|Erro de seed| H
+    N -->|Seed ou build frio| O[Build da imagem Docker]
+    O -->|Falha| H
+    O -->|Sucesso| G[Executar harness PG18 dedicado]
+    G -->|Falha ou cancelamento| H
+    G -->|Sucesso| I[Registrar evidências por SHA]
     D --> I
     H --> J[Corrigir e executar novamente]
 ```
@@ -31,6 +36,12 @@ flowchart TD
 ## Cancelamento Docker no PR #21
 
 No [run 51463217619](https://github.com/marcelokarval/postgres/actions/runs/51463217619), os demais jobs passaram; o job Docker iniciou às 04:40:47Z e foi cancelado às 06:40:59Z enquanto compilava wrappers, sob o limite então vigente de 120 minutos. O cancelamento não demonstra falha funcional nem conclusão do runtime. O limite atual é 360 minutos, e a tentativa de seed slim não substitui o build da imagem nem o harness. É necessária nova execução no SHA integrado para comprovar o comportamento.
+
+## Cancelamento Docker no PR #22
+
+No [run 51689624473, job 159901687433](https://github.com/marcelokarval/postgres/actions/runs/51689624473/job/159901687433), em 25/12/2026 UTC, após o restore do snapshot slim, a closure exportada como seed continha 180 paths e 303.472.277 bytes, e a importação do seed passou. `14-docker-build` executou de 04:38:01 a 04:39:33 UTC (92 segundos); `15-docker-image-test` começou às 04:39:33 e foi cancelada às 10:35:04, ainda compilando `wrappers-0.6.0`. O app multi inclui dependências legadas; o build da imagem concluído e a importação do seed não comprovam conclusão do harness nem T2.
+
+O fluxo proposto usa `docker-image-test-pg18`, com o mesmo harness e seleção de testes PG18, cliente slim e `pg_regress` específicos de PG18. O app aceita somente `Dockerfile-18`, sem `--target`. Confirme em nova execução no SHA integrado o alvo e suas dependências, os resultados de restore/importação, o build da imagem e a conclusão de cada teste do harness. Investigue a primeira derivation e o tempo de cada etapa; não converta cancelamento em aprovação. Veja [reuso Nix](../operations/nix-reuse.md).
 
 ## Incidente de decodificação lógica no PR #18
 
@@ -70,7 +81,7 @@ scripts/validate-pg18.sh --skip-nix-builds
 
 O [guia do preflight](../operations/pg18-harness.md) descreve a avaliação dos scripts reais e seus limites; consulte também o [executor T2](../operations/t2-executor.md). O preflight não substitui builds ou prova de runtime, nem altera resultados de execuções históricas.
 
-Execute em ordem; uma fase isolada não comprova as anteriores. O último comando exige Docker funcional, constrói `Dockerfile-18` e executa o harness `docker-image-test` com Nix; envolve rede, recursos e um daemon Docker autorizado. Não instale, reinicie ou altere um daemon compartilhado sem escopo explícito. Sem Docker, KVM, rede ou recursos suficientes, registre o bloqueio e não substitua a prova por simulação. O fluxo self-hosted é manual e seu ambiente persistente exige cuidado adicional.
+Execute em ordem; uma fase isolada não comprova as anteriores. O último comando exige Docker funcional, constrói `Dockerfile-18` e executa o harness `docker-image-test-pg18` com Nix; envolve rede, recursos e um daemon Docker autorizado. Não instale, reinicie ou altere um daemon compartilhado sem escopo explícito. Sem Docker, KVM, rede ou recursos suficientes, registre o bloqueio e não substitua a prova por simulação. O fluxo self-hosted é manual e seu ambiente persistente exige cuidado adicional.
 
 ## Diagnóstico, cache e artifacts
 

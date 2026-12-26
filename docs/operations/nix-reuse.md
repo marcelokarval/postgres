@@ -18,9 +18,19 @@ flowchart TD
     G -->|Não| F
     G -->|Sim| D[Consultar, exportar e importar closure]
     D -->|Erro ou limite excedido| X
-    D -->|Sucesso| E[Build Docker e harness]
-    F --> E
+    D -->|Sucesso| H[Build da imagem Docker]
+    F --> H
+    H -->|Erro| X
+    H -->|Sucesso| E[Harness dedicado PG18]
+    E -->|Falha ou cancelamento| X
+    E -->|Sucesso| I[Registrar evidência por SHA]
 ```
+
+## Incidente do PR #22 e diagnóstico
+
+No [run 51689624473, job 159901687433](https://github.com/marcelokarval/postgres/actions/runs/51689624473/job/159901687433), em 25/12/2026 UTC, após restaurar o snapshot slim, a closure exportada como seed continha 180 paths e 303.472.277 bytes; a importação do seed terminou com sucesso. A etapa `14-docker-build` terminou em 92 segundos, de 04:38:01 a 04:39:33 UTC. A etapa `15-docker-image-test` começou às 04:39:33 e foi cancelada às 10:35:04 ainda compilando `wrappers-0.6.0`. O restore e a importação bem-sucedidos explicam apenas o seed e não demonstram conclusão do harness ou T2. O app multi traz dependências legadas que podem exigir builds adicionais fora da closure slim.
+
+O fluxo proposto usa o app dedicado `docker-image-test-pg18`, com o mesmo harness e seleção de testes PG18, cliente slim e `pg_regress` específicos de PG18. Ele aceita somente `Dockerfile-18`, sem `--target`. Em uma nova execução no SHA integrado, verifique independentemente o alvo invocado e suas dependências, restore e importação, conclusão do build da imagem e todos os resultados do harness; compare horários e derivations compiladas. Cancelamento ou ausência de logs de conclusão não são aprovação. O seed não garante que todas as dependências do harness estejam no cache.
 
 Confira nos logs chave, restore/save, disponibilidade do outPath antes do build, exportação e importação do seed, tempos, espaço e recompilações. A presença do output local não garante que tenha vindo do cache nem comprova testes. Restore/save são best effort; miss, eviction, quota ou falha podem deixar o build frio. O cache contém inputs do store e nunca deve receber segredos. O comportamento e a economia precisam ser medidos no Actions para o SHA efetivo. O limite de 360 minutos por job não garante conclusão; misses podem recompilar e expirar. A otimização não aumenta concorrência de compilação nem altera swap ou limites de memória.
 

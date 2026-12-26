@@ -453,6 +453,95 @@ printf 'Filesystem 1024-blocks Used Available Capacity Mounted\nmock 99999999 0 
         self.assertIn("gzip -dc /pg18seed/seed.nix.gz | nix-store --import", dockerfile)
         self.assertIn("set -o pipefail", dockerfile)
 
+    def test_docker_test_dispatches_pg18_app_and_propagates_failure(self):
+        for fail, expected in (("", 0), ("docker-image-test-pg18", 42)):
+            with self.subTest(fail=fail):
+                self.calls.write_text("")
+                log_dir = self.tmp / ("harness-fail" if fail else "harness-success")
+                env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}",
+                       "PG18_TEST_CALLS": str(self.calls), "PG18_TEST_FAIL": fail}
+                result = subprocess.run(
+                    ["bash", str(ROOT / "scripts/validate-pg18.sh"), "--skip-nix-builds",
+                     "--skip-docker-build", "--log-dir", str(log_dir)],
+                    cwd=ROOT, env=env, capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                self.assertEqual(self.calls.read_text().splitlines(), [
+                    "nix run .#docker-image-test-pg18 -- --no-build --image-tag "
+                    "pg-docker-test:18 Dockerfile-18"])
+                self.assertTrue((log_dir / "15-docker-image-test.log").exists())
+                summary = (log_dir / "summary.txt").read_text()
+                if fail:
+                    self.assertIn("exit_code=42", summary)
+                    self.assertNotIn("finished successfully", summary)
+                else:
+                    self.assertIn("finished successfully", summary)
+
+    def test_docker_test_packages_keep_pg18_isolated_and_legacy_compatible(self):
+        apps = (ROOT / "nix/apps.nix").read_text()
+        packages = (ROOT / "nix/packages/default.nix").read_text()
+        self.assertIn('docker-image-test = mkApp "docker-image-test";', apps)
+        self.assertIn('docker-image-test-pg18 = mkApp "docker-image-test-pg18";', apps)
+        def package_block(name):
+            return packages.split(f"{name} = pkgs.callPackage ./docker-image-test.nix {{", 1)[1].split("};", 1)[0]
+        dedicated = package_block("docker-image-test-pg18")
+        self.assertIn('dedicatedPg18 = true;', dedicated)
+        self.assertIn('psql_18 = self\'.packages."psql_18_slim/bin";', dedicated)
+        self.assertIn('pg_regress = pkgs.callPackage ../ext/pg_regress.nix {', dedicated)
+        self.assertIn('postgresql = pkgs.postgresql_18.override { systemdSupport = false;', dedicated)
+        for legacy in ("psql_15", "psql_17", "psql_orioledb-17"):
+            self.assertNotIn(legacy, dedicated)
+            self.assertIn(legacy, package_block("docker-image-test"))
+        self.assertIn("inherit (self'.packages) pg_regress;", package_block("docker-image-test"))
+        self.assertIn('postgresqlPackage = self\'.packages."postgresql_${version}";', packages)
+
+    def test_dedicated_harness_rejects_other_versions_before_effects(self):
+        # Render the small set of Nix conditional fragments directly, so this
+        # behavioral guard runs even on machines without Nix installed.
+        source = (ROOT / "nix/packages/docker-image-test.nix").read_text()
+        body = textwrap.dedent(source.split("  text = ''\n", 1)[1].rsplit("\n  '';", 1)[0])
+        body = re.sub(r"\$\{if dedicatedPg18 then ''(.*?)'' else ''(.*?)''\}",
+                      lambda m: m.group(1), body, flags=re.S)
+        pattern = r"\$\{lib\.optionalString (\(!dedicatedPg18\)|dedicatedPg18) ''(.*?)''\}"
+        body = re.sub(pattern, lambda m: m.group(2) if m.group(1) == "dedicatedPg18" else "", body, flags=re.S)
+        self.assertNotIn("${lib.optionalString", body)
+        body = body.replace("''${", "${")
+        body = body.replace("${psql_18}", "/pg18").replace("${pg_regress}", "/regress18")
+        self.assertNotIn("${psql_15}", body)
+        self.assertNotIn("${psql_17}", body)
+        self.assertNotIn("${psql_orioledb-17}", body)
+        self.assertIn('regress_bindir+=(--bindir="/pg18/bin")', body)
+        self.assertIn('"${regress_bindir[@]}"', body)
+        docker = self.bin / "docker"
+        docker.write_text("#!/usr/bin/env bash\nprintf '%s\\n' \"$*\" >> \"$PG18_TEST_CALLS\"\n[[ $1 != run ]] || exit 42\n")
+        docker.chmod(0o755)
+        env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "PG18_TEST_CALLS": str(self.calls), "TMPDIR": str(self.tmp)}
+        for args in (["Dockerfile-15"], ["Dockerfile-17"], ["Dockerfile-orioledb-17"],
+                     ["--target", "variant-17", "Dockerfile-18"],
+                     ["--target", "", "Dockerfile-18"],
+                     ["--target", "variant-17", "--target", "", "Dockerfile-18"],
+                     ["Dockerfile-18", "Dockerfile-17"]):
+            with self.subTest(args=args):
+                self.calls.write_text("")
+                result = subprocess.run(["bash", "-c", body, "harness", *args], cwd=ROOT,
+                                        env=env, capture_output=True, text=True, timeout=30)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(self.calls.read_text(), "")
+        result = subprocess.run(["bash", "-c", body, "harness", "--help"],
+                                cwd=ROOT, env=env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("docker-image-test-pg18", result.stdout)
+        self.assertIn("Dockerfile-18", result.stdout)
+        self.assertNotIn("--target", result.stdout)
+        self.assertNotIn("Dockerfile-17", result.stdout)
+        self.calls.write_text("")
+        result = subprocess.run(["bash", "-c", body, "harness", "--no-build", "Dockerfile-18"],
+                                cwd=ROOT, env=env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 42, result.stdout + result.stderr)
+        self.assertIn("/pg18/bin/psql", result.stdout)
+        self.assertIn("/pg18/bin/pg_isready", result.stdout)
+        self.assertIn("/regress18/bin/pg_regress", result.stdout)
+        self.assertIn("image inspect", self.calls.read_text())
+
     def test_legacy_upgrades_are_explicit_and_failure_is_fatal(self):
         result, calls, _ = self.run_phase("checks-legacy-upgrades")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

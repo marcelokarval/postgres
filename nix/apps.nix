@@ -31,6 +31,7 @@
         supascan = mkApp "supascan";
         pg-startup-profiler = mkApp "pg-startup-profiler";
         docker-image-test = mkApp "docker-image-test";
+        docker-image-test-pg18 = mkApp "docker-image-test-pg18";
         cli-smoke-test = mkApp "cli-smoke-test";
       };
     };
