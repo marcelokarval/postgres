@@ -17,14 +17,23 @@ jobs:
           fetch-depth: 0
       - name: Install Python dependencies
         run: python3 -m pip install PyYAML==6.0.3
+      - name: Ensure ShellCheck is installed
+        run: |
+          if ! command -v shellcheck >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y shellcheck
+          fi
       - name: Report impact and run T0 checks
         run: |
           python3 scripts/test-pg187.py
+          python3 scripts/test-pg18-harness.py
+          python3 scripts/test-pg18-t2.py
           python3 -m unittest discover -s workers/events_lab -p 'test_*.py' -v
           python3 scripts/test-pg18-ci-impact.py
           python3 scripts/test-ddl-plan.py
           python3 scripts/test-domain-identity.py
           python3 scripts/test-pg18-check-results.py
+          python3 scripts/test-pg18-runtime-proof.py
           python3 scripts/test-ddl-history.py
           python3 scripts/test-domain-migration.py
           python3 scripts/test-swarm-profile.py

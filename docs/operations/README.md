@@ -32,3 +32,19 @@
 - [Prova DDL em PG18](ddl-pg18-proof.md)
 - [Prova de planejamento DDL sem execução](ddl-dryrun-proof.md)
 - [Prova de invariantes de domínio](domain17.md)
+
+- [Reuso Nix no CI PG18](nix-reuse.md)
+- [Runner PG18](runner18.md)
+- [Domínio PG18](domain18.md)
+- [Adaptador PG18](adapter18.md)
+- [Eventos PG18](events18.md)
+
+- [Decodificação lógica wal2json em PG18](wal2json.md)
+- [Candidato de minimização de auditoria](audit19.md)
+
+- [Preparação de evidência runtime PG18](runtime20.md)
+- [Elegibilidade de retenção da auditoria](domain20.md)
+- [Falha intermediária e retomada DDL](atomic20.md)
+
+- [Preflight do harness PG18](pg18-harness.md)
+- [Executor T2 PG18](t2-executor.md)

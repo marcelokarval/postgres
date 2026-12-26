@@ -55,20 +55,20 @@ class ContractsTest(unittest.TestCase):
 
     def test_lease_dlq_and_reconciliation(self):
         queue = FakeQueue()
-        queue.read('m', 'first', 0, 10)
+        first = queue.read('m', 'first', 0, 10)
         with self.assertRaises(ValueError):
             queue.read('m', 'second', 5, 20)
-        queue.read('m', 'second', 10, 20)
+        second = queue.read('m', 'second', 10, 20)
         with self.assertRaises(ValueError):
-            queue.archive('m', 'first', 11)
-        queue.set_vt('m', 'second', 11, 30)
-        fail_to_dlq(queue, 'm', 'second', 12, 'permanent')
+            queue.archive(first, 11)
+        queue.set_vt(second, 11, 30)
+        fail_to_dlq(queue, second, 12, 'permanent')
         self.assertEqual(queue.dlq, [('m', 'permanent')])
         self.assertEqual(queue.archived, ['m'])
         with self.assertRaises(ValueError):
             queue.read('m', 'second', 13, 30)
         with self.assertRaises(ValueError):
-            fail_to_dlq(queue, 'missing', None, 13, 'error')
+            fail_to_dlq(queue, first, 13, 'error')
         provider = FakeProvider({'key': 'succeeded'})
         self.assertEqual(reconcile_before_retry(provider, 'key'), 'succeeded')
         self.assertEqual(reconcile_before_retry(provider, 'uncertain'), 'review')
@@ -84,26 +84,26 @@ class ContractsTest(unittest.TestCase):
         job = Job('m', 'tenant', 'stable-key', 2)
         with self.assertRaises(ValueError):
             worker.reserve(job, 'other')
-        worker.reserve(job, 'tenant')
+        lease = worker.reserve(job, 'tenant')
         clock[0] = 3
-        worker.renew(job)
-        worker.finish(job, 'transient')
+        lease = worker.renew(job, lease)
+        worker.finish(job, lease, 'transient')
         self.assertEqual(job.next_at, 5)
         with self.assertRaises(ValueError):
-            worker.reserve(job, 'tenant')
+            lease = worker.reserve(job, 'tenant')
         clock[0] = 5
-        worker.reserve(job, 'tenant')
-        worker.finish(job, 'transient')
+        lease = worker.reserve(job, 'tenant')
+        worker.finish(job, lease, 'transient')
         self.assertEqual(job.state, 'failed')
         self.assertEqual(queue.dlq[-1], ('m', 'transient'))
         with self.assertRaises(ValueError):
-            worker.redrive(job, False, 'operator')
-        worker.redrive(job, True, 'operator')
+            worker.redrive(job, False, 'operator', 'r1')
+        worker.redrive(job, True, 'operator', 'r1')
         self.assertEqual(job.redrives, [(1, 'operator', 'stable-key')])
-        worker.reserve(job, 'tenant')
+        lease = worker.reserve(job, 'tenant')
         clock[0] = 20
         with self.assertRaises(ValueError):
-            worker.finish(job, 'succeeded')
+            worker.finish(job, lease, 'succeeded')
         self.assertEqual(job.state, 'in_progress')
 
     def test_invalid_input_jitter_and_uncertain_effect(self):
@@ -112,14 +112,110 @@ class ContractsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             worker.reserve(Job('', 'tenant', 'key', 2), 'tenant')
         job = Job('message', 'tenant', 'key', 2)
-        worker.reserve(job, 'tenant')
+        lease = worker.reserve(job, 'tenant')
         with self.assertRaises(ValueError):
-            worker.finish(job, 'transient')
+            worker.finish(job, lease, 'transient')
         self.assertEqual(job.state, 'in_progress')
-        worker.finish(job, 'unknown')
+        worker.finish(job, lease, 'unknown')
         self.assertEqual(job.state, 'reconciling')
         with self.assertRaises(ValueError):
-            worker.redrive(job, True, 'unknown outcome')
+            worker.redrive(job, True, 'unknown outcome', 'r2')
+
+    def test_same_owner_reacquisition_fences_old_attempt_and_redrive(self):
+        clock = [0]
+        queue = FakeQueue()
+        first = OfflineWorker(queue, 'same', lambda: clock[0], lambda: 0)
+        second = OfflineWorker(queue, 'same', lambda: clock[0], lambda: 0)
+        job = Job('m', 'tenant', 'effect', 3)
+        stale = first.reserve(job, 'tenant')
+        first.finish(job, stale, 'transient')
+        current = second.reserve(job, 'tenant')
+        self.assertNotEqual(stale.token, current.token)
+        for action in (lambda: first.renew(job, stale),
+                       lambda: first.finish(job, stale, 'succeeded'),
+                       lambda: first.finish(job, stale, 'permanent')):
+            with self.assertRaises(ValueError):
+                action()
+        self.assertEqual((job.state, job.attempts, queue.dlq), ('in_progress', 2, []))
+        second.finish(job, current, 'permanent')
+        second.redrive(job, True, 'reviewed', 'request')
+        new = second.reserve(job, 'tenant')
+        with self.assertRaises(ValueError):
+            first.finish(job, stale, 'succeeded')
+        second.finish(job, new, 'succeeded')
+        self.assertEqual(job.state, 'succeeded')
+
+    def test_expiry_requires_reconciliation_before_retry(self):
+        clock = [0]
+        queue = FakeQueue()
+        worker = OfflineWorker(queue, 'w', lambda: clock[0], lambda: 0, lease_seconds=10)
+        job = Job('m', 'tenant', 'effect', 2)
+        old = worker.reserve(job, 'tenant')
+        clock[0] = 10
+        for action in (lambda: worker.renew(job, old),
+                       lambda: worker.finish(job, old, 'succeeded'),
+                       lambda: worker.reserve(job, 'tenant')):
+            with self.assertRaises(ValueError):
+                action()
+        worker.recover_expired(job, old)
+        worker.reconcile(job, 'unknown')
+        with self.assertRaises(ValueError):
+            worker.reserve(job, 'tenant')
+        worker.reconcile(job, 'absent')
+        current = worker.reserve(job, 'tenant')
+        with self.assertRaises(ValueError):
+            worker.finish(job, old, 'succeeded')
+        worker.finish(job, current, 'succeeded')
+        self.assertEqual(job.attempts, 2)
+
+    def test_redrive_request_replay_is_idempotent_and_authorized(self):
+        queue = FakeQueue()
+        worker = OfflineWorker(queue, 'w', lambda: 0, lambda: 0)
+        job = Job('m', 'tenant', 'effect', 1)
+        lease = worker.reserve(job, 'tenant')
+        worker.finish(job, lease, 'permanent')
+        self.assertEqual(worker.redrive(job, True, 'operator', 'r1'), 1)
+        self.assertEqual(worker.redrive(job, True, 'operator', 'r1'), 1)
+        self.assertEqual((job.message, job.redrives), ('m/redrive/1', [(1, 'operator', 'effect')]))
+        for authorized, reason, request in ((False, 'operator', 'r1'),
+                                             (True, 'changed', 'r1'),
+                                             (True, 'operator', 'r2')):
+            with self.assertRaises(ValueError):
+                worker.redrive(job, authorized, reason, request)
+        lease = worker.reserve(job, 'tenant')
+        worker.finish(job, lease, 'succeeded')
+        self.assertEqual(worker.redrive(job, True, 'operator', 'r1'), 1)
+        with self.assertRaises(ValueError):
+            worker.redrive(job, True, 'operator', 'r2')
+
+    def test_dlq_write_failure_and_archive_retry(self):
+        class BrokenList(list):
+            def append(self, value):
+                raise RuntimeError('storage unavailable')
+        queue = FakeQueue(dlq=BrokenList())
+        lease = queue.read('m', 'w', 0, 10)
+        with self.assertRaises(RuntimeError):
+            fail_to_dlq(queue, lease, 1, 'permanent')
+        self.assertEqual(queue.archived, [])
+        self.assertIn('m', queue.leases)
+        queue.dlq = []
+        archive = queue.archive
+        queue.archive = lambda *args: (_ for _ in ()).throw(RuntimeError('archive failed'))
+        with self.assertRaises(RuntimeError):
+            fail_to_dlq(queue, lease, 1, 'permanent')
+        queue.archive = archive
+        fail_to_dlq(queue, lease, 2, 'permanent')
+        self.assertEqual(queue.dlq, [('m', 'permanent')])
+        self.assertEqual(queue.archived, ['m'])
+
+    def test_retry_does_not_repeat_unconfirmed_effect(self):
+        provider = FakeProvider({'key': 'absent'})
+        self.assertEqual(reconcile_before_retry(provider, 'key'), 'sent')
+        self.assertEqual(reconcile_before_retry(provider, 'key'), 'review')
+        self.assertEqual(provider.calls, ['key'])
+        provider.results['key'] = 'succeeded'
+        self.assertEqual(reconcile_before_retry(provider, 'key'), 'succeeded')
+        self.assertEqual(provider.calls, ['key'])
 
     def test_workflow_acceptance_and_duplicate_callback(self):
         workflow = Workflow('c', 1)

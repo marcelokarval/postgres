@@ -10,6 +10,7 @@ RUN_NIX_BUILDS=true
 RUN_DOCKER_BUILD=true
 RUN_DOCKER_TEST=true
 PHASE=all
+SEED_DIR=
 
 usage() {
   cat <<'EOF'
@@ -19,12 +20,15 @@ Runs the first real PostgreSQL 18 validation pass for this fork.
 
 Options:
   --phase PHASE          Run all, sources, full, slim, checks, checks-extensions,
-                         checks-pgmq, checks-postgis, or checks-packages (default: all)
+                         checks-pgmq, checks-postgis, checks-packages, or checks-legacy-upgrades (default: all)
   --log-dir PATH         Directory for logs and summary output
   --image-tag TAG        Docker image tag to use for Dockerfile-18 (default: pg-docker-test:18)
   --skip-nix-builds      Skip all nix build steps
   --skip-docker-build    Skip docker build for Dockerfile-18
-  --skip-docker-test     Skip nix docker-image-test harness
+  --skip-docker-test     Skip nix docker-image-test-pg18 harness
+
+Environment:
+  PG18_DOCKER_NIX_SEED=1  Reuse an existing local slim closure in the Docker build
   -h, --help             Show this help
 
 Examples:
@@ -37,7 +41,7 @@ EOF
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --phase)
-      if [[ $# -lt 2 || ! "$2" =~ ^(all|sources|full|slim|checks|checks-extensions|checks-pgmq|checks-postgis|checks-packages)$ ]]; then
+      if [[ $# -lt 2 || ! "$2" =~ ^(all|sources|full|slim|checks|checks-extensions|checks-pgmq|checks-postgis|checks-packages|checks-legacy-upgrades)$ ]]; then
         echo "Invalid or missing --phase" >&2
         exit 2
       fi
@@ -204,10 +208,14 @@ if [[ "$RUN_NIX_BUILDS" == true ]]; then
     run_step 04-ext-pgaudit nix build .#checks.x86_64-linux.ext-pgaudit -L
   fi
   if [[ "$PHASE" == all || "$PHASE" == checks || "$PHASE" == checks-pgmq ]]; then
-    run_step 05-ext-pgmq nix build .#checks.x86_64-linux.ext-pgmq -L
+    run_step 05-ext-pg18-pgmq nix build .#checks.x86_64-linux.ext-pg18-pgmq -L
   fi
   if [[ "$PHASE" == all || "$PHASE" == checks || "$PHASE" == checks-postgis ]]; then
-    run_step 06-ext-postgis nix build .#checks.x86_64-linux.ext-postgis -L
+    run_step 06-ext-pg18-postgis nix build .#checks.x86_64-linux.ext-pg18-postgis -L
+  fi
+  if [[ "$PHASE" == checks-legacy-upgrades ]]; then
+    run_step legacy-ext-pgmq nix build .#checks.x86_64-linux.ext-pgmq -L
+    run_step legacy-ext-postgis nix build .#checks.x86_64-linux.ext-postgis -L
   fi
   if [[ "$PHASE" == all || "$PHASE" == checks || "$PHASE" == checks-extensions ]]; then
     run_step 07-ext-vector nix build .#checks.x86_64-linux.ext-vector -L
@@ -223,11 +231,60 @@ if [[ "$RUN_NIX_BUILDS" == true ]]; then
 fi
 
 if [[ "$RUN_DOCKER_BUILD" == true ]]; then
-  run_step 14-docker-build docker build -f Dockerfile-18 -t "$IMAGE_TAG" .
+  docker_args=(build -f Dockerfile-18 -t "$IMAGE_TAG")
+  if [[ "${PG18_DOCKER_NIX_SEED:-0}" == 1 ]]; then
+    require_cmd nix
+    require_cmd nix-store
+    require_cmd gzip
+    # Evaluate only; never realise or build anything on the host here.
+    seed_out="$(cd "$ROOT_DIR" && nix eval --raw .#psql_18_slim/bin.outPath)"
+    log "PG18 Docker seed output: $seed_out"
+    if nix-store --check-validity "$seed_out" >/dev/null 2>&1; then
+      # Cap the temporary archive at 4 GiB and reserve the same free space before
+      # exporting. The directory is private, outside the build context, and
+      # removed on normal exit, failures, and catchable termination signals.
+      seed_limit_kib=4194304
+      seed_free_kib="$(df -Pk /tmp | awk 'NR == 2 {print $4}')"
+      if [[ ! "$seed_free_kib" =~ ^[0-9]+$ ]] || (( seed_free_kib < seed_limit_kib )); then
+        log "PG18 Docker seed unavailable: less than 4 GiB free in /tmp; using cold build"
+      else
+        SEED_DIR="$(mktemp -d /tmp/pg18-seed.XXXXXXXX)"
+        trap '[[ -z "$SEED_DIR" ]] || rm -rf -- "$SEED_DIR"' EXIT
+        trap 'exit 130' INT
+        trap 'exit 143' TERM
+        if nix-store --query --requisites "$seed_out" > "$SEED_DIR/requisites"; then
+          :
+        else
+          status=$?
+          log "ERROR PG18 Docker seed closure query failed: exit_code=$status"
+          exit "$status"
+        fi
+        mapfile -t seed_paths < "$SEED_DIR/requisites"
+        if (( ${#seed_paths[@]} == 0 )); then
+          log "ERROR PG18 Docker seed has an empty closure"
+          exit 1
+        fi
+        log "Exporting PG18 Docker seed closure (${#seed_paths[@]} paths; maximum 4 GiB compressed)"
+        if (ulimit -f "$seed_limit_kib"; nix-store --export "${seed_paths[@]}" | gzip -1 > "$SEED_DIR/seed.nix.gz"); then
+          :
+        else
+          status=$?
+          log "ERROR PG18 Docker seed export failed: exit_code=$status"
+          exit "$status"
+        fi
+        rm -f "$SEED_DIR/requisites"
+        log "PG18 Docker seed exported: $seed_out ($(wc -c < "$SEED_DIR/seed.nix.gz") bytes)"
+        docker_args+=(--build-context "pg18seed=$SEED_DIR")
+      fi
+    else
+      log "PG18 Docker seed output is not in the local store; using cold build"
+    fi
+  fi
+  run_step 14-docker-build docker "${docker_args[@]}" .
 fi
 
 if [[ "$RUN_DOCKER_TEST" == true ]]; then
-  run_step 15-docker-image-test nix run .#docker-image-test -- --no-build --image-tag "$IMAGE_TAG" Dockerfile-18
+  run_step 15-docker-image-test nix run .#docker-image-test-pg18 -- --no-build --image-tag "$IMAGE_TAG" Dockerfile-18
 fi
 
 log "PG18 validation phase $PHASE finished successfully"

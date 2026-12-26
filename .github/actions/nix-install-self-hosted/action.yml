@@ -1,11 +1,154 @@
-name: Check local PG18 toolchain
-description: Verify the preinstalled Linux x64 Nix runtime without cloud credentials
+name: Check dedicated PG18 host
+description: Verify the preinstalled toolchain and available resources without printing configuration
+inputs:
+  docker-test:
+    description: Require reachable Docker daemon
+    required: true
+  min-disk-gib:
+    description: Minimum available GiB on the /nix filesystem
+    required: true
+  min-memory-gib:
+    description: Minimum available GiB after cgroup limits
+    required: true
+  min-cpus:
+    description: Minimum effective CPUs after cgroup limits
+    required: true
 runs:
   using: composite
   steps:
-    - name: Check Nix and architecture
+    - name: Check Linux, Nix, KVM and resources
       shell: bash
+      env:
+        DOCKER_TEST: ${{ inputs.docker-test }}
+        MIN_DISK_GIB: ${{ inputs.min-disk-gib }}
+        MIN_MEMORY_GIB: ${{ inputs.min-memory-gib }}
+        MIN_CPUS: ${{ inputs.min-cpus }}
       run: |
         set -euo pipefail
-        test "$(uname -m)" = x86_64
-        nix --version
+        python3 - <<'PYTHON'
+        import fcntl
+        import json
+        import os
+        from pathlib import Path
+        import platform
+        import subprocess
+        import sys
+        import tempfile
+
+
+        def fail(message):
+            sys.exit('preflight: ' + message)
+
+
+        def number(name):
+            value = os.environ[name]
+            if not value.isascii() or not value.isdecimal() or not 1 <= int(value) <= 1048576:
+                fail(name + ' must be an integer from 1 to 1048576')
+            return int(value)
+
+
+        if platform.system() != 'Linux' or platform.machine() != 'x86_64':
+            fail('Linux x86_64 required')
+        min_disk = number('MIN_DISK_GIB')
+        min_memory = number('MIN_MEMORY_GIB')
+        min_cpus = number('MIN_CPUS')
+        try:
+            version = subprocess.check_output(['nix', '--version'], text=True).strip()
+            if version != 'nix (Nix) 2.34.6':
+                fail('Nix 2.34.6 required')
+            config = json.loads(subprocess.check_output(['nix', 'config', 'show', '--json'], text=True, stderr=subprocess.DEVNULL))
+            features = config['system-features']['value']
+            if 'kvm' not in (features.split() if isinstance(features, str) else features):
+                fail('Nix system-features must include kvm')
+            subprocess.run(['nix', 'store', 'ping'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            with tempfile.TemporaryDirectory(prefix='pg18-preflight-') as tmp:
+                flake = Path(tmp) / 'flake.nix'
+                flake.write_text('{ outputs = { self }: { answer = \"ok\"; }; }')
+                if subprocess.check_output(['nix', 'eval', '--offline', '--raw', 'path:' + tmp + '#answer'], text=True, stderr=subprocess.DEVNULL) != 'ok':
+                    fail('Nix flake evaluation failed')
+                sample = Path(tmp) / 'store-check'
+                sample.write_text('pg18 preflight\n')
+                subprocess.run(['nix', 'store', 'add', '--mode', 'flat', str(sample)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except (OSError, subprocess.CalledProcessError, KeyError, ValueError):
+            fail('Nix CLI, configuration or store operation failed')
+        try:
+            with open('/dev/kvm', 'rb+', buffering=0) as kvm:
+                if fcntl.ioctl(kvm, 0xAE00, 0) != 12:  # KVM_GET_API_VERSION
+                    fail('unexpected KVM API version')
+        except OSError:
+            fail('/dev/kvm unavailable to runner or KVM ioctl failed')
+        try:
+            disk = os.statvfs('/nix')
+            disk_free = disk.f_bavail * disk.f_frsize
+        except OSError:
+            fail('/nix not accessible')
+        if disk_free < min_disk * 1024**3:
+            fail('insufficient free disk on /nix filesystem')
+
+        # Resolve the cgroup v2 mount and current path, then check every visible ancestor.
+        # A non-v2 or unresolvable hierarchy fails closed rather than using host RAM alone.
+        try:
+            cgpath = next(line.split(':', 2)[2].strip() for line in Path('/proc/self/cgroup').read_text().splitlines() if line.startswith('0::'))
+            mounts = []
+            for line in Path('/proc/self/mountinfo').read_text().splitlines():
+                before, after = line.split(' - ', 1)
+                if after.split()[0] == 'cgroup2':
+                    fields = before.split()
+                    root, mount = fields[3:5]
+                    root = root.replace('\\040', ' ')
+                    mount = mount.replace('\\040', ' ')
+                    if cgpath == root or cgpath.startswith(root.rstrip('/') + '/'):
+                        mounts.append((root, mount))
+            if not mounts:
+                fail('cgroup v2 mount/path unavailable')
+            root, mount = max(mounts, key=lambda x: len(x[0]))
+            base = Path(mount)
+            current = base / cgpath[len(root):].lstrip('/')
+            levels = []
+            while True:
+                levels.append(current)
+                if current == base:
+                    break
+                if base not in current.parents:
+                    fail('cgroup v2 path escapes mount')
+                current = current.parent
+            memory = int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:'))) * 1024
+            cpus = float(len(os.sched_getaffinity(0)))
+            for level in levels:
+                # The real hierarchy root need not expose controller limit files.
+                # A subtree mount is not the real root and must expose them.
+                is_hierarchy_root = level == base and root == '/'
+                try:
+                    limit = (level / 'memory.max').read_text().strip()
+                except FileNotFoundError:
+                    if not is_hierarchy_root:
+                        raise
+                    limit = None
+                if limit is not None and limit != 'max':
+                    used = int((level / 'memory.current').read_text().strip())
+                    memory = min(memory, max(0, int(limit) - used))
+                try:
+                    cpu_limit = (level / 'cpu.max').read_text().strip()
+                except FileNotFoundError:
+                    if not is_hierarchy_root:
+                        raise
+                    cpu_limit = None
+                if cpu_limit is not None:
+                    quota, period = cpu_limit.split()
+                    if quota != 'max':
+                        cpus = min(cpus, int(quota) / int(period))
+        except (OSError, ValueError, StopIteration, IndexError):
+            fail('cannot read effective cgroup v2 limits and usage')
+        if memory < min_memory * 1024**3:
+            fail('insufficient available memory after cgroup limits')
+        if cpus < min_cpus:
+            fail('insufficient CPUs after affinity and cgroup quota')
+        if os.environ['DOCKER_TEST'] == 'true':
+            try:
+                subprocess.run(['docker', 'info', '--format', '{{.ServerVersion}}'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+            except (OSError, subprocess.SubprocessError):
+                fail('Docker daemon unavailable to runner')
+        elif os.environ['DOCKER_TEST'] != 'false':
+            fail('docker-test must be true or false')
+        print('Preflight passed: Linux x86_64, Nix 2.34.6/store, KVM and configured resource thresholds')
+        PYTHON

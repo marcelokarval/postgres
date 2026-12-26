@@ -17,6 +17,8 @@ on:
       - '.github/actions/nix-install-ephemeral/**'
       - 'scripts/validate-pg18.sh'
       - 'scripts/check-pg18-sources.py'
+      - 'scripts/check-pg18-harness.py'
+      - 'scripts/test-pg18-harness.py'
       - 'scripts/triage-pg18-failure.sh'
       - 'scripts/promote-pg18-safe-outs.sh'
       - '.github/workflows/pg18-validation.yml'
@@ -32,6 +34,8 @@ on:
       - '.github/actions/nix-install-ephemeral/**'
       - 'scripts/validate-pg18.sh'
       - 'scripts/check-pg18-sources.py'
+      - 'scripts/check-pg18-harness.py'
+      - 'scripts/test-pg18-harness.py'
       - 'scripts/triage-pg18-failure.sh'
       - 'scripts/promote-pg18-safe-outs.sh'
       - '.github/workflows/pg18-validation.yml'
@@ -54,6 +58,11 @@ jobs:
 
       - name: Install Nix
         uses: ./.github/actions/nix-install-ephemeral
+
+      - name: Check generated PG18 harnesses
+        run: |
+          python3 scripts/test-pg18-harness.py
+          python3 scripts/check-pg18-harness.py
 
       - name: Source audit
         id: validation
@@ -88,12 +97,29 @@ jobs:
         continue-on-error: true
         uses: nix-community/cache-nix-action/restore@7df957e333c1e5da7721f60227dbba6d06080569 # v7; upstream commit verified
         with:
-          primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.phase }}
-          restore-prefixes-first-match: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+          primary-key: pg18-nix-v2-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ matrix.phase }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-prefixes-first-match: pg18-nix-v2-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ matrix.phase }}-
 
       - name: Report cache restore failure
         if: ${{ steps.cache_restore.outcome == 'failure' }}
         run: echo '::warning::Nix cache restore failed; validation will continue.'
+
+      - name: Report build output availability
+        continue-on-error: true
+        env:
+          PG18_BUILD_PHASE: ${{ matrix.phase }}
+        run: |
+          if [[ "$PG18_BUILD_PHASE" == slim ]]; then
+            attr=psql_18_slim
+          else
+            attr=psql_18
+          fi
+          output=$(nix eval --raw ".#legacyPackages.x86_64-linux.${attr}.bin.outPath")
+          if nix path-info "$output" >/dev/null 2>&1; then
+            echo "$attr output is present in the local Nix store: $output"
+          else
+            echo "$attr output is absent from the local Nix store: $output"
+          fi
 
       - name: Run validation phase
         id: validation
@@ -113,7 +139,7 @@ jobs:
         if: ${{ success() && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/develop' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch'))) }}
         uses: nix-community/cache-nix-action/save@7df957e333c1e5da7721f60227dbba6d06080569 # v7
         with:
-          primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.phase }}
+          primary-key: pg18-nix-v2-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ matrix.phase }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Report cache save failure
         if: ${{ steps.cache_save.outcome == 'failure' }}
@@ -121,7 +147,8 @@ jobs:
 
   pg18-checks:
     name: PG18 checks (${{ matrix.phase }})
-    needs: pg18-sources
+    needs: [pg18-sources, pg18-build]
+    if: ${{ always() && !cancelled() && needs.pg18-sources.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
@@ -140,12 +167,28 @@ jobs:
         continue-on-error: true
         uses: nix-community/cache-nix-action/restore@7df957e333c1e5da7721f60227dbba6d06080569 # v7; upstream commit verified
         with:
-          primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.phase }}
-          restore-prefixes-first-match: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-
+          primary-key: pg18-nix-v2-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-full-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Report cache restore failure
         if: ${{ steps.cache_restore.outcome == 'failure' }}
         run: echo '::warning::Nix cache restore failed; validation will continue.'
+
+      - name: Report build output availability
+        continue-on-error: true
+        env:
+          PG18_BUILD_PHASE: ${{ matrix.phase }}
+        run: |
+          if [[ "$PG18_BUILD_PHASE" == slim ]]; then
+            attr=psql_18_slim
+          else
+            attr=psql_18
+          fi
+          output=$(nix eval --raw ".#legacyPackages.x86_64-linux.${attr}.bin.outPath")
+          if nix path-info "$output" >/dev/null 2>&1; then
+            echo "$attr output is present in the local Nix store: $output"
+          else
+            echo "$attr output is absent from the local Nix store: $output"
+          fi
 
       - name: Run validation phase
         id: validation
@@ -159,24 +202,12 @@ jobs:
           path: tmp/pg18-validation/
           if-no-files-found: warn
 
-      - name: Save completed Nix store cache
-        id: cache_save
-        continue-on-error: true
-        if: ${{ success() && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/develop' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch'))) }}
-        uses: nix-community/cache-nix-action/save@7df957e333c1e5da7721f60227dbba6d06080569 # v7
-        with:
-          primary-key: pg18-nix-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.phase }}
-
-      - name: Report cache save failure
-        if: ${{ steps.cache_save.outcome == 'failure' }}
-        run: echo '::warning::Nix cache save failed; future runs may build cold.'
-
   pg18-docker-runtime:
     name: PG18 docker runtime
     needs: [pg18-sources, pg18-build, pg18-checks]
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.docker_test }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 360
     steps:
       - name: Checkout repo
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -187,7 +218,30 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
 
+      - name: Restore slim Nix store cache
+        id: cache_restore
+        continue-on-error: true
+        uses: nix-community/cache-nix-action/restore@7df957e333c1e5da7721f60227dbba6d06080569 # v7; upstream commit verified
+        with:
+          primary-key: pg18-nix-v2-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-slim-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Report cache restore failure
+        if: ${{ steps.cache_restore.outcome == 'failure' }}
+        run: echo '::warning::Nix cache restore failed; validation will continue.'
+
+      - name: Report slim output availability
+        continue-on-error: true
+        run: |
+          output=$(nix eval --raw .#legacyPackages.x86_64-linux.psql_18_slim.bin.outPath)
+          if nix path-info "$output" >/dev/null 2>&1; then
+            echo "Slim output is present in the local Nix store: $output"
+          else
+            echo "Slim output is absent from the local Nix store: $output"
+          fi
+
       - name: Run PG18 Dockerfile-18 validation
+        env:
+          PG18_DOCKER_NIX_SEED: '1'
         run: scripts/validate-pg18.sh --skip-nix-builds
 
       - name: Upload PG18 docker runtime logs
