@@ -4964,5 +4964,12 @@
         "verdict": "APPROVED"
       }
     ]
+  },
+  "harden-pg18-distribution/1.2": {
+    "state": "BLOCKED",
+    "owner": "proof24",
+    "commit": "c6ba81d75b66b540afd0d34a0098498d2977454c",
+    "fingerprint": "f342a1660d5bc3ece3f87dee403a754d6b981ad288502e871d7fb5acfcf9cec0",
+    "reason": "Evidência T2 parcial: faltam execução de smoke-pg18-full-parity.sh em runner isolado, comparação com RC1 e aceite final T2. Ver openspec/evidence/pg18-run-51905165967/README.md."
   }
 }
