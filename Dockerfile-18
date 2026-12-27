@@ -38,13 +38,19 @@ COPY . .
 
 # A named BuildKit context may supply a closure exported from the same validation run.
 # The scratch stage makes ordinary local builds work without a named context.
+ARG PG18_REQUIRE_SEED=0
 RUN --mount=type=bind,from=pg18seed,target=/pg18seed,ro \
     set -eu; set -o pipefail; \
     if [ -f /pg18seed/seed.nix.gz ]; then \
       echo "Importing PG18 Nix closure"; \
       gzip -dc /pg18seed/seed.nix.gz | nix-store --import; \
+      if [ "$PG18_REQUIRE_SEED" = 1 ]; then \
+        output="$(nix eval --raw path:.#psql_18_slim/bin.outPath)"; \
+        nix-store --check-validity "$output" || { echo "Required slim output missing: $output" >&2; exit 1; }; \
+      fi; \
       echo "PG18 Nix closure imported"; \
     else \
+      [ "$PG18_REQUIRE_SEED" != 1 ] || { echo "Required PG18 Nix closure missing" >&2; exit 1; }; \
       echo "No PG18 Nix closure supplied; using cold build"; \
     fi
 

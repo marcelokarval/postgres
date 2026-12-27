@@ -72,7 +72,7 @@ jobs:
         if: ${{ always() && steps.validation.outcome != 'skipped' }}
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
         with:
-          name: pg18-sources-logs
+          name: pg18-sources-logs-${{ github.run_attempt }}
           path: tmp/pg18-validation/
           if-no-files-found: warn
 
@@ -81,6 +81,9 @@ jobs:
     needs: pg18-sources
     runs-on: ubuntu-24.04
     timeout-minutes: 360
+    outputs:
+      slim_artifact_id: ${{ steps.upload_seed.outputs.artifact-id }}
+      slim_seed_sha256: ${{ steps.seed_sha.outputs.sha256 }}
     strategy:
       fail-fast: false
       matrix:
@@ -123,13 +126,34 @@ jobs:
 
       - name: Run validation phase
         id: validation
+        env:
+          PG18_DOCKER_SEED_EXPORT_DIR: ${{ matrix.phase == 'slim' && format('{0}/pg18-seed', runner.temp) || '' }}
         run: scripts/validate-pg18.sh --phase ${{ matrix.phase }} --skip-docker-build --skip-docker-test
+
+      - name: Calculate slim seed SHA256
+        if: ${{ matrix.phase == 'slim' }}
+        id: seed_sha
+        run: |
+          set -eo pipefail
+          sha256=$(sha256sum "$RUNNER_TEMP/pg18-seed/seed.nix.gz" | cut -d ' ' -f 1)
+          echo "sha256=$sha256" >> "$GITHUB_OUTPUT"
+
+      - name: Upload slim seed
+        if: ${{ matrix.phase == 'slim' }}
+        id: upload_seed
+        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
+        with:
+          name: pg18-slim-seed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pg18-seed/seed.nix.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
 
       - name: Upload logs
         if: ${{ always() && steps.validation.outcome != 'skipped' }}
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
         with:
-          name: pg18-${{ matrix.phase }}-logs
+          name: pg18-${{ matrix.phase }}-logs-${{ github.run_attempt }}
           path: tmp/pg18-validation/
           if-no-files-found: warn
 
@@ -198,7 +222,7 @@ jobs:
         if: ${{ always() && steps.validation.outcome != 'skipped' }}
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
         with:
-          name: pg18-${{ matrix.phase }}-logs
+          name: pg18-${{ matrix.phase }}-logs-${{ github.run_attempt }}
           path: tmp/pg18-validation/
           if-no-files-found: warn
 
@@ -218,37 +242,46 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
 
-      - name: Restore slim Nix store cache
-        id: cache_restore
-        continue-on-error: true
-        uses: nix-community/cache-nix-action/restore@7df957e333c1e5da7721f60227dbba6d06080569 # v7; upstream commit verified
-        with:
-          primary-key: pg18-nix-v2-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-slim-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Report cache restore failure
-        if: ${{ steps.cache_restore.outcome == 'failure' }}
-        run: echo '::warning::Nix cache restore failed; validation will continue.'
-
-      - name: Report slim output availability
-        continue-on-error: true
+      - name: Validate slim seed metadata
+        env:
+          SEED_ID: ${{ needs.pg18-build.outputs.slim_artifact_id }}
+          SEED_SHA: ${{ needs.pg18-build.outputs.slim_seed_sha256 }}
         run: |
-          output=$(nix eval --raw .#legacyPackages.x86_64-linux.psql_18_slim.bin.outPath)
-          if nix path-info "$output" >/dev/null 2>&1; then
-            echo "Slim output is present in the local Nix store: $output"
-          else
-            echo "Slim output is absent from the local Nix store: $output"
-          fi
+          [[ "$SEED_ID" =~ ^[0-9]+$ && "$SEED_SHA" =~ ^[0-9a-f]{64}$ ]] || {
+            echo '::error::Missing or invalid slim seed artifact ID or SHA256'
+            exit 1
+          }
+
+      - name: Download slim seed from this run
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          artifact-ids: ${{ needs.pg18-build.outputs.slim_artifact_id }}
+          path: ${{ runner.temp }}/pg18-seed
+          merge-multiple: true
+
+      - name: Verify and import slim seed for runtime test
+        env:
+          SEED_SHA: ${{ needs.pg18-build.outputs.slim_seed_sha256 }}
+        run: |
+          set -o pipefail
+          seed="$RUNNER_TEMP/pg18-seed/seed.nix.gz"
+          test -s "$seed"
+          printf '%s  %s\n' "$SEED_SHA" "$seed" | sha256sum --check
+          gzip -dc "$seed" | sudo /nix/var/nix/profiles/default/bin/nix-store --import
+          output=$(nix eval --raw path:.#psql_18_slim/bin.outPath)
+          nix-store --check-validity "$output"
 
       - name: Run PG18 Dockerfile-18 validation
         env:
-          PG18_DOCKER_NIX_SEED: '1'
+          PG18_DOCKER_SEED_DIR: ${{ runner.temp }}/pg18-seed
+          PG18_DOCKER_SEED_SHA256: ${{ needs.pg18-build.outputs.slim_seed_sha256 }}
         run: scripts/validate-pg18.sh --skip-nix-builds
 
       - name: Upload PG18 docker runtime logs
         if: always()
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
         with:
-          name: pg18-docker-runtime-logs
+          name: pg18-docker-runtime-logs-${{ github.run_attempt }}
           path: |
             tmp/pg18-validation/
           if-no-files-found: warn

@@ -1,5 +1,7 @@
 """Exercise workflow policy against disposable copies of the fork CI."""
 import ast
+import hashlib
+import gzip
 import json
 import os
 import re
@@ -321,7 +323,7 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
             self.assertNotIn("continue-on-error", validation)
             self.assertNotIn("if", validation)
             self.assertIn("--skip-docker-build --skip-docker-test", validation["run"])
-            upload = next(step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@"))
+            upload = next(step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@") and step.get("id") != "upload_seed")
             self.assertEqual(upload["if"], "${{ always() && steps.validation.outcome != 'skipped' }}")
             self.assertEqual(upload["with"]["path"], "tmp/pg18-validation/")
         self.assertIn("--phase sources", next(s for s in source["steps"] if s.get("id") == "validation")["run"])
@@ -329,7 +331,7 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
             self.assertEqual(job["strategy"]["fail-fast"], "false")
             steps = job["steps"]
             self.assertIn("--phase ${{ matrix.phase }}", next(s for s in steps if s.get("id") == "validation")["run"])
-            upload = next(s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@"))
+            upload = next(s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@") and s.get("id") != "upload_seed")
             self.assertIn("${{ matrix.phase }}", upload["with"]["name"])
 
         restore = next(s for s in build["steps"] if s.get("id") == "cache_restore")
@@ -356,7 +358,7 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
         self.assertIn("pull_request", config["on"])
         self.assertNotIn("pull_request_target", config["on"])
 
-        for job, phase in ((checks, "full"), (docker, "slim")):
+        for job, phase in ((checks, "full"),):
             steps = job["steps"]
             restore = next(s for s in steps if s.get("id") == "cache_restore")
             self.assertEqual(restore["continue-on-error"], "true")
@@ -366,7 +368,7 @@ if [[ -n "${PG18_TEST_FAIL:-}" && "$*" == *"$PG18_TEST_FAIL"* ]]; then exit 42; 
         self.assertEqual(docker["timeout-minutes"], "360")
         docker_steps = docker["steps"]
         validation = next(s for s in docker_steps if "scripts/validate-pg18.sh --skip-nix-builds" in s.get("run", ""))
-        self.assertEqual(validation.get("env", {}).get("PG18_DOCKER_NIX_SEED"), "1")
+        self.assertEqual(validation["env"]["PG18_DOCKER_SEED_SHA256"], "${{ needs.pg18-build.outputs.slim_seed_sha256 }}")
         upload = next(s for s in docker_steps if s.get("uses", "").startswith("actions/upload-artifact@"))
         self.assertEqual(upload["if"], "always()")
         self.assertIn("tmp/pg18-validation/", upload["with"]["path"])
@@ -452,6 +454,155 @@ printf 'Filesystem 1024-blocks Used Available Capacity Mounted\nmock 99999999 0 
         self.assertIn("--mount=type=bind,from=pg18seed,target=/pg18seed,ro", dockerfile)
         self.assertIn("gzip -dc /pg18seed/seed.nix.gz | nix-store --import", dockerfile)
         self.assertIn("set -o pipefail", dockerfile)
+
+    def test_slim_seed_workflow_wires_id_digest_and_run_attempt(self):
+        config = yaml.load((ROOT / ".github/workflows/pg18-validation.yml").read_text(), Loader=yaml.BaseLoader)
+        build = config["jobs"]["pg18-build"]
+        docker = config["jobs"]["pg18-docker-runtime"]
+        self.assertEqual(build["outputs"]["slim_artifact_id"], "${{ steps.upload_seed.outputs.artifact-id }}")
+        self.assertEqual(build["outputs"]["slim_seed_sha256"], "${{ steps.seed_sha.outputs.sha256 }}")
+        steps = build["steps"]
+        sha = next(s for s in steps if s.get("id") == "seed_sha")
+        upload = next(s for s in steps if s.get("id") == "upload_seed")
+        for step in (sha, upload):
+            self.assertEqual(step["if"], "${{ matrix.phase == 'slim' }}")
+        self.assertIn("sha256sum", sha["run"])
+        self.assertEqual(upload["with"]["if-no-files-found"], "error")
+        self.assertIn("${{ github.run_id }}", upload["with"]["name"])
+        self.assertIn("${{ github.run_attempt }}", upload["with"]["name"])
+        ds = docker["steps"]
+        download = next(s for s in ds if s.get("uses", "").startswith("actions/download-artifact@"))
+        self.assertEqual(download["with"]["artifact-ids"], "${{ needs.pg18-build.outputs.slim_artifact_id }}")
+        self.assertFalse(any("cache-nix-action/restore@" in s.get("uses", "") for s in ds))
+        metadata = next(s for s in ds if s.get("name") == "Validate slim seed metadata")
+        verify = next(s for s in ds if s.get("name") == "Verify and import slim seed for runtime test")
+        validation = next(s for s in ds if s.get("name") == "Run PG18 Dockerfile-18 validation")
+        self.assertLess(ds.index(metadata), ds.index(download))
+        self.assertLess(ds.index(download), ds.index(verify))
+        self.assertLess(ds.index(verify), ds.index(validation))
+        self.assertIn("sha256sum --check", verify["run"])
+        self.assertLess(verify["run"].index("sha256sum --check"), verify["run"].index("--import"))
+        self.assertIn("nix-store --check-validity", verify["run"])
+        self.assertEqual(validation["env"]["PG18_DOCKER_SEED_SHA256"], "${{ needs.pg18-build.outputs.slim_seed_sha256 }}")
+
+    def test_workflow_metadata_and_host_import_fail_closed(self):
+        workflow = yaml.load((ROOT / ".github/workflows/pg18-validation.yml").read_text(), Loader=yaml.BaseLoader)
+        steps = workflow["jobs"]["pg18-docker-runtime"]["steps"]
+        metadata = next(s["run"] for s in steps if s.get("name") == "Validate slim seed metadata")
+        for ident, digest, expected in (("123", "a" * 64, True), ("", "a" * 64, False),
+                                        ("123", "", False), ("123", "z" * 64, False)):
+            result = subprocess.run(["bash", "-c", metadata], env={**os.environ, "SEED_ID": ident, "SEED_SHA": digest}, capture_output=True, text=True)
+            self.assertEqual(result.returncode == 0, expected, result.stdout + result.stderr)
+        body = next(s["run"] for s in steps if s.get("name") == "Verify and import slim seed for runtime test")
+        body = body.replace("sudo /nix/var/nix/profiles/default/bin/nix-store", "nix-store")
+        seed = self.tmp / "pg18-seed"
+        seed.mkdir()
+        archive = seed / "seed.nix.gz"
+        archive.write_bytes(gzip.compress(b"closure"))
+        digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        for name, script in {
+            "nix": 'echo /nix/store/slim-output',
+            "nix-store": 'case "$1" in --import) cat >/dev/null; [[ "$CASE" != import_fail ]] ;; --check-validity) [[ "$CASE" != wrong_output ]] ;; esac',
+        }.items():
+            path = self.bin / name
+            path.write_text("#!/usr/bin/env bash\n" + script + "\n")
+            path.chmod(0o755)
+        for case, sha, expected in (("present", digest, True), ("tampered", "0" * 64, False),
+                                     ("import_fail", digest, False), ("wrong_output", digest, False)):
+            result = subprocess.run(["bash", "-e", "-c", body], env={**os.environ,
+                "PATH": f"{self.bin}:{os.environ['PATH']}", "RUNNER_TEMP": str(self.tmp),
+                "SEED_SHA": sha, "CASE": case}, capture_output=True, text=True)
+            self.assertEqual(result.returncode == 0, expected, result.stdout + result.stderr)
+
+    def test_slim_build_exports_required_closure_and_fails_closed(self):
+        for name, script in {
+            "nix": 'printf "nix %s\\n" "$*" >> "$PG18_TEST_CALLS"; if [[ "$1" == eval ]]; then echo /nix/store/slim-output; elif [[ "$CASE" == build_fail ]]; then exit 42; fi',
+            "nix-store": 'printf "nix-store %s\\n" "$*" >> "$PG18_TEST_CALLS"; case "$1" in --check-validity) [[ "$CASE" != absent ]] ;; --query) echo /nix/store/slim-output ;; --export) [[ "$CASE" != export_fail ]] || exit 43; printf closure ;; esac',
+            "df": 'printf "Filesystem 1024-blocks Used Available Capacity Mounted\\nmock 99999999 0 90000000 0%% /\\n"',
+        }.items():
+            path = self.bin / name
+            path.write_text("#!/usr/bin/env bash\n" + script + "\n")
+            path.chmod(0o755)
+        for case, expected in (("present", 0), ("absent", 1), ("export_fail", 43), ("build_fail", 42)):
+            with self.subTest(case=case):
+                self.calls.write_text("")
+                seed = self.tmp / ("export-" + case)
+                result = subprocess.run(["bash", str(ROOT / "scripts/validate-pg18.sh"), "--phase", "slim",
+                    "--skip-docker-build", "--skip-docker-test", "--log-dir", str(self.tmp / ("log-" + case))],
+                    cwd=ROOT, env={**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}",
+                        "PG18_TEST_CALLS": str(self.calls), "PG18_DOCKER_SEED_EXPORT_DIR": str(seed), "CASE": case},
+                    capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+                if expected == 0:
+                    self.assertEqual(gzip.decompress((seed / "seed.nix.gz").read_bytes()), b"closure")
+                    self.assertIn("nix-store --export /nix/store/slim-output", self.calls.read_text())
+                else:
+                    self.assertFalse((seed / "seed.nix.gz").exists())
+
+    def test_required_seed_digest_and_build_fail_closed(self):
+        seed = self.tmp / "seed"
+        seed.mkdir()
+        archive = seed / "seed.nix.gz"
+        archive.write_bytes(gzip.compress(b"closure"))
+        digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "PG18_TEST_CALLS": str(self.calls)}
+        for label, directory, sha, fail, success in (
+            ("valid", str(seed), digest, "", True),
+            ("rerun", str(seed), digest, "", True),
+            ("missing-dir", "", digest, "", False),
+            ("missing-sha", str(seed), "", "", False),
+            ("tampered", str(seed), "0" * 64, "", False),
+            ("build-fails", str(seed), digest, "docker", False),
+        ):
+            with self.subTest(label=label):
+                self.calls.write_text("")
+                result = subprocess.run(["bash", str(ROOT / "scripts/validate-pg18.sh"),
+                    "--skip-nix-builds", "--skip-docker-test", "--log-dir", str(self.tmp / label)],
+                    cwd=ROOT, env={**env, "PG18_DOCKER_SEED_DIR": directory,
+                        "PG18_DOCKER_SEED_SHA256": sha, "PG18_TEST_FAIL": fail},
+                    capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+                calls = self.calls.read_text()
+                if label in ("valid", "rerun", "build-fails"):
+                    self.assertIn(f"--build-context pg18seed={seed}", calls)
+                    self.assertIn("--build-arg PG18_REQUIRE_SEED=1", calls)
+                else:
+                    self.assertNotIn("docker ", calls)
+        archive.unlink()
+        self.calls.write_text("")
+        result = subprocess.run(["bash", str(ROOT / "scripts/validate-pg18.sh"), "--skip-nix-builds",
+            "--skip-docker-test", "--log-dir", str(self.tmp / "missing-file")], cwd=ROOT,
+            env={**env, "PG18_DOCKER_SEED_DIR": str(seed), "PG18_DOCKER_SEED_SHA256": digest},
+            capture_output=True, text=True, timeout=30)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("docker ", self.calls.read_text())
+
+    def test_dockerfile_seed_import_and_output_guard(self):
+        dockerfile = (ROOT / "Dockerfile-18").read_text()
+        body = dockerfile.split("RUN --mount=type=bind,from=pg18seed,target=/pg18seed,ro", 1)[1].split("\n\n", 1)[0].lstrip(" \\\n")
+        seed = self.tmp / "dockerfile-seed"
+        seed.mkdir()
+        body = body.replace("/pg18seed/seed.nix.gz", str(seed / "seed.nix.gz"))
+        (seed / "seed.nix.gz").write_bytes(gzip.compress(b"closure"))
+        for name, script in {
+            "nix": 'echo /nix/store/expected',
+            "nix-store": 'case "$1" in --import) cat >/dev/null; [[ "$CASE" != import_fail ]] ;; --check-validity) [[ "$2" == /nix/store/expected && "$CASE" != wrong_output ]] ;; *) exit 90 ;; esac',
+        }.items():
+            path = self.bin / name
+            path.write_text("#!/usr/bin/env bash\n" + script + "\n")
+            path.chmod(0o755)
+        for case, expected in (("present", True), ("import_fail", False), ("wrong_output", False)):
+            with self.subTest(case=case):
+                result = subprocess.run(["bash", "-c", body], env={**os.environ,
+                    "PATH": f"{self.bin}:{os.environ['PATH']}", "PG18_REQUIRE_SEED": "1", "CASE": case},
+                    capture_output=True, text=True)
+                self.assertEqual(result.returncode == 0, expected, result.stdout + result.stderr)
+        (seed / "seed.nix.gz").unlink()
+        for required in ("0", "1"):
+            result = subprocess.run(["bash", "-c", body], env={**os.environ,
+                "PATH": f"{self.bin}:{os.environ['PATH']}", "PG18_REQUIRE_SEED": required, "CASE": "present"},
+                capture_output=True, text=True)
+            self.assertEqual(result.returncode == 0, required == "0", result.stdout + result.stderr)
 
     def test_docker_test_dispatches_pg18_app_and_propagates_failure(self):
         for fail, expected in (("", 0), ("docker-image-test-pg18", 42)):
