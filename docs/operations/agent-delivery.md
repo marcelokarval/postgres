@@ -25,6 +25,66 @@ flowchart TD
 4. Faça incrementos pequenos e teste cenário feliz e exceção, com dados sintéticos. Quando houver T2, use imagem por digest e laboratório isolado; ausência de runtime mantém a tarefa bloqueada. Prepare resultado com comando, ambiente, caso, nível, esperado, observado, status e artefato sanitizado, incluindo digest da imagem em T2. Hash não comprova que o comando foi executado.
 5. Encaminhe diff, spec e evidência a revisores técnico e semântico independentes do autor, na mesma revisão, sem raciocínio do autor. Registre modelos indisponíveis e parecer pendente. Mudança relevante após parecer requer reavaliar dependentes, testes e pareceres afetados. Integre sequencialmente e execute checks no resultado integrado antes de registrar aceite.
 
+## Entrega após o PR #17
+
+O [PR #17](https://github.com/marcelokarval/postgres/pull/17) teve os quatro workflows concluídos com sucesso para o head `128bb9e5ed6f353909a781d6f8ec5ae8bf42b499` e foi integrado a `develop` pelo merge `c3abd440c4b1e6434acb8f1493a7786bae424467`. O aceite operacional foi do solicitante, sem review formal no GitHub. Esse registro é histórico e não comprova a CI ou a prova T2 de uma revisão posterior. Para execução PG18, consulte [ações e diagnóstico](../governance/pg18-actions.md) e [reuso Nix](nix-reuse.md).
+
+Divida a mudança OpenSpec em contratos e incrementos verificáveis. Antes de delegar, combine tarefa, base, dono, caminhos, interfaces, dependências e evidências esperadas. Reserve por worktree conforme a CLI abaixo. Trabalhos sem conflito podem seguir em paralelo com GPT-6.1 Terra high. Encaminhe cada incremento com o mesmo diff, contrato e evidências para dois revisores independentes GPT-6.2 Sol high, um técnico e outro semântico, sem o raciocínio do autor. Registre os pareceres e o SHA revisado. Se o modelo ou uma revisão não estiver disponível, registre a pendência. Esses pareceres não são aprovação do GitHub e não substituem as proteções da branch. Alterações posteriores exigem avaliar e repetir os testes e pareceres afetados.
+
+```mermaid
+flowchart TD
+    A[OpenSpec e contratos] --> B[Reservar worktrees]
+    B --> C[Implementar em paralelo]
+    C --> D[Validar e registrar evidências]
+    D --> E[Revisões técnica e semântica]
+    E --> F{Alteração ou falha?}
+    F -->|Sim| C
+    F -->|Não| G[PR curto para develop]
+    G --> H[Conferir CI e integrar]
+    H --> I[Revalidar no resultado integrado]
+```
+
+Revise registros T0 quando fontes, documentação, índices ou seus contratos mudarem. Compare o escopo do commit testado e os arquivos atuais, confira os hashes dos artefatos registrados e o fingerprint do manifesto, e determine quais cenários e dependentes foram afetados. Execute novamente os testes e obtenha novos pareceres quando necessários. Atualize o registro com o commit, comando, ambiente, resultado e hash da nova evidência, sem reescrever um resultado histórico como se tivesse ocorrido no novo SHA. Hash de arquivo confirma correspondência de bytes, não execução nem abrangência do teste. Com histórico completo, exemplos para investigar a deriva são:
+
+```bash
+git diff --name-status SHA_TESTADO HEAD
+git diff SHA_TESTADO HEAD -- docs/ openspec/coverage/
+sha256sum openspec/evidence/CAMINHO_DO_ARTEFATO
+python3 scripts/agent-evidence.py invalidate
+python3 scripts/check-progress.py --json
+```
+
+Substitua o SHA e o caminho pelos registrados e compare o digest com `sha256` no resultado. A ferramenta de invalidação é apoio à análise, não substitui a revisão do conteúdo e do escopo.
+
+Para T2, identifique o cenário e o nível exigidos pelo manifesto, o commit exato, ambiente, imagem por digest, comandos, critérios esperado e observado e artefatos sanitizados. Registre falhas, cancelamentos e limitações. Prove apenas o que o ambiente e os testes executados cobrem. T0, cache, build isolado ou ausência de execução não demonstram T2. Sem runtime ou evidência suficiente, mantenha o aceite pendente ou bloqueado conforme o registro aplicável.
+
+Integre frequentemente por PRs curtos para `develop`, respeitando dependências e evitando pilhas longas. Antes de encerrar um PR aparentemente redundante, confira sua base e head, a ancestralidade e os commits exclusivos. Um diff vazio ou conteúdo semelhante não demonstra que os SHAs referenciados estão preservados:
+
+```bash
+git fetch origin develop
+git merge-base --is-ancestor SHA_DO_HEAD origin/develop
+# Código de saída 0 indica ancestralidade. Outro resultado exige investigação.
+git log --oneline origin/develop..SHA_DO_HEAD
+git diff --stat origin/develop...SHA_DO_HEAD
+gh pr view NUMERO --repo marcelokarval/postgres --json baseRefName,headRefOid,mergeable,statusCheckRollup
+```
+
+Após integrar uma dependência, avalie retarget do PR seguinte para `develop`. Confira novamente a árvore, o diff, os commits exclusivos e os checks no novo contexto. Aguarde a CI aplicável no head e na base efetivos e respeite as proteções configuradas, sem presumir que checks antigos permanecem válidos. Para registros que dependem de ancestralidade, use merge commit quando disponível e autorizado, preservando os SHAs. Não use squash como substituto da preservação dos commits referenciados. Confirme também a estratégia permitida pelo repositório antes do merge.
+
+Após cada merge, atualize a referência de `develop`, confira o merge e a ancestralidade dos commits registrados, rode os verificadores relevantes no resultado integrado e examine o estado da CI. Reavalie documentação, índices, evidências e PRs dependentes. Registre bloqueios e resultados no escopo real. Para mudanças na distribuição, confira também os runs e limites descritos nos guias PG18 e Nix vinculados acima.
+
+```bash
+git fetch origin develop
+git show --no-patch --format=fuller origin/develop
+git merge-base --is-ancestor SHA_REFERENCIADO origin/develop
+git switch --detach origin/develop
+python3 scripts/check-progress.py --json
+python3 scripts/check-platform-docs.py
+gh pr checks NUMERO --repo marcelokarval/postgres
+```
+
+Execute o checkout destacado em uma worktree limpa e dedicada. Verifique também os checks do push em `develop`, pois os checks do PR não demonstram por si só o resultado pós-merge.
+
 ## CLI de evidência
 
 Após a integração dos utilitários, execute consultas e preparação de evidências preferencialmente na worktree coordenadora sincronizada com o estado integrado e o histórico completo. Reservas de trabalho devem identificar a worktree do responsável. Exemplos a partir da raiz da worktree:
