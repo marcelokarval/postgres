@@ -2,7 +2,7 @@
 
 <!-- impact: governance infra -->
 
-Este guia serve a pessoas e agentes. Consulte também [fontes Nix](../pg18-nix-sources.md), [governança](index.md), [laboratório PGlite](../testing/karval-pglite.md) e [SDKs](../contracts/sdk-2a.md). Como referência histórica, a revisão do PR #4 usou o commit `74abba3d31dbb3f30436345414350774c9ef34ac`; confirme o arquivo efetivamente presente no SHA executado. `develop` é a branch principal deste fork.
+Este guia serve a pessoas e agentes. Consulte também [fontes Nix](../pg18-nix-sources.md), [governança](index.md), [laboratório PGlite](../testing/karval-pglite.md), [SDKs](../contracts/sdk-2a.md) e [política de integração e entrega](../operations/agent-delivery.md). Como referência histórica, a revisão do PR #4 usou o commit `74abba3d31dbb3f30436345414350774c9ef34ac`. Confirme o arquivo efetivamente presente no SHA executado. `develop` é a branch principal deste fork.
 
 ## Decisão e limites de evidência
 
@@ -33,19 +33,27 @@ flowchart TD
     H --> J[Corrigir e executar novamente]
 ```
 
+## Prova Docker do PR #17
+
+O [run 52124586984, job Docker 161299379986](https://github.com/marcelokarval/postgres/actions/runs/52124586984/job/161299379986), passou no head `128bb9e5ed6f353909a781d6f8ec5ae8bf42b499` do PR #17 em `marcelokarval/postgres`. O artifact `pg18-slim-seed-52124586984-1`, ID `17989566064`, tinha ZIP de 303.441.621 bytes. O SHA-256 verificado corresponde ao arquivo `seed.nix.gz` dentro do ZIP, não ao digest do ZIP. O seed foi importado no host e no builder. O build da imagem levou 315 segundos e o harness dedicado passou 50 de 50 testes em 23 segundos.
+
+O checkout executado foi o merge sintético `refs/remotes/pull/17/merge` em `2997eef433fa91127fbbeb92ad3872ea11155f9d`, que une o head à base `25510c893ae3be1091b4ed9e14f0860756f4c1f4`. O merge definitivo em `develop` é `c3abd440c4b1e6434acb8f1493a7786bae424467`, após redirecionar o PR de `feat/readiness-synthetic` e comparar as árvores. A prova registrada é do checkout sintético e do run identificados. Ela não equivale a homologação de release nem a smoke full/RC1, e não comprova uma execução no commit de merge. Siga a [política de integração e entrega](../operations/agent-delivery.md) ao conferir base, ancestralidade e evidências.
+
+Ao reexecutar, confirme SHA e tentativa, artifact e digest, importação e outPath no host e no builder, build e resultados do harness. Registre tempos e recursos. Reexecute quando mudar código, lock, workflow, imagem ou harness de forma relevante, quando for exigida evidência de outro SHA, ou após falha, cancelamento, expiração do artifact ou ausência dos outputs. Se o Docker isolado não receber seed ou outputs, execute o slim com seus dependentes ou o workflow completo. Investigue o primeiro erro e não declare sucesso para fases omitidas.
+
 ## Interrupção Docker no PR #17
 
 No [run 51959018747, job 160826413625](https://github.com/marcelokarval/postgres/actions/runs/51959018747/job/160826413625), o cache teve miss às 22:04:35 UTC em 26/12/2026 e `14-docker-build` começou frio às 22:05:17. O runner registrou shutdown às 00:48:53 UTC em 27/12, com código 143, sem execução de `15-docker-image-test`. A causa do desligamento não está estabelecida e não há evidência de sucesso T2. Em novo run, confirme SHA e tentativa, artifact, checksum e importação, build da imagem e conclusão do harness; registre tempos, espaço e memória.
 
 ## Cancelamento Docker no PR #21
 
-No [run 51463217619](https://github.com/marcelokarval/postgres/actions/runs/51463217619), os demais jobs passaram; o job Docker iniciou às 04:40:47Z e foi cancelado às 06:40:59Z enquanto compilava wrappers, sob o limite então vigente de 120 minutos. O cancelamento não demonstra falha funcional nem conclusão do runtime. O limite atual é 360 minutos, e a tentativa de seed slim não substitui o build da imagem nem o harness. É necessária nova execução no SHA integrado para comprovar o comportamento.
+No [run 51463217619](https://github.com/marcelokarval/postgres/actions/runs/51463217619), os demais jobs passaram. O job Docker iniciou às 04:40:47Z e foi cancelado às 06:40:59Z enquanto compilava wrappers, sob o limite então vigente de 120 minutos. O cancelamento não demonstra falha funcional nem conclusão do runtime. O limite atual é 360 minutos, e a tentativa de seed slim não substitui o build da imagem nem o harness. A prova posterior do PR #17 está registrada acima e não altera o resultado histórico deste run.
 
 ## Cancelamento Docker no PR #22
 
 No [run 51689624473, job 159901687433](https://github.com/marcelokarval/postgres/actions/runs/51689624473/job/159901687433), em 25/12/2026 UTC, após o restore do snapshot slim, a closure exportada como seed continha 180 paths e 303.472.277 bytes, e a importação do seed passou. `14-docker-build` executou de 04:38:01 a 04:39:33 UTC (92 segundos); `15-docker-image-test` começou às 04:39:33 e foi cancelada às 10:35:04, ainda compilando `wrappers-0.6.0`. O app multi inclui dependências legadas; o build da imagem concluído e a importação do seed não comprovam conclusão do harness nem T2.
 
-O fluxo proposto usa `docker-image-test-pg18`, com o mesmo harness e seleção de testes PG18, cliente slim e `pg_regress` específicos de PG18. O app aceita somente `Dockerfile-18`, sem `--target`. Confirme em nova execução no SHA integrado o alvo e suas dependências, os resultados de restore/importação, o build da imagem e a conclusão de cada teste do harness. Investigue a primeira derivation e o tempo de cada etapa; não converta cancelamento em aprovação. Veja [reuso Nix](../operations/nix-reuse.md).
+O fluxo atual usa `docker-image-test-pg18`, com o mesmo harness e seleção de testes PG18, cliente slim e `pg_regress` específicos de PG18. O app aceita somente `Dockerfile-18`, sem `--target`. Ao repetir a execução para o SHA exigido, confirme o alvo e suas dependências, os resultados de restore/importação, o build da imagem e a conclusão de cada teste do harness. Investigue a primeira derivation e o tempo de cada etapa. Não converta cancelamento em aprovação. Veja [reuso Nix](../operations/nix-reuse.md).
 
 ## Incidente de decodificação lógica no PR #18
 
