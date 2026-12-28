@@ -295,6 +295,224 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(self.pool.events[-1][0], 'rollback')
         self.assertIsNone(self.pool.conn.context)
 
+    def test_cancellation_during_rollback_discards_and_propagates(self):
+        from app import Principal
+        async def run():
+            entered = asyncio.Event()
+            async def rollback():
+                entered.set()
+                await asyncio.Event().wait()
+            self.pool.conn.rollback = rollback
+            old = self.pool.conn
+            self.facade.failure = RuntimeError('original failure')
+            task = asyncio.create_task(TransactionGateway(self.pool, self.facade, 'r').get_item(
+                Principal('alice', 'workspace-a', frozenset({'read'})), 'x'))
+            await entered.wait()
+            task.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await task
+            self.assertTrue(old.closed)
+            self.assertIsNot(old, self.pool.conn)
+        asyncio.run(run())
+
+    def test_cancellation_during_discard_poisons_pool_and_propagates(self):
+        from app import Principal
+        from adapter_pool import PoolState
+        async def run():
+            entered = asyncio.Event()
+            async def rollback():
+                raise RuntimeError('rollback failure')
+            async def close():
+                entered.set()
+                await asyncio.Event().wait()
+            self.pool.conn.rollback, self.pool.conn.close = rollback, close
+            self.facade.failure = RuntimeError('operation failure')
+            state = PoolState(self.pool)
+            gateway = TransactionGateway(self.pool, self.facade, 'r', state)
+            user = Principal('alice', 'workspace-a', frozenset({'read'}))
+            task = asyncio.create_task(gateway.get_item(user, 'x'))
+            await entered.wait()
+            task.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await task
+            self.assertFalse(state.usable)
+            with self.assertRaises(APIError) as raised:
+                await gateway.get_item(user, 'x')
+            self.assertEqual(raised.exception.status, 503)
+        asyncio.run(run())
+
+    def test_waiting_checkout_rechecks_poisoned_state(self):
+        from app import Principal
+        from adapter_pool import PoolState
+        async def run():
+            waiting, proceed = asyncio.Event(), asyncio.Event()
+            @asynccontextmanager
+            async def delayed_checkout():
+                waiting.set()
+                await proceed.wait()
+                yield self.pool.conn
+            self.pool.connection = delayed_checkout
+            state = PoolState(self.pool)
+            gateway = TransactionGateway(self.pool, self.facade, 'r', state)
+            user = Principal('alice', 'workspace-a', frozenset({'read'}))
+            task = asyncio.create_task(gateway.get_item(user, 'x'))
+            await waiting.wait()
+            await state.poison()
+            proceed.set()
+            with self.assertRaises(APIError) as raised:
+                await task
+            self.assertEqual(raised.exception.status, 503)
+            self.assertFalse(any(event[0] == 'BEGIN' for event in self.pool.events))
+        asyncio.run(run())
+
+    def test_concurrent_requests_keep_context_on_separate_connections(self):
+        from app import Principal
+        async def run():
+            entered = 0
+            both = asyncio.Event()
+            seen = []
+            connections = []
+            @asynccontextmanager
+            async def checkout():
+                conn = Connection(self.pool)
+                connections.append(conn)
+                yield conn
+            async def invoke(conn, operation, user, *args):
+                nonlocal entered
+                entered += 1
+                if entered == 2:
+                    both.set()
+                await both.wait()
+                seen.append(conn.context)
+                return None
+            self.pool.connection = checkout
+            self.facade.invoke = invoke
+            a = Principal('alice', 'workspace-a', frozenset({'read'}))
+            b = Principal('bob', 'workspace-b', frozenset({'read'}))
+            await asyncio.gather(
+                TransactionGateway(self.pool, self.facade, 'request-a').get_item(a, 'x'),
+                TransactionGateway(self.pool, self.facade, 'request-b').get_item(b, 'x'))
+            self.assertCountEqual(seen, [
+                ('alice', 'workspace-a', 'request-a', 'authenticated'),
+                ('bob', 'workspace-b', 'request-b', 'authenticated')])
+            self.assertEqual(len(connections), 2)
+            self.assertTrue(all(conn.context is None for conn in connections))
+        asyncio.run(run())
+
+    def test_cancellation_during_pool_close_after_failed_discard(self):
+        from app import Principal
+        from adapter_pool import PoolState
+        async def run():
+            closing = asyncio.Event()
+            async def fail():
+                raise RuntimeError('cleanup failure')
+            async def close_pool():
+                closing.set()
+                await asyncio.Event().wait()
+            self.pool.conn.rollback = fail
+            self.pool.conn.close = fail
+            original_close = self.pool.close
+            self.pool.close = close_pool
+            self.facade.failure = RuntimeError('operation failure')
+            state = PoolState(self.pool)
+            gateway = TransactionGateway(self.pool, self.facade, 'r', state)
+            user = Principal('alice', 'workspace-a', frozenset({'read'}))
+            task = asyncio.create_task(gateway.get_item(user, 'x'))
+            await closing.wait()
+            task.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await task
+            self.assertTrue(task.cancelled())
+            self.assertFalse(state.usable)
+            with self.assertRaises(APIError) as raised:
+                await gateway.get_item(user, 'x')
+            self.assertEqual(raised.exception.status, 503)
+            self.pool.close = original_close
+        asyncio.run(run())
+
+    def test_cancellation_during_checkout_exit_after_operation_failure(self):
+        from app import Principal
+        from adapter_pool import PoolState
+        async def run():
+            exiting = asyncio.Event()
+            @asynccontextmanager
+            async def checkout():
+                try:
+                    yield self.pool.conn
+                finally:
+                    exiting.set()
+                    await asyncio.Event().wait()
+            self.pool.connection = checkout
+            self.facade.failure = RuntimeError('operation failure')
+            state = PoolState(self.pool)
+            user = Principal('alice', 'workspace-a', frozenset({'read'}))
+            task = asyncio.create_task(TransactionGateway(self.pool, self.facade, 'r', state).get_item(user, 'x'))
+            await exiting.wait()
+            task.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await task
+            self.assertTrue(task.cancelled())
+            self.assertFalse(state.usable)
+        asyncio.run(run())
+
+    def test_cancellation_during_checkout_exit_after_commit(self):
+        from app import Principal
+        from adapter_pool import PoolState
+        async def run():
+            exiting = asyncio.Event()
+            @asynccontextmanager
+            async def checkout():
+                yield self.pool.conn
+                exiting.set()
+                await asyncio.Event().wait()
+            async def success(*args):
+                return None
+            self.pool.connection, self.facade.invoke = checkout, success
+            state = PoolState(self.pool)
+            user = Principal('alice', 'workspace-a', frozenset({'read'}))
+            task = asyncio.create_task(TransactionGateway(self.pool, self.facade, 'r', state).get_item(user, 'x'))
+            await exiting.wait()
+            task.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await task
+            self.assertTrue(task.cancelled())
+            self.assertFalse(state.usable)
+            self.assertIn('commit', [event[0] for event in self.pool.events])
+        asyncio.run(run())
+
+    def test_suppressed_failure_cancelled_pool_close_only_attempted_once(self):
+        from app import Principal
+        from adapter_pool import PoolState
+        async def run():
+            closing = asyncio.Event()
+            attempts = 0
+            original_close = self.pool.close
+            @asynccontextmanager
+            async def suppress():
+                try:
+                    yield self.pool.conn
+                except RuntimeError:
+                    pass
+            async def close_pool():
+                nonlocal attempts
+                attempts += 1
+                closing.set()
+                await asyncio.Event().wait()
+            self.pool.connection, self.pool.close = suppress, close_pool
+            self.facade.failure = RuntimeError('failure')
+            state = PoolState(self.pool)
+            user = Principal('alice', 'workspace-a', frozenset({'read'}))
+            task = asyncio.create_task(TransactionGateway(self.pool, self.facade, 'r', state).get_item(user, 'x'))
+            await closing.wait()
+            task.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await asyncio.wait_for(task, timeout=1)
+            self.assertTrue(task.cancelled())
+            self.assertEqual(attempts, 1)
+            self.assertFalse(state.usable)
+            self.pool.close = original_close
+        asyncio.run(run())
+
 
 if __name__ == '__main__':
     unittest.main()
