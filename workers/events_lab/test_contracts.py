@@ -1,7 +1,8 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from contracts import Cursor, Deliveries, Envelope, Quarantine, Registry, ResyncRequired
+from contracts import (CapabilityUnavailable, Cursor, Deliveries, Envelope, PgmqProbeResult,
+                       Quarantine, Registry, ResyncRequired, consume_offline, require_pgmq)
 from doubles import FakeProvider, FakeQueue, Job, OfflineWorker, Workflow, fail_to_dlq, reconcile_before_retry
 
 NOW = datetime(2025, 1, 1, tzinfo=timezone.utc)
@@ -32,6 +33,56 @@ class ContractsTest(unittest.TestCase):
         registry.register('bad', 1, lambda p: Envelope(1, 'x', 'bad', NOW, '', 'c', 'r'))
         with self.assertRaises(Quarantine):
             registry.decode({'kind': 'bad', 'version': 1})
+
+    def test_envelope_adapters_validate_identity_fields_and_time(self):
+        registry = Registry()
+        registry.register('lead.changed', 1, lambda p: event(p['id']))
+        registry.register('lead.changed', 2, lambda p: event(p['id'], 2))
+        for version in (1, 2):
+            self.assertEqual(registry.decode({'kind': 'lead.changed', 'version': version, 'id': 'x'}),
+                             event('x', version))
+        for bad in (None, [], {}, {'kind': [], 'version': 1},
+                    {'kind': ' lead.changed', 'version': 1},
+                    {'kind': 'lead.changed', 'version': 1}):
+            with self.subTest(payload=bad), self.assertRaises(Quarantine):
+                registry.decode(bad)
+        for name, adapted in (
+            ('identity', Envelope(2, 'x', 'identity', NOW, 't', 'c', 'r')),
+            ('tenant', Envelope(1, 'x', 'tenant', NOW, ' ', 'c', 'r')),
+            ('correlation', Envelope(1, 'x', 'correlation', NOW, 't', '', 'r')),
+            ('reference', Envelope(1, 'x', 'reference', NOW, 't', 'c', '')),
+            ('timestamp', Envelope(1, 'x', 'timestamp', NOW.replace(tzinfo=None), 't', 'c', 'r')),
+        ):
+            registry.register(name, 1, lambda p, value=adapted: value)
+            with self.subTest(name=name), self.assertRaises(Quarantine):
+                registry.decode({'kind': name, 'version': 1})
+        with self.assertRaises(ValueError):
+            registry.register(' lead.changed ', 1, lambda p: p)
+
+    def test_pgmq_gate_and_quarantine_prevent_effects_offline(self):
+        registry = Registry()
+        registry.register('lead.changed', 1, lambda p: event(p['id']))
+        registry.register('lead.changed', 2, lambda p: event(p['id'], 2))
+        effects = []
+        healthy = lambda: PgmqProbeResult('1.5.0', True)
+        for version in (1, 2):
+            consume_offline({'kind': 'lead.changed', 'version': version, 'id': 'x'},
+                            registry, healthy, '1.5.0', effects.append)
+        self.assertEqual(effects, [event('x'), event('x', 2)])
+        def broken():
+            raise RuntimeError('unavailable')
+        for probe in (broken, lambda: None, lambda: PgmqProbeResult('1.4.0', True),
+                      lambda: PgmqProbeResult('1.5.0', False),
+                      lambda: PgmqProbeResult('1.5.0', 1)):
+            with self.subTest(probe=probe), self.assertRaises(CapabilityUnavailable):
+                consume_offline({'kind': 'lead.changed', 'version': 1, 'id': 'x'},
+                                registry, probe, '1.5.0', effects.append)
+        with self.assertRaises(CapabilityUnavailable):
+            require_pgmq(healthy, '')
+        with self.assertRaises(Quarantine):
+            consume_offline({'kind': 'lead.changed', 'version': 3, 'id': 'x'},
+                            registry, healthy, '1.5.0', effects.append)
+        self.assertEqual(effects, [event('x'), event('x', 2)])
 
     def test_out_of_order_ack_scope_and_expiry(self):
         store = Deliveries()

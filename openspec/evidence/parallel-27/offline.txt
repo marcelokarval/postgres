@@ -1,0 +1,80 @@
++ python3 -m unittest discover -s workers/events_lab -v
+test_dlq_write_failure_and_archive_retry (test_contracts.ContractsTest.test_dlq_write_failure_and_archive_retry) ... ok
+test_envelope_adapters_validate_identity_fields_and_time (test_contracts.ContractsTest.test_envelope_adapters_validate_identity_fields_and_time) ... ok
+test_expiry_requires_reconciliation_before_retry (test_contracts.ContractsTest.test_expiry_requires_reconciliation_before_retry) ... ok
+test_invalid_input_jitter_and_uncertain_effect (test_contracts.ContractsTest.test_invalid_input_jitter_and_uncertain_effect) ... ok
+test_lease_dlq_and_reconciliation (test_contracts.ContractsTest.test_lease_dlq_and_reconciliation) ... ok
+test_offline_worker_retry_redrive_and_fencing (test_contracts.ContractsTest.test_offline_worker_retry_redrive_and_fencing) ... ok
+test_out_of_order_ack_scope_and_expiry (test_contracts.ContractsTest.test_out_of_order_ack_scope_and_expiry) ... ok
+test_pgmq_gate_and_quarantine_prevent_effects_offline (test_contracts.ContractsTest.test_pgmq_gate_and_quarantine_prevent_effects_offline) ... ok
+test_redrive_request_replay_is_idempotent_and_authorized (test_contracts.ContractsTest.test_redrive_request_replay_is_idempotent_and_authorized) ... ok
+test_registry_known_unknown_and_invalid (test_contracts.ContractsTest.test_registry_known_unknown_and_invalid) ... ok
+test_retry_does_not_repeat_unconfirmed_effect (test_contracts.ContractsTest.test_retry_does_not_repeat_unconfirmed_effect) ... ok
+test_same_owner_reacquisition_fences_old_attempt_and_redrive (test_contracts.ContractsTest.test_same_owner_reacquisition_fences_old_attempt_and_redrive) ... ok
+test_workflow_acceptance_and_duplicate_callback (test_contracts.ContractsTest.test_workflow_acceptance_and_duplicate_callback) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.002s
+
+OK
++ python3 -m unittest discover -s examples/fastapi/tests -v
+<venv>/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_allowlisted_constraint_only (test_adapter_pool.AdapterTests.test_allowlisted_constraint_only) ... ok
+test_api_error_on_release_after_commit_blocks_pool_and_returns_503 (test_adapter_pool.AdapterTests.test_api_error_on_release_after_commit_blocks_pool_and_returns_503) ... ok
+test_auth_precedes_sql_and_errors_rollback (test_adapter_pool.AdapterTests.test_auth_precedes_sql_and_errors_rollback) ... ok
+test_cancellation_during_checkout_exit_after_commit (test_adapter_pool.AdapterTests.test_cancellation_during_checkout_exit_after_commit) ... ok
+test_cancellation_during_checkout_exit_after_operation_failure (test_adapter_pool.AdapterTests.test_cancellation_during_checkout_exit_after_operation_failure) ... ok
+test_cancellation_during_commit_discards (test_adapter_pool.AdapterTests.test_cancellation_during_commit_discards) ... ok
+test_cancellation_during_discard_poisons_pool_and_propagates (test_adapter_pool.AdapterTests.test_cancellation_during_discard_poisons_pool_and_propagates) ... ok
+test_cancellation_during_pool_close_after_failed_discard (test_adapter_pool.AdapterTests.test_cancellation_during_pool_close_after_failed_discard) ... ok
+test_cancellation_during_rollback_discards_and_propagates (test_adapter_pool.AdapterTests.test_cancellation_during_rollback_discards_and_propagates) ... ok
+test_cancellation_rolls_back (test_adapter_pool.AdapterTests.test_cancellation_rolls_back) ... ok
+test_cleanup_failure_preserves_original_error (test_adapter_pool.AdapterTests.test_cleanup_failure_preserves_original_error) ... ok
+test_commit_uncertain_discards (test_adapter_pool.AdapterTests.test_commit_uncertain_discards) ... ok
+test_concurrent_requests_keep_context_on_separate_connections (test_adapter_pool.AdapterTests.test_concurrent_requests_keep_context_on_separate_connections) ... ok
+test_failed_discard_blocks_further_checkouts (test_adapter_pool.AdapterTests.test_failed_discard_blocks_further_checkouts) ... ok
+test_failed_rollback_discards_then_new_request_uses_fresh_connection (test_adapter_pool.AdapterTests.test_failed_rollback_discards_then_new_request_uses_fresh_connection) ... ok
+test_http_parity_sequences (test_adapter_pool.AdapterTests.test_http_parity_sequences) ... ok
+test_lifespan_and_context_reuse (test_adapter_pool.AdapterTests.test_lifespan_and_context_reuse) ... ok
+test_partial_open_failure_attempts_close_and_preserves_error (test_adapter_pool.AdapterTests.test_partial_open_failure_attempts_close_and_preserves_error) ... ok
+test_pool_suppression_cannot_turn_failure_into_success (test_adapter_pool.AdapterTests.test_pool_suppression_cannot_turn_failure_into_success) ... ok
+test_production_refused (test_adapter_pool.AdapterTests.test_production_refused) ... ok
+test_release_failure_after_commit_blocks_pool_and_returns_503 (test_adapter_pool.AdapterTests.test_release_failure_after_commit_blocks_pool_and_returns_503) ... ok
+test_release_failure_preserves_cancellation_and_blocks_pool (test_adapter_pool.AdapterTests.test_release_failure_preserves_cancellation_and_blocks_pool) ... ok
+test_suppressed_failure_cancelled_pool_close_only_attempted_once (test_adapter_pool.AdapterTests.test_suppressed_failure_cancelled_pool_close_only_attempted_once) ... ok
+test_waiting_checkout_rechecks_poisoned_state (test_adapter_pool.AdapterTests.test_waiting_checkout_rechecks_poisoned_state) ... ok
+test_async_operation_and_isolation (test_contract.ContractTests.test_async_operation_and_isolation) ... ok
+test_auth_and_scope_non_disclosure (test_contract.ContractTests.test_auth_and_scope_non_disclosure) ... ok
+test_create_replay_conflict_and_validation (test_contract.ContractTests.test_create_replay_conflict_and_validation) ... ok
+test_mock_app_instances_and_reset_are_independent (test_contract.ContractTests.test_mock_app_instances_and_reset_are_independent) ... ok
+test_pagination_filters_and_unknown (test_contract.ContractTests.test_pagination_filters_and_unknown) ... ok
+test_pydantic_and_snapshot (test_contract.ContractTests.test_pydantic_and_snapshot) ... ok
+test_pydantic_presence_null_serialization_and_error_paths (test_contract.ContractTests.test_pydantic_presence_null_serialization_and_error_paths) ... ok
+test_sessions_reset_delay_and_production (test_contract.ContractTests.test_sessions_reset_delay_and_production) ... ok
+test_catalogue_positive_and_invalid_references (test_fixtures.FixtureTests.test_catalogue_positive_and_invalid_references) ... ok
+test_each_manifest_expectation (test_fixtures.FixtureTests.test_each_manifest_expectation) ... ok
+test_fixture_pagination_and_unknown_http (test_fixtures.FixtureTests.test_fixture_pagination_and_unknown_http) ... ok
+test_relations_authorized_hidden_missing_unknown (test_fixtures.FixtureTests.test_relations_authorized_hidden_missing_unknown) ... ok
+test_visible_shared_hidden_deleted_and_restore (test_fixtures.FixtureTests.test_visible_shared_hidden_deleted_and_restore) ... ok
+test_each_agent_records_time_from_one_start (test_readiness.ObservationTests.test_each_agent_records_time_from_one_start) ... ok
+test_invalid_observations_are_rejected (test_readiness.ObservationTests.test_invalid_observations_are_rejected) ... ok
+test_missing_excess_and_bad_values_block_with_owner (test_readiness.ObservationTests.test_missing_excess_and_bad_values_block_with_owner) ... ok
+test_profiles_have_valid_relationships_and_schedule (test_readiness.PlanTests.test_profiles_have_valid_relationships_and_schedule) ... ok
+test_rejects_invalid_inputs (test_readiness.PlanTests.test_rejects_invalid_inputs) ... ok
+test_repeatable_across_processes_and_changes_with_seed (test_readiness.PlanTests.test_repeatable_across_processes_and_changes_with_seed) ... ok
+test_atomic_replace_failure_cleans_temporary_file (test_sdk_download.DownloadTests.test_atomic_replace_failure_cleans_temporary_file) ... ok
+test_exhaustion_does_not_create_jar (test_sdk_download.DownloadTests.test_exhaustion_does_not_create_jar) ... ok
+test_fallback_after_exhausted_transient_errors (test_sdk_download.DownloadTests.test_fallback_after_exhausted_transient_errors) ... ok
+test_permanent_http_error_is_not_retried (test_sdk_download.DownloadTests.test_permanent_http_error_is_not_retried) ... ok
+test_retry_after_date_invalid_and_negative (test_sdk_download.DownloadTests.test_retry_after_date_invalid_and_negative) ... ok
+test_retry_then_success_with_bounded_retry_after (test_sdk_download.DownloadTests.test_retry_then_success_with_bounded_retry_after) ... ok
+test_timeout_is_transient_but_other_url_errors_are_not (test_sdk_download.DownloadTests.test_timeout_is_transient_but_other_url_errors_are_not) ... ok
+test_valid_cache_is_used_and_invalid_cache_fails (test_sdk_download.DownloadTests.test_valid_cache_is_used_and_invalid_cache_fails) ... ok
+test_wrong_content_is_never_written_or_retried (test_sdk_download.DownloadTests.test_wrong_content_is_never_written_or_retried) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 4.734s
+
+OK
++ python3 examples/fastapi/scripts/openapi.py

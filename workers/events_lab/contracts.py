@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Callable
+from collections.abc import Mapping
 
 
 class Quarantine(ValueError):
@@ -10,6 +11,41 @@ class Quarantine(ValueError):
 
 class ResyncRequired(ValueError):
     pass
+
+
+class CapabilityUnavailable(RuntimeError):
+    """The jobs profile cannot be enabled from the supplied probe result."""
+
+
+@dataclass(frozen=True)
+class PgmqProbeResult:
+    version: str
+    round_trip: bool
+
+
+def require_pgmq(probe, expected_version):
+    """Fail closed on missing/incompatible capability or unsuccessful round trip.
+
+    The caller supplies the probe; a double exercises this policy offline. A real
+    jobs profile must supply its own version inspection and isolated queue smoke.
+    """
+    if not isinstance(expected_version, str) or not expected_version.strip():
+        raise CapabilityUnavailable('expected PGMQ version is required')
+    try:
+        result = probe()
+    except Exception as exc:
+        raise CapabilityUnavailable('PGMQ probe failed') from exc
+    if (not isinstance(result, PgmqProbeResult) or result.version != expected_version
+            or result.round_trip is not True):
+        raise CapabilityUnavailable('PGMQ unavailable or incompatible')
+    return result
+
+
+def consume_offline(payload, registry, probe, expected_version, effect):
+    """Illustrate fail-closed ordering; neither probe nor effect is implemented here."""
+    require_pgmq(probe, expected_version)
+    event = registry.decode(payload)
+    return effect(event)
 
 
 @dataclass(frozen=True)
@@ -28,7 +64,7 @@ class Registry:
         self.adapters: dict[tuple[str, int], Callable] = {}
 
     def register(self, kind, version, adapter):
-        if not isinstance(kind, str) or not kind.strip() or type(version) is not int or version < 1 or not callable(adapter):
+        if not isinstance(kind, str) or not kind.strip() or kind != kind.strip() or type(version) is not int or version < 1 or not callable(adapter):
             raise ValueError('invalid schema registration')
         key = (kind, version)
         if key in self.adapters:
@@ -37,7 +73,11 @@ class Registry:
 
     def decode(self, payload):
         try:
+            if not isinstance(payload, Mapping):
+                raise ValueError('envelope must be a mapping')
             key = (payload['kind'], payload['version'])
+            if not isinstance(key[0], str) or not key[0].strip() or key[0] != key[0].strip():
+                raise ValueError('invalid kind')
             if type(key[1]) is not int or key[1] < 1:
                 raise ValueError('invalid version')
             adapter = self.adapters[key]

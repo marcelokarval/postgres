@@ -5060,5 +5060,111 @@
     "commit": "c6ba81d75b66b540afd0d34a0098498d2977454c",
     "fingerprint": "f342a1660d5bc3ece3f87dee403a754d6b981ad288502e871d7fb5acfcf9cec0",
     "reason": "Evidência T2 parcial: faltam execução de smoke-pg18-full-parity.sh em runner isolado, comparação com RC1 e aceite final T2. Ver openspec/evidence/pg18-run-51905165967/README.md."
+  },
+  "enforce-domain-invariants/4.2": {
+    "state": "DONE",
+    "owner": "dom27",
+    "executor": {
+      "name": "dom27",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "dom27"
+    },
+    "reservation": {
+      "owner": "dom27",
+      "worktree": "dom27",
+      "phase": "before-implementation",
+      "paths": [
+        "database/tests/domain17/test_projection_contract.py",
+        "docs/operations/projection-validation.md"
+      ]
+    },
+    "commit": "57dee265cf68d65cfeac316a983478fd1e43b79b",
+    "fingerprint": "e97c34b2462f17eb97b8e874919d4772db3b6c6a43c5368970e976f906c9503d",
+    "scope": {
+      "database/candidates/projections/0008_seven_gate_status.sql": "3c45bab03a31049d9da0bc93b7d2d2da2d1bc10ca8b3fa2b2dfc3da6da47638d",
+      "database/candidates/projections/0009_system_area_bounds.sql": "24549530b058ecba6dbb66cb31a1b5e9d77c2f50dceaae10d863a135380246f0",
+      "database/candidates/projections/0010_audit_minimization.sql": "a254a2c0aa6e5d6726c2717f6712bb7da24c3beb1d111d021f37052ad62e11da",
+      "database/candidates/projections/0011_audit_retention_selection.sql": "ba9225174525056a72120f7fa6f6f94184e785c3b6408ea60aa8614c22d46bac",
+      "database/ddl/base/0008_audit_log.sql": "e8556a101b1971e39fe5fa448d9f4f8d2d2ef26a9a0a46cdad62de1b1d62203f",
+      "database/ddl/projects/prop4you/leadfinder/0004_dictionary_promotion_review_apply.sql": "875ad9b114ec7dc904e8502e3113ed2f2a85a7a411cda06a3707f7cc54175240",
+      "database/ddl/projects/prop4you/leadfinder_group/0001_staging_candidates.sql": "4526f8e26769c21d88c636ed3c6edaad36c5b2de49f6aaab0af8a8a48fd68d08",
+      "database/ddl/projects/prop4you/leadfinder_group/0002_materialization_runs.sql": "f0ce499c5f68edba16cda11a3e647cfe2fb7c3aecfc74a3645be423b80564192",
+      "database/ddl/projects/prop4you/leadfinder_group/0003_operational_minimum.sql": "26b11ff57b6f7790f7ba03613cf68b49e1713c65c56694134c02b621be85ee9d",
+      "database/ddl/projects/prop4you/leadfinder_group/0006_projection_candidate_review_board.sql": "6613e736047cd9157ae4c7f06fc653e0fb223453cc3c9ed21d51ad9b91f5b6f1",
+      "database/ddl/projects/prop4you/leadfinder_group/0007_systemarea_autocomplete_geography_projection.sql": "63f3cef6de395d90eca29e6965465c6f1897be1d40b6f79c6f0e7339618a467e",
+      "database/ddl/projects/prop4you/matrix/0002_mapping_sessions.sql": "69cdbb4a6b3534dd13dba00973c044dcd3cd27dd91c9d85966d22b4f9b7430d0",
+      "database/ddl/projects/prop4you/providers/0001_provider_registry.sql": "1f4eb17bd40b4f5b178b5b9648ae0c223ee526f8de8982e137e42d765054840a",
+      "database/ddl/projects/prop4you/sourcehub/0002_translated_dto_publications.sql": "ae96635e5a1cb8040aebbe4390a593c966a96f8bb0449cad84c08c44f2a725ba",
+      "database/tests/domain17/domain18.sql": "f4d63dd634415a5fb3bd22b9e6a3365d207ec00347f90ec2f19b1eb2dfb88bdb",
+      "database/tests/domain17/geo18.sql": "169ce781a91d20a20f3cfca252eab757b8d88add5cfa36326b5390ac8d0b3a2f",
+      "database/tests/domain17/retention20.sql": "e61e745252dc63248ba688759d218f3d481f6fb3e919b9e24c50efbe0cb58a14",
+      "database/tests/domain17/test_projection_contract.py": "ddb6cb625789ae9d68b10b6e353ef52db252df2172e87369a3ee84b140e96a66",
+      "docs/operations/projection-validation.md": "fc80d4c997522bf8c4d5013273bed17755741ce2e0f5c2d2ae84c433a6fbd81b",
+      "docs/schemas/prop4you/lfg/projection-policy.v1.json": "061bac7bc3a2c682af9f7fd1e9da9a2b0e14bbd239305e932c5a4b25a8c824f6",
+      "openspec/changes/enforce-domain-invariants/specs/domain-invariants/spec.md": "56bb6385f22e67f746a45e8a9829682e7b08f7c054181ff383610bdeb9498a10",
+      "openspec/evidence/parallel-27/domain.txt": "2982520b92b923cc034d21da65a4ba95d947c1680a5fbf98862d84362d6b9cfd",
+      "scripts/test-domain-projections.py": "9b9a2b137edf470a6f5d7d8eabb519ba1d1beecbe552301007aa01e419ee8fc0",
+      "database/ddl/projects/prop4you/reiq/README.md": "8a63926664aec85e8cf9f407fb09fe35b7cad87358dfd35bf4d7d4db328d8883",
+      "database/ddl/projects/prop4you/skiptrace/README.md": "c2ca17f3dd0e41ccf4cdcb8b4ecad22efde539d79a301d8591d27e44d95820df",
+      "database/ddl/projects/prop4you/realtor/README.md": "7b34b8cf6cb4d524094b8e6fe33e263649f8b1719dc367486216c7938c34828f",
+      "database/ddl/projects/prop4you/internal/README.md": "8b5166aaa40d5d154a4145d9f0eadca5ec396ce016a70dd36366f92238c91016",
+      "database/ddl/projects/prop4you/identity/README.md": "8c1a1caeb22127391aacd3b803ae6b2fd1ee4272e695da0f6f7a1e83cf969cf0",
+      "database/ddl/projects/prop4you/geography/README.md": "038e34a9e348f10ac82f974056fc243478426d981654c69ae9b94b7c0aa6db2c",
+      "database/ddl/projects/prop4you/property/README.md": "fbeb35040f8b13980b0158a2510e0316dc5a1aeb2d34957b4424218fe3d4e06e",
+      "database/ddl/projects/prop4you/owner/README.md": "5ba7673bf83e25f9060794209ce276515248a36a7052347ddeb16323e4f08489",
+      "database/ddl/projects/prop4you/user_workspace/README.md": "3e147c512add158676870bbfc31a2b9ffe85fb8b015e8fe893884dd86522d336"
+    },
+    "results": [
+      {
+        "case": "enforce-domain-invariants/4.2",
+        "level": "T0",
+        "status": "PASS",
+        "command": "python3 -m unittest discover -s database/tests/domain17 -p test_projection_contract.py -v && python3 scripts/test-domain-projections.py -v",
+        "expected": "Validar fontes e provas de reprocessamento, gates, SystemArea, SRID, planos, retenção e minimização, com rejeição de mutações.",
+        "observed": "4 testes estáticos passaram. Há lacunas documentadas no DDL histórico. Sem aceite T2 ou execução SQL nesta prova.",
+        "environment": "Linux Python 3.12, biblioteca padrão",
+        "artifact": "parallel-27/domain.txt",
+        "sha256": "2982520b92b923cc034d21da65a4ba95d947c1680a5fbf98862d84362d6b9cfd"
+      }
+    ],
+    "reviews": [
+      {
+        "commit": "57dee265cf68d65cfeac316a983478fd1e43b79b",
+        "fingerprint": "e97c34b2462f17eb97b8e874919d4772db3b6c6a43c5368970e976f906c9503d",
+        "scope_sha256": "d8f4ef926b160f13ad6b175c474f5abcbb8b98f90285bfe1c196c921d158b9dd",
+        "results_sha256": "760bffbf1364e23e2ffe10e9399f7204c427bb1c8f84d5c88c1d8e467b5e0d46",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/4.2",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ],
+        "reviewer": "tech27",
+        "kind": "technical",
+        "verdict": "APPROVED",
+        "model": "Sol 6.2",
+        "effort": "high"
+      },
+      {
+        "commit": "57dee265cf68d65cfeac316a983478fd1e43b79b",
+        "fingerprint": "e97c34b2462f17eb97b8e874919d4772db3b6c6a43c5368970e976f906c9503d",
+        "scope_sha256": "d8f4ef926b160f13ad6b175c474f5abcbb8b98f90285bfe1c196c921d158b9dd",
+        "results_sha256": "760bffbf1364e23e2ffe10e9399f7204c427bb1c8f84d5c88c1d8e467b5e0d46",
+        "cases": [
+          {
+            "case": "enforce-domain-invariants/4.2",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ],
+        "reviewer": "sem27",
+        "kind": "semantic",
+        "verdict": "APPROVED",
+        "model": "Sol 6.2",
+        "effort": "high"
+      }
+    ]
   }
 }

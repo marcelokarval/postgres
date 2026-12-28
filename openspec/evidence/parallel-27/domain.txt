@@ -1,0 +1,18 @@
++ python3 --version
+Python 3.12.16
++ python3 -m unittest discover -s database/tests/domain17 -p test_projection_contract.py -v
+test_canonical_policy_and_negative_cases (test_projection_contract.ProjectionContractTests.test_canonical_policy_and_negative_cases) ... ok
+test_source_and_proof_guards_and_removal_mutations (test_projection_contract.ProjectionContractTests.test_source_and_proof_guards_and_removal_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.015s
+
+OK
++ python3 scripts/test-domain-projections.py -v
+test_skeletons_cannot_receive_functional_acceptance (__main__.ProjectionSources.test_skeletons_cannot_receive_functional_acceptance) ... ok
+test_sql_anchors_and_missing_anchor_is_detected (__main__.ProjectionSources.test_sql_anchors_and_missing_anchor_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.012s
+
+OK

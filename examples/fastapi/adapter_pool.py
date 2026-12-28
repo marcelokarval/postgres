@@ -1,6 +1,7 @@
 """Isolated transaction adapter prototype. No driver or SQL facade is installed here."""
 from __future__ import annotations
 
+import asyncio
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any, Callable
@@ -36,11 +37,17 @@ class PoolState:
 
     async def poison(self):
         # Set before awaiting: no subsequent request may check out this pool.
+        # Only the first caller closes it, including when that close is cancelled.
+        if not self.usable:
+            return None
         self.usable = False
         try:
             await self.pool.close()
+        except asyncio.CancelledError as exc:
+            return exc
         except BaseException:
             pass
+        return None
 
 
 class TransactionGateway:
@@ -86,26 +93,45 @@ class TransactionGateway:
                     if not committing:
                         try:
                             await conn.rollback()
-                        except BaseException:
-                            await self._discard(conn)
+                        except BaseException as cleanup_error:
+                            discard_cancel = await self._discard(conn)
+                            # Cancellation arriving during cleanup is still a request
+                            # to cancel, even when the operation failed normally first.
+                            if isinstance(exc, Exception):
+                                cancel = (cleanup_error if isinstance(cleanup_error, asyncio.CancelledError)
+                                          else discard_cancel)
+                                if cancel is not None:
+                                    original = cancel
+                                    raise cancel
                     else:
                         # Commit outcome is unknown; rollback cannot establish it.
-                        await self._discard(conn)
+                        discard_cancel = await self._discard(conn)
+                        if isinstance(exc, Exception) and discard_cancel is not None:
+                            original = discard_cancel
+                            raise discard_cancel
                     raise
             if original is not None:
                 # A pool must not turn an operation failure into success.
-                await self.state.poison()
+                cancel = await self.state.poison()
+                if cancel is not None and isinstance(original, Exception):
+                    raise cancel
                 raise original
         except BaseException as exc:
             # A release failure can replace the original exception. Never continue
             # using a pool whose checkout/return guarantees have failed.
             if entered and exc is not original and not committed:
-                await self.state.poison()
-            if original is not None and exc is not original:
+                cancel = await self.state.poison()
+                if cancel is not None and isinstance(exc, Exception):
+                    exc = cancel
+            if (original is not None and exc is not original
+                    and not (isinstance(exc, asyncio.CancelledError)
+                             and isinstance(original, Exception))):
                 exc = original
             if committed:
                 # Commit succeeded, but a response cannot be delivered safely.
-                await self.state.poison()
+                cancel = await self.state.poison()
+                if cancel is not None and isinstance(exc, Exception):
+                    exc = cancel
                 if not isinstance(exc, Exception):
                     raise exc
                 raise APIError(503, "unavailable", "Consulta indisponível.") from exc
@@ -118,9 +144,14 @@ class TransactionGateway:
     async def _discard(self, conn: Any):
         try:
             await conn.close()
-        except BaseException:
+        except BaseException as exc:
             # A failed discard must not allow a later request to reuse the pool.
-            await self.state.poison()
+            cancel = await self.state.poison()
+            if isinstance(exc, asyncio.CancelledError):
+                return exc
+            if cancel is not None:
+                return cancel
+        return None
 
     async def create(self, user, key, body):
         return await self._call("create", user, key, body)
@@ -148,9 +179,13 @@ def create_adapter_app(*, pool_factory: Callable[[], Any], facade: Any):
         pool = pool_factory()
         try:
             await pool.open()
-        except BaseException:
+        except BaseException as startup_error:
             try:
                 await pool.close()
+            except asyncio.CancelledError:
+                if isinstance(startup_error, Exception):
+                    raise
+                raise startup_error
             except BaseException:
                 pass  # Preserve the startup failure.
             raise
