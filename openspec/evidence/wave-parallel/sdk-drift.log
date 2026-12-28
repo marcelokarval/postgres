@@ -1,0 +1,7 @@
+Evidência local sanitizada.
+T0 sem prova T2.
+Linux x86_64; Python, Node, Java e Dart; mock T0; integração PG18 T2 não realizada.
+
+SDK drift:
+dart/lib/model/page.dart
+PASS: intentional modification rejected in isolated copy.

@@ -1,14 +1,51 @@
 # Supabase Postgres PG18 Fork — full LLM context
 
-Implementation plan · [OpenSpec](openspec/README.md) governs the PG18/FastAPI backlog. Before implementation, follow [Wave 0.1](openspec/coverage/README.md), then start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
+<!-- pg18:authority -->
+[OpenSpec](openspec/README.md) · [ADRs](docs/governance/index.md) · [Wave 0.3](docs/wave-0-3.md) · [Mocks](docs/contracts/mock-existence.md) · [PGlite Karval](docs/testing/capability-matrix.md)
+
+RC1 local, base DDL e experimentos Prop4You têm aceites separados.
+Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
+
+| Capacidade | Responsável | Estado | Evidência | SHA-256 da fonte (12) |
+|---|---|---|---|---|
+| [Plano de implementação OpenSpec](openspec/README.md) | Coordenação | proposed | Pendente | `c520082246f3` |
+| [Instância única e federação futura](docs/governance/adrs/0001-instancia-federacao.md) | Coordenação | accepted | [Ver](openspec/changes/add-platform-baseline/specs/platform-governance/spec.md) | `3be8d8453eb5` |
+| [Autoridade SQL e contrato HTTP](docs/governance/adrs/0002-autoridade-sql-http.md) | Coordenação | accepted | [Ver](openspec/coverage/decisions.md) | `e3ced77f9eb7` |
+| [Extensões e camadas DDL](docs/governance/adrs/0003-extensoes-camadas.md) | Infraestrutura e Banco de dados | accepted | [Ver](database/ddl/base/README.md) | `54f559e588a0` |
+| [RC1 pura PostgreSQL 18](docs/releases/18.0.0.001-karval-pure-rc1.md) | Infraestrutura | local-rc | [Ver](docs/pg18-rc-publish-postgrest-rls-final-report.md) | `9acc025f0f90` |
+| [Substrato DDL base reutilizável](database/ddl/base/README.md) | Banco de dados | accepted | [Ver](docs/reports/pg18-ddl-base-lab-proof.md) | `1fb6bc57ef3c` |
+| [DDL Prop4You e provas experimentais](database/ddl/projects/prop4you/README.md) | Banco de dados | experimental | [Ver](docs/reports/prop4you-sourcehub-matrix-ddl-lab-proof.md) | `aec9179230dc` |
+| [Contratos e integração FastAPI](openspec/changes/add-fastapi-contracts/proposal.md) | API | proposed | Pendente | `5e3a04934130` |
+| [Prova local PostgREST JWT e RLS](docs/pg18-rc-publish-postgrest-rls-final-report.md) | API | experimental | [Ver](docs/pg18-rc-publish-postgrest-rls-final-report.md) | `235b86053fe9` |
+| [PGlite Karval](docs/testing/capability-matrix.md) | DevEx e QA | proposed | Pendente | `246befa97549` |
+| [Existência de dados e SDKs](docs/contracts/mock-existence.md) | API | proposed | Pendente | `113630977459` |
+| [Entrega coordenada por agentes](openspec/changes/optimize-agent-delivery/proposal.md) | Coordenação | proposed | Pendente | `4e9d4d423459` |
+| [Governança da plataforma](openspec/changes/add-platform-baseline/proposal.md) | Coordenação | proposed | Pendente | `d83f1ff13a49` |
+| [Laboratório T1 e paridade T2](openspec/changes/add-pglite-agent-labs/proposal.md) | DevEx e QA | proposed | Pendente | `7ae39b6a9824` |
+| [Distribuição PG18](openspec/changes/harden-pg18-distribution/proposal.md) | Infraestrutura | proposed | Pendente | `06a1e0295b3b` |
+| [Instalação atômica](openspec/changes/make-ddl-installs-atomic/proposal.md) | Ferramentas SQL | proposed | Pendente | `2d91651f3e6a` |
+| [Invariantes de domínio](openspec/changes/enforce-domain-invariants/proposal.md) | Banco de dados | proposed | Pendente | `27c3713defc5` |
+| [Eventos duráveis](openspec/changes/deliver-durable-events/proposal.md) | Assíncrono | proposed | Pendente | `41ae31468734` |
+| [Prontidão da plataforma](openspec/changes/verify-platform-readiness/proposal.md) | Operações e QA | proposed | Pendente | `7379d6cc29ec` |
+| [Guias de agentes](docs/platform/agents/README.md) | DevEx e QA | proposed | Pendente | `a1ab4bd049b0` |
+| [Inventário da plataforma](docs/platform/inventory/README.md) | Infraestrutura | experimental | Pendente | `68b2c9277bca` |
+| [Guia PGlite Karval](docs/testing/karval-pglite.md) | DevEx e QA | proposed | Pendente | `a44d8c455d56` |
+| [Guia de mock FastAPI](docs/contracts/fastapi-mock.md) | API | proposed | Pendente | `127e6c9e831a` |
+| [Guia SDK 2A](docs/contracts/sdk-2a.md) | API | proposed | Pendente | `0d62ca68210c` |
+| [Guia das próximas ondas](docs/platform/next-waves.md) | Coordenação | proposed | Pendente | `8c6e3c836abb` |
+| [Assets do laboratório Karval](docs/testing/karval-assets.md) | DevEx e QA | proposed | Pendente | `c7fa2d5f1cd3` |
+| [Governança de documentação](docs/platform/governance-docs.md) | Coordenação | proposed | Pendente | `6f27e67eac01` |
+| [Evidências de governança](docs/platform/governance-proof.md) | Coordenação | proposed | Pendente | `ab6516799c53` |
+| [Resultados da Wave 0](docs/governance/encerramento-wave-0.md) | Coordenação | proposed | Pendente | `4a953d072520` |
+| [Guia de ações PG18](docs/governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `cef5f845b34b` |
+<!-- /pg18:authority -->
 
 This file is a fuller repository context packet for agents and LLMs. The concise discovery file is `llms.txt`.
 
 ## Repository identity
 
 - Repository: PG18 fork of `supabase/postgres`
-- Local workspace used by this task: `/home/marcelo-karval/Backup/Projetos/supabase-postgres-18-fork/postgres`
-- Branch context: `karval/pg18-bootstrap`
+- Branch context: `develop`
 - Purpose: carry the Supabase/Postgres image recipe to PostgreSQL 18, validate the local image/runtime surface, and document a database-centric PostgREST/JWT/RLS/realtime proof.
 
 ## Current accepted PG18 image
@@ -87,6 +124,8 @@ Agent entrypoint: `AGENTS.md`.
 
 Canonical documentation map: `docs/canonical-docs-index.md`. Read it before mutating docs/runtime/DDL.
 
+See the [agent delivery guide](docs/operations/agent-delivery.md) for queue and evidence operations.
+
 | Path | Agent relevance |
 |---|---|
 | `README.md` | Human entrypoint and current status. |
@@ -95,6 +134,7 @@ Canonical documentation map: `docs/canonical-docs-index.md`. Read it before muta
 | `docs/pg18-realtime-websocket-architecture.md` | Living realtime architecture. |
 | `docs/pg18-realtime-v2-llms-prd.md` | Current PRD for realtime v2 + LLM docs. |
 | `docs/pg18-realtime-v2-llms-tasks.md` | Current task ledger. |
+| `docs/pg18-nix-sources.md` | PG18 fixed-output source checks and failure handling. |
 | `docs/pg18-full-parity-final-report.md` | Current PG18 full-parity final source. |
 | `docs/pg18-full-parity-acceptance.md` | Current PG18 acceptance matrix. |
 | `docs/pg18-rc-publish-postgrest-rls-final-report.md` | PostgREST/RLS/realtime proof report. |
@@ -260,7 +300,7 @@ Read `docs/database-centric-app-model.md` before designing Prop4You or other app
 
 The active base DDL package includes `database/ddl/base/0002_extensions.sql`. Extension binaries/control files are provided by the PG18 image/cluster, but `CREATE EXTENSION` is per database, so ordered DDL owns target-database extension enablement and records results in `base.extension_install_results`.
 
-`pg18_ddl_lab` is the canonical clean local proof database for DDL/script development. Re-run `LAB_DB=pg18_ddl_lab scripts/proof-ddl-base-lab.sh` to drop/recreate it, apply/reapply the base package, and exercise public refs, lifecycle, JSONB guards, search normalization, audit log, realtime outbox/acks, and API facade. The latest proof is `docs/reports/pg18-ddl-base-lab-proof.md`.
+DDL/script proofs require an isolated, pre-provisioned lab and a unique `LAB_ID`; reset and cleanup require explicit `--reset`. Follow [the DDL lab guard guide](docs/operations/ddl-lab-guard.md) before running `scripts/proof-ddl-base-lab.sh` to apply/reapply the base package and exercise public refs, lifecycle, JSONB guards, search normalization, audit log, realtime outbox/acks, and API facade. Earlier proof evidence is in `docs/reports/pg18-ddl-base-lab-proof.md`.
 
 Default multi-product cron policy: keep `cron.database_name=postgres`. Product databases such as `p4y`, lead-capture DBs, and labs should not require direct `CREATE EXTENSION pg_cron`; they record `skipped_by_cron_database_name` locally and are scheduled from `postgres` with `cron.schedule_in_database(...)`, calling stable functions inside the target DB. See `docs/pg18-multidb-cron-policy.md`.
 

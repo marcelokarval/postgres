@@ -94,6 +94,35 @@ preload="$(docker exec "$NAME" psql -U supabase_admin -d postgres -Atc "show sha
 expected_preload="pg_stat_statements, pgaudit, pg_cron, pg_net, pg_tle, safeupdate"
 [[ "$preload" == "$expected_preload" ]] || { echo "ERROR preload mismatch actual=$preload expected=$expected_preload" >&2; exit 1; }
 
+echo "-- logical decoding with wal2json --"
+output_plugins="$(docker exec "$NAME" psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -Atc "show output_plugin_libraries;")"
+[[ "$output_plugins" == "pgoutput, test_decoding, wal2json" ]] || { echo "ERROR output plugin allowlist mismatch: $output_plugins" >&2; exit 1; }
+# A temporary slot belongs to this psql session and is dropped on disconnect,
+# including on an error. Never inspect or remove another session's slots.
+slot="qa_wal2json_$(tr -d '-' </proc/sys/kernel/random/uuid)"
+docker exec -i "$NAME" psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -v slot="$slot" -qAt <<'SQL'
+SELECT slot_name FROM pg_create_logical_replication_slot(:'slot', 'wal2json', true);
+SET synchronous_commit = on;
+SELECT pg_logical_emit_message(true, 'qa_wal2json', 'decoding_probe');
+SELECT 1 / CASE WHEN EXISTS (
+  SELECT FROM pg_logical_slot_get_changes(:'slot', NULL, NULL,
+    'format-version', '2', 'include-transaction', 'false',
+    'add-msg-prefixes', 'qa_wal2json')
+  WHERE data::jsonb ->> 'action' = 'M'
+    AND data::jsonb ->> 'prefix' = 'qa_wal2json'
+    AND data::jsonb ->> 'content' = 'decoding_probe'
+) THEN 1 ELSE 0 END;
+SELECT pg_drop_replication_slot(:'slot');
+SELECT 1 / CASE WHEN NOT EXISTS (
+  SELECT FROM pg_replication_slots WHERE slot_name = :'slot'
+) THEN 1 ELSE 0 END;
+SQL
+remaining="$(docker exec -i "$NAME" psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -v slot="$slot" -At <<'SQL'
+SELECT count(*) FROM pg_replication_slots WHERE slot_name = :'slot';
+SQL
+)"
+[[ "$remaining" == "0" ]] || { echo "ERROR temporary wal2json slot remains: $slot" >&2; exit 1; }
+
 echo "-- create extension smoke --"
 for ext in "${SQL_EXTENSIONS[@]}"; do
   docker exec "$NAME" psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -qAtc "CREATE EXTENSION IF NOT EXISTS "$ext" CASCADE; select 'OK:$ext';"

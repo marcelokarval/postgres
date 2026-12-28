@@ -1,0 +1,11 @@
+# Eventos: modelos offline
+
+<!-- impact: events -->
+
+Este laboratório prepara contratos sintéticos para `deliver-durable-events` 1.1, 2.1, 3.1 e 4.1. Execute na raiz `python3 -m unittest discover -s workers/events_lab -p 'test_*.py'`. Os modelos são deliberadamente isolados e não registram jobs, acessam banco, executam PGMQ ou chamam Activepieces/n8n.
+
+O registro exige adaptador explícito por tipo e versão e quarentena para envelope desconhecido ou inválido. Envelope inclui identidade, instante com fuso, tenant, correlação e referência. A publicação captura destinos; catch-up consulta pendências por destino, sem ordenar UUID. Cursor de outra versão, destino ou expirado exige ressincronização autorizada; ACK é individual, autorizado e preserva o primeiro instante. Um consumidor real ainda precisa revalidar autorização também na entrega ao vivo, limitar buffer e criar snapshot e checkpoint consistentes antes de finalizar resync.
+
+O worker de referência em memória usa relógio e jitter injetados, reserva e renova VT, limita backoff e tentativas, arquiva após diagnóstico na DLQ e permite redrive autorizado preservando a chave do efeito. A consulta por chave estável deve preceder a repetição de efeito. Resultado desconhecido requer revisão; aceite externo com execução permanece pendente até confirmação correlacionada e autenticada, com descarte de callbacks antigos ou duplicados. A fila interna e os provedores externos são responsabilidades separadas.
+
+Isto não implementa worker operacional, transações, reconciliador, scheduler ou adaptadores reais. O modelo não recupera uma intenção `in_progress` após expiração da reserva, nem demonstra fencing por token ou geração de tentativa; reutilizar o mesmo owner pode confundir posses antigas e novas. Portanto, os testes não provam BR-LEASE nem fencing operacional. A lista de checkpoints e a autorização de redrive são doubles: emissão segura, retenção, autenticação e auditoria reais continuam pendentes. Tampouco demonstra atomicidade, concorrência real, segurança de callback ou capacidade PGMQ; jobs exigem smoke da versão e ida e volta em fila de laboratório antes de habilitação. Registro de cron, quando implementado, deverá ocorrer no banco `postgres` com destino explícito para o banco de produto. Testes offline não são prova T2, aceite de requisito nem autorização para ativar serviços.

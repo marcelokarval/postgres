@@ -250,6 +250,11 @@ session_preload_libraries = 'supautils'" \
 -e "s|include_dir = '/etc/postgresql-custom/conf.d'|include_dir = '$DATDIR/conf.d'|" \
 "$PSQL_CONF_FILE" > "$DATDIR/postgresql.conf"
 
+if [[ "$VERSION" == "18" ]]; then
+    # PG18.6+ restricts logical decoding output plugins by default.
+    echo "output_plugin_libraries = 'pgoutput, test_decoding, wal2json'" >> "$DATDIR/postgresql.conf"
+fi
+
 # Function to configure OrioleDB specific settings
 orioledb_config_items() {
     if [[ "$1" = "orioledb-17" && "$CURRENT_SYSTEM" != "aarch64-darwin" ]]; then

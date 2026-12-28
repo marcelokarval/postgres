@@ -4,19 +4,19 @@ Wave 2A (contratos/mock/SDK) pode iniciar após governança. Wave 2B (aceite rea
 
 ## 1. API-A Contrato estável
 
-- [ ] 1.1 Wave 2A: Definir schemas de entrada, resposta, 401/403/404/409/422, Idempotency-Key e exemplo de operação 202 separado.
-- [ ] 1.2 Wave 2A: Exportar snapshot determinístico e testar diff incompatível e repetição do POST.
+- [x] 1.1 Wave 2A: Definir schemas de entrada, resposta, 401/403/404/409/422, Idempotency-Key e exemplo de operação 202 separado.
+- [x] 1.2 Wave 2A: Exportar snapshot determinístico e testar diff incompatível e repetição do POST.
 - [ ] 1.3 Wave 2B: Comprovar os dois cenários API-A e anexar evidência de que POST /v1/items retorna 201 com public_ref e a listagem permite continuar por cursor.
 
 ## 2. API-B Mock e runtime
 
-- [ ] 2.1 Wave 2A: Criar fixtures isoladas com atraso, falha e reset por teste e injeção de dependências.
+- [x] 2.1 Wave 2A: Criar fixtures isoladas com atraso, falha e reset por teste e injeção de dependências.
 - [ ] 2.2 Wave 2B: Implementar pool por lifespan, base.set_local_context, rollback, mapeamento de erros e testes comuns nos dois modos.
 - [ ] 2.3 Wave 2B: Comprovar os dois cenários API-B e anexar evidência de que sucesso, vazio, paginação e conflito obedecem aos mesmos schemas e códigos.
 
 ## 3. API-C SDKs reproduzíveis
 
-- [ ] 3.1 Wave 2A: Fixar versões e comandos em examples/fastapi/scripts/, gerar/compilar os três SDKs, testar contra mock e registrar marco 2A com snapshot e evidências T0.
+- [x] 3.1 Wave 2A: Fixar versões e comandos em examples/fastapi/scripts/, gerar/compilar os três SDKs, testar contra mock e registrar marco 2A com snapshot e provas T0 por cenário de existência, escopo, ciclo, catálogo de fixtures, validação Pydantic, regeneração sem divergências e demais casos do manifesto 3.1. Repetir a integração em 2B.
 - [ ] 3.2 Wave 2B: Testar novamente os três clientes contra mock e PG18 via API com o mesmo conjunto de fixtures e provas 202/SSE.
 - [ ] 3.3 Wave 2B: Comprovar os dois cenários API-C e anexar evidência de que os SDKs compilam e fazem uma consulta com cursor sem alterações manuais.
 
@@ -50,6 +50,18 @@ Wave 2A (contratos/mock/SDK) pode iniciar após governança. Wave 2B (aceite rea
 - [ ] 4.21 [BR-APISTAGE] Separar aceite contratual e integrado. Provar BR-APISTAGE-OK e BR-APISTAGE-EX em T0. Fase 2A + 2B; decisões D01.
 
 - [ ] 4.22 [BR-SSECONTRACT] Versionar protocolo SSE. Provar BR-SSECONTRACT-OK e BR-SSECONTRACT-EX em T0. Fase 2A + 2B; decisões D07, D13.
+
+- [ ] 4.23 [BR-EXISTENCE] Distinguir estados observáveis de existência. Provar BR-EXISTENCE-OK e BR-EXISTENCE-EX em T0. Fase 2A + 2B; decisões D02, D09, D13.
+
+- [ ] 4.24 [BR-EXISTSCOPE] Restringir observação ao escopo autorizado. Provar BR-EXISTSCOPE-OK e BR-EXISTSCOPE-EX em T2. Fase 2A + 2B; decisões D02, D03, D13.
+
+- [ ] 4.25 [BR-EXISTLIFE] Preservar ciclo e relações nas consultas. Provar BR-EXISTLIFE-OK e BR-EXISTLIFE-EX em T2. Fase 2A + 2B; decisões D03, D04, D05, D13.
+
+- [ ] 4.26 [BR-FIXTURECAT] Catalogar fixtures determinísticas e cenários. Provar BR-FIXTURECAT-OK e BR-FIXTURECAT-EX em T0. Fase 2A + 2B; decisões D01, D03, D13, D15.
+
+- [ ] 4.27 [BR-PYDVALID] Validar contratos com Pydantic v2. Provar BR-PYDVALID-OK e BR-PYDVALID-EX em T0. Fase 2A + 2B; decisões D02, D13.
+
+- [ ] 4.28 [BR-SDKDRIFT] Automatizar geração e detectar divergências. Provar BR-SDKDRIFT-OK e BR-SDKDRIFT-EX em T0. Fase 2A + 2B; decisões D01, D02, D13.
 
 ## 5. Encerramento
 

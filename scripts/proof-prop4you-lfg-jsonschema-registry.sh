@@ -2,14 +2,22 @@
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LAB_DB="${LAB_DB:-pg18_prop4you_jsonschema_registry_lab}"
-PGHOST="${PGHOST:-127.0.0.1}"
-PGPORT="${PGPORT:-54318}"
-PGUSER="${PGUSER:-supabase_admin}"
-ADMIN_DB="${ADMIN_DB:-postgres}"
+if [[ "${1:-}" != "--reset" || $# != 1 || ! "${LAB_ID:-}" =~ ^[a-f0-9]{16}$ ]]; then
+  echo "Usage: LAB_ID=<16 lowercase hex> PGUSER=<owner> PGPASSWORD=<password> $0 --reset" >&2
+  exit 2
+fi
+: "${PGUSER:?PGUSER required}" "${PGPASSWORD:?PGPASSWORD required}"
+LAB_DB="pg18_lab_prop4you_$LAB_ID"
+for var in ${!PG@}; do
+  case "$var" in PGUSER|PGPASSWORD) ;; *) unset "$var" ;; esac
+done
+unset DATABASE_URL
+export PGHOST=127.0.0.1 PGPORT=54318 PGUSER PGPASSWORD PGDATABASE="$LAB_DB"
 KEEP_DB="${KEEP_DB:-0}"
-REPORT_PATH="$PROJECT_ROOT/docs/reports/prop4you-lfg-jsonschema-registry-proof.md"
+[[ "$KEEP_DB" == 0 || "$KEEP_DB" == 1 ]] || { echo 'invalid KEEP_DB' >&2; exit 2; }
+REPORT_PATH="$PROJECT_ROOT/docs/reports/ddl-labs/prop4you-$LAB_ID/prop4you-lfg-jsonschema-registry-proof.md"
 SCHEMA_DIR="$PROJECT_ROOT/docs/schemas/prop4you/lfg"
+cd "$PROJECT_ROOT"
 
 python3 - <<'PY'
 from pathlib import Path
@@ -50,10 +58,10 @@ if errors:
 print('jsonschema_static_validation_ok')
 PY
 
-KEEP_DB=1 LAB_DB="$LAB_DB" PGHOST="$PGHOST" PGPORT="$PGPORT" PGUSER="$PGUSER" ADMIN_DB="$ADMIN_DB" "$PROJECT_ROOT/scripts/proof-prop4you-ddl-lab.sh" >/tmp/prop4you-lfg-jsonschema-registry-base-proof.out
+mkdir -p "$(dirname "$REPORT_PATH")"
+KEEP_DB=1 "$PROJECT_ROOT/scripts/proof-prop4you-ddl-lab.sh" --reset >"$(dirname "$REPORT_PATH")/base-proof.log"
 
-psql_lab=(psql -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$LAB_DB" -v ON_ERROR_STOP=1 -q)
-psql_admin=(psql -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$ADMIN_DB" -v ON_ERROR_STOP=1 -q)
+psql_lab=(psql -X -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$LAB_DB" -v ON_ERROR_STOP=1 -q)
 
 validation_json="$("${psql_lab[@]}" -At <<'SQL'
 select jsonb_build_object(
@@ -120,12 +128,7 @@ $validation_json
 REPORT
 
 if [[ "$KEEP_DB" != "1" ]]; then
-  "${psql_admin[@]}" <<SQL
-select pg_terminate_backend(pid)
-from pg_stat_activity
-where datname = '${LAB_DB}' and pid <> pg_backend_pid();
-drop database if exists ${LAB_DB};
-SQL
+  python3 "$PROJECT_ROOT/scripts/ddl-lab-guard.py" --kind prop4you --id "$LAB_ID" --action cleanup --reset
 fi
 
 echo "prop4you_lfg_jsonschema_registry_proof_ok"

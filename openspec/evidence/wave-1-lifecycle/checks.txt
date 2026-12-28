@@ -1,0 +1,126 @@
+Python 3.12.16
+COMMAND dom13: python3 scripts/test-domain-projections.py -v
+test_skeletons_cannot_receive_functional_acceptance (__main__.ProjectionSources.test_skeletons_cannot_receive_functional_acceptance) ... ok
+test_sql_anchors_and_missing_anchor_is_detected (__main__.ProjectionSources.test_sql_anchors_and_missing_anchor_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+OK
+PASS dom13
+COMMAND split13: python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-platform-docs.py
+test_ddl_requires_install_and_domain (__main__.ImpactTests.test_ddl_requires_install_and_domain) ... ok
+test_ddl_test_paths_are_classified (__main__.ImpactTests.test_ddl_test_paths_are_classified) ... ok
+test_docs_do_not_select_nix (__main__.ImpactTests.test_docs_do_not_select_nix) ... ok
+test_existing_runtime_proofs_and_release_groups (__main__.ImpactTests.test_existing_runtime_proofs_and_release_groups) ... ok
+test_image_bridge_and_integration (__main__.ImpactTests.test_image_bridge_and_integration) ... ok
+test_mixed_and_duplicate_are_deterministic (__main__.ImpactTests.test_mixed_and_duplicate_are_deterministic) ... ok
+test_new_candidate_and_control_paths (__main__.ImpactTests.test_new_candidate_and_control_paths) ... ok
+test_new_work_paths (__main__.ImpactTests.test_new_work_paths) ... ok
+test_old_and_split_workflows_and_partial_matrices (__main__.ImpactTests.test_old_and_split_workflows_and_partial_matrices) ... ok
+test_partial_split_results_are_blocked (__main__.ImpactTests.test_partial_split_results_are_blocked) ... ok
+test_real_diff_blocks_unknown_and_reports_sha (__main__.ImpactTests.test_real_diff_blocks_unknown_and_reports_sha) ... ok
+test_unknown_does_not_become_success (__main__.ImpactTests.test_unknown_does_not_become_success) ... ok
+test_wave_one_paths (__main__.ImpactTests.test_wave_one_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.112s
+
+OK
+test_cli_real_git_diff (__main__.ResultsTests.test_cli_real_git_diff) ... ok
+test_missing_skip_block_and_other_failures (__main__.ResultsTests.test_missing_skip_block_and_other_failures) ... ok
+test_real_map_matrix (__main__.ResultsTests.test_real_map_matrix) ... ok
+test_sha_profile_unknown_and_duplicates (__main__.ResultsTests.test_sha_profile_unknown_and_duplicates) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.361s
+
+OK
+GOV-01: 29 capabilities, 5 entry points, 20 pages
+COMMAND guard13: python3 scripts/test-ddl-lab-guard.py -v && PATH=/tmp/pg13/node_modules/@embedded-postgres/linux-x64/native/bin:$PATH PYTHONPATH=/tmp/pg13/python PGSERVICE=nonexistent_guard13 python3 scripts/test-lab-lifecycle.py -v
+test_cleanup_uses_same_checks_without_create (__main__.GuardTests.test_cleanup_uses_same_checks_without_create) ... ok
+test_lfg_callers_require_reset_and_stop_on_guard_failure (__main__.GuardTests.test_lfg_callers_require_reset_and_stop_on_guard_failure) ... ok
+test_proof_scripts_reject_without_reset_before_psql (__main__.GuardTests.test_proof_scripts_reject_without_reset_before_psql) ... ok
+test_refuses_remote_and_missing_owner (__main__.GuardTests.test_refuses_remote_and_missing_owner) ... ok
+test_reserved_user_and_createdb_check (__main__.GuardTests.test_reserved_user_and_createdb_check) ... ok
+test_reset_contains_independent_guards_before_drop (__main__.GuardTests.test_reset_contains_independent_guards_before_drop) ... ok
+test_reset_requires_explicit_consent_and_valid_id (__main__.GuardTests.test_reset_requires_explicit_consent_and_valid_id) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.704s
+
+OK
+test_lifecycle (__main__.LabLifecycle.test_lifecycle) ... PostgreSQL 18.4 (server_version_num=180004)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.527s
+
+OK
+PASS guard13
+COMMAND split13: python3 scripts/test-governance-docs.py -v && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/mer13 && OPENSPEC_TELEMETRY=0 /tmp/tools13/node_modules/.bin/openspec validate --all --strict --no-interactive
+test_BR_ADR_EX (__main__.Scenarios.test_BR_ADR_EX) ... ok
+BR-ADR-EX: PASS T0
+test_BR_ADR_OK (__main__.Scenarios.test_BR_ADR_OK) ... ok
+BR-ADR-OK: PASS T0
+test_BR_BASELINE_EX (__main__.Scenarios.test_BR_BASELINE_EX) ... ok
+BR-BASELINE-EX: PASS T0
+test_BR_BASELINE_OK (__main__.Scenarios.test_BR_BASELINE_OK) ... ok
+BR-BASELINE-OK: PASS T0
+test_BR_DOCSYNC_EX (__main__.Scenarios.test_BR_DOCSYNC_EX) ... ok
+BR-DOCSYNC-EX: PASS T0
+test_BR_DOCSYNC_OK (__main__.Scenarios.test_BR_DOCSYNC_OK) ... ok
+GOV-01: 29 capabilities, 5 entry points, 20 pages
+BR-DOCSYNC-OK: PASS T0
+test_BR_GUIDE_EX (__main__.Scenarios.test_BR_GUIDE_EX) ... ok
+BR-GUIDE-EX: PASS T0
+test_BR_GUIDE_OK (__main__.Scenarios.test_BR_GUIDE_OK) ... ok
+BR-GUIDE-OK: PASS T0
+test_BR_MAP_EX (__main__.Scenarios.test_BR_MAP_EX) ... ok
+BR-MAP-EX: PASS T0
+test_BR_MAP_OK (__main__.Scenarios.test_BR_MAP_OK) ... ok
+GOV-01: 29 capabilities, 5 entry points, 20 pages
+BR-MAP-OK: PASS T0
+test_BR_NAMING_EX (__main__.Scenarios.test_BR_NAMING_EX) ... ok
+BR-NAMING-EX: PASS T0
+test_BR_NAMING_OK (__main__.Scenarios.test_BR_NAMING_OK) ... ok
+BR-NAMING-OK: PASS T0
+test_BR_READY_EX (__main__.Scenarios.test_BR_READY_EX) ... ok
+BR-READY-EX: PASS T0
+test_BR_READY_OK (__main__.Scenarios.test_BR_READY_OK) ... ok
+BR-READY-OK: PASS T0
+test_BR_TRACE_EX (__main__.Scenarios.test_BR_TRACE_EX) ... ok
+BR-TRACE-EX: PASS T0
+test_BR_TRACE_OK (__main__.Scenarios.test_BR_TRACE_OK) ... ok
+BR-TRACE-OK: PASS T0
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.996s
+
+OK
+test_all_entries_and_links (__main__.DocumentTests.test_all_entries_and_links) ... ok
+test_break_link (__main__.DocumentTests.test_break_link) ... ok
+test_documentation_impact (__main__.DocumentTests.test_documentation_impact) ... ok
+test_missing_evidence (__main__.DocumentTests.test_missing_evidence) ... ok
+test_missing_source (__main__.DocumentTests.test_missing_source) ... ok
+test_reference_and_anchor (__main__.DocumentTests.test_reference_and_anchor) ... ok
+test_removed_capability (__main__.DocumentTests.test_removed_capability) ... ok
+test_stale_entry (__main__.DocumentTests.test_stale_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.189s
+
+OK
+GOV-01: 29 capabilities, 5 entry points, 20 pages
+BR-DOCSYNC-OK: Mermaid syntax PASS T0
+BR-DOCSYNC-EX: invalid Mermaid rejected PASS T0
+✓ change/add-fastapi-contracts
+✓ change/add-pglite-agent-labs
+✓ change/add-platform-baseline
+✓ change/deliver-durable-events
+✓ change/enforce-domain-invariants
+✓ change/harden-pg18-distribution
+✓ change/make-ddl-installs-atomic
+✓ change/verify-platform-readiness
+Totals: 8 passed, 0 failed (8 items)
+PASS split13

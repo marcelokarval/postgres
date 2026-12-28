@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "contracts": {
+    "make-ddl-installs-atomic/1.1": {
+      "implementation_requires": [
+        "add-platform-baseline/1.3",
+        "add-platform-baseline/2.3",
+        "add-platform-baseline/3.3"
+      ],
+      "contract": "Definição do manifesto DDL, sem execução ou aceite da instalação; coordenação mantém o formato compartilhado."
+    },
+    "enforce-domain-invariants/1.1": {
+      "implementation_requires": [
+        "add-platform-baseline/1.3",
+        "add-platform-baseline/2.3",
+        "add-platform-baseline/3.3"
+      ],
+      "contract": "Especificação de compatibilidade de identidade e exclusão; comportamento de banco e homologação permanecem pendentes."
+    },
+    "harden-pg18-distribution/1.1": {
+      "implementation_requires": [
+        "add-platform-baseline/1.3",
+        "add-platform-baseline/2.3",
+        "add-platform-baseline/3.3"
+      ],
+      "contract": "Preparação de pins e mapa de build preservando variantes; smoke, runtime e aceite permanecem pendentes."
+    },
+    "deliver-durable-events/1.1": {
+      "implementation_requires": [
+        "add-platform-baseline/5.1",
+        "add-fastapi-contracts/3.1"
+      ],
+      "contract": "Preparar registry e envelope versionado isolados com fixtures; sem ativar PGMQ ou serviços e sem declarar homologação T2."
+    },
+    "deliver-durable-events/2.1": {
+      "implementation_requires": [
+        "add-platform-baseline/5.1",
+        "add-fastapi-contracts/3.1"
+      ],
+      "contract": "Projetar cursor e protocolo com fixtures sintéticas; sem ativar varredura ou declarar homologação T2."
+    },
+    "deliver-durable-events/3.1": {
+      "implementation_requires": [
+        "add-platform-baseline/5.1",
+        "add-fastapi-contracts/3.1"
+      ],
+      "contract": "Preparar worker independente com doubles locais; sem ativar worker ou fila e sem declarar homologação T2."
+    },
+    "deliver-durable-events/4.1": {
+      "implementation_requires": [
+        "add-platform-baseline/5.1",
+        "add-fastapi-contracts/3.1"
+      ],
+      "contract": "Preparar adaptadores e doubles locais; sem registrar ou ativar cron, serviços ou declarar homologação T2."
+    },
+    "add-fastapi-contracts/2.2": {
+      "implementation_requires": [
+        "add-platform-baseline/5.1",
+        "add-fastapi-contracts/3.1",
+        "add-fastapi-contracts/2.1",
+        "enforce-domain-invariants/2.2"
+      ],
+      "contract": "Preparar adapter e pool com doubles locais e contrato de contexto; sem conexão real, serviço ativo ou homologação T2."
+    },
+    "verify-platform-readiness/2.1": {
+      "implementation_requires": [
+        "add-platform-baseline/5.1",
+        "add-fastapi-contracts/3.1"
+      ],
+      "contract": "Definir dataset sintético, carga e métricas offline; sem executar ensaio real, ativar serviço ou declarar homologação T2."
+    }
+  }
+}

@@ -10,7 +10,7 @@ services:
       REPO_URL: ${REPO_URL:?set REPO_URL}
       RUNNER_NAME: ${RUNNER_NAME:-pg18-self-hosted-01}
       RUNNER_TOKEN: ${RUNNER_TOKEN:?set RUNNER_TOKEN}
-      LABELS: ${LABELS:-self-hosted,blacksmith-4vcpu-ubuntu-2404}
+      LABELS: ${LABELS:-self-hosted,karval-pg18-x64}
       RUNNER_WORKDIR: /tmp/runner/work
       DISABLE_AUTO_UPDATE: 'true'
       START_DOCKER_SERVICE: 'false'

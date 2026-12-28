@@ -1,5 +1,45 @@
 # AGENTS.md — PG18 Database-Centric Platform
 
+<!-- pg18:authority -->
+[OpenSpec](openspec/README.md) · [ADRs](docs/governance/index.md) · [Wave 0.3](docs/wave-0-3.md) · [Mocks](docs/contracts/mock-existence.md) · [PGlite Karval](docs/testing/capability-matrix.md)
+
+RC1 local, base DDL e experimentos Prop4You têm aceites separados.
+Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
+
+| Capacidade | Responsável | Estado | Evidência | SHA-256 da fonte (12) |
+|---|---|---|---|---|
+| [Plano de implementação OpenSpec](openspec/README.md) | Coordenação | proposed | Pendente | `c520082246f3` |
+| [Instância única e federação futura](docs/governance/adrs/0001-instancia-federacao.md) | Coordenação | accepted | [Ver](openspec/changes/add-platform-baseline/specs/platform-governance/spec.md) | `3be8d8453eb5` |
+| [Autoridade SQL e contrato HTTP](docs/governance/adrs/0002-autoridade-sql-http.md) | Coordenação | accepted | [Ver](openspec/coverage/decisions.md) | `e3ced77f9eb7` |
+| [Extensões e camadas DDL](docs/governance/adrs/0003-extensoes-camadas.md) | Infraestrutura e Banco de dados | accepted | [Ver](database/ddl/base/README.md) | `54f559e588a0` |
+| [RC1 pura PostgreSQL 18](docs/releases/18.0.0.001-karval-pure-rc1.md) | Infraestrutura | local-rc | [Ver](docs/pg18-rc-publish-postgrest-rls-final-report.md) | `9acc025f0f90` |
+| [Substrato DDL base reutilizável](database/ddl/base/README.md) | Banco de dados | accepted | [Ver](docs/reports/pg18-ddl-base-lab-proof.md) | `1fb6bc57ef3c` |
+| [DDL Prop4You e provas experimentais](database/ddl/projects/prop4you/README.md) | Banco de dados | experimental | [Ver](docs/reports/prop4you-sourcehub-matrix-ddl-lab-proof.md) | `aec9179230dc` |
+| [Contratos e integração FastAPI](openspec/changes/add-fastapi-contracts/proposal.md) | API | proposed | Pendente | `5e3a04934130` |
+| [Prova local PostgREST JWT e RLS](docs/pg18-rc-publish-postgrest-rls-final-report.md) | API | experimental | [Ver](docs/pg18-rc-publish-postgrest-rls-final-report.md) | `235b86053fe9` |
+| [PGlite Karval](docs/testing/capability-matrix.md) | DevEx e QA | proposed | Pendente | `246befa97549` |
+| [Existência de dados e SDKs](docs/contracts/mock-existence.md) | API | proposed | Pendente | `113630977459` |
+| [Entrega coordenada por agentes](openspec/changes/optimize-agent-delivery/proposal.md) | Coordenação | proposed | Pendente | `4e9d4d423459` |
+| [Governança da plataforma](openspec/changes/add-platform-baseline/proposal.md) | Coordenação | proposed | Pendente | `d83f1ff13a49` |
+| [Laboratório T1 e paridade T2](openspec/changes/add-pglite-agent-labs/proposal.md) | DevEx e QA | proposed | Pendente | `7ae39b6a9824` |
+| [Distribuição PG18](openspec/changes/harden-pg18-distribution/proposal.md) | Infraestrutura | proposed | Pendente | `06a1e0295b3b` |
+| [Instalação atômica](openspec/changes/make-ddl-installs-atomic/proposal.md) | Ferramentas SQL | proposed | Pendente | `2d91651f3e6a` |
+| [Invariantes de domínio](openspec/changes/enforce-domain-invariants/proposal.md) | Banco de dados | proposed | Pendente | `27c3713defc5` |
+| [Eventos duráveis](openspec/changes/deliver-durable-events/proposal.md) | Assíncrono | proposed | Pendente | `41ae31468734` |
+| [Prontidão da plataforma](openspec/changes/verify-platform-readiness/proposal.md) | Operações e QA | proposed | Pendente | `7379d6cc29ec` |
+| [Guias de agentes](docs/platform/agents/README.md) | DevEx e QA | proposed | Pendente | `a1ab4bd049b0` |
+| [Inventário da plataforma](docs/platform/inventory/README.md) | Infraestrutura | experimental | Pendente | `68b2c9277bca` |
+| [Guia PGlite Karval](docs/testing/karval-pglite.md) | DevEx e QA | proposed | Pendente | `a44d8c455d56` |
+| [Guia de mock FastAPI](docs/contracts/fastapi-mock.md) | API | proposed | Pendente | `127e6c9e831a` |
+| [Guia SDK 2A](docs/contracts/sdk-2a.md) | API | proposed | Pendente | `0d62ca68210c` |
+| [Guia das próximas ondas](docs/platform/next-waves.md) | Coordenação | proposed | Pendente | `8c6e3c836abb` |
+| [Assets do laboratório Karval](docs/testing/karval-assets.md) | DevEx e QA | proposed | Pendente | `c7fa2d5f1cd3` |
+| [Governança de documentação](docs/platform/governance-docs.md) | Coordenação | proposed | Pendente | `6f27e67eac01` |
+| [Evidências de governança](docs/platform/governance-proof.md) | Coordenação | proposed | Pendente | `ab6516799c53` |
+| [Resultados da Wave 0](docs/governance/encerramento-wave-0.md) | Coordenação | proposed | Pendente | `4a953d072520` |
+| [Guia de ações PG18](docs/governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `cef5f845b34b` |
+<!-- /pg18:authority -->
+
 Status: ACTIVE_ENTRYPOINT
 Audience: Hermes/Thor, Codex, Claude, Copilot and any other agent working in this repository.
 
@@ -197,7 +237,12 @@ http://127.0.0.1:18083/
 
 ## 10. OpenSpec execution
 
-Implementation plan · [OpenSpec](openspec/README.md) governs the PG18/FastAPI backlog. Before implementation, follow [Wave 0.1](openspec/coverage/README.md), then start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
+See the [agent delivery guide](docs/operations/agent-delivery.md) for queue and evidence operations.
+
+Read the [execution protocol](openspec/README.md) and [evidence rules](openspec/coverage/progress.md). Reserve files before delegating. Use GPT-6.1 Terra high for implementation and GPT-6.2 Sol high for independent review in this wave. Give reviewers the diff, specification and evidence, without author reasoning. Record any unavailable model and leave review pending.
+
+Update affected docs in the same PR. Revisit diagrams whenever decisions, states or dependencies change. Edit `docs/governance/authority.json` and the source pages, then run `python3 scripts/check-platform-docs.py --write` and `python3 scripts/check-platform-docs.py`. Preserve historical proof boundaries.
+
 
 ## Delivered DDL installer baseline
 
@@ -213,7 +258,7 @@ Key current rules:
 - Public references use prefix registry + uuid7 pointer semantics, not the old random 24-character suffix.
 - Preserve the PG18 extension inventory; do not regress image extensions from DDL work.
 - Base DDL now includes `database/ddl/base/0002_extensions.sql`; extension enablement is target-database DDL-owned and recorded in `base.extension_install_results`.
-- `pg18_ddl_lab` is the canonical local clean database for DDL/script proof runs via `scripts/proof-ddl-base-lab.sh`.
+- DDL/script proofs require an isolated, pre-provisioned lab and a unique `LAB_ID`; reset and cleanup require explicit `--reset`. Follow [the DDL lab guard guide](docs/operations/ddl-lab-guard.md) before running `scripts/proof-ddl-base-lab.sh`.
 - Multi-product cron policy: keep `cron.database_name=postgres`; product DBs such as `p4y` or lead-capture DBs use `cron.schedule_in_database(...)` from `postgres` and record `pg_cron` as `skipped_by_cron_database_name` locally.
 - Database-centric methodology: every DDL/runtime/script/policy change must evolve the relevant documentation in the same work cycle. Update the nearest entrypoint (`AGENTS.md`, `README.md`, `llms.txt`, `llms-full.txt`), the canonical index, and task/proof docs when the change affects future operators.
 - Database-centric app modeling is canonicalized in `docs/database-centric-app-model.md`: apps are DDL modules/schemas/tables/functions, not Django packages; BaseModel inheritance becomes explicit DDL contracts.

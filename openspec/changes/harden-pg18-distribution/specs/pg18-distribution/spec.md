@@ -298,3 +298,75 @@ Decisões ratificadas: D17.
 
 - **WHEN** action herdada não pode ser resolvida
 - **THEN** registrar falha de infraestrutura e impedir PASS do check
+
+### Requirement: BR-CISTEPS Expor etapas e diagnóstico da CI
+
+A plataforma SHALL cumprir a seguinte regra. Exibir preparação, cache, build, provas e evidências com SHA, início, fim, duração e resultado. Emitir progresso periódico, CPU, memória e disco disponíveis. Permitir apenas campos sanitizados, sem credenciais, payloads ou dados pessoais.
+
+Origem `DIST-07` · requisito `DIST-C` · nível T0.
+
+Decisões ratificadas: D15, D16, D17.
+
+#### Scenario: BR-CISTEPS-OK Aceite
+
+- **WHEN** um build longo executa as etapas obrigatórias
+- **THEN** o relatório identifica cada step e seu resultado, heartbeat e recursos disponíveis, sem dados proibidos
+
+#### Scenario: BR-CISTEPS-EX Exceção
+
+- **WHEN** uma etapa falha, deixa de emitir heartbeat ou não dispõe de uma métrica
+- **THEN** registrar etapa, falha ou indisponibilidade e último progresso sanitizado, sem declarar sucesso indevido nem expor dados proibidos
+
+### Requirement: BR-CICACHE Reutilizar cache reprodutível
+
+A plataforma SHALL cumprir a seguinte regra. Verificar origem e chave por entradas fixadas, lock, plataforma e arquitetura. Comparar artefatos e manifestos com e sem cache. Não depender de credenciais ou cache privado upstream, guardar segredos nem dispensar provas.
+
+Origem `DIST-05` · requisito `DIST-C` · nível T2.
+
+Decisões ratificadas: D15, D17.
+
+#### Scenario: BR-CICACHE-OK Aceite
+
+- **WHEN** builds cold e warm executam com as mesmas entradas fixadas em runner compatível sem credenciais upstream
+- **THEN** registrar chave, proveniência, hit ou miss, duração e equivalência dos artefatos e manifestos esperados
+
+#### Scenario: BR-CICACHE-EX Exceção
+
+- **WHEN** chave, proveniência ou artefatos divergem, ou o cache contém segredo
+- **THEN** rejeitar a reutilização ou resultado comprometido, registrar a causa sanitizada e impedir promoção até nova prova válida
+
+### Requirement: BR-CILIMIT Configurar duração e concorrência da CI
+
+A plataforma SHALL cumprir a seguinte regra. Declarar timeout configurável por job conforme o perfil, limitado a 360 minutos, e política de concorrência por workflow e ref que preserve execuções necessárias à promoção; cancelar somente execuções comprovadamente obsoletas quando a política permitir, sem tratar cancelamento como PASS.
+
+Origem `DIST-07` · requisito `DIST-C` · nível T0.
+
+Decisões ratificadas: D15, D17.
+
+#### Scenario: BR-CILIMIT-OK Aceite
+
+- **WHEN** execuções de refs distintas ou de validação e promoção necessárias ocorrem simultaneamente
+- **THEN** a política preserva cada execução necessária e aplica timeout configurado de até 360 minutos
+
+#### Scenario: BR-CILIMIT-EX Exceção
+
+- **WHEN** uma execução atinge timeout, é cancelada ou a configuração excede 360 minutos
+- **THEN** registrar o motivo e bloquear o aceite correspondente, sem converter o resultado em PASS
+
+### Requirement: BR-CIKVM Homologar execução real em KVM
+
+A plataforma SHALL cumprir a seguinte regra. Homologar no runner KVM compatível os caminhos cold e warm, etapas, recursos e política de duração e concorrência, registrando SHA, ambiente, comandos, resultados e evidências sanitizadas; falhas de infraestrutura, timeout, cancelamento e ausência de runner permanecem identificados e não equivalem a sucesso.
+
+Origem `DIST-08` · requisito `DIST-C` · nível T2.
+
+Decisões ratificadas: D15, D17.
+
+#### Scenario: BR-CIKVM-OK Aceite
+
+- **WHEN** o runner KVM executa as provas cold e warm e os checks obrigatórios no SHA atual
+- **THEN** registrar evidência reproduzível dos resultados, durações e recursos disponíveis, incluindo equivalência verificada e estado de cada check
+
+#### Scenario: BR-CIKVM-EX Exceção
+
+- **WHEN** o runner KVM está indisponível ou uma prova falha, expira ou é cancelada
+- **THEN** registrar o motivo e o estado correspondente, manter a homologação pendente e bloquear promoção dependente

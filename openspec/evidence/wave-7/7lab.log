@@ -1,0 +1,24 @@
+Orquestração informada pelo coordenador (declaração, não atestado criptográfico):
+Implementadores: gov17, gov27, lab17, lab27; modelo gpt-6.1-terra; esforço high.
+Revisores: reviewtech7 e reviewsem7; modelo gpt-6.2-sol; esforço high; fork_turns none.
+✔ BR-KARVALPKG-OK T1: pins e integridade registrados, inicializações reproduzíveis (6568.257181ms)
+✔ BR-KARVALPKG-EX T1: dependência divergente falha antes da inicialização (27.416039ms)
+✔ BR-LABASSET-OK T1: identidade rastreada e SQL aplicado (1991.760372ms)
+✔ BR-LABASSET-EX T1: asset ausente e divergente falham (18.132712ms)
+✔ BR-LABPRELOAD-OK T1: duas bibliotecas reais, persistência e reinício (2731.403709ms)
+✔ BR-LABPRELOAD-EX T1: conflito e biblioteca não carregada falham (1702.123654ms)
+BR-SOCKET-EX: cancelamento não interrompeu a consulta; REQUIRES_PG18
+▶ BR-SOCKET-OK: Psycopg round-trip, transações e isolamento
+  ✔ BR-SOCKET-EX: cancelamento requer PG18 (1363.208951ms)
+✔ BR-SOCKET-OK: Psycopg round-trip, transações e isolamento (13762.742958ms)
+  ✔ BR-ISOLATE-OK (11013.36373ms)
+  ✔ BR-ISOLATE-EX (8956.065773ms)
+  ✔ BR-SEED-OK (3227.068231ms)
+  ✔ BR-SEED-EX (2657.736531ms)
+  ✔ BR-LABEARLY-OK (2912.693964ms)
+  ✔ BR-LABEARLY-EX (1.37194ms)
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0

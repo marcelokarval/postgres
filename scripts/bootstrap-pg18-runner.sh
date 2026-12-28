@@ -139,8 +139,8 @@ cores = 0
 experimental-features = nix-command flakes
 max-jobs = auto
 require-sigs = true
-substituters = https://cache.nixos.org https://nix-postgres-artifacts.s3.amazonaws.com https://postgrest.cachix.org https://cache.nixos.org/
-trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= nix-postgres-artifacts:dGZlQOvKcNEjvT7QEAJbcV6b6uk7VF/hWMjhYleiaLI= postgrest.cachix.org-1:icgW4R15fz1+LqvhPjt4EnX/r19AaqxiVV+1olwlZtI= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+substituters = https://cache.nixos.org
+trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
 trusted-users = ${CURRENT_USER} root
 EOF
   log "Wrote $NIX_CONF_FILE for trusted user $CURRENT_USER"
@@ -149,7 +149,7 @@ EOF
 ensure_base_packages() {
   if command -v apt-get >/dev/null 2>&1; then
     run_root apt-get update
-    run_root apt-get install -y ca-certificates curl git xz-utils jq
+    run_root apt-get install -y ca-certificates curl git xz-utils jq python3
   else
     log "WARN apt-get not found; skipping base package installation"
   fi

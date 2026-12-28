@@ -25,3 +25,11 @@ Arquivos existentes ou destinos propostos — nix/config.nix, nix/ext/, flake.lo
 ## Migration Plan
 
 Registrar baseline e reproduzir os cenários no laboratório. Integrar em PR isolado. Reverter arquivos e pins pelo commit se necessário. Para estado já persistido, usar migração corretiva ou restauração ensaiada com validação de compatibilidade. Nunca editar o histórico aplicado.
+
+## Adendo Wave 0.3 · cache e observabilidade da CI
+
+A execução separa preparação, restauração de cache, build, provas e publicação de evidências em steps identificáveis. Cada step registra duração e estado por SHA; operações longas emitem heartbeat e amostras disponíveis de CPU, memória e disco. Logs e evidências seguem allowlist sanitizada; indisponibilidade de métricas e falha de emissão são explícitas, sem expor segredos ou dados pessoais.
+
+O cache é uma otimização, não uma prova de correção: sua chave e proveniência identificam entradas fixadas, lock, plataforma e arquitetura. Não depende de credenciais ou cache privado upstream e não contém segredos. Ensaios cold e warm com entradas iguais comparam artefatos e manifestos esperados, reportam hit/miss e duração e executam os mesmos gates obrigatórios. Divergência, conteúdo comprometido ou proveniência inválida impede promoção até evidência válida.
+
+O timeout é configurável por job até 360 minutos. A concorrência distingue workflow e ref, preserva validações e promoções necessárias e só cancela execução obsoleta quando a política declarada permite; timeout e cancelamento não são PASS. A homologação exige execução real no runner KVM compatível, com SHA, ambiente, comandos, recursos disponíveis e resultados cold/warm sanitizados. Runner indisponível, falha ou cancelamento mantém a prova pendente e bloqueia promoção dependente; validação estática não substitui KVM.

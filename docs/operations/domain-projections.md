@@ -1,0 +1,20 @@
+<!-- impact: ddl -->
+# Revisão T0 de projeções e linhagem
+
+Esta revisão cobre a tarefa 4.1 de `enforce-domain-invariants`, no snapshot atual. É inventário estático offline de DDL experimental, não execução SQL nem aceite funcional. O pacote [Prop4You](../../database/ddl/projects/prop4you/README.md) declara-se skeleton/non-final e permanece separado da imagem e DDL base. Os recortes implementados abaixo não tornam o pacote completo ou pronto para produção.
+
+| Limite | Fontes SQL | Revisão de escopo |
+|---|---|---|
+| Providers | `database/ddl/projects/prop4you/providers/0001_provider_registry.sql` | Registro de providers, classes e suas associações, com chaves únicas; helpers de inspeção. Não chama providers nem prova integração ou qualidade do corpus. |
+| SourceHub | `database/ddl/projects/prop4you/sourcehub/0001_sourcehub_corpus.sql`, `0002_translated_dto_publications.sql` | Evidência raw, amostras, arestas de linhagem e intenção de enriquecimento; publicação liga raw, artefato Matrix e versão LeadFinder. O trigger verifica tipo do artefato e versão; status publicado exige gate passado. Não prova identidade de evento de provider nem deduplicação ponta a ponta. |
+| Matrix | `database/ddl/projects/prop4you/matrix/0001_semantic_dictionary.sql` a `0005_field_mapping_set_artifacts.sql` | Dicionário espelho/candidato, mapeamento, extração e artefatos de revisão. Não é dono do dicionário canônico e aprovar mapeamento não materializa entidades. |
+| LeadFinder | `database/ddl/projects/prop4you/leadfinder/0001_canonical_dictionary.sql` a `0004_dictionary_promotion_review_apply.sql` | Dono do limite semântico e versões; bridge de evidência, preparação separada e aplicação após revisão aceita. O apply inspecionado não demonstra controle de versão esperada exigido por BR-MATRIX; isso permanece lacuna. Não são tabelas finais de propriedade ou owner. |
+| LFG | `database/ddl/projects/prop4you/leadfinder_group/0001_staging_candidates.sql` a `0007_systemarea_autocomplete_geography_projection.sql` | Staging a partir de DTO, runs/resultados, grupo operacional mínimo, feedback, registry, board de gates e SystemArea. Staging aceita `ready_for_review` além de publicado; não confundir elegibilidade para revisão com aceite final. |
+
+A cadeia declarada é SourceHub DTO → staging → resultado de execução → grupo/eventos/facetas. O staging tem unicidade por publicação; resultado por par execução/candidato; grupo por resultado. Assim, unicidade local por resultado não demonstra identidade única do grupo entre execuções diferentes. A linhagem é carregada por IDs e metadados, mas sua preservação transacional e reprocessamento precisam de prova em PostgreSQL 18. Consulte [spec DOM-D](../../openspec/changes/enforce-domain-invariants/specs/domain-invariants/spec.md), [LFG](../../database/ddl/projects/prop4you/leadfinder_group/README.md) e [SourceHub](../../database/ddl/projects/prop4you/sourcehub/README.md).
+
+`reiq`, `skiptrace`, `realtor`, `internal`, `identity`, `geography`, `property` e `owner` estão marcados skeleton/non-final; `user_workspace` é boundary-only/non-final. Nenhum recebe aceite funcional por existir como diretório ou README. A projeção SystemArea em LFG não transforma o módulo `geography` skeleton em implementação final.
+
+Ficam para 4.2/4.3 e provas T2: reprocessamento concorrente e por item, sete gates e suas evidências semânticas, identidade/origem sem duplicação entre runs, SystemArea e SRID, planos de leitura, retenção e minimização de `audit.log`, RLS/papéis e privacidade dos dados raw/DTO. Não há aqui alegação de aceitação DOM-D ou evidência de produção. A revisão estática também não determina se todos os caminhos de escrita respeitam os gates.
+
+Execute `python3 scripts/test-domain-projections.py` na raiz: testes T0 leem SQL e READMEs sem rede, banco ou payload, checam estruturas específicas e recusam skeleton/boundary-only para aceite. Testes de mutação em memória demonstram que a ausência das âncoras verificadas é detectada. São guardas textuais, não interpretam SQL, não testam comportamento em banco e não substituem testes 4.2/4.3.

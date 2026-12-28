@@ -1,0 +1,14 @@
+Evidência local sanitizada. T0/T1; não demonstra T2.
+Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2.
+
+test_mismatch_and_bad_data_do_not_promote_or_leak (__main__.InventoryTest.test_mismatch_and_bad_data_do_not_promote_or_leak) ... ok
+test_missing_and_failing_runner_blocked (__main__.InventoryTest.test_missing_and_failing_runner_blocked) ... ok
+test_runner_categories_are_distinct_and_deterministic (__main__.InventoryTest.test_runner_categories_are_distinct_and_deterministic) ... ok
+test_runner_rejects_urls_paths_and_credentials (__main__.InventoryTest.test_runner_rejects_urls_paths_and_credentials) ... ok
+test_without_runner_is_deterministic_and_blocked (__main__.InventoryTest.test_without_runner_is_deterministic_and_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.535s
+
+OK
+CLI x2 identical; DDL matches git ls-files 30 Counter({'experimental': 20, 'accepted': 10}) {'binaries': [], 'exercised_functions': [], 'installed_extensions': [], 'preload': [], 'reason': 'Runner não informado; prova permanece aberta.', 'status': 'BLOCKED'}

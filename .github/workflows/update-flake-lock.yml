@@ -1,45 +1,19 @@
-name: Update Flake Lock
-
+name: Prepare flake.lock for review
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 0 1 * *'
-
+permissions:
+  contents: read
 jobs:
-  update-flake-lock:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-
-      - name: Install Nix
-        uses: ./.github/actions/nix-install-ephemeral
-
-      - name: Update critical flake inputs
-        run: |
-          nix flake update \
-            nixpkgs \
-            rust-overlay \
-            multigres \
-            nix-eval-jobs
-
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: ./.github/actions/nix-install-ephemeral
+      - run: nix flake update
+      - run: git diff --stat -- flake.lock
+      - uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "chore: update flake.lock (monthly)"
-          title: "chore: update flake.lock (monthly)"
-          body: |
-            Automated monthly update of critical flake inputs:
-            - `nixpkgs` (nixos-unstable channel)
-            - `rust-overlay`
-            - `multigres`
-            - `nix-eval-jobs`
-          branch: auto-update-flake-lock
-          base: develop
-          labels: |
-            dependencies
-            automated
+          name: candidate-flake-lock
+          path: flake.lock
+          if-no-files-found: error

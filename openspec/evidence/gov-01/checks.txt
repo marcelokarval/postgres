@@ -1,0 +1,25 @@
+GOV-01 | implementation 50e99d34cdb3763748fdf11d2697a0018e346beb | tree f1ec10ec932e33d0f7746a77f8336882600f320a
+Python 3.12.16
+v24.24.0
+1.1 and 1.2 / GOV-01-OK
+GOV-01: 18 capabilities, 5 entry points, 13 pages
+GOV-01: 18 capabilities, 5 entry points, 13 pages
+GOV-01-OK and GOV-01-EX / disposable fixtures
+test_all_entries_and_links (__main__.DocumentTests.test_all_entries_and_links) ... ok
+test_break_link (__main__.DocumentTests.test_break_link) ... ok
+test_documentation_impact (__main__.DocumentTests.test_documentation_impact) ... ok
+test_missing_evidence (__main__.DocumentTests.test_missing_evidence) ... ok
+test_missing_source (__main__.DocumentTests.test_missing_source) ... ok
+test_reference_and_anchor (__main__.DocumentTests.test_reference_and_anchor) ... ok
+test_removed_capability (__main__.DocumentTests.test_removed_capability) ... ok
+test_stale_entry (__main__.DocumentTests.test_stale_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.173s
+
+OK
+GOV-01: 18 capabilities, 5 entry points, 13 pages
+Mermaid 11.12.2 / syntax
+docs/wave-0-3.md 1
+docs/wave-0-3.md 2
+docs/governance/index.md 3

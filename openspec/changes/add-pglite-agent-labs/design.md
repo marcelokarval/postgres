@@ -14,6 +14,8 @@ Entregar a capacidade descrita em [spec.md](specs/agent-labs/spec.md) e suas pro
 
 Fixar Node, PGlite PG18, socket e plugins após conferir compatibilidade. Usar os mesmos arquivos SQL elegíveis por manifesto. T0 é estático, T1 é PGlite e T2 usa a imagem real. PGlite não homologa concorrência de produção.
 
+O pacote interno Karval PGlite deverá fixar versões exatas de Node, engine, plugins e lockfile, e rastrear origem, versão, licença e integridade dos assets SQL próprios, incluindo pgmq e pgjwt quando necessários. Sua inicialização deverá compor de forma determinística as bibliotecas solicitadas para preload e falhar explicitamente em conflito ou ausência; a composição é específica do laboratório e não comprova workers ou configuração de produção. Um manifesto versionado relacionará engine, extensões, assets, configuração, hashes de DDL e fixtures, requisitos e classificação por teste. Cada tarefa terá instância, diretório, marcador e porta exclusivos; dados sintéticos e snapshots só serão reutilizados quando compatíveis. O mesmo SQL elegível e as mesmas fixtures devem ser comparados com PG18 real identificado por digest, registrando diferenças de versão, resultados e erros. A prova exploratória e suas limitações estão em [matriz de capacidades](../../../docs/testing/capability-matrix.md); não representam aceite.
+
 Arquivos existentes ou destinos propostos — examples/pglite/, docs/testing/capability-matrix.md, tests/parity/, .github/workflows/agent-labs.yml.
 
 ## Risks / Trade-offs

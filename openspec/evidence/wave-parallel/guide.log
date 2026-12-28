@@ -1,0 +1,17 @@
+Evidência local sanitizada. T0/T1; não demonstra T2.
+Linux x86_64; Python 3.12; Node 24.24.0; PGlite 0.5.17; Psycopg 3.2.13. Provas T0/T1 locais; sem prova T2.
+
+GOV-01: 23 capabilities, 5 entry points, 18 pages
+GOV-01: 23 capabilities, 5 entry points, 18 pages
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.211s
+
+OK
+GOV-01: 23 capabilities, 5 entry points, 18 pages
+PASS T0: clone limpo (HEAD + staged); fixture negativa rejeitada
+BLOCKED: execução SQL/PGlite/PG18 e revisão independente não cobertas por T0
+docs/wave-0-3.md 1
+docs/wave-0-3.md 2
+docs/governance/index.md 3
+docs/governance/index.md 4

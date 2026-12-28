@@ -40,6 +40,16 @@ let
     stdenv.mkDerivation rec {
       inherit pname version;
 
+      # pgRouting C++ compilation can exhaust memory on 16 GiB CI runners.
+      # Keep this derivation serial while leaving other derivations unchanged.
+      enableParallelBuilding = false;
+      # The CMake setup hook may enable parallel builds while loading hooks.
+      # Override both controls immediately before the build phase.
+      preBuild = ''
+        enableParallelBuilding=
+        export NIX_BUILD_CORES=1
+      '';
+
       nativeBuildInputs = [
         cmake
         perl

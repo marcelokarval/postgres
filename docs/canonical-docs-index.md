@@ -1,7 +1,47 @@
 # PG18 Database-Centric Platform — Canonical Docs Index
 
+<!-- pg18:authority -->
+[OpenSpec](../openspec/README.md) · [ADRs](governance/index.md) · [Wave 0.3](wave-0-3.md) · [Mocks](contracts/mock-existence.md) · [PGlite Karval](testing/capability-matrix.md)
+
+RC1 local, base DDL e experimentos Prop4You têm aceites separados.
+Consulte `python3 scripts/check-progress.py` antes de iniciar uma tarefa.
+
+| Capacidade | Responsável | Estado | Evidência | SHA-256 da fonte (12) |
+|---|---|---|---|---|
+| [Plano de implementação OpenSpec](../openspec/README.md) | Coordenação | proposed | Pendente | `c520082246f3` |
+| [Instância única e federação futura](governance/adrs/0001-instancia-federacao.md) | Coordenação | accepted | [Ver](../openspec/changes/add-platform-baseline/specs/platform-governance/spec.md) | `3be8d8453eb5` |
+| [Autoridade SQL e contrato HTTP](governance/adrs/0002-autoridade-sql-http.md) | Coordenação | accepted | [Ver](../openspec/coverage/decisions.md) | `e3ced77f9eb7` |
+| [Extensões e camadas DDL](governance/adrs/0003-extensoes-camadas.md) | Infraestrutura e Banco de dados | accepted | [Ver](../database/ddl/base/README.md) | `54f559e588a0` |
+| [RC1 pura PostgreSQL 18](releases/18.0.0.001-karval-pure-rc1.md) | Infraestrutura | local-rc | [Ver](pg18-rc-publish-postgrest-rls-final-report.md) | `9acc025f0f90` |
+| [Substrato DDL base reutilizável](../database/ddl/base/README.md) | Banco de dados | accepted | [Ver](reports/pg18-ddl-base-lab-proof.md) | `1fb6bc57ef3c` |
+| [DDL Prop4You e provas experimentais](../database/ddl/projects/prop4you/README.md) | Banco de dados | experimental | [Ver](reports/prop4you-sourcehub-matrix-ddl-lab-proof.md) | `aec9179230dc` |
+| [Contratos e integração FastAPI](../openspec/changes/add-fastapi-contracts/proposal.md) | API | proposed | Pendente | `5e3a04934130` |
+| [Prova local PostgREST JWT e RLS](pg18-rc-publish-postgrest-rls-final-report.md) | API | experimental | [Ver](pg18-rc-publish-postgrest-rls-final-report.md) | `235b86053fe9` |
+| [PGlite Karval](testing/capability-matrix.md) | DevEx e QA | proposed | Pendente | `246befa97549` |
+| [Existência de dados e SDKs](contracts/mock-existence.md) | API | proposed | Pendente | `113630977459` |
+| [Entrega coordenada por agentes](../openspec/changes/optimize-agent-delivery/proposal.md) | Coordenação | proposed | Pendente | `4e9d4d423459` |
+| [Governança da plataforma](../openspec/changes/add-platform-baseline/proposal.md) | Coordenação | proposed | Pendente | `d83f1ff13a49` |
+| [Laboratório T1 e paridade T2](../openspec/changes/add-pglite-agent-labs/proposal.md) | DevEx e QA | proposed | Pendente | `7ae39b6a9824` |
+| [Distribuição PG18](../openspec/changes/harden-pg18-distribution/proposal.md) | Infraestrutura | proposed | Pendente | `06a1e0295b3b` |
+| [Instalação atômica](../openspec/changes/make-ddl-installs-atomic/proposal.md) | Ferramentas SQL | proposed | Pendente | `2d91651f3e6a` |
+| [Invariantes de domínio](../openspec/changes/enforce-domain-invariants/proposal.md) | Banco de dados | proposed | Pendente | `27c3713defc5` |
+| [Eventos duráveis](../openspec/changes/deliver-durable-events/proposal.md) | Assíncrono | proposed | Pendente | `41ae31468734` |
+| [Prontidão da plataforma](../openspec/changes/verify-platform-readiness/proposal.md) | Operações e QA | proposed | Pendente | `7379d6cc29ec` |
+| [Guias de agentes](platform/agents/README.md) | DevEx e QA | proposed | Pendente | `a1ab4bd049b0` |
+| [Inventário da plataforma](platform/inventory/README.md) | Infraestrutura | experimental | Pendente | `68b2c9277bca` |
+| [Guia PGlite Karval](testing/karval-pglite.md) | DevEx e QA | proposed | Pendente | `a44d8c455d56` |
+| [Guia de mock FastAPI](contracts/fastapi-mock.md) | API | proposed | Pendente | `127e6c9e831a` |
+| [Guia SDK 2A](contracts/sdk-2a.md) | API | proposed | Pendente | `0d62ca68210c` |
+| [Guia das próximas ondas](platform/next-waves.md) | Coordenação | proposed | Pendente | `8c6e3c836abb` |
+| [Assets do laboratório Karval](testing/karval-assets.md) | DevEx e QA | proposed | Pendente | `c7fa2d5f1cd3` |
+| [Governança de documentação](platform/governance-docs.md) | Coordenação | proposed | Pendente | `6f27e67eac01` |
+| [Evidências de governança](platform/governance-proof.md) | Coordenação | proposed | Pendente | `ab6516799c53` |
+| [Resultados da Wave 0](governance/encerramento-wave-0.md) | Coordenação | proposed | Pendente | `4a953d072520` |
+| [Guia de ações PG18](governance/pg18-actions.md) | Infraestrutura | proposed | Pendente | `cef5f845b34b` |
+<!-- /pg18:authority -->
+
 Status: ACTIVE_INDEX
-Date: 2026-06-13
+Index review: 2026-12-20
 Purpose: make the project knowledge map explicit for Thor/Hermes, humans and non-Hermes agents.
 
 ## 1. Start here
@@ -33,6 +73,7 @@ Meaning of pure:
 
 Use these for image, extension, Nix, Docker, KVM and RC acceptance truth:
 
+- [PG18 Nix source audit](pg18-nix-sources.md)
 - `docs/pg18-full-parity-final-report.md`
 - `docs/pg18-full-parity-acceptance.md`
 - `docs/pg18-full-parity-prd.md`
@@ -114,7 +155,9 @@ docs/releases/<version>.md
 
 ## 8. Current implementation plan
 
-Implementation plan · [OpenSpec](../openspec/README.md) governs the PG18/FastAPI backlog. Before implementation, follow [Wave 0.1](../openspec/coverage/README.md), then start with `add-platform-baseline`. Proposed changes are pending until verified. Existing RC and lab evidence retains its original scope.
+Follow [OpenSpec](../openspec/README.md), the [Wave 0.3 addendum](wave-0-3.md) and the [execution manifest](../openspec/coverage/progress.md).
+
+See the [agent delivery guide](operations/agent-delivery.md) for queue and evidence operations.
 
 ## 9. Agent rule
 
@@ -154,10 +197,18 @@ Then read the domain-specific doc for the task.
 - `docs/reports/pg18-postgres-stack-parity-review.md` — side-by-side postgres vs postgres18 stack comparison and risks.
 - `docs/reports/pg18-portainer-pgadmin-final-report.md` — final runtime evidence and requested-vs-delivered report.
 - `docker/postgres18.portainer.stack.yml` — secret-free canonical Portainer stack file for local postgres18.
+## Provas DDL e de domínio
+
+- [Provas DDL no CI PG18](operations/pg18-proof-ci.md)
+- [Prova DDL em PG18](operations/ddl-pg18-proof.md)
+- [Prova de planejamento DDL sem execução](operations/ddl-dryrun-proof.md)
+- [Prova de invariantes de domínio](operations/domain17.md)
+
 ## DDL base live lab proof
 
-- `scripts/proof-ddl-base-lab.sh` — re-runnable lab proof: clean DB, extensions, DDL base apply/reapply and functional tests.
-- `docs/reports/pg18-ddl-base-lab-proof.md` — latest evidence for `pg18_ddl_lab` on local postgres18 Swarm.
+- `scripts/proof-ddl-base-lab.sh` — guarded lab proof: extensions, DDL base apply/reapply and functional tests.
+- [DDL lab guard guide](operations/ddl-lab-guard.md) — isolated lab pre-provisioning, unique `LAB_ID`, and explicit `--reset` requirements.
+- `docs/reports/pg18-ddl-base-lab-proof.md` — historical evidence for `pg18_ddl_lab` on local postgres18 Swarm; it predates the current guarded lab procedure.
 - `docs/pg18-multidb-cron-policy.md` — active pg_cron policy: `postgres` as central scheduler with `cron.schedule_in_database(...)` for product DBs.
 - `README.md`, `AGENTS.md`, `llms.txt`, `llms-full.txt` — database-centric documentation discipline: implementation changes must update relevant docs in the same cycle.
 - `docs/database-centric-app-model.md` — canonical methodology for database-centric apps/modules, Django BaseModel-to-DDL contract translation, Prop4You examples, and app completion checklist.
@@ -201,3 +252,19 @@ Then read the domain-specific doc for the task.
 
 - `database/ddl/projects/prop4you/leadfinder_group/0007_systemarea_autocomplete_geography_projection.sql` — real SystemArea/autocomplete geography projection for LFG location filtering.
 - `docs/reports/prop4you-lfg-systemarea-autocomplete-geography-proof.md` — PG18 proof for SystemArea autocomplete geography projection.
+
+- [Reuso Nix no CI PG18](operations/nix-reuse.md)
+- [Runner PG18](operations/runner18.md)
+- [Domínio PG18](operations/domain18.md)
+- [Adaptador PG18](operations/adapter18.md)
+- [Eventos PG18](operations/events18.md)
+
+- [Decodificação lógica wal2json em PG18](operations/wal2json.md)
+- [Candidato de minimização de auditoria](operations/audit19.md)
+
+- [Preparação de evidência runtime PG18](operations/runtime20.md)
+- [Elegibilidade de retenção da auditoria](operations/domain20.md)
+- [Falha intermediária e retomada DDL](operations/atomic20.md)
+
+- [Preflight do harness PG18](operations/pg18-harness.md)
+- [Executor T2 PG18](operations/t2-executor.md)

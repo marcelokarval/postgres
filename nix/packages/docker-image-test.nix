@@ -1,16 +1,18 @@
 {
   writeShellApplication,
+  lib,
+  dedicatedPg18 ? false,
   coreutils,
   gnused,
   python3,
-  psql_15,
-  psql_17,
+  psql_15 ? null,
+  psql_17 ? null,
   psql_18,
-  psql_orioledb-17,
+  psql_orioledb-17 ? null,
   pg_regress,
 }:
 writeShellApplication {
-  name = "docker-image-test";
+  name = if dedicatedPg18 then "docker-image-test-pg18" else "docker-image-test";
   runtimeInputs = [
     coreutils
     gnused
@@ -56,6 +58,22 @@ writeShellApplication {
     log_error() { echo -e "''${RED}[ERROR]''${NC} $1"; }
 
     print_help() {
+        ${if dedicatedPg18 then ''
+        cat << 'EOF'
+    Usage: nix run .#docker-image-test-pg18 -- [OPTIONS] Dockerfile-18
+
+    Test the PostgreSQL 18 Docker image against the pg_regress test suite.
+
+    Options:
+      -h, --help         Show this help message
+      --no-build         Skip building the image (use existing)
+      --image-tag TAG    Override image tag (default: pg-docker-test:18)
+      --keep             Keep the container running after tests (for debugging)
+
+    Example:
+      nix run .#docker-image-test-pg18 -- --no-build Dockerfile-18
+    EOF
+        '' else ''
         cat << 'EOF'
     Usage: nix run .#docker-image-test -- [OPTIONS] DOCKERFILE
 
@@ -82,6 +100,7 @@ writeShellApplication {
       nix run .#docker-image-test -- --target variant-orioledb-17 Dockerfile-multigres
       nix run .#docker-image-test -- --no-build --target variant-17 Dockerfile-multigres
     EOF
+        ''}
     }
 
     get_version_info() {
@@ -493,10 +512,24 @@ writeShellApplication {
                 -h|--help) print_help; exit 0 ;;
                 --no-build) skip_build=true; shift ;;
                 --keep) KEEP_CONTAINER=true; shift ;;
-                --target) TARGET="$2"; shift; shift ;;
+                --target)
+                    ${if dedicatedPg18 then ''
+                      log_error "docker-image-test-pg18 does not accept --target"
+                      exit 1
+                    '' else ''
+                      TARGET="$2"; shift; shift
+                    ''}
+                    ;;
                 --image-tag) IMAGE_TAG="$2"; shift; shift ;;
                 -*) log_error "Unknown option: $1"; print_help; exit 1 ;;
-                *) dockerfile="$1"; shift ;;
+                *)
+                    ${lib.optionalString dedicatedPg18 ''
+                      if [[ "$1" != "Dockerfile-18" || -n "$dockerfile" ]]; then
+                          log_error "docker-image-test-pg18 accepts only Dockerfile-18"
+                          exit 1
+                      fi
+                    ''}
+                    dockerfile="$1"; shift ;;
             esac
         done
 
@@ -542,6 +575,7 @@ writeShellApplication {
 
         # Set paths based on version
         case "$VERSION" in
+            ${lib.optionalString (!dedicatedPg18) ''
             15)
                 PSQL_PATH="${psql_15}/bin/psql"
                 PG_ISREADY_PATH="${psql_15}/bin/pg_isready"
@@ -550,14 +584,17 @@ writeShellApplication {
                 PSQL_PATH="${psql_17}/bin/psql"
                 PG_ISREADY_PATH="${psql_17}/bin/pg_isready"
                 ;;
+            ''}
             18)
                 PSQL_PATH="${psql_18}/bin/psql"
                 PG_ISREADY_PATH="${psql_18}/bin/pg_isready"
                 ;;
+            ${lib.optionalString (!dedicatedPg18) ''
             orioledb-17|multigres-orioledb-17)
                 PSQL_PATH="${psql_orioledb-17}/bin/psql"
                 PG_ISREADY_PATH="${psql_orioledb-17}/bin/pg_isready"
                 ;;
+            ''}
         esac
         PG_REGRESS_PATH="${pg_regress}/bin/pg_regress"
 
@@ -727,9 +764,14 @@ writeShellApplication {
 
         log_info "Running pg_regress..."
         local regress_exit=0
+        local -a regress_bindir=()
+        ${lib.optionalString dedicatedPg18 ''
+          regress_bindir+=(--bindir="${psql_18}/bin")
+        ''}
 
         if ! PGPASSWORD="$POSTGRES_PASSWORD" "$PG_REGRESS_PATH" \
             --use-existing \
+            "''${regress_bindir[@]}" \
             --dbname="$POSTGRES_DB" \
             --inputdir="$PATCHED_TESTS_DIR" \
             --outputdir="$OUTPUT_DIR/regression_output" \

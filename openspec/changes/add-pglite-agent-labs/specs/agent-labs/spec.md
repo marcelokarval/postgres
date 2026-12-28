@@ -158,3 +158,93 @@ Decisões ratificadas: D14, D01.
 
 - **WHEN** prova depende de concorrência PG18
 - **THEN** manter T2 aberto sem promover T1
+
+### Requirement: BR-KARVALPKG Empacotar laboratório interno
+
+A plataforma SHALL cumprir a seguinte regra. O pacote interno Karval PGlite fixa versões exatas de Node, engine, plugins e lockfile, registra integridade e permite reprodução isolada; sua distribuição não substitui a imagem PG18.
+
+Origem `DEV-01` · requisito `LAB-A` · nível T1.
+
+Decisões ratificadas: D01, D14, D15.
+
+#### Scenario: BR-KARVALPKG-OK Aceite
+
+- **WHEN** o laboratório é instalado a partir dos pins e lockfile
+- **THEN** registrar versões e integridade e reproduzir a inicialização
+
+#### Scenario: BR-KARVALPKG-EX Exceção
+
+- **WHEN** uma dependência diverge do lockfile
+- **THEN** falhar sem promover evidência
+
+### Requirement: BR-LABASSET Rastrear assets SQL
+
+A plataforma SHALL cumprir a seguinte regra. Os assets SQL próprios, incluindo pgmq e pgjwt quando usados, têm origem, versão, licença e hash registrados; carregamento ausente ou divergente falha explicitamente.
+
+Origem `DEV-01` · requisito `LAB-A` · nível T1.
+
+Decisões ratificadas: D10, D14.
+
+#### Scenario: BR-LABASSET-OK Aceite
+
+- **WHEN** os assets correspondem ao manifesto
+- **THEN** aplicar os assets e registrar identidade e resultado
+
+#### Scenario: BR-LABASSET-EX Exceção
+
+- **WHEN** um asset está ausente ou com hash divergente
+- **THEN** interromper a inicialização e registrar o erro
+
+### Requirement: BR-LABPRELOAD Compor preload do laboratório
+
+A plataforma SHALL cumprir a seguinte regra. Compor deterministicamente as bibliotecas de preload exigidas pelos plugins, preservando todas as solicitações e identificando conflitos; a composição não comprova operação de workers PG18.
+
+Origem `DEV-01` · requisito `LAB-A` · nível T1.
+
+Decisões ratificadas: D14, D15.
+
+#### Scenario: BR-LABPRELOAD-OK Aceite
+
+- **WHEN** plugins exigem bibliotecas de preload diferentes
+- **THEN** inicializar com a composição registrada e verificar cada biblioteca exigida
+
+#### Scenario: BR-LABPRELOAD-EX Exceção
+
+- **WHEN** uma biblioteca exigida conflita ou não carrega
+- **THEN** falhar explicitamente e remeter a capacidade à prova T2
+
+### Requirement: BR-LABMANIFEST Identificar ambiente e dados
+
+A plataforma SHALL cumprir a seguinte regra. Manifesto versionado registra versões e hashes do engine, plugins, assets, configuração, DDL e fixtures, além de requisitos e classificação por teste; dados de laboratório são sintéticos e isolados por tarefa.
+
+Origem `DEV-01` · requisito `LAB-B` · nível T1.
+
+Decisões ratificadas: D14, D15.
+
+#### Scenario: BR-LABMANIFEST-OK Aceite
+
+- **WHEN** a mesma revisão do manifesto é aplicada a tarefas isoladas
+- **THEN** registrar identidade dos recursos e comparar as fixtures reproduzidas
+
+#### Scenario: BR-LABMANIFEST-EX Exceção
+
+- **WHEN** manifesto ou hash diverge
+- **THEN** invalidar snapshot incompatível e reconstruir sem reutilizar dados de outra tarefa
+
+### Requirement: BR-LABPARITY Provar paridade por teste
+
+A plataforma SHALL cumprir a seguinte regra. Comparar o mesmo DDL e fixtures elegíveis em T1 e PG18 real por digest, com versões de extensão e resultados normalizados; diferenças de versão ou ambiente permanecem explícitas e suporte parcial não promove capacidade.
+
+Origem `DEV-01` · requisito `LAB-B` · nível T2.
+
+Decisões ratificadas: D10, D14, D15.
+
+#### Scenario: BR-LABPARITY-OK Aceite
+
+- **WHEN** as sondas elegíveis são executadas nos dois runtimes
+- **THEN** registrar versões, valores, classes de erro e divergências por teste
+
+#### Scenario: BR-LABPARITY-EX Exceção
+
+- **WHEN** uma capacidade obrigatória é indisponível ou diverge semanticamente
+- **THEN** registrar REQUIRES_PG18 ou bloqueio conforme a causa e não declarar aceite

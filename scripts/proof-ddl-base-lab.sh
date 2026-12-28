@@ -2,53 +2,46 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LAB_DB="${LAB_DB:-pg18_ddl_lab}"
-SERVICE="${PG18_SERVICE:-postgres18_postgres}"
-OUT_DIR="$ROOT_DIR/docs/reports"
-TMP_DIR="$ROOT_DIR/.tmp/ddl-base-lab"
-mkdir -p "$OUT_DIR" "$TMP_DIR"
+if [[ "${1:-}" != "--reset" || $# != 1 || ! "${LAB_ID:-}" =~ ^[a-f0-9]{16}$ ]]; then
+  echo "Usage: LAB_ID=<16 lowercase hex> PGUSER=<owner> PGPASSWORD=<password> $0 --reset" >&2
+  exit 2
+fi
+LAB_DB="pg18_lab_base_$LAB_ID"
+: "${PGUSER:?PGUSER required}" "${PGPASSWORD:?PGPASSWORD required}"
+# Discard inherited libpq routing and configuration; use one fixed local endpoint.
+for var in ${!PG@}; do
+  case "$var" in PGUSER|PGPASSWORD) ;; *) unset "$var" ;; esac
+done
+unset DATABASE_URL
+export PGHOST=127.0.0.1 PGPORT=54318 PGUSER PGPASSWORD PGDATABASE="$LAB_DB"
+OUT_DIR="$ROOT_DIR/docs/reports/ddl-labs/base-$LAB_ID"
+TMP_DIR="$ROOT_DIR/.tmp/ddl-base-$LAB_ID"
 REPORT="$OUT_DIR/pg18-ddl-base-lab-proof.md"
 SQL_TEST="$TMP_DIR/functional-tests.sql"
 SQL_EXT="$TMP_DIR/install-extensions.sql"
-
-if ! docker service inspect "$SERVICE" >/dev/null 2>&1; then
-  echo "ERROR: Docker service $SERVICE not found" >&2
-  exit 1
-fi
-
-PGUSER_VALUE="$(docker service inspect "$SERVICE" --format '{{range .Spec.TaskTemplate.ContainerSpec.Env}}{{println .}}{{end}}' | awk -F= '$1=="POSTGRES_USER"{print $2; exit}')"
-PGPASS_VALUE="$(docker service inspect "$SERVICE" --format '{{range .Spec.TaskTemplate.ContainerSpec.Env}}{{println .}}{{end}}' | awk -F= '$1=="POSTGRES_PASSWORD"{print $2; exit}')"
-PGHOST_VALUE="${PGHOST_VALUE:-127.0.0.1}"
-PGPORT_VALUE="${PGPORT_VALUE:-54318}"
-
-if [[ -z "$PGUSER_VALUE" || -z "$PGPASS_VALUE" ]]; then
-  echo "ERROR: could not read $SERVICE POSTGRES_USER/POSTGRES_PASSWORD from service env" >&2
-  exit 1
-fi
-
-export PGHOST="$PGHOST_VALUE" PGPORT="$PGPORT_VALUE" PGUSER="$PGUSER_VALUE" PGPASSWORD="$PGPASS_VALUE" PGDATABASE=postgres
-
 psql_base=(psql -v ON_ERROR_STOP=1 -X -q)
-
-echo "== Create clean lab database: $LAB_DB =="
-"${psql_base[@]}" <<SQL
-select pg_terminate_backend(pid)
-  from pg_stat_activity
- where datname = '$LAB_DB'
-   and pid <> pg_backend_pid();
-drop database if exists "$LAB_DB";
-create database "$LAB_DB" owner "$PGUSER_VALUE";
-SQL
-
+# Resolve and validate the entire manifest before any mutation.
+PLAN="$(python3 "$ROOT_DIR/scripts/ddl-plan.py" --package base)"
+# The legacy installer reads the directory, so reject unlisted SQL before reset.
+MANIFEST_FILES="$(printf '%s\n' "$PLAN" | awk '{print $2}' | LC_ALL=C sort)"
+DISK_FILES="$(cd "$ROOT_DIR" && find database/ddl/base -maxdepth 1 -type f -name '*.sql' | LC_ALL=C sort)"
+[[ "$MANIFEST_FILES" == "$DISK_FILES" ]] || { echo 'ERROR: base directory differs from manifest' >&2; exit 1; }
+EXPECTED_BASE="$(printf '%s\n' "$PLAN" | wc -l)"
+python3 "$ROOT_DIR/scripts/ddl-lab-guard.py" --kind base --id "$LAB_ID" --action reset --reset
+mkdir -p "$OUT_DIR" "$TMP_DIR"
 # Extension enablement is now part of database/ddl/base/0002_extensions.sql.
 # The lab captures base.extension_install_results after applying the DDL package.
 
-export PGDATABASE="$LAB_DB"
 echo "== Apply DDL base package =="
 "$ROOT_DIR/scripts/apply-ddl-package.sh" --package "$ROOT_DIR/database/ddl/base" --apply | tee "$TMP_DIR/apply.out"
 
 echo "== Reapply DDL base package (idempotence) =="
 "$ROOT_DIR/scripts/apply-ddl-package.sh" --package "$ROOT_DIR/database/ddl/base" --apply | tee "$TMP_DIR/reapply.out"
+
+# Compare names, checksums and status, not merely a matching row count.
+EXPECTED_ROWS="$(printf '%s\n' "$PLAN" | awk '{n=split($2,p,"/"); split($3,h,"="); printf "%s(\047%s\047,\047%s\047)", NR==1?"":",", p[n], h[2]}')"
+MATCH="$("${psql_base[@]}" -At -c "with expected(filename, checksum) as (values $EXPECTED_ROWS), actual as (select filename, checksum from base.ddl_migrations where package_name='base' and status='applied') select not exists ((select * from expected except select * from actual) union all (select * from actual except select * from expected));")"
+[[ "$MATCH" == t ]] || { echo 'ERROR: applied base migrations differ from manifest' >&2; exit 1; }
 
 echo "== Capture extension install results =="
 "${psql_base[@]}" -At -F $'\t' > "$TMP_DIR/extensions.out" <<'SQL'
@@ -80,7 +73,7 @@ select lab.assert_true('base schema exists', exists(select 1 from pg_namespace w
 select lab.assert_true('api schema exists', exists(select 1 from pg_namespace where nspname='api'));
 select lab.assert_true('audit schema exists', exists(select 1 from pg_namespace where nspname='audit'));
 select lab.assert_true('realtime schema exists', exists(select 1 from pg_namespace where nspname='realtime'));
-select lab.assert_true('ddl migrations are 10 applied files', (select count(*) from base.ddl_migrations where package_name='base' and status='applied') = 10);
+select lab.assert_true('ddl migrations match manifest count', (select count(*) from base.ddl_migrations where package_name='base' and status='applied') = :expected_base);
 
 create table if not exists lab.sample_entity (
   id uuid primary key default uuidv7(),
@@ -168,7 +161,7 @@ select lab.assert_true('realtime ack recorded', exists(select 1 from realtime.ev
 
 select lab.assert_true('api health returns ok', (api.health()->>'ok')::boolean is true);
 select lab.assert_true('api current_context actor', api.current_context()->>'actor_id' = 'actor-lab-1');
-select lab.assert_true('api ddl_status sees migrations', (select count(*) from api.ddl_status('base')) = 10);
+select lab.assert_true('api ddl_status sees migrations', (select count(*) from api.ddl_status('base')) = :expected_base);
 
 select 'SUMMARY|schemas=' || (select count(*) from pg_namespace where nspname in ('base','api','audit','realtime'));
 select 'SUMMARY|extensions_installed=' || (select count(*) from pg_extension);
@@ -181,7 +174,7 @@ commit;
 SQL
 
 echo "== Run functional tests =="
-"${psql_base[@]}" -f "$SQL_TEST" 2>&1 | tee "$TMP_DIR/functional-tests.out"
+"${psql_base[@]}" -v expected_base="$EXPECTED_BASE" -f "$SQL_TEST" 2>&1 | tee "$TMP_DIR/functional-tests.out"
 
 echo "== Capture final inventory =="
 "${psql_base[@]}" -At -F $'\t' > "$TMP_DIR/final-schemas.tsv" <<'SQL'
@@ -222,13 +215,13 @@ cat > "$REPORT" <<EOF_REPORT
 
 Status: PASS
 Database: $LAB_DB
-Service: $SERVICE
+Endpoint: 127.0.0.1:54318
 Date: $(date -Iseconds)
 Secrets: redacted/omitted
 
 ## What this proof did
 
-1. Dropped and recreated a clean lab database named \`$LAB_DB\` on the live local Swarm PG18 service.
+1. Dropped and recreated a clean lab database named \`$LAB_DB\` on the designated local lab endpoint.
 2. Applied \`database/ddl/base\` with \`scripts/apply-ddl-package.sh\`; extension enablement is owned by \`0002_extensions.sql\`.
 3. Captured per-database extension installation status from \`base.extension_install_results\`, including the \`pg_cron\` runtime constraint.
 4. Reapplied the same package to prove idempotence.

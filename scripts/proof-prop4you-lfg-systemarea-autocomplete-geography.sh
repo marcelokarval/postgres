@@ -2,11 +2,20 @@
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LAB_DB="${LAB_DB:-pg18_prop4you_systemarea_autocomplete_lab}"
-PGHOST="${PGHOST:-127.0.0.1}"
-PGPORT="${PGPORT:-54318}"
-PGUSER="${PGUSER:-supabase_admin}"
-REPORT_PATH="$PROJECT_ROOT/docs/reports/prop4you-lfg-systemarea-autocomplete-geography-proof.md"
+if [[ "${1:-}" != "--reset" || $# != 1 || ! "${LAB_ID:-}" =~ ^[a-f0-9]{16}$ ]]; then
+  echo "Usage: LAB_ID=<16 lowercase hex> PGUSER=<owner> PGPASSWORD=<password> $0 --reset" >&2
+  exit 2
+fi
+: "${PGUSER:?PGUSER required}" "${PGPASSWORD:?PGPASSWORD required}"
+LAB_DB="pg18_lab_prop4you_$LAB_ID"
+for var in ${!PG@}; do
+  case "$var" in PGUSER|PGPASSWORD) ;; *) unset "$var" ;; esac
+done
+unset DATABASE_URL
+export PGHOST=127.0.0.1 PGPORT=54318 PGUSER PGPASSWORD PGDATABASE="$LAB_DB"
+KEEP_DB="${KEEP_DB:-0}"
+[[ "$KEEP_DB" == 0 || "$KEEP_DB" == 1 ]] || { echo 'invalid KEEP_DB' >&2; exit 2; }
+REPORT_PATH="$PROJECT_ROOT/docs/reports/ddl-labs/prop4you-$LAB_ID/prop4you-lfg-systemarea-autocomplete-geography-proof.md"
 
 if [[ -z "${PGPASSWORD:-}" ]]; then
   echo "PGPASSWORD must be set for SystemArea autocomplete proof" >&2
@@ -14,9 +23,10 @@ if [[ -z "${PGPASSWORD:-}" ]]; then
 fi
 
 cd "$PROJECT_ROOT"
-KEEP_DB=1 LAB_DB="$LAB_DB" scripts/proof-prop4you-ddl-lab.sh >/tmp/prop4you_systemarea_autocomplete_base_proof.log
+mkdir -p "$(dirname "$REPORT_PATH")"
+KEEP_DB=1 "$PROJECT_ROOT/scripts/proof-prop4you-ddl-lab.sh" --reset >"$(dirname "$REPORT_PATH")/base-proof.log"
 
-psql -v ON_ERROR_STOP=1 -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$LAB_DB" -q <<'SQL'
+psql -X -v ON_ERROR_STOP=1 -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$LAB_DB" -q <<'SQL'
 select prop4you_leadfinder_group.upsert_system_area_projection(
   p_slug_id := 'Florida',
   p_area_type := 'state',
@@ -104,7 +114,7 @@ on conflict do nothing;
 SQL
 
 validation_json="$(
-psql -v ON_ERROR_STOP=1 -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$LAB_DB" -At <<'SQL'
+psql -X -v ON_ERROR_STOP=1 -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$LAB_DB" -At <<'SQL'
 with autocomplete as (
   select jsonb_agg(to_jsonb(x) order by x.label) as rows, count(*) as row_count
   from prop4you_leadfinder_group.search_system_area_autocomplete('Orl', null, null, 20) x
@@ -198,11 +208,8 @@ no property/owner/workspace table explosion
 ~~~
 EOF_REPORT
 
-psql -v ON_ERROR_STOP=1 -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d postgres -At <<SQL >/dev/null
-select pg_terminate_backend(pid)
-from pg_stat_activity
-where datname = '$LAB_DB' and pid <> pg_backend_pid();
-SQL
-dropdb --if-exists -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" "$LAB_DB"
+if [[ "$KEEP_DB" != "1" ]]; then
+  python3 "$PROJECT_ROOT/scripts/ddl-lab-guard.py" --kind prop4you --id "$LAB_ID" --action cleanup --reset
+fi
 
 echo "prop4you_lfg_systemarea_autocomplete_geography_proof_ok"

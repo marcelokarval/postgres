@@ -1,0 +1,43 @@
+Linux
+Python 3.12.16
+v24.24.0
+2.4.1
+COMMAND dist9: python3 scripts/test-pg18-ci-impact.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.072s
+
+OK
+PASS dist9
+COMMAND ddl9: python3 scripts/test-ddl-plan.py
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.123s
+
+OK
+PASS ddl9
+COMMAND domain9: python3 scripts/test-domain-identity.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+PASS domain9
+COMMAND validate: openspec validate --all --strict --no-interactive
+✓ change/add-fastapi-contracts
+✓ change/add-pglite-agent-labs
+✓ change/add-platform-baseline
+✓ change/deliver-durable-events
+✓ change/enforce-domain-invariants
+✓ change/harden-pg18-distribution
+✓ change/make-ddl-installs-atomic
+✓ change/verify-platform-readiness
+Totals: 8 passed, 0 failed (8 items)
+PASS validate
+GOV-01: 29 capabilities, 5 entry points, 20 pages
+6 workflows classified
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.100s
+
+OK

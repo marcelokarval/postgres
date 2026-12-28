@@ -1,0 +1,257 @@
+Python 3.12.16
+v24.24.0
+2.4.1
+COMMAND python3 scripts/test-agent-queue.py -v
+test_catalog_and_acceptance_preserved (__main__.QueueTests.test_catalog_and_acceptance_preserved) ... ok
+test_cli_requires_real_evaluate (__main__.QueueTests.test_cli_requires_real_evaluate) ... ok
+test_conflicts_stale_and_worktree (__main__.QueueTests.test_conflicts_stale_and_worktree) ... ok
+test_prerequisite_and_proof_cannot_be_shortcut (__main__.QueueTests.test_prerequisite_and_proof_cannot_be_shortcut) ... ok
+test_progress_keeps_reservation_only_for_same_owner (__main__.QueueTests.test_progress_keeps_reservation_only_for_same_owner) ... ok
+test_reservation_conflicts_and_fronts (__main__.QueueTests.test_reservation_conflicts_and_fronts) ... ok
+test_review_releases_front_but_keeps_paths (__main__.QueueTests.test_review_releases_front_but_keeps_paths) ... ok
+test_state_transitions_and_review_identity (__main__.QueueTests.test_state_transitions_and_review_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.061s
+
+OK
+COMMAND python3 scripts/test-agent-evidence.py -v
+test_candidate_binding_and_no_approval (__main__.EvidenceTests.test_candidate_binding_and_no_approval) ... ok
+test_candidate_requires_rule_spec_and_archived_spec (__main__.EvidenceTests.test_candidate_requires_rule_spec_and_archived_spec) ... ok
+test_invalidation_rejects_unknown_nonancestor_commit_only_for_scoped (__main__.EvidenceTests.test_invalidation_rejects_unknown_nonancestor_commit_only_for_scoped) ... ok
+test_metrics_invalid_and_missing_sha_never_invokes_git (__main__.EvidenceTests.test_metrics_invalid_and_missing_sha_never_invokes_git) ... ok
+test_metrics_no_invented_t2_projection (__main__.EvidenceTests.test_metrics_no_invented_t2_projection) ... ok
+test_metrics_totals_by_front_and_agent_include_untimed_done (__main__.EvidenceTests.test_metrics_totals_by_front_and_agent_include_untimed_done) ... ok
+test_projection_uses_separate_t2_intervals (__main__.EvidenceTests.test_projection_uses_separate_t2_intervals) ... ok
+test_reject_nonancestor_scope_drift_and_missing_cases (__main__.EvidenceTests.test_reject_nonancestor_scope_drift_and_missing_cases) ... ok
+test_reopened_or_missing_dependency_invalidates_advanced_record (__main__.EvidenceTests.test_reopened_or_missing_dependency_invalidates_advanced_record) ... ok
+test_scope_and_fingerprint_invalidation (__main__.EvidenceTests.test_scope_and_fingerprint_invalidation) ... ok
+test_selective_invalidation_artifact_and_bindings (__main__.EvidenceTests.test_selective_invalidation_artifact_and_bindings) ... ok
+test_t2_requires_digest (__main__.EvidenceTests.test_t2_requires_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.318s
+
+OK
+COMMAND python3 scripts/test-workflows.py -v
+test_all_preserves_sources_builds_and_every_check (__main__.PG18PhaseTests.test_all_preserves_sources_builds_and_every_check) ... ok
+test_checks_aggregate_matches_split (__main__.PG18PhaseTests.test_checks_aggregate_matches_split) ... ok
+test_failure_propagates_and_does_not_run_later_checks (__main__.PG18PhaseTests.test_failure_propagates_and_does_not_run_later_checks) ... ok
+test_full_slim_and_sources_stay_separate (__main__.PG18PhaseTests.test_full_slim_and_sources_stay_separate) ... ok
+test_nix_failure_collects_diagnostics_without_masking_exit (__main__.PG18PhaseTests.test_nix_failure_collects_diagnostics_without_masking_exit) ... ok
+test_split_checks_are_disjoint_and_exact (__main__.PG18PhaseTests.test_split_checks_are_disjoint_and_exact) ... ok
+test_workflow_gates_matrices_logs_and_cache (__main__.PG18PhaseTests.test_workflow_gates_matrices_logs_and_cache) ... ok
+test_manual_even_if_inventory_changes (__main__.WorkflowTests.test_manual_even_if_inventory_changes) ... ok
+test_nix_cache_subpaths_require_pinned_exact_actions (__main__.WorkflowTests.test_nix_cache_subpaths_require_pinned_exact_actions) ... ok
+test_regressions (__main__.WorkflowTests.test_regressions) ... ok
+test_unclassified (__main__.WorkflowTests.test_unclassified) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.116s
+
+OK
+COMMAND python3 scripts/test-pg18-sources.py -v
+test_rejects_legacy_library_name_even_with_matching_hash (__main__.SourceTests.test_rejects_legacy_library_name_even_with_matching_hash) ... ok
+test_requires_matching_catalog_hash (__main__.SourceTests.test_requires_matching_catalog_hash) ... ok
+test_requires_supporting_sources (__main__.SourceTests.test_requires_supporting_sources) ... ok
+test_selects_only_pg18_and_auxiliary_fetchers (__main__.SourceTests.test_selects_only_pg18_and_auxiliary_fetchers) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+COMMAND python3 scripts/check-workflows.py
+6 workflows classified
+COMMAND python3 scripts/test-pg18-ci-impact.py -v
+test_ddl_requires_install_and_domain (__main__.ImpactTests.test_ddl_requires_install_and_domain) ... ok
+test_ddl_test_paths_are_classified (__main__.ImpactTests.test_ddl_test_paths_are_classified) ... ok
+test_docs_do_not_select_nix (__main__.ImpactTests.test_docs_do_not_select_nix) ... ok
+test_existing_runtime_proofs_and_release_groups (__main__.ImpactTests.test_existing_runtime_proofs_and_release_groups) ... ok
+test_image_bridge_and_integration (__main__.ImpactTests.test_image_bridge_and_integration) ... ok
+test_mixed_and_duplicate_are_deterministic (__main__.ImpactTests.test_mixed_and_duplicate_are_deterministic) ... ok
+test_new_candidate_and_control_paths (__main__.ImpactTests.test_new_candidate_and_control_paths) ... ok
+test_new_work_paths (__main__.ImpactTests.test_new_work_paths) ... ok
+test_old_and_split_workflows_and_partial_matrices (__main__.ImpactTests.test_old_and_split_workflows_and_partial_matrices) ... ok
+test_partial_split_results_are_blocked (__main__.ImpactTests.test_partial_split_results_are_blocked) ... ok
+test_real_diff_blocks_unknown_and_reports_sha (__main__.ImpactTests.test_real_diff_blocks_unknown_and_reports_sha) ... ok
+test_unknown_does_not_become_success (__main__.ImpactTests.test_unknown_does_not_become_success) ... ok
+test_wave_one_paths (__main__.ImpactTests.test_wave_one_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.110s
+
+OK
+harden-pg18-distribution/3.1: PASS T0
+COMMAND python3 scripts/test-pg18-check-results.py -v
+test_cli_real_git_diff (__main__.ResultsTests.test_cli_real_git_diff) ... ok
+test_missing_skip_block_and_other_failures (__main__.ResultsTests.test_missing_skip_block_and_other_failures) ... ok
+test_real_map_matrix (__main__.ResultsTests.test_real_map_matrix) ... ok
+test_sha_profile_unknown_and_duplicates (__main__.ResultsTests.test_sha_profile_unknown_and_duplicates) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.353s
+
+OK
+harden-pg18-distribution/3.2: PASS T0
+COMMAND python3 scripts/check-platform-docs.py
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+COMMAND python3 scripts/test-platform-docs.py -v
+test_all_entries_and_links (__main__.DocumentTests.test_all_entries_and_links) ... ok
+test_break_link (__main__.DocumentTests.test_break_link) ... ok
+test_documentation_impact (__main__.DocumentTests.test_documentation_impact) ... ok
+test_missing_evidence (__main__.DocumentTests.test_missing_evidence) ... ok
+test_missing_source (__main__.DocumentTests.test_missing_source) ... ok
+test_reference_and_anchor (__main__.DocumentTests.test_reference_and_anchor) ... ok
+test_removed_capability (__main__.DocumentTests.test_removed_capability) ... ok
+test_stale_entry (__main__.DocumentTests.test_stale_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.237s
+
+OK
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+COMMAND python3 scripts/test-governance-docs.py -v
+test_BR_ADR_EX (__main__.Scenarios.test_BR_ADR_EX) ... ok
+BR-ADR-EX: PASS T0
+test_BR_ADR_OK (__main__.Scenarios.test_BR_ADR_OK) ... ok
+BR-ADR-OK: PASS T0
+test_BR_BASELINE_EX (__main__.Scenarios.test_BR_BASELINE_EX) ... ok
+BR-BASELINE-EX: PASS T0
+test_BR_BASELINE_OK (__main__.Scenarios.test_BR_BASELINE_OK) ... ok
+BR-BASELINE-OK: PASS T0
+test_BR_DOCSYNC_EX (__main__.Scenarios.test_BR_DOCSYNC_EX) ... ok
+BR-DOCSYNC-EX: PASS T0
+test_BR_DOCSYNC_OK (__main__.Scenarios.test_BR_DOCSYNC_OK) ... ok
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+BR-DOCSYNC-OK: PASS T0
+test_BR_GUIDE_EX (__main__.Scenarios.test_BR_GUIDE_EX) ... ok
+BR-GUIDE-EX: PASS T0
+test_BR_GUIDE_OK (__main__.Scenarios.test_BR_GUIDE_OK) ... ok
+BR-GUIDE-OK: PASS T0
+test_BR_MAP_EX (__main__.Scenarios.test_BR_MAP_EX) ... ok
+BR-MAP-EX: PASS T0
+test_BR_MAP_OK (__main__.Scenarios.test_BR_MAP_OK) ... ok
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+BR-MAP-OK: PASS T0
+test_BR_NAMING_EX (__main__.Scenarios.test_BR_NAMING_EX) ... ok
+BR-NAMING-EX: PASS T0
+test_BR_NAMING_OK (__main__.Scenarios.test_BR_NAMING_OK) ... ok
+BR-NAMING-OK: PASS T0
+test_BR_READY_EX (__main__.Scenarios.test_BR_READY_EX) ... ok
+BR-READY-EX: PASS T0
+test_BR_READY_OK (__main__.Scenarios.test_BR_READY_OK) ... ok
+BR-READY-OK: PASS T0
+test_BR_TRACE_EX (__main__.Scenarios.test_BR_TRACE_EX) ... ok
+BR-TRACE-EX: PASS T0
+test_BR_TRACE_OK (__main__.Scenarios.test_BR_TRACE_OK) ... ok
+BR-TRACE-OK: PASS T0
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.752s
+
+OK
+COMMAND python3 scripts/test-platform-inventory.py -v
+test_mismatch_and_bad_data_do_not_promote_or_leak (__main__.InventoryTest.test_mismatch_and_bad_data_do_not_promote_or_leak) ... ok
+test_missing_and_failing_runner_blocked (__main__.InventoryTest.test_missing_and_failing_runner_blocked) ... ok
+test_runner_categories_are_distinct_and_deterministic (__main__.InventoryTest.test_runner_categories_are_distinct_and_deterministic) ... ok
+test_runner_rejects_urls_paths_and_credentials (__main__.InventoryTest.test_runner_rejects_urls_paths_and_credentials) ... ok
+test_without_runner_is_deterministic_and_blocked (__main__.InventoryTest.test_without_runner_is_deterministic_and_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.308s
+
+OK
+COMMAND python3 scripts/test-governance-proof.py -v
+test_all_checked (<run_path>.ProgressTests.test_all_checked) ... ok
+test_initial (<run_path>.ProgressTests.test_initial) ... ok
+test_invalid_completion (<run_path>.ProgressTests.test_invalid_completion) ... ok
+test_late_start (<run_path>.ProgressTests.test_late_start) ... ok
+test_milestones (<run_path>.ProgressTests.test_milestones) ... ok
+test_note_conflict (<run_path>.ProgressTests.test_note_conflict) ... ok
+test_pre_transport_contract_evidence (<run_path>.ProgressTests.test_pre_transport_contract_evidence) ... ok
+test_valid_completion (<run_path>.ProgressTests.test_valid_completion) ... ok
+test_BR_AGENTPROOF_OK_EX (__main__.GovernanceProof.test_BR_AGENTPROOF_OK_EX) ... ok
+test_BR_AGENTROLE_OK_EX (__main__.GovernanceProof.test_BR_AGENTROLE_OK_EX) ... ok
+test_BR_DONE_OK_EX (__main__.GovernanceProof.test_BR_DONE_OK_EX) ... ok
+test_BR_EVIDENCE_OK_EX (__main__.GovernanceProof.test_BR_EVIDENCE_OK_EX) ... ok
+test_BR_REVIEW_OK_EX (__main__.GovernanceProof.test_BR_REVIEW_OK_EX) ... ok
+test_BR_SCOPECHANGE_OK_EX (__main__.GovernanceProof.test_BR_SCOPECHANGE_OK_EX) ... ok
+test_BR_SEMANTIC_OK_EX (__main__.GovernanceProof.test_BR_SEMANTIC_OK_EX) ... ok
+test_all_checked (__main__.GovernanceProof.test_all_checked) ... ok
+test_initial (__main__.GovernanceProof.test_initial) ... ok
+test_invalid_completion (__main__.GovernanceProof.test_invalid_completion) ... ok
+test_late_start (__main__.GovernanceProof.test_late_start) ... ok
+test_legacy_snapshots_cannot_be_forged (__main__.GovernanceProof.test_legacy_snapshots_cannot_be_forged) ... ok
+test_milestones (__main__.GovernanceProof.test_milestones) ... ok
+test_note_conflict (__main__.GovernanceProof.test_note_conflict) ... ok
+test_pre_transport_contract_evidence (__main__.GovernanceProof.test_pre_transport_contract_evidence) ... ok
+test_valid_completion (__main__.GovernanceProof.test_valid_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.817s
+
+OK
+COMMAND python3 scripts/test-progress.py -v
+test_all_checked (__main__.ProgressTests.test_all_checked) ... ok
+test_initial (__main__.ProgressTests.test_initial) ... ok
+test_invalid_completion (__main__.ProgressTests.test_invalid_completion) ... ok
+test_late_start (__main__.ProgressTests.test_late_start) ... ok
+test_milestones (__main__.ProgressTests.test_milestones) ... ok
+test_note_conflict (__main__.ProgressTests.test_note_conflict) ... ok
+test_pre_transport_contract_evidence (__main__.ProgressTests.test_pre_transport_contract_evidence) ... ok
+test_valid_completion (__main__.ProgressTests.test_valid_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.208s
+
+OK
+COMMAND python3 scripts/test-spec-coverage.py -v
+test_baseline (__main__.CoverageTests.test_baseline) ... ok
+test_completion_requires_evidence (__main__.CoverageTests.test_completion_requires_evidence) ... ok
+test_decision_document_drift (__main__.CoverageTests.test_decision_document_drift) ... ok
+test_decision_drift (__main__.CoverageTests.test_decision_drift) ... ok
+test_duplicate (__main__.CoverageTests.test_duplicate) ... ok
+test_empty_result (__main__.CoverageTests.test_empty_result) ... ok
+test_false_runtime_claim (__main__.CoverageTests.test_false_runtime_claim) ... ok
+test_historical_catalog_drift (__main__.CoverageTests.test_historical_catalog_drift) ... ok
+test_missing_exception (__main__.CoverageTests.test_missing_exception) ... ok
+test_missing_rule (__main__.CoverageTests.test_missing_rule) ... ok
+test_orphan (__main__.CoverageTests.test_orphan) ... ok
+test_phase_drift (__main__.CoverageTests.test_phase_drift) ... ok
+test_review_missing (__main__.CoverageTests.test_review_missing) ... ok
+test_scope_reduction (__main__.CoverageTests.test_scope_reduction) ... ok
+test_semantic_text_drift (__main__.CoverageTests.test_semantic_text_drift) ... ok
+test_stale_matrix (__main__.CoverageTests.test_stale_matrix) ... ok
+test_wrong_source (__main__.CoverageTests.test_wrong_source) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.246s
+
+OK
+COMMAND node /tmp/tools14/check-mermaid.mjs
+docs/wave-0-3.md 1
+docs/wave-0-3.md 2
+docs/platform/next-waves.md 3
+docs/platform/next-waves.md 4
+docs/operations/agent-delivery.md 5
+docs/governance/index.md 6
+docs/governance/index.md 7
+docs/governance/pg18-actions.md 8
+COMMAND python3 scripts/test-governance-mermaid.py --dependencies /tmp/tools14
+BR-DOCSYNC-OK: Mermaid syntax PASS T0
+BR-DOCSYNC-EX: invalid Mermaid rejected PASS T0
+COMMAND /tmp/tools14/node_modules/.bin/openspec validate add-platform-baseline --strict --no-interactive
+Change 'add-platform-baseline' is valid
+COMMAND /tmp/tools14/node_modules/.bin/openspec validate --all --strict --no-interactive
+✓ change/add-fastapi-contracts
+✓ change/add-pglite-agent-labs
+✓ change/add-platform-baseline
+✓ change/deliver-durable-events
+✓ change/enforce-domain-invariants
+✓ change/harden-pg18-distribution
+✓ change/make-ddl-installs-atomic
+✓ change/optimize-agent-delivery
+✓ change/verify-platform-readiness
+Totals: 9 passed, 0 failed (9 items)
+add-platform-baseline/5.1: PASS T0
+PASS ALL

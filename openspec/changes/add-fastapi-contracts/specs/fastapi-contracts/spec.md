@@ -442,3 +442,111 @@ Decisões ratificadas: D07, D13.
 
 - **WHEN** protocolo de evento muda de modo incompatível
 - **THEN** exigir versão e adaptador, não alterar silenciosamente
+
+### Requirement: BR-EXISTENCE Distinguir estados observáveis de existência
+
+A plataforma SHALL cumprir a seguinte regra. Cada contrato de leitura declara existência autorizada, ausência confirmada e estado desconhecido; lista vazia confirmada não equivale a falha de consulta, campo omitido não equivale automaticamente a null e nenhum estado desconhecido é convertido em ausência.
+
+Origem `API-01` · requisito `API-A` · nível T0.
+
+Decisões ratificadas: D02, D09, D13.
+
+#### Scenario: BR-EXISTENCE-OK Aceite
+
+- **WHEN** getItem encontra registro visível ou listItems conclui consulta sem resultados
+- **THEN** retornar respectivamente 200 com recurso ou 200 com lista vazia e next_cursor nulo
+
+#### Scenario: BR-EXISTENCE-EX Exceção
+
+- **WHEN** a consulta não pode determinar o resultado por indisponibilidade
+- **THEN** retornar erro tipado 503, sem afirmar ausência nem devolver lista vazia bem-sucedida
+
+### Requirement: BR-EXISTSCOPE Restringir observação ao escopo autorizado
+
+A plataforma SHALL cumprir a seguinte regra. Classificar escopo global, organização, workspace e compartilhamento controlado por contrato; derivar principal e escopo de claims validadas e negar por padrão. Uma referência inexistente e uma não visível ao principal produzem a mesma resposta pública 404, sem detalhes ou metadados que revelem existência em outro escopo.
+
+Origem `API-01` · requisito `API-B` · nível T2.
+
+Decisões ratificadas: D02, D03, D13.
+
+#### Scenario: BR-EXISTSCOPE-OK Aceite
+
+- **WHEN** principal autorizado consulta item de seu workspace ou compartilhado com concessão válida
+- **THEN** devolver somente o recurso visível nesse escopo
+
+#### Scenario: BR-EXISTSCOPE-EX Exceção
+
+- **WHEN** principal consulta referência inexistente ou pertencente a workspace sem concessão
+- **THEN** devolver envelope e status 404 equivalentes sem revelar qual dos casos ocorreu
+
+### Requirement: BR-EXISTLIFE Preservar ciclo e relações nas consultas
+
+A plataforma SHALL cumprir a seguinte regra. Contratos de existência e fixtures declaram visibilidade de ativo, inativo, excluído e restaurado, bem como vínculos autorizados, ausentes ou desconhecidos; restauração retorna inativo e ativação exige comando separado. Referências não são reutilizadas e relações nunca revelam recurso não autorizado.
+
+Origem `API-01` · requisito `API-B` · nível T2.
+
+Decisões ratificadas: D03, D04, D05, D13.
+
+#### Scenario: BR-EXISTLIFE-OK Aceite
+
+- **WHEN** item excluído é restaurado com autorização e suas relações visíveis são consultadas
+- **THEN** item retorna inativo e relações seguem política declarada sem ativação implícita
+
+#### Scenario: BR-EXISTLIFE-EX Exceção
+
+- **WHEN** relação aponta para recurso sem acesso ou sua consulta falha
+- **THEN** aplicar política pública de não divulgação ou erro tipado para estado desconhecido, sem inventar relação ausente
+
+### Requirement: BR-FIXTURECAT Catalogar fixtures determinísticas e cenários
+
+A plataforma SHALL cumprir a seguinte regra. Compor fixtures reutilizáveis por contrato, estado, escopo e relação, com seed e relógio controlados, isolamento por sessão e manifesto versionado que identifica cenário, perfil, volume, pré-condições, operação e resultado esperado; não incluir dados reais nem tratar volume sintético como prova de desempenho.
+
+Origem `API-01` · requisito `API-B` · nível T0.
+
+Decisões ratificadas: D01, D03, D13, D15.
+
+#### Scenario: BR-FIXTURECAT-OK Aceite
+
+- **WHEN** duas sessões independentes executam mesmo perfil, seed e cenário
+- **THEN** produzir dados e resultados reproduzíveis conforme manifesto sem compartilhar mutações
+
+#### Scenario: BR-FIXTURECAT-EX Exceção
+
+- **WHEN** manifesto referencia cenário inexistente, fixture inválida ou relação inconsistente
+- **THEN** falhar antes do teste com identificação de cenário e campo
+
+### Requirement: BR-PYDVALID Validar contratos com Pydantic v2
+
+A plataforma SHALL cumprir a seguinte regra. Usar modelos Pydantic v2 componíveis para entrada, saída e fixtures; declarar campos obrigatórios, opcionais, nullabilidade e limites explicitamente, validar exemplos e serialização e exportar snapshot OpenAPI determinístico aprovado. Invariantes persistentes permanecem no PostgreSQL.
+
+Origem `API-01` · requisito `API-A` · nível T0.
+
+Decisões ratificadas: D02, D13.
+
+#### Scenario: BR-PYDVALID-OK Aceite
+
+- **WHEN** exemplo válido de entrada ou resposta é validado e serializado
+- **THEN** respeitar presença, nullabilidade e formatos declarados e refletir o schema no snapshot
+
+#### Scenario: BR-PYDVALID-EX Exceção
+
+- **WHEN** fixture omite campo obrigatório ou usa null em campo não anulável
+- **THEN** falhar validação com caminho do campo antes da geração dos SDKs
+
+### Requirement: BR-SDKDRIFT Automatizar geração e detectar divergências
+
+A plataforma SHALL cumprir a seguinte regra. Automatizar geração Python, TypeScript e Dart a partir do mesmo snapshot aprovado com ferramentas, versões, configuração e comandos fixados; comparar saída regenerada normalizada, compilar e testar estados de existência e erros por cliente. Wave 2A prova mock e Wave 2B prova integração real antes do encerramento.
+
+Origem `API-01` · requisito `API-C` · nível T0.
+
+Decisões ratificadas: D01, D02, D13.
+
+#### Scenario: BR-SDKDRIFT-OK Aceite
+
+- **WHEN** CI regenera os três clientes a partir do snapshot aprovado e executa cenários de existência no mock
+- **THEN** não haver drift e cada cliente preservar vazio, ausência, erro tipado e campos anuláveis
+
+#### Scenario: BR-SDKDRIFT-EX Exceção
+
+- **WHEN** snapshot, configuração ou saída gerada diverge sem atualização aprovada
+- **THEN** falhar CI identificando artefato e diferença antes da publicação

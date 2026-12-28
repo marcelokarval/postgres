@@ -1,0 +1,65 @@
+{
+  "check-shellscripts.yml": {
+    "category": "validation",
+    "events": [
+      "merge_group",
+      "pull_request",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "ubuntu-latest"
+    ]
+  },
+  "ci.yml": {
+    "category": "validation",
+    "events": [
+      "merge_group",
+      "pull_request",
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "ubuntu-24.04"
+    ]
+  },
+  "openspec-coverage.yml": {
+    "category": "validation",
+    "events": [
+      "pull_request",
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "ubuntu-24.04"
+    ]
+  },
+  "pg18-validation-self-hosted.yml": {
+    "category": "validation",
+    "events": [
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "['self-hosted', 'karval-pg18-x64']"
+    ]
+  },
+  "pg18-validation.yml": {
+    "category": "validation",
+    "events": [
+      "pull_request",
+      "push",
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "ubuntu-24.04"
+    ]
+  },
+  "update-flake-lock.yml": {
+    "category": "maintenance",
+    "events": [
+      "workflow_dispatch"
+    ],
+    "runners": [
+      "ubuntu-24.04"
+    ]
+  }
+}

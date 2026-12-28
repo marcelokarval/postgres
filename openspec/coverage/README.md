@@ -1,16 +1,22 @@
 # Wave 0.1 • Cobertura anterior à implementação
 
+[Wave 0.3 e escopo atual](../../docs/wave-0-3.md) · As contagens da Wave 0.1 abaixo são históricas. O catálogo ativo é scope.json e a versão anterior está em scope-v2.json.
+
 [Ver matriz](matrix.md) · [Catálogo fechado](scope.json) · [Ordem de integração](../README.md) · [Decisões aprovadas](decisions.md) · [Segunda homologação](semantic-homologation.md) · [Registro por regra](semantic-review.json)
 
 A revisão de 19/12/2026 decompõe o plano 1ade0fe em regras verificáveis; após ratificação D01–D18, conserva 110 regras e acrescenta 46, totalizando 156. A Wave 0.1 é uma etapa documental transversal às oito mudanças, antes de iniciar GOV-01. As caixas da seção Wave 0.1 em cada tasks.md são provas a realizar durante a implementação da frente correspondente. A numeração do grupo Encerramento avançou uma posição. A identidade estável é o ID da regra, com escopo da mudança para tarefas numeradas.
 
 ## Gate de início
 
-Na raiz do clone execute os três comandos. Exija sucesso de todos no mesmo SHA antes de iniciar a implementação. O workflow OpenSpec coverage repete a verificação. Tornar um check obrigatório para merge depende das regras do GitHub. Este plano não altera proteção de branch.
+Na raiz do clone execute os comandos abaixo. A [Wave 0.2](progress.md) acrescenta o controle de evidências e a classificação dos workflows. Exija sucesso de todos no mesmo SHA antes de iniciar a implementação. O workflow OpenSpec coverage repete a verificação. Tornar um check obrigatório para merge depende das regras do GitHub. Este plano não altera proteção de branch.
 
 ```bash
 python3 scripts/check-spec-coverage.py
 python3 scripts/test-spec-coverage.py
+python3 scripts/test-progress.py
+python3 scripts/check-progress.py --json
+python3 scripts/check-workflows.py  # PyYAML 6.0.3
+python3 scripts/test-workflows.py
 OPENSPEC_TELEMETRY=0 npx --yes @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
 ```
 

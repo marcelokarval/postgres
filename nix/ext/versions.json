@@ -39,7 +39,8 @@
         "17",
         "orioledb-17",
         "18"
-      ]
+      ],
+      "rev": "d37723555e6425f18e6a45cb0956ced2250a3fe7"
     }
   },
   "pg_cron": {
@@ -547,7 +548,8 @@
       "hash": "sha256-BPOrQ7HcgTaTJIRzWUCG3iJN3mUjwIxa/wPxvJ1l4o4=",
       "postgresql": [
         "18"
-      ]
+      ],
+      "rev": "885251cf4dcb4853d7fa253f56e382d84d5f0821"
     },
     "1.4.4": {
       "hash": "sha256-z+8/BqIlHwlMnuIzMz6eylmYbSmhtsNt7TJf/CxbdVw=",
@@ -739,7 +741,8 @@
         "15",
         "17",
         "18"
-      ]
+      ],
+      "rev": "104f78d27b607076b49f22927ba33828fd0a98a0"
     }
   },
   "supabase_vault": {

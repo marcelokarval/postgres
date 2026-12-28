@@ -12,7 +12,13 @@ on:
     paths:
       - 'Dockerfile-18'
       - 'nix/**'
+      - 'flake.nix'
+      - 'flake.lock'
+      - '.github/actions/nix-install-ephemeral/**'
       - 'scripts/validate-pg18.sh'
+      - 'scripts/check-pg18-sources.py'
+      - 'scripts/check-pg18-harness.py'
+      - 'scripts/test-pg18-harness.py'
       - 'scripts/triage-pg18-failure.sh'
       - 'scripts/promote-pg18-safe-outs.sh'
       - '.github/workflows/pg18-validation.yml'
@@ -23,7 +29,13 @@ on:
     paths:
       - 'Dockerfile-18'
       - 'nix/**'
+      - 'flake.nix'
+      - 'flake.lock'
+      - '.github/actions/nix-install-ephemeral/**'
       - 'scripts/validate-pg18.sh'
+      - 'scripts/check-pg18-sources.py'
+      - 'scripts/check-pg18-harness.py'
+      - 'scripts/test-pg18-harness.py'
       - 'scripts/triage-pg18-failure.sh'
       - 'scripts/promote-pg18-safe-outs.sh'
       - '.github/workflows/pg18-validation.yml'
@@ -36,57 +48,240 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  pg18-build-and-checks:
-    name: PG18 build + checks
+  pg18-sources:
+    name: PG18 source audit
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 360
     steps:
       - name: Checkout repo
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - name: Install Nix
         uses: ./.github/actions/nix-install-ephemeral
-        with:
-          push-to-cache: 'false'
 
-      - name: Run PG18 build/check validation
-        run: scripts/validate-pg18.sh --skip-docker-build --skip-docker-test
+      - name: Check generated PG18 harnesses
+        run: |
+          python3 scripts/test-pg18-harness.py
+          python3 scripts/check-pg18-harness.py
 
-      - name: Upload PG18 build/check logs
-        if: always()
+      - name: Source audit
+        id: validation
+        run: scripts/validate-pg18.sh --phase sources --skip-docker-build --skip-docker-test
+
+      - name: Upload source audit logs
+        if: ${{ always() && steps.validation.outcome != 'skipped' }}
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
         with:
-          name: pg18-build-and-checks-logs
-          path: |
-            tmp/pg18-validation/
+          name: pg18-sources-logs-${{ github.run_attempt }}
+          path: tmp/pg18-validation/
+          if-no-files-found: warn
+
+  pg18-build:
+    name: PG18 build (${{ matrix.phase }})
+    needs: pg18-sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      slim_artifact_id: ${{ steps.upload_seed.outputs.artifact-id }}
+      slim_seed_sha256: ${{ steps.seed_sha.outputs.sha256 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [full, slim]
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Install Nix
+        uses: ./.github/actions/nix-install-ephemeral
+
+      - name: Restore Nix store cache
+        id: cache_restore
+        continue-on-error: true
+        uses: nix-community/cache-nix-action/restore@7df957e333c1e5da7721f60227dbba6d06080569 # v7; upstream commit verified
+        with:
+          primary-key: pg18-nix-v2-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ matrix.phase }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-prefixes-first-match: pg18-nix-v2-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ matrix.phase }}-
+
+      - name: Report cache restore failure
+        if: ${{ steps.cache_restore.outcome == 'failure' }}
+        run: echo '::warning::Nix cache restore failed; validation will continue.'
+
+      - name: Report build output availability
+        continue-on-error: true
+        env:
+          PG18_BUILD_PHASE: ${{ matrix.phase }}
+        run: |
+          if [[ "$PG18_BUILD_PHASE" == slim ]]; then
+            attr=psql_18_slim
+          else
+            attr=psql_18
+          fi
+          output=$(nix eval --raw ".#legacyPackages.x86_64-linux.${attr}.bin.outPath")
+          if nix path-info "$output" >/dev/null 2>&1; then
+            echo "$attr output is present in the local Nix store: $output"
+          else
+            echo "$attr output is absent from the local Nix store: $output"
+          fi
+
+      - name: Run validation phase
+        id: validation
+        env:
+          PG18_DOCKER_SEED_EXPORT_DIR: ${{ matrix.phase == 'slim' && format('{0}/pg18-seed', runner.temp) || '' }}
+        run: scripts/validate-pg18.sh --phase ${{ matrix.phase }} --skip-docker-build --skip-docker-test
+
+      - name: Calculate slim seed SHA256
+        if: ${{ matrix.phase == 'slim' }}
+        id: seed_sha
+        run: |
+          set -eo pipefail
+          sha256=$(sha256sum "$RUNNER_TEMP/pg18-seed/seed.nix.gz" | cut -d ' ' -f 1)
+          echo "sha256=$sha256" >> "$GITHUB_OUTPUT"
+
+      - name: Upload slim seed
+        if: ${{ matrix.phase == 'slim' }}
+        id: upload_seed
+        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
+        with:
+          name: pg18-slim-seed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pg18-seed/seed.nix.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+      - name: Upload logs
+        if: ${{ always() && steps.validation.outcome != 'skipped' }}
+        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
+        with:
+          name: pg18-${{ matrix.phase }}-logs-${{ github.run_attempt }}
+          path: tmp/pg18-validation/
+          if-no-files-found: warn
+
+      - name: Save completed Nix store cache
+        id: cache_save
+        continue-on-error: true
+        if: ${{ success() && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/develop' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch'))) }}
+        uses: nix-community/cache-nix-action/save@7df957e333c1e5da7721f60227dbba6d06080569 # v7
+        with:
+          primary-key: pg18-nix-v2-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-${{ matrix.phase }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Report cache save failure
+        if: ${{ steps.cache_save.outcome == 'failure' }}
+        run: echo '::warning::Nix cache save failed; future runs may build cold.'
+
+  pg18-checks:
+    name: PG18 checks (${{ matrix.phase }})
+    needs: [pg18-sources, pg18-build]
+    if: ${{ always() && !cancelled() && needs.pg18-sources.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [checks-extensions, checks-pgmq, checks-postgis, checks-packages]
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Install Nix
+        uses: ./.github/actions/nix-install-ephemeral
+
+      - name: Restore Nix store cache
+        id: cache_restore
+        continue-on-error: true
+        uses: nix-community/cache-nix-action/restore@7df957e333c1e5da7721f60227dbba6d06080569 # v7; upstream commit verified
+        with:
+          primary-key: pg18-nix-v2-2.34.6-${{ runner.os }}-${{ hashFiles('flake.lock') }}-full-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Report cache restore failure
+        if: ${{ steps.cache_restore.outcome == 'failure' }}
+        run: echo '::warning::Nix cache restore failed; validation will continue.'
+
+      - name: Report build output availability
+        continue-on-error: true
+        env:
+          PG18_BUILD_PHASE: ${{ matrix.phase }}
+        run: |
+          if [[ "$PG18_BUILD_PHASE" == slim ]]; then
+            attr=psql_18_slim
+          else
+            attr=psql_18
+          fi
+          output=$(nix eval --raw ".#legacyPackages.x86_64-linux.${attr}.bin.outPath")
+          if nix path-info "$output" >/dev/null 2>&1; then
+            echo "$attr output is present in the local Nix store: $output"
+          else
+            echo "$attr output is absent from the local Nix store: $output"
+          fi
+
+      - name: Run validation phase
+        id: validation
+        run: scripts/validate-pg18.sh --phase ${{ matrix.phase }} --skip-docker-build --skip-docker-test
+
+      - name: Upload logs
+        if: ${{ always() && steps.validation.outcome != 'skipped' }}
+        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
+        with:
+          name: pg18-${{ matrix.phase }}-logs-${{ github.run_attempt }}
+          path: tmp/pg18-validation/
           if-no-files-found: warn
 
   pg18-docker-runtime:
     name: PG18 docker runtime
-    needs: pg18-build-and-checks
+    needs: [pg18-sources, pg18-build, pg18-checks]
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.docker_test }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 360
     steps:
       - name: Checkout repo
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - name: Install Nix
         uses: ./.github/actions/nix-install-ephemeral
-        with:
-          push-to-cache: 'false'
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
 
+      - name: Validate slim seed metadata
+        env:
+          SEED_ID: ${{ needs.pg18-build.outputs.slim_artifact_id }}
+          SEED_SHA: ${{ needs.pg18-build.outputs.slim_seed_sha256 }}
+        run: |
+          [[ "$SEED_ID" =~ ^[0-9]+$ && "$SEED_SHA" =~ ^[0-9a-f]{64}$ ]] || {
+            echo '::error::Missing or invalid slim seed artifact ID or SHA256'
+            exit 1
+          }
+
+      - name: Download slim seed from this run
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          artifact-ids: ${{ needs.pg18-build.outputs.slim_artifact_id }}
+          path: ${{ runner.temp }}/pg18-seed
+          merge-multiple: true
+
+      - name: Verify and import slim seed for runtime test
+        env:
+          SEED_SHA: ${{ needs.pg18-build.outputs.slim_seed_sha256 }}
+        run: |
+          set -o pipefail
+          seed="$RUNNER_TEMP/pg18-seed/seed.nix.gz"
+          test -s "$seed"
+          printf '%s  %s\n' "$SEED_SHA" "$seed" | sha256sum --check
+          gzip -dc "$seed" | sudo /nix/var/nix/profiles/default/bin/nix-store --import
+          output=$(nix eval --raw path:.#psql_18_slim/bin.outPath)
+          nix-store --check-validity "$output"
+
       - name: Run PG18 Dockerfile-18 validation
+        env:
+          PG18_DOCKER_SEED_DIR: ${{ runner.temp }}/pg18-seed
+          PG18_DOCKER_SEED_SHA256: ${{ needs.pg18-build.outputs.slim_seed_sha256 }}
         run: scripts/validate-pg18.sh --skip-nix-builds
 
       - name: Upload PG18 docker runtime logs
         if: always()
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808 # v4.3.0
         with:
-          name: pg18-docker-runtime-logs
+          name: pg18-docker-runtime-logs-${{ github.run_attempt }}
           path: |
             tmp/pg18-validation/
           if-no-files-found: warn

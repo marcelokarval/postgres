@@ -1,0 +1,131 @@
+Linux
+Python 3.12.16
+v24.24.0
+2.4.1
+postgres (PostgreSQL) 18.4
+COMMAND map12: python3 scripts/test-pg18-ci-impact.py && python3 scripts/test-pg18-check-results.py && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py && python3 examples/fastapi/tests/test_sdk_download.py && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-mermaid.py --dependencies /tmp/mer12 && python3 scripts/test-platform-docs.py -v
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.058s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.266s
+
+OK
+6 workflows classified
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.104s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.006s
+
+OK
+test_BR_ADR_EX (__main__.Scenarios.test_BR_ADR_EX) ... ok
+BR-ADR-EX: PASS T0
+test_BR_ADR_OK (__main__.Scenarios.test_BR_ADR_OK) ... ok
+BR-ADR-OK: PASS T0
+test_BR_BASELINE_EX (__main__.Scenarios.test_BR_BASELINE_EX) ... ok
+BR-BASELINE-EX: PASS T0
+test_BR_BASELINE_OK (__main__.Scenarios.test_BR_BASELINE_OK) ... ok
+BR-BASELINE-OK: PASS T0
+test_BR_DOCSYNC_EX (__main__.Scenarios.test_BR_DOCSYNC_EX) ... ok
+BR-DOCSYNC-EX: PASS T0
+test_BR_DOCSYNC_OK (__main__.Scenarios.test_BR_DOCSYNC_OK) ... ok
+GOV-01: 29 capabilities, 5 entry points, 20 pages
+BR-DOCSYNC-OK: PASS T0
+test_BR_GUIDE_EX (__main__.Scenarios.test_BR_GUIDE_EX) ... ok
+BR-GUIDE-EX: PASS T0
+test_BR_GUIDE_OK (__main__.Scenarios.test_BR_GUIDE_OK) ... ok
+BR-GUIDE-OK: PASS T0
+test_BR_MAP_EX (__main__.Scenarios.test_BR_MAP_EX) ... ok
+BR-MAP-EX: PASS T0
+test_BR_MAP_OK (__main__.Scenarios.test_BR_MAP_OK) ... ok
+GOV-01: 29 capabilities, 5 entry points, 20 pages
+BR-MAP-OK: PASS T0
+test_BR_NAMING_EX (__main__.Scenarios.test_BR_NAMING_EX) ... ok
+BR-NAMING-EX: PASS T0
+test_BR_NAMING_OK (__main__.Scenarios.test_BR_NAMING_OK) ... ok
+BR-NAMING-OK: PASS T0
+test_BR_READY_EX (__main__.Scenarios.test_BR_READY_EX) ... ok
+BR-READY-EX: PASS T0
+test_BR_READY_OK (__main__.Scenarios.test_BR_READY_OK) ... ok
+BR-READY-OK: PASS T0
+test_BR_TRACE_EX (__main__.Scenarios.test_BR_TRACE_EX) ... ok
+BR-TRACE-EX: PASS T0
+test_BR_TRACE_OK (__main__.Scenarios.test_BR_TRACE_OK) ... ok
+BR-TRACE-OK: PASS T0
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.854s
+
+OK
+BR-DOCSYNC-OK: Mermaid syntax PASS T0
+BR-DOCSYNC-EX: invalid Mermaid rejected PASS T0
+test_all_entries_and_links (__main__.DocumentTests.test_all_entries_and_links) ... ok
+test_break_link (__main__.DocumentTests.test_break_link) ... ok
+test_documentation_impact (__main__.DocumentTests.test_documentation_impact) ... ok
+test_missing_evidence (__main__.DocumentTests.test_missing_evidence) ... ok
+test_missing_source (__main__.DocumentTests.test_missing_source) ... ok
+test_reference_and_anchor (__main__.DocumentTests.test_reference_and_anchor) ... ok
+test_removed_capability (__main__.DocumentTests.test_removed_capability) ... ok
+test_stale_entry (__main__.DocumentTests.test_stale_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.264s
+
+OK
+GOV-01: 29 capabilities, 5 entry points, 20 pages
+PASS BR-MAP-OK
+PASS BR-MAP-EX
+PASS BR-DOCSYNC-OK
+PASS BR-DOCSYNC-EX
+PASS map12
+COMMAND swarm12: python3 scripts/test-swarm-load.py --offline && /tmp/py11/bin/python scripts/test-swarm-load.py
+T0: perfil local gerado; excesso de buffers e tag mutável rejeitados
+T0: perfil local gerado; excesso de buffers e tag mutável rejeitados
+{"client_errors": [], "clients": 25, "declared_limit": "2048M", "healthcheck_sql": true, "iterations_per_client": 8, "measurement_errors": [], "memory_limit_enforced": false, "mode": "native-local-not-T2", "observed_restarts": 0, "peak_pss_mib": 110.26, "plans": [[0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 2, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 2, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 2, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 1, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]], [0, 0, [[2, 0, [[0, 0, [[0, 0, []]]]]]]]], "plans_with_workers_launched": 4, "plans_with_workers_planned": 25, "postgres": "postgres (PostgreSQL) 18.4", "postmaster_start_unchanged": true, "rows": 200000, "seconds": 1.44, "server_error_lines": 0}
+PASS swarm12
+COMMAND atomic12: /tmp/py11/bin/python scripts/test-atomic-pg18.py
+test_concurrent_installers (__main__.AtomicPG18.test_concurrent_installers) ... ok
+test_rollback_and_reapply (__main__.AtomicPG18.test_rollback_and_reapply) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.254s
+
+OK
+PASS atomic12
+COMMAND lab12: bash -n scripts/proof-ddl-base-lab.sh && bash -n scripts/proof-prop4you-lfg-jsonschema-registry.sh && bash -n scripts/proof-prop4you-lfg-projection-candidate-board.sh && bash -n scripts/proof-prop4you-lfg-systemarea-autocomplete-geography.sh && bash -n scripts/proof-prop4you-ddl-lab.sh && python3 scripts/test-ddl-lab-guard.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.588s
+
+OK
+PASS lab12
+COMMAND tenant12: node packages/karval-pglite/pool-candidate.mjs
+PASS database/candidates/tenant/0014_pool.sql
+PASS database/candidates/tenant/test_pool.sql
+PASS tenant12
+COMMAND json12: node packages/karval-pglite/envelope-candidate.mjs
+PASS database/ddl/base/0006_jsonb_contract_helpers.sql
+PASS database/ddl/base/0007_search_normalization.sql
+PASS database/candidates/jsonb/0013_jsonb.sql
+PASS database/candidates/jsonb/0015_envelope.sql
+PASS database/candidates/jsonb/test_envelope.sql
+PASS json12
+COMMAND validate: openspec validate --all --strict --no-interactive && python3 scripts/check-platform-docs.py
+✓ change/add-fastapi-contracts
+✓ change/add-pglite-agent-labs
+✓ change/add-platform-baseline
+✓ change/deliver-durable-events
+✓ change/enforce-domain-invariants
+✓ change/harden-pg18-distribution
+✓ change/make-ddl-installs-atomic
+✓ change/verify-platform-readiness
+Totals: 8 passed, 0 failed (8 items)
+GOV-01: 29 capabilities, 5 entry points, 20 pages
+PASS validate

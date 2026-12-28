@@ -1,0 +1,2 @@
+# Apenas para os testes de integração; use um ambiente virtual.
+psycopg[binary]==3.2.13

@@ -111,6 +111,13 @@
             psql_orioledb-17 = self'.packages."psql_orioledb-17/bin";
             inherit (self'.packages) pg_regress;
           };
+          docker-image-test-pg18 = pkgs.callPackage ./docker-image-test.nix {
+            dedicatedPg18 = true;
+            psql_18 = self'.packages."psql_18_slim/bin";
+            pg_regress = pkgs.callPackage ../ext/pg_regress.nix {
+              postgresql = pkgs.postgresql_18.override { systemdSupport = false; };
+            };
+          };
           cli-smoke-test = pkgs.callPackage ./cli-smoke-test.nix {
             inherit (self'.packages) supabase-cli;
             inherit (pkgs) yq;

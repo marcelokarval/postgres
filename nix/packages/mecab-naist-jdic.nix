@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
   version = "0.6.3b-20111013";
 
   src = fetchurl {
-    url = "https://github.com/supabase/mecab-naist-jdic/raw/main/mecab-naist-jdic-${version}.tar.gz";
+    url = "https://raw.githubusercontent.com/supabase/mecab-naist-jdic/a19e241dbb3df6d7a0e6d32bf1c128f94390c515/mecab-naist-jdic-${version}.tar.gz";
     sha256 = "sha256-yzdwDcmne5U/K/OxW0nP7NZ4SFMKLPirywm1lMpWKMw=";
   };
 
