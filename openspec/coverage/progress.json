@@ -551,22 +551,19 @@
   },
   "add-platform-baseline/4.1": {
     "state": "DONE",
-    "owner": "impl25",
+    "owner": "ci26",
     "executor": {
-      "name": "impl25",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "impl25"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "impl25",
-      "worktree": "impl25",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
-        ".github/workflows/pg18-validation.yml",
-        "scripts/validate-pg18.sh",
-        "Dockerfile-18",
-        "scripts/test-workflows.py",
+        "docs/operations/agent-delivery.md",
         "docs/operations/nix-reuse.md",
         "docs/governance/pg18-actions.md",
         "docs/canonical-docs-index.md",
@@ -576,27 +573,27 @@
         "llms-full.txt"
       ]
     },
-    "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "d13c463dabd52f8de3b8de91cc8c7043607185992cb3ce40125e70582606c6c2",
     "scope": {
       ".github/workflows/ci.yml": "2483711e9b825439eece35087ac1bf1c2a3463b5683a3da3b57572b099f763ce",
       ".github/workflows/openspec-coverage.yml": "3d8841b48c1d641af1419403d4ae09247de909bab0040d1fd0c2d5fc2b5980ab",
       ".github/workflows/pg18-validation.yml": "8159adb522187fd8227dc846b2424f208e249830e8a56a3b10d1a8fa1ddc0bf3",
-      "AGENTS.md": "b1305476f904279acde1445856cb6b53653da0e98bf8e7365f930aa32db73ddd",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
       "Dockerfile-18": "5152ed5ef0d8743a2c112f105049cad634b23f6d29aad4227ba738b8f4492c48",
-      "README.md": "bde0a86c878a58327b31fdbbd200ccf62057f0d403ac5af2ac3087ec23718bce",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
       "database/candidates/projections/0010_audit_minimization.sql": "a254a2c0aa6e5d6726c2717f6712bb7da24c3beb1d111d021f37052ad62e11da",
       "database/tests/domain17/domain18.sql": "f4d63dd634415a5fb3bd22b9e6a3365d207ec00347f90ec2f19b1eb2dfb88bdb",
-      "docs/canonical-docs-index.md": "48893c9a8c3a10f97eb4d4aad31d0dd07a642dd1e2b0551512df9bb3ab013800",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
       "docs/governance/authority.json": "985f581fb5e7f957534b3ac184ce626581111d3b7d3f5a194b2ddcf869b8328d",
       "docs/governance/encerramento-wave-0.md": "4a953d0725208be7ef7adddb98e843cb96e32d9a2698ae4d891db812b1052be0",
       "docs/governance/index.md": "37bcca47db2b6b085830ca010972508317a8c8af47259b85c125d8127fb94099",
-      "docs/governance/pg18-actions.md": "cef5f845b34b51a7e93d6f3cf3ef52a1d8a2bad0a737034660990f5a359f7f60",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
       "docs/operations/README.md": "c80a084ac966f039b1050b14187a7d7b67aa66b41c4d9e99353b2c7b8f21ea1a",
-      "docs/operations/agent-delivery.md": "808083954d5864dea7acde88032148730f96cd818860dcec746728c0132dc818",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
       "docs/operations/audit19.md": "494261206fb0c2838e5601e1deb77401499a029eec93578612a1ae180dba5c59",
       "docs/operations/domain18.md": "45dc59d028bf59cf57263ea7494e10cb936ed46b04166dedcd5f8c808437a408",
-      "docs/operations/nix-reuse.md": "fb014bf7315359d57be3b50c1da42d99b17c908ccf8e7777b2f8e1b8830f1e5f",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/operations/pg18-harness.md": "b79a15c72c58e7c4e9ea8454d7d98c617027b092ae1ee2ef209ae2f1a27f0a37",
       "docs/operations/pg18-impact.md": "d600e68fa3e7111ccfe069c33b9487d428b6d831010f7c0234f955c8fb6299b8",
       "docs/operations/pg18-proof-ci.md": "daaaf079879695634bac69122b0d68588bb7cba68340ad288d2543f514b0402a",
@@ -610,8 +607,8 @@
       "docs/platform/next-waves.md": "8c6e3c836abb58265399cae5f4c62122b6aff3be914777ca61e565e19903bf77",
       "examples/fastapi/sdk/generate.py": "3a3e7fd168ec5c8005046834e9d4ac3726b7b09e6a466ff1b5da31762e417b2e",
       "examples/fastapi/tests/test_sdk_download.py": "9f1d881867d922f83e521dc2796e275bb40b36dcef8d892123fcf3b39bb5a149",
-      "llms-full.txt": "58c0941f8e6c11519901651e4b8b482ce058838f76262417926785776812f30c",
-      "llms.txt": "4f7612b35dc7064ddfaa1521d06c2f479e73d5f39a861042709b960d84eb940f",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "nix/apps.nix": "be0b0a1dc592695d130937de9b66872df28226a0705c94d7f8a2b05b727ec2fc",
       "nix/checks.nix": "7f227ec93a3e9e06d0a0b04bb9bfadee3d0f1cb152207a6307650186390b4d46",
       "nix/packages/default.nix": "510cd69b067298ad6364a313ce4e03cad870636c39fbf16bdee09cdd5b12b3c5",
@@ -629,6 +626,7 @@
       "openspec/evidence/pg18-cache-22/checks.txt": "00b25a014d234c3ff4fe9636780364a65ce8a99e5f93d8174ef5fb3c2d130f1f",
       "openspec/evidence/pg18-fix-19/checks.txt": "b4e23cffd8e642ee89b51f6aa2de058b6d88ffce49f2b8c46c696dbc7062c840",
       "openspec/evidence/pg18-harness-23/checks.txt": "47e51c0e2774762152c8f70f91d58181d6c12a6743d50926223f199233f822c8",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "openspec/evidence/pg18-preflight-21/checks.txt": "cc05038835ecb9a7118199645403af1170d8a81e2d9249fba604ff89f48ba277",
       "openspec/evidence/pg18-proof-20/checks.txt": "4ff1eb893ac80882700296b889109ccb0ec2533776929fe97a4ccdfb1b84291d",
       "scripts/check-mermaid.mjs": "dacd21436fc5d083f46f88442024f05c2e591bda1dbe44d48ecd7b87dfc90596",
@@ -659,31 +657,31 @@
         "case": "BR-MAP-OK",
         "level": "T0",
         "status": "PASS",
-        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")'",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "os cinco documentos de entrada apontam ao mesmo estado e SHA",
         "observed": "BR-MAP-OK PASS T0",
         "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
-        "artifact": "pg18-artifact-25/checks.txt",
-        "sha256": "c2ead769007294a9334f81b272c6f6913a2a06dbf25efecafe1a312736683ea4"
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       },
       {
         "case": "BR-MAP-EX",
         "level": "T0",
         "status": "PASS",
-        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")'",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "falhar com caminho e identificador",
         "observed": "BR-MAP-EX PASS T0",
         "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
-        "artifact": "pg18-artifact-25/checks.txt",
-        "sha256": "c2ead769007294a9334f81b272c6f6913a2a06dbf25efecafe1a312736683ea4"
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "d13c463dabd52f8de3b8de91cc8c7043607185992cb3ce40125e70582606c6c2",
-        "scope_sha256": "d7a4a3af6d291087a0e8e5e49ad223ff6bc1bb1a2f46f82507559222a7d4ed62",
-        "results_sha256": "de7edfc39a5325c7f5f4179a5c81fb9f8075dfa21b45f8f69a156de16be9d369",
+        "scope_sha256": "f6ae859194b4585ebdb3aef04858fe1af67af63b27ef727566b4d6aadb2020a2",
+        "results_sha256": "ea7fbfa8e2f4cae49197c75962cfe0be3c895caf471c2d970652c176e1930ac5",
         "cases": [
           {
             "case": "BR-MAP-OK",
@@ -696,17 +694,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech25",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "d13c463dabd52f8de3b8de91cc8c7043607185992cb3ce40125e70582606c6c2",
-        "scope_sha256": "d7a4a3af6d291087a0e8e5e49ad223ff6bc1bb1a2f46f82507559222a7d4ed62",
-        "results_sha256": "de7edfc39a5325c7f5f4179a5c81fb9f8075dfa21b45f8f69a156de16be9d369",
+        "scope_sha256": "f6ae859194b4585ebdb3aef04858fe1af67af63b27ef727566b4d6aadb2020a2",
+        "results_sha256": "ea7fbfa8e2f4cae49197c75962cfe0be3c895caf471c2d970652c176e1930ac5",
         "cases": [
           {
             "case": "BR-MAP-OK",
@@ -719,7 +717,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem25",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
@@ -1274,29 +1272,43 @@
   },
   "add-platform-baseline/4.7": {
     "state": "DONE",
-    "owner": "gov20",
+    "owner": "ci26",
     "executor": {
-      "name": "gov20",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "gov20"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "gov20",
-      "worktree": "gov20",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
         "docs/operations/agent-delivery.md",
-        "scripts/test-governance-proof.py"
+        "docs/operations/nix-reuse.md",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt"
       ]
     },
-    "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "1882fcf12916a35369051e576eaac4924ba7f6d0ed8f39d77c51ebe4ae98b3e6",
     "scope": {
-      "docs/operations/agent-delivery.md": "808083954d5864dea7acde88032148730f96cd818860dcec746728c0132dc818",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
       "openspec/evidence/gov-fix-20/checks.txt": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
       "scripts/test-governance-proof.py": "991c1335975f0ca1e2d4af614c86b134e28b64e08fbd7f4731e6d55c4501cb9b",
       "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba"
@@ -1306,31 +1318,31 @@
         "case": "BR-DONE-OK",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "registrar evidência, SHA e revisão independente antes de fechar tarefa",
         "observed": "BR-DONE-OK PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       },
       {
         "case": "BR-DONE-EX",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "manter tarefa aberta e impedir archive",
         "observed": "BR-DONE-EX PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "1882fcf12916a35369051e576eaac4924ba7f6d0ed8f39d77c51ebe4ae98b3e6",
-        "scope_sha256": "149ef5b092ab5a19ed6ee3a125ca182fcc407e03facfcad7ab381b40d5386d1e",
-        "results_sha256": "b6febf90beac700dd33fd720bd4ef7e2cf78ee715a02ac3bed0dcd5ac8995729",
+        "scope_sha256": "3a4760953641cdcf7318ac92bdfb27d9dd85e5326a4c52b34ccefe46136a4ae3",
+        "results_sha256": "0fae76497c6209d1de55a60bbd573683252acc2d10748a2862a7ee54321efb40",
         "cases": [
           {
             "case": "BR-DONE-OK",
@@ -1343,17 +1355,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech20",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "1882fcf12916a35369051e576eaac4924ba7f6d0ed8f39d77c51ebe4ae98b3e6",
-        "scope_sha256": "149ef5b092ab5a19ed6ee3a125ca182fcc407e03facfcad7ab381b40d5386d1e",
-        "results_sha256": "b6febf90beac700dd33fd720bd4ef7e2cf78ee715a02ac3bed0dcd5ac8995729",
+        "scope_sha256": "3a4760953641cdcf7318ac92bdfb27d9dd85e5326a4c52b34ccefe46136a4ae3",
+        "results_sha256": "0fae76497c6209d1de55a60bbd573683252acc2d10748a2862a7ee54321efb40",
         "cases": [
           {
             "case": "BR-DONE-OK",
@@ -1366,7 +1378,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem20",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
@@ -1477,29 +1489,43 @@
   },
   "add-platform-baseline/4.9": {
     "state": "DONE",
-    "owner": "gov20",
+    "owner": "ci26",
     "executor": {
-      "name": "gov20",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "gov20"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "gov20",
-      "worktree": "gov20",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
         "docs/operations/agent-delivery.md",
-        "scripts/test-governance-proof.py"
+        "docs/operations/nix-reuse.md",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt"
       ]
     },
-    "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "25a9577f9e0e5de1704169f0d5115ded760af62aa53542afc633a9072b14106e",
     "scope": {
-      "docs/operations/agent-delivery.md": "808083954d5864dea7acde88032148730f96cd818860dcec746728c0132dc818",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
       "openspec/evidence/gov-fix-20/checks.txt": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
       "scripts/test-governance-proof.py": "991c1335975f0ca1e2d4af614c86b134e28b64e08fbd7f4731e6d55c4501cb9b",
       "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba"
@@ -1509,31 +1535,31 @@
         "case": "BR-REVIEW-OK",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "registrar parecer por cenário com commit e ação corretiva quando necessária",
         "observed": "BR-REVIEW-OK PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       },
       {
         "case": "BR-REVIEW-EX",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "invalidar aceite anterior e repetir testes afetados",
         "observed": "BR-REVIEW-EX PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "25a9577f9e0e5de1704169f0d5115ded760af62aa53542afc633a9072b14106e",
-        "scope_sha256": "149ef5b092ab5a19ed6ee3a125ca182fcc407e03facfcad7ab381b40d5386d1e",
-        "results_sha256": "4c8db2c44bc4fe71ef9da3b9685bd28a3ee2613011c7603a9ccd661972d6fbe1",
+        "scope_sha256": "3a4760953641cdcf7318ac92bdfb27d9dd85e5326a4c52b34ccefe46136a4ae3",
+        "results_sha256": "8f9d29ee59f144686e69ca60663e1f28da312d5ad5c1cdeb05b5268a6ed9383a",
         "cases": [
           {
             "case": "BR-REVIEW-OK",
@@ -1546,17 +1572,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech20",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "25a9577f9e0e5de1704169f0d5115ded760af62aa53542afc633a9072b14106e",
-        "scope_sha256": "149ef5b092ab5a19ed6ee3a125ca182fcc407e03facfcad7ab381b40d5386d1e",
-        "results_sha256": "4c8db2c44bc4fe71ef9da3b9685bd28a3ee2613011c7603a9ccd661972d6fbe1",
+        "scope_sha256": "3a4760953641cdcf7318ac92bdfb27d9dd85e5326a4c52b34ccefe46136a4ae3",
+        "results_sha256": "8f9d29ee59f144686e69ca60663e1f28da312d5ad5c1cdeb05b5268a6ed9383a",
         "cases": [
           {
             "case": "BR-REVIEW-OK",
@@ -1569,7 +1595,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem20",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
@@ -1579,32 +1605,46 @@
   },
   "add-platform-baseline/4.10": {
     "state": "DONE",
-    "owner": "gov20",
+    "owner": "ci26",
     "executor": {
-      "name": "gov20",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "gov20"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "gov20",
-      "worktree": "gov20",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
         "docs/operations/agent-delivery.md",
-        "scripts/test-governance-proof.py"
+        "docs/operations/nix-reuse.md",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt"
       ]
     },
-    "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "fa5a3b1a3950ea088a7334dae87ae0d0560a08e3d35ba763bf1e6c56f7d9d832",
     "scope": {
-      "docs/operations/agent-delivery.md": "808083954d5864dea7acde88032148730f96cd818860dcec746728c0132dc818",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
       "openspec/coverage/matrix.md": "cfe9ca44515e1afead30b9b33ce7a6df766d655f79223a6b9cb0c683bbba881b",
       "openspec/coverage/scope.json": "063f8d507dd7086dd267a7bc3ba47bb74c53a355a13278d572ede82d18eb2d69",
       "openspec/coverage/semantic-review.json": "4ec69f064e7ca3c5b7932826d5475626457e9f5fdf7c3ea86669a266aabc6a54",
       "openspec/evidence/gov-fix-20/checks.txt": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
       "scripts/check-spec-coverage.py": "18cbe2e80f8daf08edc2e59a3019f98fac0b22d3c1a9123d70235369d2fdf95f",
       "scripts/test-governance-proof.py": "991c1335975f0ca1e2d4af614c86b134e28b64e08fbd7f4731e6d55c4501cb9b",
@@ -1616,31 +1656,31 @@
         "case": "BR-SEMANTIC-OK",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "gate documental confirma cobertura e revisão",
         "observed": "BR-SEMANTIC-OK PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       },
       {
         "case": "BR-SEMANTIC-EX",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "bloquear gate até nova revisão",
         "observed": "BR-SEMANTIC-EX PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "fa5a3b1a3950ea088a7334dae87ae0d0560a08e3d35ba763bf1e6c56f7d9d832",
-        "scope_sha256": "e9c5d617b2481c2888932ae8d345788c58444051f94eb0bbd81b7752f2565da9",
-        "results_sha256": "27da4f83b92bad69f2363bb9f686d76c3d03e62d3dd2332d2a786ddd114b57e2",
+        "scope_sha256": "ad56e9df2ee3afc391961ce6fb8eb7687c2f3b6e9240aa714d86daa180a27a54",
+        "results_sha256": "6c3f24e575450243ca67ed4312fe5228d58e6dfc42f17875cd9a400c2fc8d283",
         "cases": [
           {
             "case": "BR-SEMANTIC-OK",
@@ -1653,17 +1693,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech20",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "fa5a3b1a3950ea088a7334dae87ae0d0560a08e3d35ba763bf1e6c56f7d9d832",
-        "scope_sha256": "e9c5d617b2481c2888932ae8d345788c58444051f94eb0bbd81b7752f2565da9",
-        "results_sha256": "27da4f83b92bad69f2363bb9f686d76c3d03e62d3dd2332d2a786ddd114b57e2",
+        "scope_sha256": "ad56e9df2ee3afc391961ce6fb8eb7687c2f3b6e9240aa714d86daa180a27a54",
+        "results_sha256": "6c3f24e575450243ca67ed4312fe5228d58e6dfc42f17875cd9a400c2fc8d283",
         "cases": [
           {
             "case": "BR-SEMANTIC-OK",
@@ -1676,7 +1716,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem20",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
@@ -1686,32 +1726,46 @@
   },
   "add-platform-baseline/4.11": {
     "state": "DONE",
-    "owner": "gov20",
+    "owner": "ci26",
     "executor": {
-      "name": "gov20",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "gov20"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "gov20",
-      "worktree": "gov20",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
         "docs/operations/agent-delivery.md",
-        "scripts/test-governance-proof.py"
+        "docs/operations/nix-reuse.md",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt"
       ]
     },
-    "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "bf2e5f9f16e6dc86e69151a44ee81cbd768e35189242b318bed47a624ca40a94",
     "scope": {
-      "docs/operations/agent-delivery.md": "808083954d5864dea7acde88032148730f96cd818860dcec746728c0132dc818",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
       "openspec/coverage/matrix.md": "cfe9ca44515e1afead30b9b33ce7a6df766d655f79223a6b9cb0c683bbba881b",
       "openspec/coverage/scope.json": "063f8d507dd7086dd267a7bc3ba47bb74c53a355a13278d572ede82d18eb2d69",
       "openspec/coverage/semantic-review.json": "4ec69f064e7ca3c5b7932826d5475626457e9f5fdf7c3ea86669a266aabc6a54",
       "openspec/evidence/gov-fix-20/checks.txt": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
       "scripts/check-spec-coverage.py": "18cbe2e80f8daf08edc2e59a3019f98fac0b22d3c1a9123d70235369d2fdf95f",
       "scripts/test-governance-proof.py": "991c1335975f0ca1e2d4af614c86b134e28b64e08fbd7f4731e6d55c4501cb9b",
@@ -1723,31 +1777,31 @@
         "case": "BR-SCOPECHANGE-OK",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "matriz e registro de revisão crescem juntos",
         "observed": "BR-SCOPECHANGE-OK PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       },
       {
         "case": "BR-SCOPECHANGE-EX",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "reprovar comparação com baseline",
         "observed": "BR-SCOPECHANGE-EX PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "bf2e5f9f16e6dc86e69151a44ee81cbd768e35189242b318bed47a624ca40a94",
-        "scope_sha256": "e9c5d617b2481c2888932ae8d345788c58444051f94eb0bbd81b7752f2565da9",
-        "results_sha256": "6a2cbc689d87ae07138e9ee0434df57f5d5f8fec9cacb3ac74715b7f952e0f65",
+        "scope_sha256": "ad56e9df2ee3afc391961ce6fb8eb7687c2f3b6e9240aa714d86daa180a27a54",
+        "results_sha256": "c8189d6a4d343a9b5fbbbb98da844929495286694fe6cbb082f92e9e99026a86",
         "cases": [
           {
             "case": "BR-SCOPECHANGE-OK",
@@ -1760,17 +1814,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech20",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "bf2e5f9f16e6dc86e69151a44ee81cbd768e35189242b318bed47a624ca40a94",
-        "scope_sha256": "e9c5d617b2481c2888932ae8d345788c58444051f94eb0bbd81b7752f2565da9",
-        "results_sha256": "6a2cbc689d87ae07138e9ee0434df57f5d5f8fec9cacb3ac74715b7f952e0f65",
+        "scope_sha256": "ad56e9df2ee3afc391961ce6fb8eb7687c2f3b6e9240aa714d86daa180a27a54",
+        "results_sha256": "c8189d6a4d343a9b5fbbbb98da844929495286694fe6cbb082f92e9e99026a86",
         "cases": [
           {
             "case": "BR-SCOPECHANGE-OK",
@@ -1783,7 +1837,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem20",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
@@ -1793,124 +1847,19 @@
   },
   "add-platform-baseline/4.12": {
     "state": "DONE",
-    "owner": "gov20",
+    "owner": "ci26",
     "executor": {
-      "name": "gov20",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "gov20"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "gov20",
-      "worktree": "gov20",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
         "docs/operations/agent-delivery.md",
-        "scripts/test-governance-proof.py"
-      ]
-    },
-    "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
-    "fingerprint": "d91dddcdfe0a50eaebf7c922e364c5f0caea6ee71ae477ecb4fbb4a48f736e2a",
-    "scope": {
-      "docs/operations/agent-delivery.md": "808083954d5864dea7acde88032148730f96cd818860dcec746728c0132dc818",
-      "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
-      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
-      "openspec/evidence/gov-fix-20/checks.txt": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c",
-      "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
-      "scripts/test-governance-proof.py": "991c1335975f0ca1e2d4af614c86b134e28b64e08fbd7f4731e6d55c4501cb9b",
-      "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba"
-    },
-    "results": [
-      {
-        "case": "BR-EVIDENCE-OK",
-        "level": "T0",
-        "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
-        "expected": "marcar documental revisado e evidência funcional pendente",
-        "observed": "BR-EVIDENCE-OK PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
-      },
-      {
-        "case": "BR-EVIDENCE-EX",
-        "level": "T0",
-        "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
-        "expected": "manter aberta",
-        "observed": "BR-EVIDENCE-EX PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
-      }
-    ],
-    "reviews": [
-      {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
-        "fingerprint": "d91dddcdfe0a50eaebf7c922e364c5f0caea6ee71ae477ecb4fbb4a48f736e2a",
-        "scope_sha256": "149ef5b092ab5a19ed6ee3a125ca182fcc407e03facfcad7ab381b40d5386d1e",
-        "results_sha256": "dbb1689a9345a045974fb27293738692a8ae182f78fb3f03cf228498105d93cb",
-        "cases": [
-          {
-            "case": "BR-EVIDENCE-OK",
-            "level": "T0",
-            "verdict": "APPROVED"
-          },
-          {
-            "case": "BR-EVIDENCE-EX",
-            "level": "T0",
-            "verdict": "APPROVED"
-          }
-        ],
-        "reviewer": "tech20",
-        "model": "Sol 6.2",
-        "effort": "high",
-        "kind": "technical",
-        "verdict": "APPROVED"
-      },
-      {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
-        "fingerprint": "d91dddcdfe0a50eaebf7c922e364c5f0caea6ee71ae477ecb4fbb4a48f736e2a",
-        "scope_sha256": "149ef5b092ab5a19ed6ee3a125ca182fcc407e03facfcad7ab381b40d5386d1e",
-        "results_sha256": "dbb1689a9345a045974fb27293738692a8ae182f78fb3f03cf228498105d93cb",
-        "cases": [
-          {
-            "case": "BR-EVIDENCE-OK",
-            "level": "T0",
-            "verdict": "APPROVED"
-          },
-          {
-            "case": "BR-EVIDENCE-EX",
-            "level": "T0",
-            "verdict": "APPROVED"
-          }
-        ],
-        "reviewer": "sem20",
-        "model": "Sol 6.2",
-        "effort": "high",
-        "kind": "semantic",
-        "verdict": "APPROVED"
-      }
-    ]
-  },
-  "add-platform-baseline/4.13": {
-    "state": "DONE",
-    "owner": "impl25",
-    "executor": {
-      "name": "impl25",
-      "model": "Terra 6.1",
-      "effort": "high",
-      "worktree": "impl25"
-    },
-    "reservation": {
-      "owner": "impl25",
-      "worktree": "impl25",
-      "phase": "before-implementation",
-      "paths": [
-        ".github/workflows/pg18-validation.yml",
-        "scripts/validate-pg18.sh",
-        "Dockerfile-18",
-        "scripts/test-workflows.py",
         "docs/operations/nix-reuse.md",
         "docs/governance/pg18-actions.md",
         "docs/canonical-docs-index.md",
@@ -1920,27 +1869,143 @@
         "llms-full.txt"
       ]
     },
-    "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
+    "fingerprint": "d91dddcdfe0a50eaebf7c922e364c5f0caea6ee71ae477ecb4fbb4a48f736e2a",
+    "scope": {
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
+      "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
+      "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
+      "openspec/evidence/gov-fix-20/checks.txt": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
+      "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
+      "scripts/test-governance-proof.py": "991c1335975f0ca1e2d4af614c86b134e28b64e08fbd7f4731e6d55c4501cb9b",
+      "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba"
+    },
+    "results": [
+      {
+        "case": "BR-EVIDENCE-OK",
+        "level": "T0",
+        "status": "PASS",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
+        "expected": "marcar documental revisado e evidência funcional pendente",
+        "observed": "BR-EVIDENCE-OK PASS T0",
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
+      },
+      {
+        "case": "BR-EVIDENCE-EX",
+        "level": "T0",
+        "status": "PASS",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
+        "expected": "manter aberta",
+        "observed": "BR-EVIDENCE-EX PASS T0",
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
+      }
+    ],
+    "reviews": [
+      {
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
+        "fingerprint": "d91dddcdfe0a50eaebf7c922e364c5f0caea6ee71ae477ecb4fbb4a48f736e2a",
+        "scope_sha256": "3a4760953641cdcf7318ac92bdfb27d9dd85e5326a4c52b34ccefe46136a4ae3",
+        "results_sha256": "599ed0da211dd88f88bd451c0f56a03057c8dab5a9564c7d0b2b2a1a8ed4ed6d",
+        "cases": [
+          {
+            "case": "BR-EVIDENCE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-EVIDENCE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ],
+        "reviewer": "tech26",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "kind": "technical",
+        "verdict": "APPROVED"
+      },
+      {
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
+        "fingerprint": "d91dddcdfe0a50eaebf7c922e364c5f0caea6ee71ae477ecb4fbb4a48f736e2a",
+        "scope_sha256": "3a4760953641cdcf7318ac92bdfb27d9dd85e5326a4c52b34ccefe46136a4ae3",
+        "results_sha256": "599ed0da211dd88f88bd451c0f56a03057c8dab5a9564c7d0b2b2a1a8ed4ed6d",
+        "cases": [
+          {
+            "case": "BR-EVIDENCE-OK",
+            "level": "T0",
+            "verdict": "APPROVED"
+          },
+          {
+            "case": "BR-EVIDENCE-EX",
+            "level": "T0",
+            "verdict": "APPROVED"
+          }
+        ],
+        "reviewer": "sem26",
+        "model": "Sol 6.2",
+        "effort": "high",
+        "kind": "semantic",
+        "verdict": "APPROVED"
+      }
+    ]
+  },
+  "add-platform-baseline/4.13": {
+    "state": "DONE",
+    "owner": "ci26",
+    "executor": {
+      "name": "ci26",
+      "model": "Terra 6.1",
+      "effort": "high",
+      "worktree": "ci26"
+    },
+    "reservation": {
+      "owner": "ci26",
+      "worktree": "ci26",
+      "phase": "before-implementation",
+      "paths": [
+        "docs/operations/agent-delivery.md",
+        "docs/operations/nix-reuse.md",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt"
+      ]
+    },
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "a944a056e1e96560efcce9ed744d27c9156bb3c3f53a3f947197884d25162914",
     "scope": {
       ".github/workflows/ci.yml": "2483711e9b825439eece35087ac1bf1c2a3463b5683a3da3b57572b099f763ce",
       ".github/workflows/openspec-coverage.yml": "3d8841b48c1d641af1419403d4ae09247de909bab0040d1fd0c2d5fc2b5980ab",
       ".github/workflows/pg18-validation.yml": "8159adb522187fd8227dc846b2424f208e249830e8a56a3b10d1a8fa1ddc0bf3",
-      "AGENTS.md": "b1305476f904279acde1445856cb6b53653da0e98bf8e7365f930aa32db73ddd",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
       "Dockerfile-18": "5152ed5ef0d8743a2c112f105049cad634b23f6d29aad4227ba738b8f4492c48",
-      "README.md": "bde0a86c878a58327b31fdbbd200ccf62057f0d403ac5af2ac3087ec23718bce",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
       "database/candidates/projections/0010_audit_minimization.sql": "a254a2c0aa6e5d6726c2717f6712bb7da24c3beb1d111d021f37052ad62e11da",
       "database/tests/domain17/domain18.sql": "f4d63dd634415a5fb3bd22b9e6a3365d207ec00347f90ec2f19b1eb2dfb88bdb",
-      "docs/canonical-docs-index.md": "48893c9a8c3a10f97eb4d4aad31d0dd07a642dd1e2b0551512df9bb3ab013800",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
       "docs/governance/authority.json": "985f581fb5e7f957534b3ac184ce626581111d3b7d3f5a194b2ddcf869b8328d",
       "docs/governance/encerramento-wave-0.md": "4a953d0725208be7ef7adddb98e843cb96e32d9a2698ae4d891db812b1052be0",
       "docs/governance/index.md": "37bcca47db2b6b085830ca010972508317a8c8af47259b85c125d8127fb94099",
-      "docs/governance/pg18-actions.md": "cef5f845b34b51a7e93d6f3cf3ef52a1d8a2bad0a737034660990f5a359f7f60",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
       "docs/operations/README.md": "c80a084ac966f039b1050b14187a7d7b67aa66b41c4d9e99353b2c7b8f21ea1a",
-      "docs/operations/agent-delivery.md": "808083954d5864dea7acde88032148730f96cd818860dcec746728c0132dc818",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
       "docs/operations/audit19.md": "494261206fb0c2838e5601e1deb77401499a029eec93578612a1ae180dba5c59",
       "docs/operations/domain18.md": "45dc59d028bf59cf57263ea7494e10cb936ed46b04166dedcd5f8c808437a408",
-      "docs/operations/nix-reuse.md": "fb014bf7315359d57be3b50c1da42d99b17c908ccf8e7777b2f8e1b8830f1e5f",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/operations/pg18-harness.md": "b79a15c72c58e7c4e9ea8454d7d98c617027b092ae1ee2ef209ae2f1a27f0a37",
       "docs/operations/pg18-impact.md": "d600e68fa3e7111ccfe069c33b9487d428b6d831010f7c0234f955c8fb6299b8",
       "docs/operations/pg18-proof-ci.md": "daaaf079879695634bac69122b0d68588bb7cba68340ad288d2543f514b0402a",
@@ -1954,8 +2019,8 @@
       "docs/platform/next-waves.md": "8c6e3c836abb58265399cae5f4c62122b6aff3be914777ca61e565e19903bf77",
       "examples/fastapi/sdk/generate.py": "3a3e7fd168ec5c8005046834e9d4ac3726b7b09e6a466ff1b5da31762e417b2e",
       "examples/fastapi/tests/test_sdk_download.py": "9f1d881867d922f83e521dc2796e275bb40b36dcef8d892123fcf3b39bb5a149",
-      "llms-full.txt": "58c0941f8e6c11519901651e4b8b482ce058838f76262417926785776812f30c",
-      "llms.txt": "4f7612b35dc7064ddfaa1521d06c2f479e73d5f39a861042709b960d84eb940f",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "nix/apps.nix": "be0b0a1dc592695d130937de9b66872df28226a0705c94d7f8a2b05b727ec2fc",
       "nix/checks.nix": "7f227ec93a3e9e06d0a0b04bb9bfadee3d0f1cb152207a6307650186390b4d46",
       "nix/packages/default.nix": "510cd69b067298ad6364a313ce4e03cad870636c39fbf16bdee09cdd5b12b3c5",
@@ -1973,6 +2038,7 @@
       "openspec/evidence/pg18-cache-22/checks.txt": "00b25a014d234c3ff4fe9636780364a65ce8a99e5f93d8174ef5fb3c2d130f1f",
       "openspec/evidence/pg18-fix-19/checks.txt": "b4e23cffd8e642ee89b51f6aa2de058b6d88ffce49f2b8c46c696dbc7062c840",
       "openspec/evidence/pg18-harness-23/checks.txt": "47e51c0e2774762152c8f70f91d58181d6c12a6743d50926223f199233f822c8",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "openspec/evidence/pg18-preflight-21/checks.txt": "cc05038835ecb9a7118199645403af1170d8a81e2d9249fba604ff89f48ba277",
       "openspec/evidence/pg18-proof-20/checks.txt": "4ff1eb893ac80882700296b889109ccb0ec2533776929fe97a4ccdfb1b84291d",
       "scripts/check-mermaid.mjs": "dacd21436fc5d083f46f88442024f05c2e591bda1dbe44d48ecd7b87dfc90596",
@@ -2003,31 +2069,31 @@
         "case": "BR-DOCSYNC-OK",
         "level": "T0",
         "status": "PASS",
-        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")'",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "os cinco pontos indicam a mesma revisão de conteúdo e o diagrama representa os caminhos normais e excepcionais",
         "observed": "BR-DOCSYNC-OK PASS T0",
         "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
-        "artifact": "pg18-artifact-25/checks.txt",
-        "sha256": "c2ead769007294a9334f81b272c6f6913a2a06dbf25efecafe1a312736683ea4"
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       },
       {
         "case": "BR-DOCSYNC-EX",
         "level": "T0",
         "status": "PASS",
-        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")'",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "falhar com documento ou verificação afetada antes da integração",
         "observed": "BR-DOCSYNC-EX PASS T0",
         "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
-        "artifact": "pg18-artifact-25/checks.txt",
-        "sha256": "c2ead769007294a9334f81b272c6f6913a2a06dbf25efecafe1a312736683ea4"
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "a944a056e1e96560efcce9ed744d27c9156bb3c3f53a3f947197884d25162914",
-        "scope_sha256": "d7a4a3af6d291087a0e8e5e49ad223ff6bc1bb1a2f46f82507559222a7d4ed62",
-        "results_sha256": "aefa6c3b78aed5e266a596f59374cbfbc9707d1f1c8e3190e22fd729ea4d1c81",
+        "scope_sha256": "f6ae859194b4585ebdb3aef04858fe1af67af63b27ef727566b4d6aadb2020a2",
+        "results_sha256": "803f00495b3a52a488902e42867c948d46f5bd98b488602802861a7634582089",
         "cases": [
           {
             "case": "BR-DOCSYNC-OK",
@@ -2040,17 +2106,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech25",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "a944a056e1e96560efcce9ed744d27c9156bb3c3f53a3f947197884d25162914",
-        "scope_sha256": "d7a4a3af6d291087a0e8e5e49ad223ff6bc1bb1a2f46f82507559222a7d4ed62",
-        "results_sha256": "aefa6c3b78aed5e266a596f59374cbfbc9707d1f1c8e3190e22fd729ea4d1c81",
+        "scope_sha256": "f6ae859194b4585ebdb3aef04858fe1af67af63b27ef727566b4d6aadb2020a2",
+        "results_sha256": "803f00495b3a52a488902e42867c948d46f5bd98b488602802861a7634582089",
         "cases": [
           {
             "case": "BR-DOCSYNC-OK",
@@ -2063,7 +2129,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem25",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
@@ -2073,29 +2139,43 @@
   },
   "add-platform-baseline/4.14": {
     "state": "DONE",
-    "owner": "gov20",
+    "owner": "ci26",
     "executor": {
-      "name": "gov20",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "gov20"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "gov20",
-      "worktree": "gov20",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
         "docs/operations/agent-delivery.md",
-        "scripts/test-governance-proof.py"
+        "docs/operations/nix-reuse.md",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt"
       ]
     },
-    "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "4c46e6ec45eb7d7b03f65a8e96e37c717d97e0efd5500fc1b948a81dda0f43d5",
     "scope": {
-      "docs/operations/agent-delivery.md": "808083954d5864dea7acde88032148730f96cd818860dcec746728c0132dc818",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
       "openspec/evidence/gov-fix-20/checks.txt": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
       "scripts/test-governance-proof.py": "991c1335975f0ca1e2d4af614c86b134e28b64e08fbd7f4731e6d55c4501cb9b",
       "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba"
@@ -2105,31 +2185,31 @@
         "case": "BR-AGENTROLE-OK",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "entregar ao revisor diff, regras, cenários e provas e vincular o parecer à revisão examinada",
         "observed": "BR-AGENTROLE-OK PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       },
       {
         "case": "BR-AGENTROLE-EX",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "sinalizar bloqueio com responsável e motivo, sem troca silenciosa de modelo ou aceite",
         "observed": "BR-AGENTROLE-EX PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "4c46e6ec45eb7d7b03f65a8e96e37c717d97e0efd5500fc1b948a81dda0f43d5",
-        "scope_sha256": "149ef5b092ab5a19ed6ee3a125ca182fcc407e03facfcad7ab381b40d5386d1e",
-        "results_sha256": "07fcae3338e3cd70cbd55c39de06166882c5520c06648c6f4ec6f86963b7dec5",
+        "scope_sha256": "3a4760953641cdcf7318ac92bdfb27d9dd85e5326a4c52b34ccefe46136a4ae3",
+        "results_sha256": "c8020b65985c8cca5292172b3685cba13e21aa5ab1a5966184996ee6543374d4",
         "cases": [
           {
             "case": "BR-AGENTROLE-OK",
@@ -2142,17 +2222,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech20",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "4c46e6ec45eb7d7b03f65a8e96e37c717d97e0efd5500fc1b948a81dda0f43d5",
-        "scope_sha256": "149ef5b092ab5a19ed6ee3a125ca182fcc407e03facfcad7ab381b40d5386d1e",
-        "results_sha256": "07fcae3338e3cd70cbd55c39de06166882c5520c06648c6f4ec6f86963b7dec5",
+        "scope_sha256": "3a4760953641cdcf7318ac92bdfb27d9dd85e5326a4c52b34ccefe46136a4ae3",
+        "results_sha256": "c8020b65985c8cca5292172b3685cba13e21aa5ab1a5966184996ee6543374d4",
         "cases": [
           {
             "case": "BR-AGENTROLE-OK",
@@ -2165,7 +2245,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem20",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
@@ -2175,29 +2255,43 @@
   },
   "add-platform-baseline/4.15": {
     "state": "DONE",
-    "owner": "gov20",
+    "owner": "ci26",
     "executor": {
-      "name": "gov20",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "gov20"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "gov20",
-      "worktree": "gov20",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
         "docs/operations/agent-delivery.md",
-        "scripts/test-governance-proof.py"
+        "docs/operations/nix-reuse.md",
+        "docs/governance/pg18-actions.md",
+        "docs/canonical-docs-index.md",
+        "README.md",
+        "AGENTS.md",
+        "llms.txt",
+        "llms-full.txt"
       ]
     },
-    "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "5bb9c30cc4b82b4c446963d926ee4e75af9b82b99522e88e1d36de0afcb1cee2",
     "scope": {
-      "docs/operations/agent-delivery.md": "808083954d5864dea7acde88032148730f96cd818860dcec746728c0132dc818",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/platform/governance-proof.md": "ab6516799c532fd520a5a40c912b8a57ae1af65ae1da315f69ea760a2fc11e62",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "openspec/changes/add-platform-baseline/specs/platform-governance/spec.md": "39e8126b1a520fa458738b5a8809c396dec1e59f56b4ca44ae3ebcef66df7668",
       "openspec/evidence/gov-fix-20/checks.txt": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "scripts/check-progress.py": "680d88da985a55181bdcdf582916f573f7def1c60c2e904acae025a3040f2ded",
       "scripts/test-governance-proof.py": "991c1335975f0ca1e2d4af614c86b134e28b64e08fbd7f4731e6d55c4501cb9b",
       "scripts/test-progress.py": "67333bd54f0fada62529f5fd7674f4cc154452293b87ce2e6c01842030fa93ba"
@@ -2207,31 +2301,31 @@
         "case": "BR-AGENTPROOF-OK",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "registrar as duas decisões e manter a prova funcional separada da aprovação de specs",
         "observed": "BR-AGENTPROOF-OK PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       },
       {
         "case": "BR-AGENTPROOF-EX",
         "level": "T0",
         "status": "PASS",
-        "command": "python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-ddl-dryrun-proof.py -v && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-onboarding.py",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "impedir encerramento, encaminhar correção e repetir revisão independente sobre o novo diff",
         "observed": "BR-AGENTPROOF-EX PASS T0",
-        "environment": "Linux, Python, MERMAID_DEPS set to node dependency prefix, OpenSpec 2.4.1, Mermaid 11.12.2 jsdom 26.1.0. Governance fixture only.",
-        "artifact": "gov-fix-20/checks.txt",
-        "sha256": "fbf805ed00854594c408fb9bdc751271c09d062ea0255684fe60f45c61abd54c"
+        "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "5bb9c30cc4b82b4c446963d926ee4e75af9b82b99522e88e1d36de0afcb1cee2",
-        "scope_sha256": "149ef5b092ab5a19ed6ee3a125ca182fcc407e03facfcad7ab381b40d5386d1e",
-        "results_sha256": "4c8d0e25b14dcaac767f23b31cd6c544f858b367632153d3c2ea8c218b04eed1",
+        "scope_sha256": "3a4760953641cdcf7318ac92bdfb27d9dd85e5326a4c52b34ccefe46136a4ae3",
+        "results_sha256": "97fe82b056a66e8e0f4b881e5886bc37197a64a9597dbd5bd1b67b59a980f6b4",
         "cases": [
           {
             "case": "BR-AGENTPROOF-OK",
@@ -2244,17 +2338,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech20",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "4125d15ebaa47511f4015474167be02085e2c7a6",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "5bb9c30cc4b82b4c446963d926ee4e75af9b82b99522e88e1d36de0afcb1cee2",
-        "scope_sha256": "149ef5b092ab5a19ed6ee3a125ca182fcc407e03facfcad7ab381b40d5386d1e",
-        "results_sha256": "4c8d0e25b14dcaac767f23b31cd6c544f858b367632153d3c2ea8c218b04eed1",
+        "scope_sha256": "3a4760953641cdcf7318ac92bdfb27d9dd85e5326a4c52b34ccefe46136a4ae3",
+        "results_sha256": "97fe82b056a66e8e0f4b881e5886bc37197a64a9597dbd5bd1b67b59a980f6b4",
         "cases": [
           {
             "case": "BR-AGENTPROOF-OK",
@@ -2267,7 +2361,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem20",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
@@ -3086,22 +3180,19 @@
   },
   "add-platform-baseline/5.1": {
     "state": "DONE",
-    "owner": "impl25",
+    "owner": "ci26",
     "executor": {
-      "name": "impl25",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "impl25"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "impl25",
-      "worktree": "impl25",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
-        ".github/workflows/pg18-validation.yml",
-        "scripts/validate-pg18.sh",
-        "Dockerfile-18",
-        "scripts/test-workflows.py",
+        "docs/operations/agent-delivery.md",
         "docs/operations/nix-reuse.md",
         "docs/governance/pg18-actions.md",
         "docs/canonical-docs-index.md",
@@ -3111,27 +3202,27 @@
         "llms-full.txt"
       ]
     },
-    "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "4a6b9ecbb31c38200b0dcb24403e5715834b2c0ec9d3b2d431520f220d4e915d",
     "scope": {
       ".github/workflows/ci.yml": "2483711e9b825439eece35087ac1bf1c2a3463b5683a3da3b57572b099f763ce",
       ".github/workflows/openspec-coverage.yml": "3d8841b48c1d641af1419403d4ae09247de909bab0040d1fd0c2d5fc2b5980ab",
       ".github/workflows/pg18-validation.yml": "8159adb522187fd8227dc846b2424f208e249830e8a56a3b10d1a8fa1ddc0bf3",
-      "AGENTS.md": "b1305476f904279acde1445856cb6b53653da0e98bf8e7365f930aa32db73ddd",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
       "Dockerfile-18": "5152ed5ef0d8743a2c112f105049cad634b23f6d29aad4227ba738b8f4492c48",
-      "README.md": "bde0a86c878a58327b31fdbbd200ccf62057f0d403ac5af2ac3087ec23718bce",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
       "database/candidates/projections/0010_audit_minimization.sql": "a254a2c0aa6e5d6726c2717f6712bb7da24c3beb1d111d021f37052ad62e11da",
       "database/tests/domain17/domain18.sql": "f4d63dd634415a5fb3bd22b9e6a3365d207ec00347f90ec2f19b1eb2dfb88bdb",
-      "docs/canonical-docs-index.md": "48893c9a8c3a10f97eb4d4aad31d0dd07a642dd1e2b0551512df9bb3ab013800",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
       "docs/governance/authority.json": "985f581fb5e7f957534b3ac184ce626581111d3b7d3f5a194b2ddcf869b8328d",
       "docs/governance/encerramento-wave-0.md": "4a953d0725208be7ef7adddb98e843cb96e32d9a2698ae4d891db812b1052be0",
       "docs/governance/index.md": "37bcca47db2b6b085830ca010972508317a8c8af47259b85c125d8127fb94099",
-      "docs/governance/pg18-actions.md": "cef5f845b34b51a7e93d6f3cf3ef52a1d8a2bad0a737034660990f5a359f7f60",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
       "docs/operations/README.md": "c80a084ac966f039b1050b14187a7d7b67aa66b41c4d9e99353b2c7b8f21ea1a",
-      "docs/operations/agent-delivery.md": "808083954d5864dea7acde88032148730f96cd818860dcec746728c0132dc818",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
       "docs/operations/audit19.md": "494261206fb0c2838e5601e1deb77401499a029eec93578612a1ae180dba5c59",
       "docs/operations/domain18.md": "45dc59d028bf59cf57263ea7494e10cb936ed46b04166dedcd5f8c808437a408",
-      "docs/operations/nix-reuse.md": "fb014bf7315359d57be3b50c1da42d99b17c908ccf8e7777b2f8e1b8830f1e5f",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/operations/pg18-harness.md": "b79a15c72c58e7c4e9ea8454d7d98c617027b092ae1ee2ef209ae2f1a27f0a37",
       "docs/operations/pg18-impact.md": "d600e68fa3e7111ccfe069c33b9487d428b6d831010f7c0234f955c8fb6299b8",
       "docs/operations/pg18-proof-ci.md": "daaaf079879695634bac69122b0d68588bb7cba68340ad288d2543f514b0402a",
@@ -3145,8 +3236,8 @@
       "docs/platform/next-waves.md": "8c6e3c836abb58265399cae5f4c62122b6aff3be914777ca61e565e19903bf77",
       "examples/fastapi/sdk/generate.py": "3a3e7fd168ec5c8005046834e9d4ac3726b7b09e6a466ff1b5da31762e417b2e",
       "examples/fastapi/tests/test_sdk_download.py": "9f1d881867d922f83e521dc2796e275bb40b36dcef8d892123fcf3b39bb5a149",
-      "llms-full.txt": "58c0941f8e6c11519901651e4b8b482ce058838f76262417926785776812f30c",
-      "llms.txt": "4f7612b35dc7064ddfaa1521d06c2f479e73d5f39a861042709b960d84eb940f",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "nix/apps.nix": "be0b0a1dc592695d130937de9b66872df28226a0705c94d7f8a2b05b727ec2fc",
       "nix/checks.nix": "7f227ec93a3e9e06d0a0b04bb9bfadee3d0f1cb152207a6307650186390b4d46",
       "nix/packages/default.nix": "510cd69b067298ad6364a313ce4e03cad870636c39fbf16bdee09cdd5b12b3c5",
@@ -3164,6 +3255,7 @@
       "openspec/evidence/pg18-cache-22/checks.txt": "00b25a014d234c3ff4fe9636780364a65ce8a99e5f93d8174ef5fb3c2d130f1f",
       "openspec/evidence/pg18-fix-19/checks.txt": "b4e23cffd8e642ee89b51f6aa2de058b6d88ffce49f2b8c46c696dbc7062c840",
       "openspec/evidence/pg18-harness-23/checks.txt": "47e51c0e2774762152c8f70f91d58181d6c12a6743d50926223f199233f822c8",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "openspec/evidence/pg18-preflight-21/checks.txt": "cc05038835ecb9a7118199645403af1170d8a81e2d9249fba604ff89f48ba277",
       "openspec/evidence/pg18-proof-20/checks.txt": "4ff1eb893ac80882700296b889109ccb0ec2533776929fe97a4ccdfb1b84291d",
       "scripts/check-mermaid.mjs": "dacd21436fc5d083f46f88442024f05c2e591bda1dbe44d48ecd7b87dfc90596",
@@ -3194,20 +3286,20 @@
         "case": "add-platform-baseline/5.1",
         "level": "T0",
         "status": "PASS",
-        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")'",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "Atualizar documentação de escopo, registrar resultados por requisito e executar `openspec validate add-platform-baseline --strict --no-interactive`.",
         "observed": "add-platform-baseline/5.1 PASS T0",
         "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
-        "artifact": "pg18-artifact-25/checks.txt",
-        "sha256": "c2ead769007294a9334f81b272c6f6913a2a06dbf25efecafe1a312736683ea4"
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "4a6b9ecbb31c38200b0dcb24403e5715834b2c0ec9d3b2d431520f220d4e915d",
-        "scope_sha256": "d7a4a3af6d291087a0e8e5e49ad223ff6bc1bb1a2f46f82507559222a7d4ed62",
-        "results_sha256": "3964ce21ae4e9ad569d66a7c09f5f4f93f916acda8d7a5bf494670da655e496b",
+        "scope_sha256": "f6ae859194b4585ebdb3aef04858fe1af67af63b27ef727566b4d6aadb2020a2",
+        "results_sha256": "eb2ec89a5b7905e8af0a83de83cc473456d0272464ca16fc0066ab8ebfa0c1eb",
         "cases": [
           {
             "case": "add-platform-baseline/5.1",
@@ -3215,17 +3307,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech25",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "4a6b9ecbb31c38200b0dcb24403e5715834b2c0ec9d3b2d431520f220d4e915d",
-        "scope_sha256": "d7a4a3af6d291087a0e8e5e49ad223ff6bc1bb1a2f46f82507559222a7d4ed62",
-        "results_sha256": "3964ce21ae4e9ad569d66a7c09f5f4f93f916acda8d7a5bf494670da655e496b",
+        "scope_sha256": "f6ae859194b4585ebdb3aef04858fe1af67af63b27ef727566b4d6aadb2020a2",
+        "results_sha256": "eb2ec89a5b7905e8af0a83de83cc473456d0272464ca16fc0066ab8ebfa0c1eb",
         "cases": [
           {
             "case": "add-platform-baseline/5.1",
@@ -3233,7 +3325,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem25",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
@@ -3243,22 +3335,19 @@
   },
   "harden-pg18-distribution/3.1": {
     "state": "DONE",
-    "owner": "impl25",
+    "owner": "ci26",
     "executor": {
-      "name": "impl25",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "impl25"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "impl25",
-      "worktree": "impl25",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
-        ".github/workflows/pg18-validation.yml",
-        "scripts/validate-pg18.sh",
-        "Dockerfile-18",
-        "scripts/test-workflows.py",
+        "docs/operations/agent-delivery.md",
         "docs/operations/nix-reuse.md",
         "docs/governance/pg18-actions.md",
         "docs/canonical-docs-index.md",
@@ -3268,24 +3357,25 @@
         "llms-full.txt"
       ]
     },
-    "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
     "scope": {
       ".github/workflows/ci.yml": "2483711e9b825439eece35087ac1bf1c2a3463b5683a3da3b57572b099f763ce",
       ".github/workflows/openspec-coverage.yml": "3d8841b48c1d641af1419403d4ae09247de909bab0040d1fd0c2d5fc2b5980ab",
       ".github/workflows/pg18-validation.yml": "8159adb522187fd8227dc846b2424f208e249830e8a56a3b10d1a8fa1ddc0bf3",
-      "AGENTS.md": "b1305476f904279acde1445856cb6b53653da0e98bf8e7365f930aa32db73ddd",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
       "Dockerfile-18": "5152ed5ef0d8743a2c112f105049cad634b23f6d29aad4227ba738b8f4492c48",
-      "README.md": "bde0a86c878a58327b31fdbbd200ccf62057f0d403ac5af2ac3087ec23718bce",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
       "database/candidates/projections/0010_audit_minimization.sql": "a254a2c0aa6e5d6726c2717f6712bb7da24c3beb1d111d021f37052ad62e11da",
       "database/tests/domain17/domain18.sql": "f4d63dd634415a5fb3bd22b9e6a3365d207ec00347f90ec2f19b1eb2dfb88bdb",
-      "docs/canonical-docs-index.md": "48893c9a8c3a10f97eb4d4aad31d0dd07a642dd1e2b0551512df9bb3ab013800",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
       "docs/governance/authority.json": "985f581fb5e7f957534b3ac184ce626581111d3b7d3f5a194b2ddcf869b8328d",
-      "docs/governance/pg18-actions.md": "cef5f845b34b51a7e93d6f3cf3ef52a1d8a2bad0a737034660990f5a359f7f60",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
       "docs/operations/README.md": "c80a084ac966f039b1050b14187a7d7b67aa66b41c4d9e99353b2c7b8f21ea1a",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
       "docs/operations/audit19.md": "494261206fb0c2838e5601e1deb77401499a029eec93578612a1ae180dba5c59",
       "docs/operations/domain18.md": "45dc59d028bf59cf57263ea7494e10cb936ed46b04166dedcd5f8c808437a408",
-      "docs/operations/nix-reuse.md": "fb014bf7315359d57be3b50c1da42d99b17c908ccf8e7777b2f8e1b8830f1e5f",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/operations/pg18-harness.md": "b79a15c72c58e7c4e9ea8454d7d98c617027b092ae1ee2ef209ae2f1a27f0a37",
       "docs/operations/pg18-impact.md": "d600e68fa3e7111ccfe069c33b9487d428b6d831010f7c0234f955c8fb6299b8",
       "docs/operations/pg18-proof-ci.md": "daaaf079879695634bac69122b0d68588bb7cba68340ad288d2543f514b0402a",
@@ -3297,8 +3387,8 @@
       "docs/pg18-nix-sources.md": "81659d87ef6bf5080e98869313893d697f41b87ee4dbfeb6f348d3d8ba7dc35d",
       "examples/fastapi/sdk/generate.py": "3a3e7fd168ec5c8005046834e9d4ac3726b7b09e6a466ff1b5da31762e417b2e",
       "examples/fastapi/tests/test_sdk_download.py": "9f1d881867d922f83e521dc2796e275bb40b36dcef8d892123fcf3b39bb5a149",
-      "llms-full.txt": "58c0941f8e6c11519901651e4b8b482ce058838f76262417926785776812f30c",
-      "llms.txt": "4f7612b35dc7064ddfaa1521d06c2f479e73d5f39a861042709b960d84eb940f",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "nix/apps.nix": "be0b0a1dc592695d130937de9b66872df28226a0705c94d7f8a2b05b727ec2fc",
       "nix/checks.nix": "7f227ec93a3e9e06d0a0b04bb9bfadee3d0f1cb152207a6307650186390b4d46",
       "nix/packages/default.nix": "510cd69b067298ad6364a313ce4e03cad870636c39fbf16bdee09cdd5b12b3c5",
@@ -3311,6 +3401,7 @@
       "openspec/evidence/pg18-cache-22/checks.txt": "00b25a014d234c3ff4fe9636780364a65ce8a99e5f93d8174ef5fb3c2d130f1f",
       "openspec/evidence/pg18-fix-19/checks.txt": "b4e23cffd8e642ee89b51f6aa2de058b6d88ffce49f2b8c46c696dbc7062c840",
       "openspec/evidence/pg18-harness-23/checks.txt": "47e51c0e2774762152c8f70f91d58181d6c12a6743d50926223f199233f822c8",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "openspec/evidence/pg18-preflight-21/checks.txt": "cc05038835ecb9a7118199645403af1170d8a81e2d9249fba604ff89f48ba277",
       "openspec/evidence/pg18-proof-20/checks.txt": "4ff1eb893ac80882700296b889109ccb0ec2533776929fe97a4ccdfb1b84291d",
       "scripts/check-pg18-harness.py": "836990a07571cf8d2126bef38c4383663741185fa9d7917c7d201514ae2be230",
@@ -3335,20 +3426,20 @@
         "case": "harden-pg18-distribution/3.1",
         "level": "T0",
         "status": "PASS",
-        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")'",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "Mapear caminhos e jobs de imagem, DDL e integração na CI sem exigir Nix em todo PR de documentação.",
         "observed": "harden-pg18-distribution/3.1 PASS T0",
         "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
-        "artifact": "pg18-artifact-25/checks.txt",
-        "sha256": "c2ead769007294a9334f81b272c6f6913a2a06dbf25efecafe1a312736683ea4"
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
-        "scope_sha256": "28fe0b1321ee093fbe056ae845fdf8372ff8eb121c617a86a33c6ed025e4faea",
-        "results_sha256": "00b33dc08cf969d09e3b5569bfeb5b0cd93deaf11226fea0f94aa5ffc3adec5e",
+        "scope_sha256": "ae1853a7be13051395cd38670e54d69d34580460d273bc2e2c9fcfc27adffcb2",
+        "results_sha256": "cfe3cdf86ac66e17ebdc6eddc7af2a226a2edb544eab1e61d5c29577c66c7d1f",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.1",
@@ -3356,17 +3447,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech25",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "2e201d552d02c8d819d7b16bff4cd897df1aba9d3968ad139c66f853ecb70ec1",
-        "scope_sha256": "28fe0b1321ee093fbe056ae845fdf8372ff8eb121c617a86a33c6ed025e4faea",
-        "results_sha256": "00b33dc08cf969d09e3b5569bfeb5b0cd93deaf11226fea0f94aa5ffc3adec5e",
+        "scope_sha256": "ae1853a7be13051395cd38670e54d69d34580460d273bc2e2c9fcfc27adffcb2",
+        "results_sha256": "cfe3cdf86ac66e17ebdc6eddc7af2a226a2edb544eab1e61d5c29577c66c7d1f",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.1",
@@ -3374,7 +3465,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem25",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
@@ -3544,22 +3635,19 @@
   },
   "harden-pg18-distribution/3.2": {
     "state": "DONE",
-    "owner": "impl25",
+    "owner": "ci26",
     "executor": {
-      "name": "impl25",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "impl25"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "impl25",
-      "worktree": "impl25",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
-        ".github/workflows/pg18-validation.yml",
-        "scripts/validate-pg18.sh",
-        "Dockerfile-18",
-        "scripts/test-workflows.py",
+        "docs/operations/agent-delivery.md",
         "docs/operations/nix-reuse.md",
         "docs/governance/pg18-actions.md",
         "docs/canonical-docs-index.md",
@@ -3569,24 +3657,25 @@
         "llms-full.txt"
       ]
     },
-    "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "1622d1a9c55d606afe17480422583aac6f186b015e740a8136b175d1e1a42d38",
     "scope": {
       ".github/workflows/ci.yml": "2483711e9b825439eece35087ac1bf1c2a3463b5683a3da3b57572b099f763ce",
       ".github/workflows/openspec-coverage.yml": "3d8841b48c1d641af1419403d4ae09247de909bab0040d1fd0c2d5fc2b5980ab",
       ".github/workflows/pg18-validation.yml": "8159adb522187fd8227dc846b2424f208e249830e8a56a3b10d1a8fa1ddc0bf3",
-      "AGENTS.md": "b1305476f904279acde1445856cb6b53653da0e98bf8e7365f930aa32db73ddd",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
       "Dockerfile-18": "5152ed5ef0d8743a2c112f105049cad634b23f6d29aad4227ba738b8f4492c48",
-      "README.md": "bde0a86c878a58327b31fdbbd200ccf62057f0d403ac5af2ac3087ec23718bce",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
       "database/candidates/projections/0010_audit_minimization.sql": "a254a2c0aa6e5d6726c2717f6712bb7da24c3beb1d111d021f37052ad62e11da",
       "database/tests/domain17/domain18.sql": "f4d63dd634415a5fb3bd22b9e6a3365d207ec00347f90ec2f19b1eb2dfb88bdb",
-      "docs/canonical-docs-index.md": "48893c9a8c3a10f97eb4d4aad31d0dd07a642dd1e2b0551512df9bb3ab013800",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
       "docs/governance/authority.json": "985f581fb5e7f957534b3ac184ce626581111d3b7d3f5a194b2ddcf869b8328d",
-      "docs/governance/pg18-actions.md": "cef5f845b34b51a7e93d6f3cf3ef52a1d8a2bad0a737034660990f5a359f7f60",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
       "docs/operations/README.md": "c80a084ac966f039b1050b14187a7d7b67aa66b41c4d9e99353b2c7b8f21ea1a",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
       "docs/operations/audit19.md": "494261206fb0c2838e5601e1deb77401499a029eec93578612a1ae180dba5c59",
       "docs/operations/domain18.md": "45dc59d028bf59cf57263ea7494e10cb936ed46b04166dedcd5f8c808437a408",
-      "docs/operations/nix-reuse.md": "fb014bf7315359d57be3b50c1da42d99b17c908ccf8e7777b2f8e1b8830f1e5f",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/operations/pg18-harness.md": "b79a15c72c58e7c4e9ea8454d7d98c617027b092ae1ee2ef209ae2f1a27f0a37",
       "docs/operations/pg18-impact.md": "d600e68fa3e7111ccfe069c33b9487d428b6d831010f7c0234f955c8fb6299b8",
       "docs/operations/pg18-proof-ci.md": "daaaf079879695634bac69122b0d68588bb7cba68340ad288d2543f514b0402a",
@@ -3599,8 +3688,8 @@
       "docs/pg18-nix-sources.md": "81659d87ef6bf5080e98869313893d697f41b87ee4dbfeb6f348d3d8ba7dc35d",
       "examples/fastapi/sdk/generate.py": "3a3e7fd168ec5c8005046834e9d4ac3726b7b09e6a466ff1b5da31762e417b2e",
       "examples/fastapi/tests/test_sdk_download.py": "9f1d881867d922f83e521dc2796e275bb40b36dcef8d892123fcf3b39bb5a149",
-      "llms-full.txt": "58c0941f8e6c11519901651e4b8b482ce058838f76262417926785776812f30c",
-      "llms.txt": "4f7612b35dc7064ddfaa1521d06c2f479e73d5f39a861042709b960d84eb940f",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "nix/apps.nix": "be0b0a1dc592695d130937de9b66872df28226a0705c94d7f8a2b05b727ec2fc",
       "nix/checks.nix": "7f227ec93a3e9e06d0a0b04bb9bfadee3d0f1cb152207a6307650186390b4d46",
       "nix/packages/default.nix": "510cd69b067298ad6364a313ce4e03cad870636c39fbf16bdee09cdd5b12b3c5",
@@ -3613,6 +3702,7 @@
       "openspec/evidence/pg18-cache-22/checks.txt": "00b25a014d234c3ff4fe9636780364a65ce8a99e5f93d8174ef5fb3c2d130f1f",
       "openspec/evidence/pg18-fix-19/checks.txt": "b4e23cffd8e642ee89b51f6aa2de058b6d88ffce49f2b8c46c696dbc7062c840",
       "openspec/evidence/pg18-harness-23/checks.txt": "47e51c0e2774762152c8f70f91d58181d6c12a6743d50926223f199233f822c8",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "openspec/evidence/pg18-preflight-21/checks.txt": "cc05038835ecb9a7118199645403af1170d8a81e2d9249fba604ff89f48ba277",
       "openspec/evidence/pg18-proof-20/checks.txt": "4ff1eb893ac80882700296b889109ccb0ec2533776929fe97a4ccdfb1b84291d",
       "scripts/check-pg18-harness.py": "836990a07571cf8d2126bef38c4383663741185fa9d7917c7d201514ae2be230",
@@ -3637,20 +3727,20 @@
         "case": "harden-pg18-distribution/3.2",
         "level": "T0",
         "status": "PASS",
-        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")'",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "Testar matriz de paths e resultado negativo de skip em runner compatível.",
         "observed": "harden-pg18-distribution/3.2 PASS T0",
         "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
-        "artifact": "pg18-artifact-25/checks.txt",
-        "sha256": "c2ead769007294a9334f81b272c6f6913a2a06dbf25efecafe1a312736683ea4"
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "1622d1a9c55d606afe17480422583aac6f186b015e740a8136b175d1e1a42d38",
-        "scope_sha256": "454a8e68e3feb37fea3436ad189d0d3ec7cd29e1f121b6ff10ca6cfe1930e8db",
-        "results_sha256": "fa6a8396ba9c5b0e5c162efa5c3ab09fd32387f4f77f064d89ece5ebeb212c36",
+        "scope_sha256": "31b3bcd7bc8d0448ec532683d7abb4f498682beb8a3d0cbbe3896b3346120439",
+        "results_sha256": "4184471dc3c2dc4cefa28b11301add2fdd97038a035c608b2a152b9c408fcd11",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.2",
@@ -3658,17 +3748,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech25",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "1622d1a9c55d606afe17480422583aac6f186b015e740a8136b175d1e1a42d38",
-        "scope_sha256": "454a8e68e3feb37fea3436ad189d0d3ec7cd29e1f121b6ff10ca6cfe1930e8db",
-        "results_sha256": "fa6a8396ba9c5b0e5c162efa5c3ab09fd32387f4f77f064d89ece5ebeb212c36",
+        "scope_sha256": "31b3bcd7bc8d0448ec532683d7abb4f498682beb8a3d0cbbe3896b3346120439",
+        "results_sha256": "4184471dc3c2dc4cefa28b11301add2fdd97038a035c608b2a152b9c408fcd11",
         "cases": [
           {
             "case": "harden-pg18-distribution/3.2",
@@ -3676,7 +3766,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem25",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
@@ -4830,22 +4920,19 @@
   },
   "harden-pg18-distribution/1.1": {
     "state": "DONE",
-    "owner": "impl25",
+    "owner": "ci26",
     "executor": {
-      "name": "impl25",
+      "name": "ci26",
       "model": "Terra 6.1",
       "effort": "high",
-      "worktree": "impl25"
+      "worktree": "ci26"
     },
     "reservation": {
-      "owner": "impl25",
-      "worktree": "impl25",
+      "owner": "ci26",
+      "worktree": "ci26",
       "phase": "before-implementation",
       "paths": [
-        ".github/workflows/pg18-validation.yml",
-        "scripts/validate-pg18.sh",
-        "Dockerfile-18",
-        "scripts/test-workflows.py",
+        "docs/operations/agent-delivery.md",
         "docs/operations/nix-reuse.md",
         "docs/governance/pg18-actions.md",
         "docs/canonical-docs-index.md",
@@ -4855,23 +4942,24 @@
         "llms-full.txt"
       ]
     },
-    "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+    "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
     "fingerprint": "be21eb1bb8947f0bcc0f90fd93def04eccce3d86c7d6f63cbfd994284e60d01d",
     "scope": {
       ".github/workflows/ci.yml": "2483711e9b825439eece35087ac1bf1c2a3463b5683a3da3b57572b099f763ce",
       ".github/workflows/openspec-coverage.yml": "3d8841b48c1d641af1419403d4ae09247de909bab0040d1fd0c2d5fc2b5980ab",
       ".github/workflows/pg18-validation.yml": "8159adb522187fd8227dc846b2424f208e249830e8a56a3b10d1a8fa1ddc0bf3",
-      "AGENTS.md": "b1305476f904279acde1445856cb6b53653da0e98bf8e7365f930aa32db73ddd",
+      "AGENTS.md": "17495d60dacadd82ccd026bfd9aab1f37c5a56b758df2b2c147dbc3c4e194e7c",
       "Dockerfile-18": "5152ed5ef0d8743a2c112f105049cad634b23f6d29aad4227ba738b8f4492c48",
-      "README.md": "bde0a86c878a58327b31fdbbd200ccf62057f0d403ac5af2ac3087ec23718bce",
+      "README.md": "f1f4bf5bc611ae3dcef5042801f466ed553211b9d38c7dc65ab500277fa9306c",
       "database/candidates/projections/0010_audit_minimization.sql": "a254a2c0aa6e5d6726c2717f6712bb7da24c3beb1d111d021f37052ad62e11da",
       "database/tests/domain17/domain18.sql": "f4d63dd634415a5fb3bd22b9e6a3365d207ec00347f90ec2f19b1eb2dfb88bdb",
-      "docs/canonical-docs-index.md": "48893c9a8c3a10f97eb4d4aad31d0dd07a642dd1e2b0551512df9bb3ab013800",
-      "docs/governance/pg18-actions.md": "cef5f845b34b51a7e93d6f3cf3ef52a1d8a2bad0a737034660990f5a359f7f60",
+      "docs/canonical-docs-index.md": "376ebd4d0b01f30df848efdba3c38f82008089adca9784fc85e5907401465054",
+      "docs/governance/pg18-actions.md": "fe857841673c8cb2d6b57895ace5f4ba0c483eeb08f4ba6422d24304ef6afdba",
       "docs/operations/README.md": "c80a084ac966f039b1050b14187a7d7b67aa66b41c4d9e99353b2c7b8f21ea1a",
+      "docs/operations/agent-delivery.md": "6b2c023ccbb0d01c75277a38cdef8de99cea958f189e85c466002c6158d95317",
       "docs/operations/audit19.md": "494261206fb0c2838e5601e1deb77401499a029eec93578612a1ae180dba5c59",
       "docs/operations/domain18.md": "45dc59d028bf59cf57263ea7494e10cb936ed46b04166dedcd5f8c808437a408",
-      "docs/operations/nix-reuse.md": "fb014bf7315359d57be3b50c1da42d99b17c908ccf8e7777b2f8e1b8830f1e5f",
+      "docs/operations/nix-reuse.md": "bdcdd46e3cbd89a28a436c66d9ccbfce5848732e76f5a48638f2251877e4f36a",
       "docs/operations/pg18-harness.md": "b79a15c72c58e7c4e9ea8454d7d98c617027b092ae1ee2ef209ae2f1a27f0a37",
       "docs/operations/pg18-impact.md": "d600e68fa3e7111ccfe069c33b9487d428b6d831010f7c0234f955c8fb6299b8",
       "docs/operations/pg18-proof-ci.md": "daaaf079879695634bac69122b0d68588bb7cba68340ad288d2543f514b0402a",
@@ -4881,8 +4969,8 @@
       "docs/operations/wal2json.md": "dda2546e44b49adeb1264d56a3b4c50482fd927400f823f41e623b1b0c3d066c",
       "docs/pg18-nix-sources.md": "81659d87ef6bf5080e98869313893d697f41b87ee4dbfeb6f348d3d8ba7dc35d",
       "flake.nix": "8e74e78c6eeddaaaa30367cda223472e27b619b54251694e6269f465cbe87b57",
-      "llms-full.txt": "58c0941f8e6c11519901651e4b8b482ce058838f76262417926785776812f30c",
-      "llms.txt": "4f7612b35dc7064ddfaa1521d06c2f479e73d5f39a861042709b960d84eb940f",
+      "llms-full.txt": "d594df897d3d2af0582daf76a840afe8211585578721f64da78f1317380972e2",
+      "llms.txt": "185787b423f35d619bb1ad0e42a2d3b135d59cd837f464c6fe9db8e3ee8b5865",
       "nix/apps.nix": "be0b0a1dc592695d130937de9b66872df28226a0705c94d7f8a2b05b727ec2fc",
       "nix/checks.nix": "7f227ec93a3e9e06d0a0b04bb9bfadee3d0f1cb152207a6307650186390b4d46",
       "nix/config.nix": "b1151b377f61b9a22a72e13210111dd9c18aa9d6506deeacb92ab96441fbc741",
@@ -4896,6 +4984,7 @@
       "openspec/evidence/pg18-cache-22/checks.txt": "00b25a014d234c3ff4fe9636780364a65ce8a99e5f93d8174ef5fb3c2d130f1f",
       "openspec/evidence/pg18-fix-19/checks.txt": "b4e23cffd8e642ee89b51f6aa2de058b6d88ffce49f2b8c46c696dbc7062c840",
       "openspec/evidence/pg18-harness-23/checks.txt": "47e51c0e2774762152c8f70f91d58181d6c12a6743d50926223f199233f822c8",
+      "openspec/evidence/pg18-methods-26/checks.txt": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7",
       "openspec/evidence/pg18-preflight-21/checks.txt": "cc05038835ecb9a7118199645403af1170d8a81e2d9249fba604ff89f48ba277",
       "openspec/evidence/pg18-proof-20/checks.txt": "4ff1eb893ac80882700296b889109ccb0ec2533776929fe97a4ccdfb1b84291d",
       "scripts/check-pg18-harness.py": "836990a07571cf8d2126bef38c4383663741185fa9d7917c7d201514ae2be230",
@@ -4918,20 +5007,20 @@
         "case": "harden-pg18-distribution/1.1",
         "level": "T0",
         "status": "PASS",
-        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")'",
+        "command": "nix --version && shellcheck --version && actionlint .github/workflows/*.yml && shellcheck -S error scripts/validate-pg18.sh && python3 scripts/check-pg18-harness.py && python3 scripts/test-pg18-harness.py -v && python3 scripts/test-pg18-t2.py -v && python3 scripts/test-pg187.py -v && python3 scripts/test-pg18-sources.py -v && python3 scripts/test-pg18-ci-impact.py -v && python3 scripts/test-pg18-check-results.py -v && python3 scripts/test-pg18-runtime-proof.py -v && python3 scripts/check-workflows.py && python3 scripts/test-workflows.py -v && python3 scripts/check-platform-docs.py && python3 scripts/test-platform-docs.py -v && python3 scripts/test-governance-docs.py -v && python3 scripts/test-governance-proof.py -v && python3 scripts/test-platform-inventory.py -v && python3 scripts/test-governance-mermaid.py --dependencies \"$MERMAID_DEPS\" && openspec validate add-platform-baseline --strict --no-interactive && openspec validate --all --strict --no-interactive && python3 scripts/test-agent-queue.py && python3 scripts/test-agent-evidence.py && python3 scripts/test-progress.py && python3 scripts/test-spec-coverage.py && python3 scripts/test-onboarding.py && nix derivation show 'path:.#docker-image-test-pg18' | python3 -c 'import json,sys; print(next(iter(json.load(sys.stdin)[\"derivations\"].values()))[\"env\"][\"text\"])' | shellcheck -s bash - && nix-store -qR \"$(nix eval --raw 'path:.#docker-image-test-pg18.drvPath')\" | python3 -c 'import re,sys; paths=sys.stdin.read().splitlines(); assert len([p for p in paths if re.search(r\"-postgresql-18[.][0-9]+[.]drv$\",p)])==1; assert not any(re.search(r\"-(postgresql(-and-plugins)?|pg_regress|orioledb)-(15|17)[.-]\",p) for p in paths); assert all(any(re.search(\"-\"+name+r\"-18[.].*drv$\",p) for p in paths) for name in (\"pg_regress\",\"postgresql-and-plugins\")); print(\"PG18 client and pg_regress derivations present. No PG15/17 clients or pg_regress detected.\")' && python3 scripts/test-ddl-dryrun-proof.py -v",
         "expected": "Atualizar pin, hashes, entradas Docker e mapa derivado do Nix, mantendo variantes antigas.",
         "observed": "harden-pg18-distribution/1.1 PASS T0",
         "environment": "Linux, Python + PyYAML, Nix 2.34.6, ShellCheck 0.10.0, OpenSpec 2.4.1, Mermaid 11.12.2, jsdom 26.1.0 (MERMAID_DEPS is npm prefix). Docker tests use doubles only.",
-        "artifact": "pg18-artifact-25/checks.txt",
-        "sha256": "c2ead769007294a9334f81b272c6f6913a2a06dbf25efecafe1a312736683ea4"
+        "artifact": "pg18-methods-26/checks.txt",
+        "sha256": "6f493ea2df6f97b6d6057f9b2bdaeb7ba1ffeccc5ec99781e3b1f0ee1d31f6b7"
       }
     ],
     "reviews": [
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "be21eb1bb8947f0bcc0f90fd93def04eccce3d86c7d6f63cbfd994284e60d01d",
-        "scope_sha256": "ebdf83ac9a04eefa9a88f0ad1e7abdc0d9878126c3c940e0141975e85c337bb0",
-        "results_sha256": "8ce7ad597bc89830449b895de1caf3ad34e90ef9e21b226da5ea3e9e39649a7b",
+        "scope_sha256": "093f6520df568b382c995de4ee59a009a7e1870d017dd230fd38be53d78b62ec",
+        "results_sha256": "74501d5cfda00d03b5685696ce5ff78e76817b78d514d5be07769515494b1906",
         "cases": [
           {
             "case": "harden-pg18-distribution/1.1",
@@ -4939,17 +5028,17 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "tech25",
+        "reviewer": "tech26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "technical",
         "verdict": "APPROVED"
       },
       {
-        "commit": "de0570f18dd8bc6986913fa3d7f0c034790df4b9",
+        "commit": "10e26c67368f5168e4af5b3502b9f070d4561d42",
         "fingerprint": "be21eb1bb8947f0bcc0f90fd93def04eccce3d86c7d6f63cbfd994284e60d01d",
-        "scope_sha256": "ebdf83ac9a04eefa9a88f0ad1e7abdc0d9878126c3c940e0141975e85c337bb0",
-        "results_sha256": "8ce7ad597bc89830449b895de1caf3ad34e90ef9e21b226da5ea3e9e39649a7b",
+        "scope_sha256": "093f6520df568b382c995de4ee59a009a7e1870d017dd230fd38be53d78b62ec",
+        "results_sha256": "74501d5cfda00d03b5685696ce5ff78e76817b78d514d5be07769515494b1906",
         "cases": [
           {
             "case": "harden-pg18-distribution/1.1",
@@ -4957,7 +5046,7 @@
             "verdict": "APPROVED"
           }
         ],
-        "reviewer": "sem25",
+        "reviewer": "sem26",
         "model": "Sol 6.2",
         "effort": "high",
         "kind": "semantic",
