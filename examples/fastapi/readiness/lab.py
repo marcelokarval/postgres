@@ -62,6 +62,28 @@ def plan_sha256(plan: dict) -> str:
     return hashlib.sha256(canonical_bytes(plan)).hexdigest()
 
 
+def validate_plan(plan: dict) -> str:
+    """Verify every field against the plan regenerated from its profile and seed.
+
+    A self-consistent digest alone cannot prove that a plan follows the schedule
+    or budget. Return the digest only after checking the complete canonical form.
+    """
+    if not isinstance(plan, dict):
+        raise ValueError("plan must be a mapping")
+    profile, seed = plan.get("profile"), plan.get("seed")
+    if not isinstance(profile, str):
+        raise ValueError("unknown profile")
+    expected = make_plan(profile, seed)
+    # Canonical JSON also distinguishes booleans, floats and integers, unlike ==.
+    try:
+        actual = canonical_bytes(plan)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("plan is not canonical JSON") from exc
+    if actual != canonical_bytes(expected):
+        raise ValueError("plan differs from deterministic reference")
+    return hashlib.sha256(actual).hexdigest()
+
+
 def _timestamp(value: str) -> datetime:
     try:
         result = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -123,6 +145,50 @@ def compare_budget(profile: str, measurements: dict, owner: str) -> dict:
             issues.append({"metric": high, "reason": f"{low} exceeds {high}", "owner": owner})
     return {"profile": profile, "status": "blocked" if issues else "within_proposed_budget",
             "issues": issues, "release_decision": "not_evaluated"}
+
+
+def compare_observations(plan: dict, measurements: dict, agents: list[dict], owner: str) -> dict:
+    """Compare offline observations against a validated plan, retaining gaps.
+
+    Agent observations are raw timestamps with keys agent, started and milestones.
+    They are descriptive: no agent-duration target has been approved here.
+    """
+    digest = validate_plan(plan)
+    performance = compare_budget(plan["profile"], measurements, owner)
+    if not isinstance(agents, list):
+        raise ValueError("agents must be a list")
+    results, seen = [], set()
+    issues = list(performance["issues"])
+    for observation in agents:
+        if not isinstance(observation, dict) or set(observation) != {"agent", "started", "milestones"}:
+            raise ValueError("agent observation requires agent, started and milestones")
+        result = agent_durations(observation["agent"], observation["started"], observation["milestones"])
+        agent = result["agent"].strip()
+        if agent in seen:
+            raise ValueError("duplicate agent")
+        seen.add(agent)
+        result["agent"] = agent
+        results.append(result)
+        for milestone, seconds in result["seconds_to_first"].items():
+            if seconds is None:
+                issues.append({"metric": f"seconds_to_first.{milestone}", "agent": agent,
+                               "reason": "missing milestone", "owner": owner})
+    if not results:
+        issues.append({"metric": "agents", "reason": "no agent observations", "owner": owner})
+    results.sort(key=lambda result: result["agent"])
+    comparison = {}
+    for milestone in MILESTONES:
+        values = {result["agent"]: result["seconds_to_first"][milestone] for result in results}
+        available = [value for value in values.values() if value is not None]
+        comparison[milestone] = {"seconds_by_agent": values,
+                                 "spread_seconds": max(available) - min(available)
+                                 if len(available) >= 2 else None}
+    return {"profile": plan["profile"], "plan_sha256": digest,
+            "measurements": {name: value if _valid_measurement(value) else None
+                             for name, value in measurements.items()}, "performance": performance,
+            "agents": results, "agent_comparison": comparison, "issues": issues,
+            "status": "blocked" if issues else "recorded_offline",
+            "release_decision": "not_evaluated"}
 
 
 def main() -> None:

@@ -1,5 +1,6 @@
 """Offline doubles: no transport, scheduling, credentials or external effects."""
 from dataclasses import dataclass, field
+from math import isfinite, ldexp, log2
 
 
 @dataclass(frozen=True)
@@ -19,7 +20,9 @@ class FakeQueue:
 
     def read(self, message, owner, now, until):
         current = self.leases.get(message)
-        if not owner or message in self.archived or until <= now or (current is not None and current.until > now):
+        if (not message or not owner or not isfinite(now) or not isfinite(until)
+                or message in self.archived or until <= now
+                or (current is not None and current.until > now)):
             raise ValueError('message reserved or invalid lease')
         self.sequence += 1
         lease = Lease(message, owner, self.sequence, until)
@@ -28,13 +31,14 @@ class FakeQueue:
 
     def require(self, lease, now):
         current = self.leases.get(lease.message)
-        if current is None or current.token != lease.token or current.owner != lease.owner or current.until <= now:
+        if (not isfinite(now) or current is None or not isfinite(current.until)
+                or current.token != lease.token or current.owner != lease.owner or current.until <= now):
             raise ValueError('lease lost')
         return current
 
     def set_vt(self, lease, now, until):
         current = self.require(lease, now)
-        if until <= now:
+        if not isfinite(until) or until <= now:
             raise ValueError('invalid lease')
         renewed = Lease(current.message, current.owner, current.token, until)
         self.leases[current.message] = renewed
@@ -123,14 +127,22 @@ class Job:
 class OfflineWorker:
     """Deterministic reference model; caller supplies clock and jitter fraction."""
     def __init__(self, queue, owner, clock, jitter, lease_seconds=30, base=2, cap=60):
-        if not owner or lease_seconds <= 0 or base <= 0 or cap <= 0:
+        if (not owner or not all(isfinite(v) and v > 0 for v in (lease_seconds, base, cap))):
             raise ValueError('invalid worker configuration')
         self.queue, self.owner, self.clock, self.jitter = queue, owner, clock, jitter
         self.lease_seconds, self.base, self.cap = lease_seconds, base, cap
 
-    def reserve(self, job, tenant):
+    def _now(self):
         now = self.clock()
-        if not job.message or not job.effect_key or not job.tenant or tenant != job.tenant or job.max_attempts < 1:
+        if not isfinite(now):
+            raise ValueError('invalid clock')
+        return now
+
+    def reserve(self, job, tenant):
+        now = self._now()
+        if (not job.message or not job.effect_key or not job.tenant or tenant != job.tenant
+                or type(job.max_attempts) is not int or job.max_attempts < 1
+                or not isfinite(now) or not isfinite(job.next_at)):
             raise ValueError('invalid job or tenant')
         if job.state not in ('ready', 'retry_wait') or now < job.next_at or job.attempts >= job.max_attempts:
             raise ValueError('job not eligible')
@@ -139,19 +151,19 @@ class OfflineWorker:
         job.state = 'in_progress'
         return lease
 
-    def _require(self, job, lease):
+    def _require(self, job, lease, now):
         if job.state != 'in_progress' or lease.owner != self.owner or lease.message != job.message:
             raise ValueError('job or lease lost')
-        return self.queue.require(lease, self.clock())
+        return self.queue.require(lease, now)
 
     def renew(self, job, lease):
-        self._require(job, lease)
-        now = self.clock()
+        now = self._now()
+        self._require(job, lease, now)
         return self.queue.set_vt(lease, now, now + self.lease_seconds)
 
     def finish(self, job, lease, result):
-        now = self.clock()
-        self._require(job, lease)
+        now = self._now()
+        self._require(job, lease, now)
         if result == 'succeeded':
             self.queue.archive(lease, now)
             job.state = 'succeeded'
@@ -163,10 +175,16 @@ class OfflineWorker:
             job.state = 'failed'
         elif result == 'transient':
             fraction = self.jitter()
-            if not 0 <= fraction <= 1:
+            if isinstance(fraction, bool) or not isfinite(fraction) or not 0 <= fraction <= 1:
                 raise ValueError('jitter out of range')
-            delay = min(self.cap, self.base * (2 ** (job.attempts - 1)))
-            job.next_at = now + delay * fraction
+            # Bound the exponent before exponentiation, including very large attempt counts.
+            exponent = job.attempts - 1
+            delay = (self.cap if exponent >= max(0, log2(self.cap) - log2(self.base))
+                     else min(self.cap, ldexp(self.base, exponent)))
+            next_at = now + delay * fraction
+            if not isfinite(next_at):
+                raise ValueError('invalid retry time')
+            job.next_at = next_at
             job.state = 'retry_wait'
             del self.queue.leases[job.message]
         else:
@@ -174,26 +192,30 @@ class OfflineWorker:
 
     def recover_expired(self, job, lease):
         """A lost reservation makes the effect unknown until reconciled."""
+        now = self._now()
         current = self.queue.leases.get(job.message)
         if (job.state != 'in_progress' or lease.message != job.message or current is None
-                or current.token != lease.token or current.until > self.clock()):
+                or current.token != lease.token or current.owner != lease.owner
+                or lease.owner != self.owner or not isfinite(current.until) or current.until > now):
             raise ValueError('lease is not expired current attempt')
         del self.queue.leases[job.message]
         job.state = 'reconciling'
 
     def reconcile(self, job, result):
+        now = self._now()
         if job.state != 'reconciling':
             raise ValueError('job is not reconciling')
         if result == 'succeeded':
             job.state = 'succeeded'
         elif result == 'absent' and job.attempts < job.max_attempts:
-            job.state, job.next_at = 'retry_wait', self.clock()
+            job.state, job.next_at = 'retry_wait', now
         elif result not in ('unknown', 'absent'):
             raise ValueError('invalid reconciliation')
         # Unknown and exhausted absence remain in review; no effect is repeated.
 
-    def redrive(self, job, authorized, reason, request_id):
-        if not authorized or not isinstance(reason, str) or not reason.strip() or not isinstance(request_id, str) or not request_id.strip():
+    def redrive(self, job, authorized, reason, request_id, *, tenant=None):
+        # Legacy callers provide job-scoped authorization; new callers bind it explicitly.
+        if (tenant is not None and tenant != job.tenant) or authorized is not True or not isinstance(reason, str) or not reason.strip() or not isinstance(request_id, str) or not request_id.strip():
             raise ValueError('redrive denied')
         previous = job.redrive_requests.get(request_id)
         if previous is not None:
