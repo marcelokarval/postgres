@@ -1,0 +1,80 @@
+Offline T0. Linux, Python 3.12, PyYAML 6.0.3, OpenSpec 2.4.1, actionlint 1.7.7, ShellCheck 0.10.0. Nix, Docker, KVM and runner tests use doubles. No T2 acceptance.
++ git diff --cached --check
++ git diff --exit-code
++ actionlint .github/workflows/check-shellscripts.yml .github/workflows/ci.yml .github/workflows/openspec-coverage.yml .github/workflows/pg18-validation-self-hosted.yml .github/workflows/pg18-validation.yml .github/workflows/update-flake-lock.yml
++ python3 scripts/check-platform-docs.py
+GOV-01: 30 capabilities, 5 entry points, 20 pages
++ python3 scripts/check-workflows.py
+6 workflows classified
++ openspec validate --all --strict --no-interactive
+Totals: 9 passed, 0 failed (9 items)
++ python3 -m unittest discover -s docker/pg18-self-hosted-runner/native -p 'test_*.py' -v
+test_existing_cache_is_verified_without_mutation (test_host.CacheTests.test_existing_cache_is_verified_without_mutation) ... ok
+test_init_registers_root_and_is_idempotent (test_host.CacheTests.test_init_registers_root_and_is_idempotent) ... ok
+test_reject_non_store_root_and_regular_file (test_host.CacheTests.test_reject_non_store_root_and_regular_file) ... ok
+test_wrong_identity_or_unregistered_store_fails (test_host.CacheTests.test_wrong_identity_or_unregistered_store_fails) ... ok
+test_check_rejects_containers_and_non_native_buildx (test_host.HostChecks.test_check_rejects_containers_and_non_native_buildx) ... ok
+test_uuid_format (test_host.HostChecks.test_uuid_format) ... ok
+test_volume_and_remote_store_rejected (test_host.HostChecks.test_volume_and_remote_store_rejected) ... ok
+test_failures_never_publish (test_run_t2.WrapperTest.test_failures_never_publish) ... PG18 T2 preflight started
+test_heartbeat_has_only_fixed_stage_and_duration (test_run_t2.WrapperTest.test_heartbeat_has_only_fixed_stage_and_duration) ... ok
+test_invalid_arguments_and_existing_output (test_run_t2.WrapperTest.test_invalid_arguments_and_existing_output) ... PG18 T2 preflight started
+test_success_publishes_only_declared_artifacts (test_run_t2.WrapperTest.test_success_publishes_only_declared_artifacts) ... ok
+test_authorization_positive_and_negative (test_workflow.WorkflowTests.test_authorization_positive_and_negative) ... ok
+test_dispatch_defaults_and_step_order (test_workflow.WorkflowTests.test_dispatch_defaults_and_step_order) ... ok
+test_local_host_mode (test_workflow.WorkflowTests.test_local_host_mode) ... ok
+test_modes_and_evidence_are_separated (test_workflow.WorkflowTests.test_modes_and_evidence_are_separated) ... ok
+Ran 15 tests in 0.060s
+OK
++ python3 -m unittest discover -s tests/pg_upgrade/tests -p test_compare_pg18_rc1.py -v
+test_cli_and_invalid_ids_and_release (test_compare_pg18_rc1.ComparisonTests.test_cli_and_invalid_ids_and_release) ... ok
+test_expected_safeupdate_error (test_compare_pg18_rc1.ComparisonTests.test_expected_safeupdate_error) ... ok
+test_prepare_strict_and_profiles (test_compare_pg18_rc1.ComparisonTests.test_prepare_strict_and_profiles) ... ok
+test_rejections (test_compare_pg18_rc1.ComparisonTests.test_rejections) ... ok
+test_status_and_inspect (test_compare_pg18_rc1.ComparisonTests.test_status_and_inspect) ... ok
+test_success_and_hash (test_compare_pg18_rc1.ComparisonTests.test_success_and_hash) ... ok
+Ran 6 tests in 0.007s
+OK
++ python3 scripts/test-workflows.py
+Ran 30 tests in 2.268s
+OK
++ python3 scripts/test-pg18-t2.py
+Ran 4 tests in 4.414s
+OK
++ python3 scripts/test-pg18-runtime-proof.py
+Ran 7 tests in 0.190s
+OK
++ python3 scripts/test-pg18-ci-impact.py
+Ran 18 tests in 0.340s
+OK
++ python3 scripts/test-agent-queue.py
+Ran 8 tests in 0.055s
+OK
++ python3 scripts/test-platform-docs.py
+Ran 8 tests in 0.218s
+OK
+GOV-01: 30 capabilities, 5 entry points, 20 pages
++ python3 scripts/test-governance-docs.py
+test_BR_ADR_EX (__main__.Scenarios.test_BR_ADR_EX) ... ok
+test_BR_ADR_OK (__main__.Scenarios.test_BR_ADR_OK) ... ok
+test_BR_BASELINE_EX (__main__.Scenarios.test_BR_BASELINE_EX) ... ok
+test_BR_BASELINE_OK (__main__.Scenarios.test_BR_BASELINE_OK) ... ok
+test_BR_DOCSYNC_EX (__main__.Scenarios.test_BR_DOCSYNC_EX) ... ok
+test_BR_DOCSYNC_OK (__main__.Scenarios.test_BR_DOCSYNC_OK) ... ok
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+test_BR_GUIDE_EX (__main__.Scenarios.test_BR_GUIDE_EX) ... ok
+test_BR_GUIDE_OK (__main__.Scenarios.test_BR_GUIDE_OK) ... ok
+test_BR_MAP_EX (__main__.Scenarios.test_BR_MAP_EX) ... ok
+test_BR_MAP_OK (__main__.Scenarios.test_BR_MAP_OK) ... ok
+GOV-01: 30 capabilities, 5 entry points, 20 pages
+test_BR_NAMING_EX (__main__.Scenarios.test_BR_NAMING_EX) ... ok
+test_BR_NAMING_OK (__main__.Scenarios.test_BR_NAMING_OK) ... ok
+test_BR_READY_EX (__main__.Scenarios.test_BR_READY_EX) ... ok
+test_BR_READY_OK (__main__.Scenarios.test_BR_READY_OK) ... ok
+test_BR_TRACE_EX (__main__.Scenarios.test_BR_TRACE_EX) ... ok
+test_BR_TRACE_OK (__main__.Scenarios.test_BR_TRACE_OK) ... ok
+Ran 16 tests in 0.672s
+OK
++ python3 scripts/test-pg18-harness.py
+Ran 5 tests in 0.008s
+OK
