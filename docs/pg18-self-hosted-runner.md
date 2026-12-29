@@ -43,6 +43,15 @@ rmdir "$config_tmp"
 
 A saída deve ter exatamente uma linha `Driver: docker`; o isolamento de `DOCKER_CONFIG` não compartilha credenciais do registry. Providencie o acesso para o pré-carregamento RC1 antes da execução e sem gravar segredos no cache.
 
+O `runsvc.sh` do runner carrega o PATH salvo em `.path` e pode sobrescrever o PATH definido no systemd. Antes de executar `./config.sh` como o usuário do serviço, exporte o PATH que deverá ser usado pelo runner:
+
+```bash
+export PATH="/opt/pg18-runner-python/bin:/nix/var/nix/profiles/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+# Execute ./config.sh interativamente como usuário do runner, sem salvar token em script.
+```
+
+Em um runner já configurado, pare primeiro o serviço; como usuário do serviço e no diretório de instalação do runner, exporte o mesmo PATH e execute `./env.sh` para atualizar `.path`, depois reinicie o serviço. Confira em um job controlado, no contexto efetivo do runner, `command -v python3`, `python3 --version`, `python3 -c 'import yaml; print(yaml.__version__)'`, `command -v nix` e `nix --version`: devem apontar para o Python 3.12+, PyYAML 6.0.3 e Nix 2.34.6 preparados. Verificar somente o shell do administrador ou o ambiente do systemd não comprova o PATH do job.
+
 Após instalar o serviço com `svc.sh`, identifique seu nome em `systemctl list-units 'actions.runner*'` e, como administrador, execute `sudo systemctl edit NOME_DO_SERVICO`. Um drop-in de exemplo é:
 
 ```ini
