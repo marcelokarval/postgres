@@ -8,7 +8,7 @@ from pathlib import Path
 FASTAPI = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(FASTAPI))
 from readiness.lab import (MILESTONES, PROFILES, agent_durations, canonical_bytes,
-                           compare_budget, make_plan, plan_sha256)
+                           compare_budget, compare_observations, make_plan, plan_sha256, validate_plan)
 
 
 class PlanTests(unittest.TestCase):
@@ -92,6 +92,68 @@ class ObservationTests(unittest.TestCase):
             compare_budget("small", {}, "")
         with self.assertRaises(ValueError):
             compare_budget("small", {"typo": 1}, "ops")
+
+
+class IntegratedOfflineTests(unittest.TestCase):
+    def test_plan_validation_rejects_tampering_even_if_hash_is_recomputed(self):
+        for profile in PROFILES:
+            plan = make_plan(profile, 42)
+            self.assertEqual(validate_plan(plan), plan_sha256(plan))
+            mutations = (lambda p: p["operations"][0].update(offset_ms=1),
+                         lambda p: p["items"][0].update(id="unexpected"),
+                         lambda p: p["budget"]["p50_ms"].update(limit=0),
+                         lambda p: p.update(concurrency=True),
+                         lambda p: p.update(extra="field"))
+            for mutate in mutations:
+                with self.subTest(profile=profile, mutation=mutate):
+                    changed = json.loads(canonical_bytes(plan))
+                    mutate(changed)
+                    self.assertNotEqual(plan_sha256(changed), plan_sha256(plan))
+                    with self.assertRaises(ValueError):
+                        validate_plan(changed)
+        for invalid in (None, {}, {"profile": [], "seed": 1}):
+            with self.assertRaises(ValueError):
+                validate_plan(invalid)
+
+    def test_invalid_measurements_are_json_safe_and_blocked(self):
+        plan = make_plan("small", 42)
+        valid = {name: limit for name, (_, limit) in PROFILES["small"]["budget"].items()}
+        for invalid in (float("nan"), float("inf"), -1, True, object()):
+            with self.subTest(invalid=repr(invalid)):
+                report = compare_observations(plan, {**valid, "p50_ms": invalid}, [], "ops")
+                self.assertIsNone(report["measurements"]["p50_ms"])
+                self.assertEqual(report["status"], "blocked")
+                self.assertTrue(any(i["metric"] == "p50_ms" and i["owner"] == "ops"
+                                    for i in report["issues"]))
+                json.dumps(report, allow_nan=False)
+
+    def test_comparison_preserves_profile_agent_values_and_gaps(self):
+        events = {"mock": "2026-01-01T00:00:05Z", "sdk": "2026-01-01T00:00:30Z",
+                  "environment": "2026-01-01T00:02:00Z"}
+        agents = [{"agent": "b", "started": "2026-01-01T00:00:00Z", "milestones": events},
+                  {"agent": "a", "started": "2026-01-01T00:00:00Z",
+                   "milestones": {**events, "mock": "2026-01-01T00:00:10Z"}}]
+        for profile, config in PROFILES.items():
+            plan = make_plan(profile, 7)
+            measures = {name: limit for name, (_, limit) in config["budget"].items()}
+            report = compare_observations(plan, measures, agents, "ops")
+            self.assertEqual(report["status"], "recorded_offline")
+            self.assertEqual(report["release_decision"], "not_evaluated")
+            self.assertEqual(report["measurements"], measures)
+            self.assertEqual(report["profile"], profile)
+            self.assertEqual(report["agent_comparison"]["mock"],
+                             {"seconds_by_agent": {"a": 10, "b": 5}, "spread_seconds": 5})
+            missing = [dict(agents[0], milestones={"mock": events["mock"]})]
+            report = compare_observations(plan, {}, missing, "ops")
+            self.assertEqual(report["status"], "blocked")
+            self.assertTrue(any(i.get("agent") == "b" and i["metric"] == "seconds_to_first.sdk"
+                                and i["owner"] == "ops" for i in report["issues"]))
+            self.assertIsNone(report["agent_comparison"]["mock"]["spread_seconds"])
+            self.assertEqual(compare_observations(plan, measures, [], "ops")["status"], "blocked")
+            with self.assertRaises(ValueError):
+                compare_observations(plan, measures, [agents[0], agents[0]], "ops")
+            with self.assertRaises(ValueError):
+                compare_observations(plan, measures, [{"agent": "a"}], "ops")
 
 
 if __name__ == "__main__":
